@@ -1,940 +1,12 @@
 {
   "version": "v21",
-  "updatedAtIso": "2026-11-29T08:04:27.963034+08:00",
-  "updatedAtHkt": "29/11 (Sun) 08:04:27 HKT",
-  "matchCount": 121,
-  "scrapedFreshCount": 121,
+  "updatedAtIso": "2026-11-29T15:16:30.030597+08:00",
+  "updatedAtHkt": "29/11 (Sun) 15:16:30 HKT",
+  "matchCount": 93,
+  "scrapedFreshCount": 93,
   "newMatchesAddedCount": 0,
-  "oddsChangedCount": 2,
+  "oddsChangedCount": 20,
   "matches": [
-    {
-      "id": "FB9842",
-      "league": "阿根廷甲組聯賽",
-      "home": "科爾多瓦學院",
-      "away": "河床",
-      "homeEn": "Instituto de Cordoba",
-      "awayEn": "River Plate",
-      "kickoffMs": 1795913880000,
-      "line": "2.5",
-      "oddsHigh": 2.35,
-      "oddsLow": 1.52,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.38,
-      "openLow": 1.51,
-      "openMarketLambda": 2.2407,
-      "prevHigh": 2.38,
-      "prevLow": 1.51,
-      "dropPctHigh": 1.26,
-      "dropPctLow": -0.66,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 2.38,
-          "l": 1.51
-        },
-        {
-          "t": "29/11 08:04",
-          "line": "2.5",
-          "h": 2.35,
-          "l": 1.52
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9832",
-      "league": "墨西哥超級聯賽",
-      "home": "阿特拿斯",
-      "away": "托盧卡",
-      "homeEn": "Atlas",
-      "awayEn": "Toluca",
-      "kickoffMs": 1795914000000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.91,
-      "oddsLow": 1.79,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.91,
-      "openLow": 1.79,
-      "openMarketLambda": 3.3497,
-      "prevHigh": 1.91,
-      "prevLow": 1.79,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.91,
-          "l": 1.79
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9749",
-      "league": "美國職業聯賽",
-      "home": "FC洛杉磯",
-      "away": "聖路易城SC",
-      "homeEn": "Los Angeles FC",
-      "awayEn": "St. Louis City SC",
-      "kickoffMs": 1795915800000,
-      "line": "2.5",
-      "oddsHigh": 1.53,
-      "oddsLow": 2.33,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.55,
-      "openLow": 2.29,
-      "openMarketLambda": 3.0886,
-      "prevHigh": 1.55,
-      "prevLow": 2.29,
-      "dropPctHigh": 1.29,
-      "dropPctLow": -1.75,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.55,
-          "l": 2.29
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "2.5",
-          "h": 1.52,
-          "l": 2.35
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.55,
-          "l": 2.29
-        },
-        {
-          "t": "29/11 08:04",
-          "line": "2.5",
-          "h": 1.53,
-          "l": 2.33
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9833",
-      "league": "墨西哥超級聯賽",
-      "home": "CF 阿美利加",
-      "away": "蒙特雷",
-      "homeEn": "CF America",
-      "awayEn": "Monterrey",
-      "kickoffMs": 1795921200000,
-      "line": "2.5",
-      "oddsHigh": 1.72,
-      "oddsLow": 2.0,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.72,
-      "openLow": 2.0,
-      "openMarketLambda": 2.8299,
-      "prevHigh": 1.72,
-      "prevLow": 2.0,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.72,
-          "l": 2.0
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9853",
-      "league": "國際賽",
-      "home": "新西蘭女足",
-      "away": "菲律賓女足",
-      "homeEn": "New Zealand Women",
-      "awayEn": "Philippines Women",
-      "kickoffMs": 1795921200000,
-      "line": "2.5",
-      "oddsHigh": 1.66,
-      "oddsLow": 2.08,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.66,
-      "openLow": 2.08,
-      "openMarketLambda": 2.9091,
-      "prevHigh": 1.66,
-      "prevLow": 2.08,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "29/11 02:42 (初盤)",
-          "line": "2.5",
-          "h": 1.66,
-          "l": 2.08
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9751",
-      "league": "美國職業聯賽",
-      "home": "波特蘭伐木者",
-      "away": "FC達拉斯",
-      "homeEn": "Portland Timbers",
-      "awayEn": "FC Dallas",
-      "kickoffMs": 1795923000000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.92,
-      "oddsLow": 1.78,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.92,
-      "openLow": 1.78,
-      "openMarketLambda": 3.3384,
-      "prevHigh": 1.92,
-      "prevLow": 1.78,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.92,
-          "l": 1.78
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9666",
-      "league": "日本乙組聯賽",
-      "home": "八戶雲羅里",
-      "away": "藤枝MYFC",
-      "homeEn": "Vanraure Hachinohe",
-      "awayEn": "Fujieda MYFC",
-      "kickoffMs": 1795924800000,
-      "line": "2.5",
-      "oddsHigh": 2.27,
-      "oddsLow": 1.56,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.27,
-      "openLow": 1.56,
-      "openMarketLambda": 2.3126,
-      "prevHigh": 2.27,
-      "prevLow": 1.56,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 2.27,
-          "l": 1.56
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9854",
-      "league": "國際賽",
-      "home": "日本女足",
-      "away": "巴西女足",
-      "homeEn": "Japan Women",
-      "awayEn": "Brazil Women",
-      "kickoffMs": 1795928100000,
-      "line": "2.5",
-      "oddsHigh": 1.59,
-      "oddsLow": 2.2,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.59,
-      "openLow": 2.2,
-      "openMarketLambda": 3.0164,
-      "prevHigh": 1.59,
-      "prevLow": 2.2,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "29/11 02:42 (初盤)",
-          "line": "2.5",
-          "h": 1.59,
-          "l": 2.2
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9667",
-      "league": "南韓乙組聯賽",
-      "home": "忠南牙山",
-      "away": "釜山偶像",
-      "homeEn": "Chungnam Asan",
-      "awayEn": "Busan I'Park",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.73,
-      "oddsLow": 1.98,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.73,
-      "openLow": 1.98,
-      "openMarketLambda": 2.8132,
-      "prevHigh": 1.73,
-      "prevLow": 1.98,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.73,
-          "l": 1.98
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9668",
-      "league": "南韓乙組聯賽",
-      "home": "天安城",
-      "away": "FC大邱",
-      "homeEn": "Cheonan City",
-      "awayEn": "Daegu FC",
-      "kickoffMs": 1795928400000,
-      "line": "3.0/3.5",
-      "oddsHigh": 2.05,
-      "oddsLow": 1.68,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 2.05,
-      "openLow": 1.68,
-      "openMarketLambda": 3.2127,
-      "prevHigh": 2.05,
-      "prevLow": 1.68,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 2.05,
-          "l": 1.68
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9669",
-      "league": "日本乙組聯賽",
-      "home": "秋田藍閃電",
-      "away": "FC橫濱",
-      "homeEn": "Blaublitz Akita",
-      "awayEn": "FC Yokohama",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.91,
-      "oddsLow": 1.79,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.91,
-      "openLow": 1.79,
-      "openMarketLambda": 2.6088,
-      "prevHigh": 1.91,
-      "prevLow": 1.79,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.91,
-          "l": 1.79
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9670",
-      "league": "日本乙組聯賽",
-      "home": "仙台維加泰",
-      "away": "山形山神",
-      "homeEn": "Vegalta Sendai",
-      "awayEn": "Montedio Yamagata",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.64,
-      "oddsLow": 2.12,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.64,
-      "openLow": 2.12,
-      "openMarketLambda": 2.9426,
-      "prevHigh": 1.64,
-      "prevLow": 2.12,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.64,
-          "l": 2.12
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9671",
-      "league": "日本乙組聯賽",
-      "home": "湘南比馬",
-      "away": "富山勝利",
-      "homeEn": "Shonan Bellmare",
-      "awayEn": "Kataller Toyama",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.62,
-      "oddsLow": 2.15,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.62,
-      "openLow": 2.15,
-      "openMarketLambda": 2.971,
-      "prevHigh": 1.62,
-      "prevLow": 2.15,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.62,
-          "l": 2.15
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9672",
-      "league": "日本乙組聯賽",
-      "home": "磐田山葉",
-      "away": "櫪木城",
-      "homeEn": "Jubilo Iwata",
-      "awayEn": "Tochigi City",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.53,
-      "oddsLow": 2.33,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.53,
-      "openLow": 2.33,
-      "openMarketLambda": 3.1222,
-      "prevHigh": 1.53,
-      "prevLow": 2.33,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.53,
-          "l": 2.33
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9673",
-      "league": "日本乙組聯賽",
-      "home": "新潟天鵝",
-      "away": "甲府風林",
-      "homeEn": "Albirex Niigata",
-      "awayEn": "Ventforet Kofu",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.84,
-      "oddsLow": 1.86,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.84,
-      "openLow": 1.86,
-      "openMarketLambda": 2.685,
-      "prevHigh": 1.84,
-      "prevLow": 1.86,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.84,
-          "l": 1.86
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9674",
-      "league": "日本乙組聯賽",
-      "home": "大分三神",
-      "away": "德島漩渦",
-      "homeEn": "Oita Trinita",
-      "awayEn": "Tokushima Vortis",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 2.2,
-      "oddsLow": 1.59,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.2,
-      "openLow": 1.59,
-      "openMarketLambda": 2.3589,
-      "prevHigh": 2.2,
-      "prevLow": 1.59,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 2.2,
-          "l": 1.59
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9675",
-      "league": "日本職業聯賽",
-      "home": "橫濱水手",
-      "away": "FC東京",
-      "homeEn": "Yokohama F.Marinos",
-      "awayEn": "FC Tokyo",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.63,
-      "oddsLow": 2.13,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.63,
-      "openLow": 2.13,
-      "openMarketLambda": 2.9543,
-      "prevHigh": 1.63,
-      "prevLow": 2.13,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.63,
-          "l": 2.13
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9698",
-      "league": "日本職業聯賽",
-      "home": "水戶蜀葵",
-      "away": "長崎成功丸",
-      "homeEn": "Mito Hollyhock",
-      "awayEn": "V-Varen Nagasaki",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 2.04,
-      "oddsLow": 1.69,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.04,
-      "openLow": 1.69,
-      "openMarketLambda": 2.4879,
-      "prevHigh": 2.04,
-      "prevLow": 1.69,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 2.04,
-          "l": 1.69
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9699",
-      "league": "日本乙組聯賽",
-      "home": "宮崎棒牛鳥",
-      "away": "鳥棲砂岩",
-      "homeEn": "Tegevajaro Miyazaki",
-      "awayEn": "Sagan Tosu",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 2.04,
-      "oddsLow": 1.69,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.04,
-      "openLow": 1.69,
-      "openMarketLambda": 2.4879,
-      "prevHigh": 2.04,
-      "prevLow": 1.69,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 2.04,
-          "l": 1.69
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9703",
-      "league": "南韓職業聯賽",
-      "home": "蔚山HD",
-      "away": "全北汽車",
-      "homeEn": "Ulsan HD",
-      "awayEn": "Jeonbuk Motors",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.63,
-      "oddsLow": 2.13,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.63,
-      "openLow": 2.13,
-      "openMarketLambda": 2.9543,
-      "prevHigh": 1.63,
-      "prevLow": 2.13,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.63,
-          "l": 2.13
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9707",
-      "league": "南韓乙組聯賽",
-      "home": "全南天龍",
-      "away": "水原藍翼",
-      "homeEn": "Jeonnam Dragons",
-      "awayEn": "Suwon Bluewings",
-      "kickoffMs": 1795928400000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.92,
-      "oddsLow": 1.78,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.92,
-      "openLow": 1.78,
-      "openMarketLambda": 3.3384,
-      "prevHigh": 1.92,
-      "prevLow": 1.78,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.92,
-          "l": 1.78
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9708",
-      "league": "南韓乙組聯賽",
-      "home": "FC慶南",
-      "away": "首爾衣戀",
-      "homeEn": "Gyeongnam FC",
-      "awayEn": "Seoul E-Land",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.6,
-      "oddsLow": 2.19,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.6,
-      "openLow": 2.19,
-      "openMarketLambda": 3.0046,
-      "prevHigh": 1.6,
-      "prevLow": 2.19,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.6,
-          "l": 2.19
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9709",
-      "league": "南韓乙組聯賽",
-      "home": "FC水原",
-      "away": "忠北清州",
-      "homeEn": "Suwon FC",
-      "awayEn": "Chungbuk Cheongju",
-      "kickoffMs": 1795928400000,
-      "line": "3.0/3.5",
-      "oddsHigh": 2.0,
-      "oddsLow": 1.72,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 2.0,
-      "openLow": 1.72,
-      "openMarketLambda": 3.2614,
-      "prevHigh": 2.0,
-      "prevLow": 1.72,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 2.0,
-          "l": 1.72
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9711",
-      "league": "南韓乙組聯賽",
-      "home": "金浦FC",
-      "away": "FC華城",
-      "homeEn": "Gimpo FC",
-      "awayEn": "Hwaseong FC",
-      "kickoffMs": 1795928400000,
-      "line": "2.5",
-      "oddsHigh": 1.78,
-      "oddsLow": 1.92,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.78,
-      "openLow": 1.92,
-      "openMarketLambda": 2.7516,
-      "prevHigh": 1.78,
-      "prevLow": 1.92,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.78,
-          "l": 1.92
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9676",
-      "league": "日本職業聯賽",
-      "home": "川崎前鋒",
-      "away": "大阪飛腳",
-      "homeEn": "Kawasaki Frontale",
-      "awayEn": "Gamba Osaka",
-      "kickoffMs": 1795932000000,
-      "line": "3.0/3.5",
-      "oddsHigh": 2.02,
-      "oddsLow": 1.7,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 2.02,
-      "openLow": 1.7,
-      "openMarketLambda": 3.2395,
-      "prevHigh": 2.02,
-      "prevLow": 1.7,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 2.02,
-          "l": 1.7
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9677",
-      "league": "日本乙組聯賽",
-      "home": "磐城FC",
-      "away": "北海道札幌岡薩多",
-      "homeEn": "Iwaki FC",
-      "awayEn": "Hokkaido Consadole Sapporo",
-      "kickoffMs": 1795932000000,
-      "line": "2.5",
-      "oddsHigh": 1.76,
-      "oddsLow": 1.94,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.76,
-      "openLow": 1.94,
-      "openMarketLambda": 2.774,
-      "prevHigh": 1.76,
-      "prevLow": 1.94,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.76,
-          "l": 1.94
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9678",
-      "league": "日本職業聯賽",
-      "home": "名古屋鯨魚",
-      "away": "福岡黃蜂",
-      "homeEn": "Nagoya Grampus",
-      "awayEn": "Avispa Fukuoka",
-      "kickoffMs": 1795932000000,
-      "line": "2.5",
-      "oddsHigh": 1.92,
-      "oddsLow": 1.78,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.92,
-      "openLow": 1.78,
-      "openMarketLambda": 2.5981,
-      "prevHigh": 1.92,
-      "prevLow": 1.78,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.92,
-          "l": 1.78
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
-    {
-      "id": "FB9721",
-      "league": "日本職業聯賽",
-      "home": "町田澤維亞",
-      "away": "東京綠茵",
-      "homeEn": "Machida Zelvia",
-      "awayEn": "Tokyo Verdy",
-      "kickoffMs": 1795935600000,
-      "line": "2.5",
-      "oddsHigh": 2.13,
-      "oddsLow": 1.63,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.13,
-      "openLow": 1.63,
-      "openMarketLambda": 2.4123,
-      "prevHigh": 2.13,
-      "prevLow": 1.63,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 19:08 (初盤)",
-          "line": "2.5",
-          "h": 2.13,
-          "l": 1.63
-        }
-      ],
-      "updatedAtHkt": "29/11 08:04"
-    },
     {
       "id": "FB9712",
       "league": "南韓職業聯賽",
@@ -965,7 +37,7 @@
           "l": 1.56
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9821",
@@ -998,7 +70,7 @@
           "l": 1.94
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9761",
@@ -1031,7 +103,7 @@
           "l": 2.15
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9645",
@@ -1063,7 +135,7 @@
           "l": 1.71
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9634",
@@ -1074,8 +146,8 @@
       "awayEn": "Fiorentina",
       "kickoffMs": 1795951800000,
       "line": "2.5",
-      "oddsHigh": 1.68,
-      "oddsLow": 2.05,
+      "oddsHigh": 1.77,
+      "oddsLow": 1.93,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -1085,17 +157,23 @@
       "openMarketLambda": 2.8809,
       "prevHigh": 1.68,
       "prevLow": 2.05,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -5.36,
+      "dropPctLow": 5.85,
       "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "27/11 03:21 (初盤)",
           "h": 1.68,
           "l": 2.05
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.77,
+          "l": 1.93
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9762",
@@ -1128,7 +206,7 @@
           "l": 2.04
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9500",
@@ -1139,8 +217,8 @@
       "awayEn": "Liverpool",
       "kickoffMs": 1795953600000,
       "line": "2.5",
-      "oddsHigh": 1.59,
-      "oddsLow": 2.2,
+      "oddsHigh": 1.56,
+      "oddsLow": 2.27,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -1148,10 +226,10 @@
       "openHigh": 1.63,
       "openLow": 2.13,
       "openMarketLambda": 2.9543,
-      "prevHigh": 1.6,
-      "prevLow": 2.19,
-      "dropPctHigh": 2.45,
-      "dropPctLow": -3.29,
+      "prevHigh": 1.59,
+      "prevLow": 2.2,
+      "dropPctHigh": 4.29,
+      "dropPctLow": -6.57,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -1170,9 +248,15 @@
           "line": "2.5",
           "h": 1.59,
           "l": 2.2
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.56,
+          "l": 2.27
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9763",
@@ -1205,7 +289,7 @@
           "l": 2.1
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9813",
@@ -1238,7 +322,7 @@
           "l": 1.8
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9823",
@@ -1249,8 +333,8 @@
       "awayEn": "FK Krasnodar",
       "kickoffMs": 1795954500000,
       "line": "2.5",
-      "oddsHigh": 1.93,
-      "oddsLow": 1.77,
+      "oddsHigh": 2.19,
+      "oddsLow": 1.6,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -1260,8 +344,8 @@
       "openMarketLambda": 2.5873,
       "prevHigh": 1.93,
       "prevLow": 1.77,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -13.47,
+      "dropPctLow": 9.6,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -1269,9 +353,15 @@
           "line": "2.5",
           "h": 1.93,
           "l": 1.77
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 2.19,
+          "l": 1.6
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9680",
@@ -1303,7 +393,7 @@
           "l": 2.01
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9687",
@@ -1335,7 +425,7 @@
           "l": 1.78
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9688",
@@ -1367,7 +457,7 @@
           "l": 1.74
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9764",
@@ -1400,7 +490,7 @@
           "l": 1.7
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9651",
@@ -1432,7 +522,7 @@
           "l": 1.57
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9681",
@@ -1464,7 +554,7 @@
           "l": 2.33
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9828",
@@ -1475,8 +565,8 @@
       "awayEn": "Al Rayyan",
       "kickoffMs": 1795957200000,
       "line": "3.5",
-      "oddsHigh": 1.83,
-      "oddsLow": 1.87,
+      "oddsHigh": 1.89,
+      "oddsLow": 1.81,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -1486,8 +576,8 @@
       "openMarketLambda": 3.6979,
       "prevHigh": 1.83,
       "prevLow": 1.87,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -3.28,
+      "dropPctLow": 3.21,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -1495,9 +585,15 @@
           "line": "3.5",
           "h": 1.83,
           "l": 1.87
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "3.5",
+          "h": 1.89,
+          "l": 1.81
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9845",
@@ -1508,8 +604,8 @@
       "awayEn": "Lugano",
       "kickoffMs": 1795957200000,
       "line": "3.5",
-      "oddsHigh": 1.95,
-      "oddsLow": 1.75,
+      "oddsHigh": 2.05,
+      "oddsLow": 1.68,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -1519,8 +615,8 @@
       "openMarketLambda": 3.5447,
       "prevHigh": 1.95,
       "prevLow": 1.75,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -5.13,
+      "dropPctLow": 4.0,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -1528,9 +624,15 @@
           "line": "3.5",
           "h": 1.95,
           "l": 1.75
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "3.5",
+          "h": 2.05,
+          "l": 1.68
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9646",
@@ -1562,7 +664,7 @@
           "l": 1.7
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9691",
@@ -1594,7 +696,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9739",
@@ -1627,7 +729,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9820",
@@ -1660,7 +762,7 @@
           "l": 1.7
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9633",
@@ -1692,7 +794,7 @@
           "l": 1.68
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9736",
@@ -1725,7 +827,7 @@
           "l": 2.22
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9765",
@@ -1758,7 +860,7 @@
           "l": 1.83
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9766",
@@ -1791,7 +893,7 @@
           "l": 2.33
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9767",
@@ -1802,8 +904,8 @@
       "awayEn": "Mjallby",
       "kickoffMs": 1795960800000,
       "line": "2.5",
-      "oddsHigh": 1.64,
-      "oddsLow": 2.12,
+      "oddsHigh": 1.69,
+      "oddsLow": 2.04,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -1813,8 +915,8 @@
       "openMarketLambda": 2.9426,
       "prevHigh": 1.64,
       "prevLow": 2.12,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -3.05,
+      "dropPctLow": 3.77,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -1822,9 +924,15 @@
           "line": "2.5",
           "h": 1.64,
           "l": 2.12
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.69,
+          "l": 2.04
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9768",
@@ -1835,8 +943,8 @@
       "awayEn": "Sirius",
       "kickoffMs": 1795960800000,
       "line": "3.0/3.5",
-      "oddsHigh": 2.02,
-      "oddsLow": 1.7,
+      "oddsHigh": 2.08,
+      "oddsLow": 1.66,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -1846,8 +954,8 @@
       "openMarketLambda": 3.2395,
       "prevHigh": 2.02,
       "prevLow": 1.7,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -2.97,
+      "dropPctLow": 2.35,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -1855,9 +963,15 @@
           "line": "3.0/3.5",
           "h": 2.02,
           "l": 1.7
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "3.0/3.5",
+          "h": 2.08,
+          "l": 1.66
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9769",
@@ -1890,7 +1004,7 @@
           "l": 1.88
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9770",
@@ -1923,7 +1037,7 @@
           "l": 2.19
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9716",
@@ -1956,7 +1070,7 @@
           "l": 1.72
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9717",
@@ -1967,8 +1081,8 @@
       "awayEn": "Tottenham",
       "kickoffMs": 1795961100000,
       "line": "2.5",
-      "oddsHigh": 1.87,
-      "oddsLow": 1.83,
+      "oddsHigh": 1.86,
+      "oddsLow": 1.84,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -1978,8 +1092,8 @@
       "openMarketLambda": 2.6522,
       "prevHigh": 1.87,
       "prevLow": 1.83,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": 0.53,
+      "dropPctLow": -0.55,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -1987,9 +1101,15 @@
           "line": "2.5",
           "h": 1.87,
           "l": 1.83
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.86,
+          "l": 1.84
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9718",
@@ -2022,7 +1142,7 @@
           "l": 2.0
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9719",
@@ -2055,7 +1175,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9816",
@@ -2088,7 +1208,7 @@
           "l": 1.98
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9850",
@@ -2121,7 +1241,7 @@
           "l": 1.77
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9720",
@@ -2160,7 +1280,7 @@
           "l": 1.85
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9771",
@@ -2193,7 +1313,7 @@
           "l": 2.12
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9772",
@@ -2226,7 +1346,7 @@
           "l": 2.19
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9649",
@@ -2237,8 +1357,8 @@
       "awayEn": "Barcelona",
       "kickoffMs": 1795965300000,
       "line": "3.5",
-      "oddsHigh": 1.55,
-      "oddsLow": 2.29,
+      "oddsHigh": 1.63,
+      "oddsLow": 2.13,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2248,17 +1368,23 @@
       "openMarketLambda": 4.1558,
       "prevHigh": 1.55,
       "prevLow": 2.29,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -5.16,
+      "dropPctLow": 6.99,
       "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "27/11 03:21 (初盤)",
           "h": 1.55,
           "l": 2.29
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "3.5",
+          "h": 1.63,
+          "l": 2.13
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9773",
@@ -2291,7 +1417,7 @@
           "l": 1.82
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9818",
@@ -2324,7 +1450,7 @@
           "l": 1.85
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9834",
@@ -2357,7 +1483,7 @@
           "l": 2.0
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9846",
@@ -2368,8 +1494,8 @@
       "awayEn": "Young Boys Bern",
       "kickoffMs": 1795966200000,
       "line": "3.5",
-      "oddsHigh": 1.67,
-      "oddsLow": 2.07,
+      "oddsHigh": 1.83,
+      "oddsLow": 1.87,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2379,8 +1505,8 @@
       "openMarketLambda": 3.9337,
       "prevHigh": 1.67,
       "prevLow": 2.07,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -9.58,
+      "dropPctLow": 9.66,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -2388,9 +1514,15 @@
           "line": "3.5",
           "h": 1.67,
           "l": 2.07
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "3.5",
+          "h": 1.83,
+          "l": 1.87
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9682",
@@ -2401,8 +1533,8 @@
       "awayEn": "De Graafschap",
       "kickoffMs": 1795967100000,
       "line": "3.0/3.5",
-      "oddsHigh": 2.07,
-      "oddsLow": 1.67,
+      "oddsHigh": 2.17,
+      "oddsLow": 1.61,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2412,17 +1544,23 @@
       "openMarketLambda": 3.197,
       "prevHigh": 2.07,
       "prevLow": 1.67,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -4.83,
+      "dropPctLow": 3.59,
       "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "27/11 03:21 (初盤)",
           "h": 2.07,
           "l": 1.67
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "3.0/3.5",
+          "h": 2.17,
+          "l": 1.61
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9740",
@@ -2455,7 +1593,7 @@
           "l": 1.83
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9692",
@@ -2487,7 +1625,7 @@
           "l": 1.68
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9733",
@@ -2520,7 +1658,7 @@
           "l": 1.87
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9815",
@@ -2531,8 +1669,8 @@
       "awayEn": "Kristiansund",
       "kickoffMs": 1795968000000,
       "line": "3.5",
-      "oddsHigh": 1.75,
-      "oddsLow": 1.95,
+      "oddsHigh": 1.8,
+      "oddsLow": 1.9,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2542,8 +1680,8 @@
       "openMarketLambda": 3.8025,
       "prevHigh": 1.75,
       "prevLow": 1.95,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -2.86,
+      "dropPctLow": 2.56,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -2551,9 +1689,15 @@
           "line": "3.5",
           "h": 1.75,
           "l": 1.95
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "3.5",
+          "h": 1.8,
+          "l": 1.9
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9737",
@@ -2564,8 +1708,8 @@
       "awayEn": "Rennes",
       "kickoffMs": 1795968900000,
       "line": "2.5",
-      "oddsHigh": 1.61,
-      "oddsLow": 2.17,
+      "oddsHigh": 1.57,
+      "oddsLow": 2.25,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2575,8 +1719,8 @@
       "openMarketLambda": 2.9878,
       "prevHigh": 1.61,
       "prevLow": 2.17,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": 2.48,
+      "dropPctLow": -3.69,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -2584,9 +1728,15 @@
           "line": "2.5",
           "h": 1.61,
           "l": 2.17
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.57,
+          "l": 2.25
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9501",
@@ -2597,8 +1747,8 @@
       "awayEn": "Manchester City",
       "kickoffMs": 1795969800000,
       "line": "2.5",
-      "oddsHigh": 1.7,
-      "oddsLow": 2.02,
+      "oddsHigh": 1.65,
+      "oddsLow": 2.1,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2606,10 +1756,10 @@
       "openHigh": 1.75,
       "openLow": 1.95,
       "openMarketLambda": 2.7853,
-      "prevHigh": 1.75,
-      "prevLow": 1.95,
-      "dropPctHigh": 2.86,
-      "dropPctLow": -3.59,
+      "prevHigh": 1.7,
+      "prevLow": 2.02,
+      "dropPctHigh": 5.71,
+      "dropPctLow": -7.69,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -2622,9 +1772,15 @@
           "line": "2.5",
           "h": 1.7,
           "l": 2.02
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.65,
+          "l": 2.1
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9849",
@@ -2657,7 +1813,7 @@
           "l": 2.02
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9817",
@@ -2668,8 +1824,8 @@
       "awayEn": "Dynamo Makhachkala",
       "kickoffMs": 1795970700000,
       "line": "2.5",
-      "oddsHigh": 1.8,
-      "oddsLow": 1.9,
+      "oddsHigh": 1.82,
+      "oddsLow": 1.88,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2679,8 +1835,8 @@
       "openMarketLambda": 2.7293,
       "prevHigh": 1.8,
       "prevLow": 1.9,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -1.11,
+      "dropPctLow": 1.05,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -2688,9 +1844,15 @@
           "line": "2.5",
           "h": 1.8,
           "l": 1.9
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.82,
+          "l": 1.88
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9637",
@@ -2722,7 +1884,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9774",
@@ -2733,8 +1895,8 @@
       "awayEn": "AGF Aarhus",
       "kickoffMs": 1795971600000,
       "line": "2.5",
-      "oddsHigh": 1.63,
-      "oddsLow": 2.13,
+      "oddsHigh": 1.69,
+      "oddsLow": 2.04,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2744,8 +1906,8 @@
       "openMarketLambda": 2.9543,
       "prevHigh": 1.63,
       "prevLow": 2.13,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -3.68,
+      "dropPctLow": 4.23,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -2753,9 +1915,15 @@
           "line": "2.5",
           "h": 1.63,
           "l": 2.13
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.69,
+          "l": 2.04
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9744",
@@ -2788,7 +1956,7 @@
           "l": 2.12
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9775",
@@ -2821,7 +1989,7 @@
           "l": 1.9
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9776",
@@ -2854,7 +2022,7 @@
           "l": 1.65
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9652",
@@ -2865,8 +2033,8 @@
       "awayEn": "Estoril",
       "kickoffMs": 1795975200000,
       "line": "2.5",
-      "oddsHigh": 1.91,
-      "oddsLow": 1.79,
+      "oddsHigh": 1.9,
+      "oddsLow": 1.8,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -2876,17 +2044,23 @@
       "openMarketLambda": 2.6088,
       "prevHigh": 1.91,
       "prevLow": 1.79,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": 0.52,
+      "dropPctLow": -0.56,
       "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "27/11 03:21 (初盤)",
           "h": 1.91,
           "l": 1.79
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.9,
+          "l": 1.8
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9690",
@@ -2924,7 +2098,7 @@
           "l": 1.62
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9777",
@@ -2957,7 +2131,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9848",
@@ -2990,7 +2164,7 @@
           "l": 1.74
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9728",
@@ -3023,7 +2197,7 @@
           "l": 2.04
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9741",
@@ -3056,7 +2230,7 @@
           "l": 1.9
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9734",
@@ -3089,7 +2263,7 @@
           "l": 1.97
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9738",
@@ -3100,8 +2274,8 @@
       "awayEn": "Monaco",
       "kickoffMs": 1795981500000,
       "line": "2.5",
-      "oddsHigh": 1.94,
-      "oddsLow": 1.76,
+      "oddsHigh": 1.86,
+      "oddsLow": 1.84,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -3111,8 +2285,8 @@
       "openMarketLambda": 2.5766,
       "prevHigh": 1.94,
       "prevLow": 1.76,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": 4.12,
+      "dropPctLow": -4.55,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -3120,9 +2294,15 @@
           "line": "2.5",
           "h": 1.94,
           "l": 1.76
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.86,
+          "l": 1.84
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9843",
@@ -3155,7 +2335,7 @@
           "l": 1.81
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9742",
@@ -3188,7 +2368,7 @@
           "l": 2.08
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9778",
@@ -3221,7 +2401,7 @@
           "l": 2.01
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9657",
@@ -3253,7 +2433,7 @@
           "l": 1.85
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9787",
@@ -3286,7 +2466,7 @@
           "l": 1.88
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9791",
@@ -3319,7 +2499,7 @@
           "l": 1.64
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9726",
@@ -3330,8 +2510,8 @@
       "awayEn": "Athletico Paranaense",
       "kickoffMs": 1795987800000,
       "line": "2.5",
-      "oddsHigh": 1.71,
-      "oddsLow": 2.01,
+      "oddsHigh": 1.83,
+      "oddsLow": 1.87,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -3341,8 +2521,8 @@
       "openMarketLambda": 2.8413,
       "prevHigh": 1.71,
       "prevLow": 2.01,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": -7.02,
+      "dropPctLow": 6.97,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -3350,9 +2530,15 @@
           "line": "2.5",
           "h": 1.71,
           "l": 2.01
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.83,
+          "l": 1.87
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9727",
@@ -3385,7 +2571,7 @@
           "l": 2.01
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9730",
@@ -3418,7 +2604,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9729",
@@ -3451,7 +2637,7 @@
           "l": 1.98
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9786",
@@ -3484,7 +2670,7 @@
           "l": 2.22
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9788",
@@ -3517,7 +2703,7 @@
           "l": 2.0
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9789",
@@ -3550,7 +2736,7 @@
           "l": 1.92
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9790",
@@ -3583,7 +2769,7 @@
           "l": 2.17
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9841",
@@ -3616,7 +2802,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9831",
@@ -3627,8 +2813,8 @@
       "awayEn": "Pachuca",
       "kickoffMs": 1796000820000,
       "line": "2.5",
-      "oddsHigh": 1.59,
-      "oddsLow": 2.2,
+      "oddsHigh": 1.58,
+      "oddsLow": 2.22,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -3638,8 +2824,8 @@
       "openMarketLambda": 3.0164,
       "prevHigh": 1.59,
       "prevLow": 2.2,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": 0.63,
+      "dropPctLow": -0.91,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -3647,9 +2833,15 @@
           "line": "2.5",
           "h": 1.59,
           "l": 2.2
+        },
+        {
+          "t": "29/11 15:16",
+          "line": "2.5",
+          "h": 1.58,
+          "l": 2.22
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9830",
@@ -3682,7 +2874,7 @@
           "l": 1.68
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9822",
@@ -3715,7 +2907,7 @@
           "l": 1.92
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9781",
@@ -3748,7 +2940,7 @@
           "l": 2.33
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9782",
@@ -3781,7 +2973,7 @@
           "l": 1.8
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9829",
@@ -3814,7 +3006,7 @@
           "l": 1.77
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9783",
@@ -3847,7 +3039,7 @@
           "l": 2.1
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9735",
@@ -3880,7 +3072,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9743",
@@ -3913,7 +3105,7 @@
           "l": 1.51
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9745",
@@ -3946,7 +3138,7 @@
           "l": 1.82
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9746",
@@ -3979,7 +3171,7 @@
           "l": 1.86
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     },
     {
       "id": "FB9855",
@@ -4012,7 +3204,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 08:04"
+      "updatedAtHkt": "29/11 15:16"
     }
   ]
 }
