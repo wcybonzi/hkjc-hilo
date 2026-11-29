@@ -1,845 +1,12 @@
 {
   "version": "v21",
-  "updatedAtIso": "2026-11-29T02:42:07.906868+08:00",
-  "updatedAtHkt": "29/11 (Sun) 02:42:07 HKT",
-  "matchCount": 142,
-  "scrapedFreshCount": 142,
-  "newMatchesAddedCount": 3,
-  "oddsChangedCount": 20,
+  "updatedAtIso": "2026-11-29T08:04:27.963034+08:00",
+  "updatedAtHkt": "29/11 (Sun) 08:04:27 HKT",
+  "matchCount": 121,
+  "scrapedFreshCount": 121,
+  "newMatchesAddedCount": 0,
+  "oddsChangedCount": 2,
   "matches": [
-    {
-      "id": "FB9847",
-      "league": "女子世盃外",
-      "home": "加納女足",
-      "away": "厄瓜多爾女足",
-      "homeEn": "Ghana Women",
-      "awayEn": "Ecuador Women",
-      "kickoffMs": 1795892400000,
-      "line": "2.5",
-      "oddsHigh": 2.25,
-      "oddsLow": 1.57,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.13,
-      "openLow": 1.63,
-      "openMarketLambda": 2.4123,
-      "prevHigh": 2.04,
-      "prevLow": 1.69,
-      "dropPctHigh": -5.63,
-      "dropPctLow": 3.68,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 2.13,
-          "l": 1.63
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "2.5",
-          "h": 2.04,
-          "l": 1.69
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 2.25,
-          "l": 1.57
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9686",
-      "league": "德國乙組聯賽",
-      "home": "奧斯納貝克",
-      "away": "漢諾威",
-      "homeEn": "Osnabruck",
-      "awayEn": "Hannover",
-      "kickoffMs": 1795894200000,
-      "line": "2.5",
-      "oddsHigh": 1.66,
-      "oddsLow": 2.08,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.57,
-      "openLow": 2.25,
-      "openMarketLambda": 3.0549,
-      "prevHigh": 1.62,
-      "prevLow": 2.15,
-      "dropPctHigh": -5.73,
-      "dropPctLow": 7.56,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.57,
-          "l": 2.25
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "2.5",
-          "h": 1.62,
-          "l": 2.15
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.66,
-          "l": 2.08
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9750",
-      "league": "美國職業聯賽",
-      "home": "侯斯頓戴拿模",
-      "away": "聖荷西地震",
-      "homeEn": "Houston Dynamo",
-      "awayEn": "San Jose Earthquakes",
-      "kickoffMs": 1795894200000,
-      "line": "2.5",
-      "oddsHigh": 1.71,
-      "oddsLow": 2.01,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.71,
-      "openLow": 2.01,
-      "openMarketLambda": 2.8413,
-      "prevHigh": 1.71,
-      "prevLow": 2.01,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.71,
-          "l": 2.01
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9635",
-      "league": "意大利甲組聯賽",
-      "home": "國際米蘭",
-      "away": "熱拿亞",
-      "homeEn": "Inter Milan",
-      "awayEn": "Genoa",
-      "kickoffMs": 1795895100000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.95,
-      "oddsLow": 1.75,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 2.05,
-      "openLow": 1.68,
-      "openMarketLambda": 3.2127,
-      "prevHigh": 2.05,
-      "prevLow": 1.68,
-      "dropPctHigh": 4.88,
-      "dropPctLow": -4.17,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 2.05,
-          "l": 1.68
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "3.0/3.5",
-          "h": 1.95,
-          "l": 1.75
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9638",
-      "league": "法國甲組聯賽",
-      "home": "尼斯",
-      "away": "特魯瓦",
-      "homeEn": "Nice",
-      "awayEn": "Troyes",
-      "kickoffMs": 1795895100000,
-      "line": "2.5",
-      "oddsHigh": 1.69,
-      "oddsLow": 2.04,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.61,
-      "openLow": 2.17,
-      "openMarketLambda": 2.9878,
-      "prevHigh": 1.75,
-      "prevLow": 1.95,
-      "dropPctHigh": -4.97,
-      "dropPctLow": 5.99,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.61,
-          "l": 2.17
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "2.5",
-          "h": 1.75,
-          "l": 1.95
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.69,
-          "l": 2.04
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9640",
-      "league": "法國甲組聯賽",
-      "home": "勒哈弗爾",
-      "away": "斯特拉斯堡",
-      "homeEn": "Le Havre",
-      "awayEn": "Strasbourg",
-      "kickoffMs": 1795895100000,
-      "line": "2.5",
-      "oddsHigh": 1.7,
-      "oddsLow": 2.02,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.73,
-      "openLow": 1.98,
-      "openMarketLambda": 2.8132,
-      "prevHigh": 1.73,
-      "prevLow": 1.98,
-      "dropPctHigh": 1.73,
-      "dropPctLow": -2.02,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.73,
-          "l": 1.98
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.7,
-          "l": 2.02
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9641",
-      "league": "法國甲組聯賽",
-      "home": "巴黎聖日耳門",
-      "away": "羅連安特",
-      "homeEn": "Paris Saint Germain",
-      "awayEn": "Lorient",
-      "kickoffMs": 1795895100000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.85,
-      "oddsLow": 1.85,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.85,
-      "openLow": 1.85,
-      "openMarketLambda": 3.4175,
-      "prevHigh": 1.83,
-      "prevLow": 1.87,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.85,
-          "l": 1.85
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "3.0/3.5",
-          "h": 1.83,
-          "l": 1.87
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "3.0/3.5",
-          "h": 1.85,
-          "l": 1.85
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9642",
-      "league": "法國甲組聯賽",
-      "home": "勒芒",
-      "away": "里爾",
-      "homeEn": "Le Mans",
-      "awayEn": "Lille",
-      "kickoffMs": 1795895100000,
-      "line": "2.5",
-      "oddsHigh": 1.95,
-      "oddsLow": 1.75,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.97,
-      "openLow": 1.74,
-      "openMarketLambda": 2.5502,
-      "prevHigh": 1.97,
-      "prevLow": 1.74,
-      "dropPctHigh": 1.02,
-      "dropPctLow": -0.57,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.97,
-          "l": 1.74
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.95,
-          "l": 1.75
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9759",
-      "league": "比利時甲組聯賽",
-      "home": "查內爾",
-      "away": "SK比華倫",
-      "homeEn": "Charleroi",
-      "awayEn": "SK Beveren",
-      "kickoffMs": 1795895100000,
-      "line": "2.5",
-      "oddsHigh": 1.64,
-      "oddsLow": 2.12,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.59,
-      "openLow": 2.2,
-      "openMarketLambda": 3.0164,
-      "prevHigh": 1.59,
-      "prevLow": 2.2,
-      "dropPctHigh": -3.14,
-      "dropPctLow": 3.64,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.59,
-          "l": 2.2
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.64,
-          "l": 2.12
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9760",
-      "league": "比利時甲組聯賽",
-      "home": "隆梅爾",
-      "away": "華雷根",
-      "homeEn": "Lommel SK",
-      "awayEn": "Zulte Waregem",
-      "kickoffMs": 1795895100000,
-      "line": "2.5",
-      "oddsHigh": 1.66,
-      "oddsLow": 2.08,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.55,
-      "openLow": 2.29,
-      "openMarketLambda": 3.0886,
-      "prevHigh": 1.55,
-      "prevLow": 2.29,
-      "dropPctHigh": -7.1,
-      "dropPctLow": 9.17,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.55,
-          "l": 2.29
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.66,
-          "l": 2.08
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9585",
-      "league": "南美自由盃",
-      "home": "彭美拉斯",
-      "away": "學生隊",
-      "homeEn": "Palmeiras",
-      "awayEn": "Estudiantes",
-      "kickoffMs": 1795896000000,
-      "line": "2.5",
-      "oddsHigh": 2.68,
-      "oddsLow": 1.4,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 3.1,
-      "openLow": 1.31,
-      "openMarketLambda": 1.9029,
-      "prevHigh": 2.8,
-      "prevLow": 1.37,
-      "dropPctHigh": 13.55,
-      "dropPctLow": -6.87,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "26/11 09:21 (初盤)",
-          "h": 3.1,
-          "l": 1.31
-        },
-        {
-          "t": "27/11 19:08",
-          "line": "2.5",
-          "h": 2.8,
-          "l": 1.37
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 2.68,
-          "l": 1.4
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9650",
-      "league": "西班牙甲組聯賽",
-      "home": "皇家馬德里",
-      "away": "艾拉維斯",
-      "homeEn": "Real Madrid",
-      "awayEn": "Alaves",
-      "kickoffMs": 1795896000000,
-      "line": "3.5",
-      "oddsHigh": 1.66,
-      "oddsLow": 2.08,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.5",
-      "openHigh": 1.69,
-      "openLow": 2.04,
-      "openMarketLambda": 3.9008,
-      "prevHigh": 1.69,
-      "prevLow": 2.04,
-      "dropPctHigh": 1.78,
-      "dropPctLow": -1.96,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.69,
-          "l": 2.04
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "3.5",
-          "h": 1.66,
-          "l": 2.08
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9697",
-      "league": "荷蘭甲組聯賽",
-      "home": "甘堡爾",
-      "away": "鹿特丹斯巴達",
-      "homeEn": "Cambuur",
-      "awayEn": "Sparta Rotterdam",
-      "kickoffMs": 1795896000000,
-      "line": "3.5",
-      "oddsHigh": 1.85,
-      "oddsLow": 1.85,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.5",
-      "openHigh": 1.98,
-      "openLow": 1.73,
-      "openMarketLambda": 3.5136,
-      "prevHigh": 1.94,
-      "prevLow": 1.76,
-      "dropPctHigh": 6.57,
-      "dropPctLow": -6.94,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.98,
-          "l": 1.73
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "3.5",
-          "h": 1.94,
-          "l": 1.76
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "3.5",
-          "h": 1.85,
-          "l": 1.85
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9653",
-      "league": "葡萄牙超級聯賽",
-      "home": "甘馬雷斯",
-      "away": "艾馬多拉",
-      "homeEn": "Guimaraes",
-      "awayEn": "Amadora",
-      "kickoffMs": 1795897800000,
-      "line": "2.5",
-      "oddsHigh": 1.66,
-      "oddsLow": 2.08,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.78,
-      "openLow": 1.92,
-      "openMarketLambda": 2.7516,
-      "prevHigh": 1.71,
-      "prevLow": 2.01,
-      "dropPctHigh": 6.74,
-      "dropPctLow": -8.33,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "27/11 03:21 (初盤)",
-          "h": 1.78,
-          "l": 1.92
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "2.5",
-          "h": 1.71,
-          "l": 2.01
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.66,
-          "l": 2.08
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9784",
-      "league": "智利甲組聯賽",
-      "home": "哥甘保",
-      "away": "利馬切",
-      "homeEn": "Coquimbo Unido",
-      "awayEn": "Deportes Limache",
-      "kickoffMs": 1795899420000,
-      "line": "2.5",
-      "oddsHigh": 1.76,
-      "oddsLow": 1.94,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.63,
-      "openLow": 2.13,
-      "openMarketLambda": 2.9543,
-      "prevHigh": 1.73,
-      "prevLow": 1.98,
-      "dropPctHigh": -7.98,
-      "dropPctLow": 8.92,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.63,
-          "l": 2.13
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "2.5",
-          "h": 1.73,
-          "l": 1.98
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.76,
-          "l": 1.94
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9748",
-      "league": "美國職業聯賽",
-      "home": "費城聯",
-      "away": "新英倫革命",
-      "homeEn": "Philadelphia Union",
-      "awayEn": "New England Revolution",
-      "kickoffMs": 1795901400000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.91,
-      "oddsLow": 1.79,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.91,
-      "openLow": 1.79,
-      "openMarketLambda": 3.3497,
-      "prevHigh": 1.91,
-      "prevLow": 1.79,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.91,
-          "l": 1.79
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9792",
-      "league": "巴西乙組聯賽",
-      "home": "福塔雷薩",
-      "away": "基斯奧馬",
-      "homeEn": "Fortaleza",
-      "awayEn": "Criciuma",
-      "kickoffMs": 1795906680000,
-      "line": "2.5",
-      "oddsHigh": 2.92,
-      "oddsLow": 1.34,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.48,
-      "openLow": 1.47,
-      "openMarketLambda": 2.1809,
-      "prevHigh": 2.48,
-      "prevLow": 1.47,
-      "dropPctHigh": -17.74,
-      "dropPctLow": 8.84,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 2.48,
-          "l": 1.47
-        },
-        {
-          "t": "28/11 18:53",
-          "line": "2.5",
-          "h": 2.92,
-          "l": 1.34
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9840",
-      "league": "阿根廷甲組聯賽",
-      "home": "沙士菲",
-      "away": "獨立隊",
-      "homeEn": "Velez Sarsfield",
-      "awayEn": "Independiente",
-      "kickoffMs": 1795906680000,
-      "line": "2.5",
-      "oddsHigh": 2.27,
-      "oddsLow": 1.56,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 2.27,
-      "openLow": 1.56,
-      "openMarketLambda": 2.3126,
-      "prevHigh": 2.27,
-      "prevLow": 1.56,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 2.27,
-          "l": 1.56
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9785",
-      "league": "智利甲組聯賽",
-      "home": "高路高路",
-      "away": "拿沙連拿",
-      "homeEn": "Colo Colo",
-      "awayEn": "La Serena",
-      "kickoffMs": 1795908420000,
-      "line": "2.5",
-      "oddsHigh": 1.51,
-      "oddsLow": 2.38,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.55,
-      "openLow": 2.29,
-      "openMarketLambda": 3.0886,
-      "prevHigh": 1.55,
-      "prevLow": 2.29,
-      "dropPctHigh": 2.58,
-      "dropPctLow": -3.93,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.55,
-          "l": 2.29
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.51,
-          "l": 2.38
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9793",
-      "league": "美國職業聯賽",
-      "home": "FC辛辛那提",
-      "away": "拿舒維爾",
-      "homeEn": "FC Cincinnati",
-      "awayEn": "Nashville SC",
-      "kickoffMs": 1795908600000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.98,
-      "oddsLow": 1.73,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.98,
-      "openLow": 1.73,
-      "openMarketLambda": 3.2776,
-      "prevHigh": 1.98,
-      "prevLow": 1.73,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.98,
-          "l": 1.73
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
-    {
-      "id": "FB9725",
-      "league": "巴西甲組聯賽",
-      "home": "保地花高",
-      "away": "巴希亞",
-      "homeEn": "Botafogo",
-      "awayEn": "Bahia",
-      "kickoffMs": 1795910400000,
-      "line": "2.5",
-      "oddsHigh": 1.54,
-      "oddsLow": 2.3,
-      "hadHome": 0,
-      "hadDraw": 0,
-      "hadAway": 0,
-      "openLine": "2.5",
-      "openHigh": 1.58,
-      "openLow": 2.22,
-      "openMarketLambda": 3.0332,
-      "prevHigh": 1.58,
-      "prevLow": 2.22,
-      "dropPctHigh": 2.53,
-      "dropPctLow": -3.6,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.58,
-          "l": 2.22
-        },
-        {
-          "t": "29/11 02:42",
-          "line": "2.5",
-          "h": 1.54,
-          "l": 2.3
-        }
-      ],
-      "updatedAtHkt": "29/11 02:42"
-    },
     {
       "id": "FB9842",
       "league": "阿根廷甲組聯賽",
@@ -849,8 +16,8 @@
       "awayEn": "River Plate",
       "kickoffMs": 1795913880000,
       "line": "2.5",
-      "oddsHigh": 2.38,
-      "oddsLow": 1.51,
+      "oddsHigh": 2.35,
+      "oddsLow": 1.52,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -860,8 +27,8 @@
       "openMarketLambda": 2.2407,
       "prevHigh": 2.38,
       "prevLow": 1.51,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "dropPctHigh": 1.26,
+      "dropPctLow": -0.66,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -869,9 +36,15 @@
           "line": "2.5",
           "h": 2.38,
           "l": 1.51
+        },
+        {
+          "t": "29/11 08:04",
+          "line": "2.5",
+          "h": 2.35,
+          "l": 1.52
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9832",
@@ -904,7 +77,7 @@
           "l": 1.79
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9749",
@@ -915,8 +88,8 @@
       "awayEn": "St. Louis City SC",
       "kickoffMs": 1795915800000,
       "line": "2.5",
-      "oddsHigh": 1.55,
-      "oddsLow": 2.29,
+      "oddsHigh": 1.53,
+      "oddsLow": 2.33,
       "hadHome": 0,
       "hadDraw": 0,
       "hadAway": 0,
@@ -924,10 +97,10 @@
       "openHigh": 1.55,
       "openLow": 2.29,
       "openMarketLambda": 3.0886,
-      "prevHigh": 1.52,
-      "prevLow": 2.35,
-      "dropPctHigh": 0.0,
-      "dropPctLow": 0.0,
+      "prevHigh": 1.55,
+      "prevLow": 2.29,
+      "dropPctHigh": 1.29,
+      "dropPctLow": -1.75,
       "isNewMatch": false,
       "oddsHistory": [
         {
@@ -947,9 +120,15 @@
           "line": "2.5",
           "h": 1.55,
           "l": 2.29
+        },
+        {
+          "t": "29/11 08:04",
+          "line": "2.5",
+          "h": 1.53,
+          "l": 2.33
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9833",
@@ -982,7 +161,7 @@
           "l": 2.0
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9853",
@@ -1006,7 +185,7 @@
       "prevLow": 2.08,
       "dropPctHigh": 0.0,
       "dropPctLow": 0.0,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "29/11 02:42 (初盤)",
@@ -1015,7 +194,7 @@
           "l": 2.08
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9751",
@@ -1048,7 +227,7 @@
           "l": 1.78
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9666",
@@ -1080,7 +259,7 @@
           "l": 1.56
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9854",
@@ -1104,7 +283,7 @@
       "prevLow": 2.2,
       "dropPctHigh": 0.0,
       "dropPctLow": 0.0,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "29/11 02:42 (初盤)",
@@ -1113,7 +292,7 @@
           "l": 2.2
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9667",
@@ -1145,7 +324,7 @@
           "l": 1.98
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9668",
@@ -1177,7 +356,7 @@
           "l": 1.68
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9669",
@@ -1209,7 +388,7 @@
           "l": 1.79
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9670",
@@ -1241,7 +420,7 @@
           "l": 2.12
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9671",
@@ -1273,7 +452,7 @@
           "l": 2.15
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9672",
@@ -1305,7 +484,7 @@
           "l": 2.33
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9673",
@@ -1337,7 +516,7 @@
           "l": 1.86
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9674",
@@ -1369,7 +548,7 @@
           "l": 1.59
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9675",
@@ -1401,7 +580,7 @@
           "l": 2.13
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9698",
@@ -1433,7 +612,7 @@
           "l": 1.69
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9699",
@@ -1465,7 +644,7 @@
           "l": 1.69
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9703",
@@ -1497,7 +676,7 @@
           "l": 2.13
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9707",
@@ -1529,7 +708,7 @@
           "l": 1.78
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9708",
@@ -1561,7 +740,7 @@
           "l": 2.19
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9709",
@@ -1593,7 +772,7 @@
           "l": 1.72
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9711",
@@ -1625,7 +804,7 @@
           "l": 1.92
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9676",
@@ -1657,7 +836,7 @@
           "l": 1.7
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9677",
@@ -1689,7 +868,7 @@
           "l": 1.94
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9678",
@@ -1721,7 +900,7 @@
           "l": 1.78
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9721",
@@ -1754,7 +933,7 @@
           "l": 1.63
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9712",
@@ -1786,7 +965,7 @@
           "l": 1.56
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9821",
@@ -1819,7 +998,7 @@
           "l": 1.94
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9761",
@@ -1852,7 +1031,7 @@
           "l": 2.15
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9645",
@@ -1884,7 +1063,7 @@
           "l": 1.71
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9634",
@@ -1916,7 +1095,7 @@
           "l": 2.05
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9762",
@@ -1949,7 +1128,7 @@
           "l": 2.04
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9500",
@@ -1993,7 +1172,7 @@
           "l": 2.2
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9763",
@@ -2026,7 +1205,7 @@
           "l": 2.1
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9813",
@@ -2059,7 +1238,7 @@
           "l": 1.8
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9823",
@@ -2092,7 +1271,7 @@
           "l": 1.77
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9680",
@@ -2124,7 +1303,7 @@
           "l": 2.01
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9687",
@@ -2156,7 +1335,7 @@
           "l": 1.78
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9688",
@@ -2188,7 +1367,7 @@
           "l": 1.74
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9764",
@@ -2221,7 +1400,7 @@
           "l": 1.7
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9651",
@@ -2253,7 +1432,7 @@
           "l": 1.57
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9681",
@@ -2285,7 +1464,7 @@
           "l": 2.33
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9828",
@@ -2318,7 +1497,7 @@
           "l": 1.87
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9845",
@@ -2351,7 +1530,7 @@
           "l": 1.75
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9646",
@@ -2383,7 +1562,7 @@
           "l": 1.7
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9691",
@@ -2415,7 +1594,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9739",
@@ -2448,7 +1627,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9820",
@@ -2481,7 +1660,7 @@
           "l": 1.7
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9633",
@@ -2513,7 +1692,7 @@
           "l": 1.68
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9736",
@@ -2546,7 +1725,7 @@
           "l": 2.22
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9765",
@@ -2579,7 +1758,7 @@
           "l": 1.83
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9766",
@@ -2612,7 +1791,7 @@
           "l": 2.33
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9767",
@@ -2645,7 +1824,7 @@
           "l": 2.12
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9768",
@@ -2678,7 +1857,7 @@
           "l": 1.7
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9769",
@@ -2711,7 +1890,7 @@
           "l": 1.88
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9770",
@@ -2744,7 +1923,7 @@
           "l": 2.19
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9716",
@@ -2777,7 +1956,7 @@
           "l": 1.72
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9717",
@@ -2810,7 +1989,7 @@
           "l": 1.83
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9718",
@@ -2843,7 +2022,7 @@
           "l": 2.0
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9719",
@@ -2876,7 +2055,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9816",
@@ -2909,7 +2088,7 @@
           "l": 1.98
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9850",
@@ -2942,7 +2121,7 @@
           "l": 1.77
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9720",
@@ -2981,7 +2160,7 @@
           "l": 1.85
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9771",
@@ -3014,7 +2193,7 @@
           "l": 2.12
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9772",
@@ -3047,7 +2226,7 @@
           "l": 2.19
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9649",
@@ -3079,7 +2258,7 @@
           "l": 2.29
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9773",
@@ -3112,7 +2291,7 @@
           "l": 1.82
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9818",
@@ -3145,7 +2324,7 @@
           "l": 1.85
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9834",
@@ -3178,7 +2357,7 @@
           "l": 2.0
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9846",
@@ -3211,7 +2390,7 @@
           "l": 2.07
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9682",
@@ -3243,7 +2422,7 @@
           "l": 1.67
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9740",
@@ -3276,7 +2455,7 @@
           "l": 1.83
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9692",
@@ -3308,7 +2487,7 @@
           "l": 1.68
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9733",
@@ -3341,7 +2520,7 @@
           "l": 1.87
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9815",
@@ -3374,7 +2553,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9737",
@@ -3407,7 +2586,7 @@
           "l": 2.17
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9501",
@@ -3445,7 +2624,7 @@
           "l": 2.02
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9849",
@@ -3478,7 +2657,7 @@
           "l": 2.02
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9817",
@@ -3511,7 +2690,7 @@
           "l": 1.9
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9637",
@@ -3543,7 +2722,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9774",
@@ -3576,7 +2755,7 @@
           "l": 2.13
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9744",
@@ -3609,7 +2788,7 @@
           "l": 2.12
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9775",
@@ -3642,7 +2821,7 @@
           "l": 1.9
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9776",
@@ -3675,7 +2854,7 @@
           "l": 1.65
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9652",
@@ -3707,7 +2886,7 @@
           "l": 1.79
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9690",
@@ -3745,7 +2924,7 @@
           "l": 1.62
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9777",
@@ -3778,7 +2957,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9848",
@@ -3811,7 +2990,7 @@
           "l": 1.74
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9728",
@@ -3844,7 +3023,7 @@
           "l": 2.04
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9741",
@@ -3877,7 +3056,7 @@
           "l": 1.9
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9734",
@@ -3910,7 +3089,7 @@
           "l": 1.97
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9738",
@@ -3943,7 +3122,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9843",
@@ -3976,7 +3155,7 @@
           "l": 1.81
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9742",
@@ -4009,7 +3188,7 @@
           "l": 2.08
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9778",
@@ -4042,7 +3221,7 @@
           "l": 2.01
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9657",
@@ -4074,7 +3253,7 @@
           "l": 1.85
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9787",
@@ -4107,7 +3286,7 @@
           "l": 1.88
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9791",
@@ -4140,7 +3319,7 @@
           "l": 1.64
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9726",
@@ -4173,7 +3352,7 @@
           "l": 2.01
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9727",
@@ -4206,7 +3385,7 @@
           "l": 2.01
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9730",
@@ -4239,7 +3418,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9729",
@@ -4272,7 +3451,7 @@
           "l": 1.98
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9786",
@@ -4305,7 +3484,7 @@
           "l": 2.22
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9788",
@@ -4338,7 +3517,7 @@
           "l": 2.0
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9789",
@@ -4371,7 +3550,7 @@
           "l": 1.92
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9790",
@@ -4404,7 +3583,7 @@
           "l": 2.17
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9841",
@@ -4437,7 +3616,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9831",
@@ -4470,7 +3649,7 @@
           "l": 2.2
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9830",
@@ -4503,7 +3682,7 @@
           "l": 1.68
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9822",
@@ -4536,7 +3715,7 @@
           "l": 1.92
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9781",
@@ -4569,7 +3748,7 @@
           "l": 2.33
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9782",
@@ -4602,7 +3781,7 @@
           "l": 1.8
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9829",
@@ -4635,7 +3814,7 @@
           "l": 1.77
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9783",
@@ -4668,7 +3847,7 @@
           "l": 2.1
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9735",
@@ -4701,7 +3880,7 @@
           "l": 1.95
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9743",
@@ -4734,7 +3913,7 @@
           "l": 1.51
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9745",
@@ -4767,7 +3946,7 @@
           "l": 1.82
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9746",
@@ -4800,7 +3979,7 @@
           "l": 1.86
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     },
     {
       "id": "FB9855",
@@ -4824,7 +4003,7 @@
       "prevLow": 1.76,
       "dropPctHigh": 0.0,
       "dropPctLow": 0.0,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "29/11 02:42 (初盤)",
@@ -4833,7 +4012,7 @@
           "l": 1.76
         }
       ],
-      "updatedAtHkt": "29/11 02:42"
+      "updatedAtHkt": "29/11 08:04"
     }
   ]
 }
