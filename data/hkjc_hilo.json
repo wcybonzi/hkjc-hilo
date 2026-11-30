@@ -1,56 +1,13 @@
 {
   "version": "v22",
-  "updatedAtIso": "2026-11-30T09:18:41.682568+08:00",
-  "updatedAtHkt": "30/11 09:18:41",
-  "count": 12,
-  "scrapedFreshCount": 12,
-  "englishNamesCount": 12,
+  "updatedAtIso": "2026-11-30T11:49:51.025946+08:00",
+  "updatedAtHkt": "30/11 11:49:51",
+  "count": 11,
+  "scrapedFreshCount": 11,
+  "englishNamesCount": 11,
   "newMatchesAddedCount": 0,
-  "oddsChangedCount": 1,
+  "oddsChangedCount": 0,
   "matches": [
-    {
-      "id": "FB9830",
-      "league": "墨西哥超級聯賽",
-      "leagueEn": "Mexican Premier",
-      "home": "藍十字",
-      "away": "利昂",
-      "homeEn": "Cruz Azul",
-      "awayEn": "Club Leon",
-      "kickoffMs": 1796007600000,
-      "line": "2.5",
-      "oddsHigh": 1.62,
-      "oddsLow": 2.15,
-      "hadHome": 1.65,
-      "hadDraw": 3.75,
-      "hadAway": 3.85,
-      "openLine": "3.0/3.5",
-      "openHigh": 2.05,
-      "openLow": 1.68,
-      "openMarketLambda": 3.2127,
-      "prevHigh": 2.12,
-      "prevLow": 1.64,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "3.0/3.5",
-          "h": 2.05,
-          "l": 1.68
-        },
-        {
-          "t": "30/11 06:48",
-          "line": "3.0/3.5",
-          "h": 2.12,
-          "l": 1.64
-        },
-        {
-          "t": "30/11 09:18:41",
-          "line": "2.5",
-          "h": 1.62,
-          "l": 2.15
-        }
-      ]
-    },
     {
       "id": "FB9858",
       "league": "國際賽",
