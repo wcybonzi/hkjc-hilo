@@ -20,6 +20,36 @@ LIVE_OR_DONE_STATUSES = {
 PREFERRED_LINES = ("2.5", "2.0/2.5", "2.5/3.0", "2.0", "3.0", "3.0/3.5", "1.5/2.0", "3.5", "1.5", "4.0")
 LINE_PRIORITY = {ln: idx for idx, ln in enumerate(PREFERRED_LINES)}
 
+DIRECT_GQL_ENDPOINT = "https://info.cld.hkjc.com/graphql/base/"
+DIRECT_GQL_QUERY = """
+query matchList($startIndex: Int, $endIndex: Int, $startDate: String, $endDate: String, $oddsTypes: [FootballOddsType]!) {
+  matches(startIndex: $startIndex, endIndex: $endIndex, startDate: $startDate, endDate: $endDate, fbOddsTypesM: $oddsTypes) {
+    id
+    frontEndId
+    matchDate
+    kickOffTime
+    status
+    homeTeam { name_ch name_en }
+    awayTeam { name_ch name_en }
+    tournament { name_ch name_en }
+    foPools(oddsTypes: $oddsTypes) {
+      oddsType
+      status
+      lines {
+        lineId
+        status
+        condition
+        combinations {
+          str
+          status
+          currentOdds
+        }
+      }
+    }
+  }
+}
+"""
+
 
 def line_rank(line_str):
     return LINE_PRIORITY.get(str(line_str or "").strip(), 999)
@@ -300,9 +330,7 @@ def walk_graphql_matches(obj, collected, had_cache, en_cache, now_ms):
             else:
                 new_rank = line_rank(line_str)
                 old_rank = line_rank(existing["line"])
-                if new_rank < old_rank:
-                    should_take = True
-                elif new_rank == old_rank:
+                if new_rank <= old_rank:
                     should_take = True
 
             if should_take:
@@ -334,17 +362,17 @@ def walk_graphql_matches(obj, collected, had_cache, en_cache, now_ms):
 DOM_EXTRACT_JS = r"""
 () => {
   const rows = [];
-  const textBlocks = Array.from(document.querySelectorAll('tr, div[class*="match"], div[class*="row"], div[class*="coupon"]'));
+  const allNodes = Array.from(document.querySelectorAll('tr, div[class*="match"], div[class*="row"], div[class*="item"]'));
   const seen = new Set();
   const openBr = String.fromCharCode(91);
   const closeBr = String.fromCharCode(93);
 
-  for (const el of textBlocks) {
+  for (const el of allNodes) {
     const txt = (el.innerText || '').replace(/\s+/g, ' ').trim();
-    if (!txt || txt.length > 460) continue;
-    const codeMatch = txt.match(/\b(FB\d{4})\b/);
-    if (!codeMatch) continue;
-    const code = codeMatch.at(1);
+    if (!txt || txt.length > 360) continue;
+    const allCodes = txt.match(/\bFB\d{4}\b/g) || [];
+    if (allCodes.length !== 1) continue;
+    const code = allCodes.at(0);
     if (seen.has(code)) continue;
 
     let line = '2.5';
@@ -393,10 +421,28 @@ def parse_ddmm_hhmm_hkt(dm_str, now_hkt):
         return 0
 
 
+async def wait_until_hkjc_populated(page, max_wait_ms=18000):
+    waited = 0
+    step = 800
+    while waited < max_wait_ms:
+        try:
+            has_fb = await page.evaluate("() => /FB\\d{4}/.test(document.body ? document.body.innerText : '')")
+            if has_fb:
+                await page.wait_for_timeout(900)
+                return True
+        except Exception:
+            pass
+        await page.wait_for_timeout(step)
+        waited += step
+    return False
+
+
 async def scrape_hkjc():
     prev_mem = load_previous_memory()
     now_dt = datetime.now(HKT)
     now_ms = int(now_dt.timestamp() * 1000)
+    start_d = now_dt.strftime("%Y-%m-%d")
+    end_d = (now_dt + timedelta(days=8)).strftime("%Y-%m-%d")
 
     collected = {}
     had_cache = {}
@@ -437,7 +483,7 @@ async def scrape_hkjc():
                     if isinstance(body_json, dict) and "variables" in body_json:
                         p_str = json.dumps(body_json)
                         lang_key = "en" if ('"en"' in p_str.lower() or "/en/" in page.url.lower()) else "ch"
-                        if "HIL" in p_str.upper() and lang_key not in gql_templates:
+                        if ("HIL" in p_str.upper() or "MATCH" in p_str.upper()) and lang_key not in gql_templates:
                             hdrs = {
                                 k: v for k, v in req.headers.items()
                                 if k.lower() in ("content-type", "accept", "origin", "referer", "user-agent")
@@ -450,20 +496,20 @@ async def scrape_hkjc():
 
         page.on("response", on_response)
 
-        # 1) Scrape Chinese HAD + Chinese HiLo + English HiLo for automatic bilingual alignment
         pages_to_visit = (
-            ("https://bet.hkjc.com/ch/football/had", "ch", 8),
-            ("https://bet.hkjc.com/ch/football/hil", "ch", 20),
-            ("https://bet.hkjc.com/en/football/hil", "en", 16),
+            ("https://bet.hkjc.com/ch/football/had", "ch", 12),
+            ("https://bet.hkjc.com/ch/football/hil", "ch", 26),
+            ("https://bet.hkjc.com/en/football/hil", "en", 20),
         )
 
         for target_url, lang_tag, scroll_steps in pages_to_visit:
             try:
-                await page.goto(target_url, wait_until="domcontentloaded", timeout=40000)
-                await page.wait_for_timeout(3200)
+                await page.goto(target_url, wait_until="domcontentloaded", timeout=45000)
+                await wait_until_hkjc_populated(page, max_wait_ms=18000)
+
                 for _ in range(scroll_steps):
-                    await page.mouse.wheel(0, 1500)
-                    await page.wait_for_timeout(300)
+                    await page.mouse.wheel(0, 1600)
+                    await page.wait_for_timeout(320)
 
                 if "hil" in target_url:
                     dom_rows = await page.evaluate(DOM_EXTRACT_JS)
@@ -503,9 +549,7 @@ async def scrape_hkjc():
             except Exception as e:
                 print(f"Page visit note ({target_url}): {e}")
 
-        # 2) Replay paginated GraphQL batches (both Chinese & English) up to 400 matches
-        start_d = now_dt.strftime("%Y-%m-%d")
-        end_d = (now_dt + timedelta(days=8)).strftime("%Y-%m-%d")
+        # Replay intercepted GraphQL templates across paginated ranges (1..400)
         for lang_key, (gql_url, base_payload, gql_headers) in list(gql_templates.items()):
             for s_idx, e_idx in ((1, 100), (101, 200), (201, 300), (301, 400)):
                 mod_body = copy.deepcopy(base_payload)
@@ -529,6 +573,36 @@ async def scrape_hkjc():
                     if resp.ok:
                         j_data = await resp.json()
                         walk_graphql_matches(j_data, collected, had_cache, en_cache, now_ms)
+                except Exception:
+                    pass
+
+        # Direct GraphQL safety fallback if fewer than 20 matches were found via SPA scroll
+        if len(collected) < 20:
+            for s_idx, e_idx in ((1, 100), (101, 200), (201, 300)):
+                direct_payload = {
+                    "operationName": "matchList",
+                    "query": DIRECT_GQL_QUERY,
+                    "variables": {
+                        "startIndex": s_idx,
+                        "endIndex": e_idx,
+                        "startDate": start_d,
+                        "endDate": end_d,
+                        "oddsTypes": ["HIL", "HAD"]
+                    }
+                }
+                try:
+                    resp = await context.request.post(
+                        DIRECT_GQL_ENDPOINT,
+                        data=json.dumps(direct_payload),
+                        headers={
+                            "Content-Type": "application/json",
+                            "Origin": "https://bet.hkjc.com",
+                            "Referer": "https://bet.hkjc.com/ch/football/hil"
+                        },
+                        timeout=15000
+                    )
+                    if resp.ok:
+                        walk_graphql_matches(await resp.json(), collected, had_cache, en_cache, now_ms)
                 except Exception:
                     pass
 
@@ -615,7 +689,7 @@ async def scrape_hkjc():
 
     os.makedirs("data", exist_ok=True)
     out_payload = {
-        "version": "v22",
+        "version": "v23",
         "updatedAtIso": now_dt.isoformat(),
         "updatedAtHkt": now_hkt_str,
         "count": len(final_matches),
