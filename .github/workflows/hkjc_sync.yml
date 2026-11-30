@@ -1,4 +1,4 @@
-name: HKJC HiLo Live Odds & Drop Sync (v21)
+name: HKJC HiLo Live Odds & Drop Sync (v22)
 
 on:
   schedule:
@@ -13,15 +13,15 @@ permissions:
   contents: write
 
 concurrency:
-  group: hkjc-hilo-sync
-  cancel-in-progress: true
+  group: hkjc-hilo-live-sync
+  cancel-in-progress: false
 
 jobs:
-  sync-hkjc:
+  sync-hkjc-odds:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -36,19 +36,20 @@ jobs:
           pip install -q playwright
           playwright install chromium
 
-      - name: Scrape Latest HKJC Pre-Match Fixtures & Live Odds
+      - name: Scrape Live Bilingual HKJC Matches & Odds
         run: python hkjc_scraper.py
 
-      - name: Commit, push, and purge CDN cache immediately
+      - name: Commit, Push & Purge CDN Cache Immediately
         run: |
           git config user.name "hkjc-sync-bot"
           git config user.email "actions@github.com"
           git add data/hkjc_hilo.json
           if git diff --staged --quiet; then
-            echo "No changes to commit."
+            echo "No changes detected."
             exit 0
           fi
-          git commit -m "Auto-sync HKJC fixtures & live odds (v21)"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-          curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${GITHUB_REF_NAME}/data/hkjc_hilo.json" > /dev/null || true
+          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
+          git commit -m "Live HKJC bilingual odds & English team sync (v22)"
+          git pull --rebase origin "$BRANCH_NAME" || true
+          git push origin "HEAD:$BRANCH_NAME"
+          curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${BRANCH_NAME}/data/hkjc_hilo.json" || true
