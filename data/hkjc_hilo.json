@@ -1,465 +1,13 @@
 {
   "version": "v23",
-  "updatedAtIso": "2026-11-30T16:37:21.285424+08:00",
-  "updatedAtHkt": "30/11 16:37:21",
-  "count": 43,
-  "scrapedFreshCount": 43,
-  "englishNamesCount": 43,
-  "newMatchesAddedCount": 32,
+  "updatedAtIso": "2026-12-01T05:39:26.142790+08:00",
+  "updatedAtHkt": "01/12 05:39:26",
+  "count": 58,
+  "scrapedFreshCount": 58,
+  "englishNamesCount": 58,
+  "newMatchesAddedCount": 35,
   "oddsChangedCount": 3,
   "matches": [
-    {
-      "id": "FB9858",
-      "league": "國際賽",
-      "leagueEn": "International Matches",
-      "home": "塞浦路斯女足",
-      "away": "盧森堡女足",
-      "homeEn": "Cyprus Women",
-      "awayEn": "Luxembourg Women",
-      "kickoffMs": 1796029200000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.86,
-      "oddsLow": 1.84,
-      "hadHome": 2.86,
-      "hadDraw": 3.6,
-      "hadAway": 1.96,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.97,
-      "openLow": 1.74,
-      "openMarketLambda": 3.2886,
-      "prevHigh": 1.97,
-      "prevLow": 1.74,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "30/11 00:24 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.97,
-          "l": 1.74
-        },
-        {
-          "t": "30/11 16:37:21",
-          "line": "3.0/3.5",
-          "h": 1.86,
-          "l": 1.84
-        }
-      ]
-    },
-    {
-      "id": "FB9866",
-      "league": "國際賽",
-      "leagueEn": "International Matches",
-      "home": "意大利女足U23",
-      "away": "葡萄牙女足U23",
-      "homeEn": "Italy Women U23",
-      "awayEn": "Portugal Women U23",
-      "kickoffMs": 1796045400000,
-      "line": "2.5",
-      "oddsHigh": 1.6,
-      "oddsLow": 2.19,
-      "hadHome": 1.56,
-      "hadDraw": 3.85,
-      "hadAway": 4.1,
-      "openLine": "2.5",
-      "openHigh": 1.6,
-      "openLow": 2.19,
-      "openMarketLambda": 3.0046,
-      "prevHigh": 1.6,
-      "prevLow": 2.19,
-      "isNewMatch": true,
-      "oddsHistory": [
-        {
-          "t": "30/11 16:37:21 (初盤)",
-          "line": "2.5",
-          "h": 1.6,
-          "l": 2.19
-        }
-      ]
-    },
-    {
-      "id": "FB9822",
-      "league": "俄羅斯超級聯賽",
-      "leagueEn": "Russian Premier",
-      "home": "法高爾佛羅內什",
-      "away": "莫斯科斯巴達",
-      "homeEn": "Fakel Voronezh",
-      "awayEn": "Spartak Moscow",
-      "kickoffMs": 1796056200000,
-      "line": "2.5",
-      "oddsHigh": 1.78,
-      "oddsLow": 1.92,
-      "hadHome": 6.3,
-      "hadDraw": 3.95,
-      "hadAway": 1.38,
-      "openLine": "2.5",
-      "openHigh": 1.78,
-      "openLow": 1.92,
-      "openMarketLambda": 2.7516,
-      "prevHigh": 1.78,
-      "prevLow": 1.92,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.78,
-          "l": 1.92
-        }
-      ]
-    },
-    {
-      "id": "FB9867",
-      "league": "國際賽",
-      "leagueEn": "International Matches",
-      "home": "德國女足U23",
-      "away": "美國女足U23",
-      "homeEn": "Germany Women U23",
-      "awayEn": "USA Women U23",
-      "kickoffMs": 1796058900000,
-      "line": "2.5",
-      "oddsHigh": 1.58,
-      "oddsLow": 2.22,
-      "hadHome": 2.26,
-      "hadDraw": 3.4,
-      "hadAway": 2.46,
-      "openLine": "2.5",
-      "openHigh": 1.58,
-      "openLow": 2.22,
-      "openMarketLambda": 3.0332,
-      "prevHigh": 1.58,
-      "prevLow": 2.22,
-      "isNewMatch": true,
-      "oddsHistory": [
-        {
-          "t": "30/11 16:37:21 (初盤)",
-          "line": "2.5",
-          "h": 1.58,
-          "l": 2.22
-        }
-      ]
-    },
-    {
-      "id": "FB9781",
-      "league": "意大利甲組聯賽",
-      "leagueEn": "Italian Division 1",
-      "home": "萊切",
-      "away": "阿特蘭大",
-      "homeEn": "Lecce",
-      "awayEn": "Atalanta",
-      "kickoffMs": 1796059800000,
-      "line": "2.5",
-      "oddsHigh": 1.52,
-      "oddsLow": 2.35,
-      "hadHome": 3.75,
-      "hadDraw": 3.7,
-      "hadAway": 1.68,
-      "openLine": "2.5",
-      "openHigh": 1.53,
-      "openLow": 2.33,
-      "openMarketLambda": 3.1222,
-      "prevHigh": 1.53,
-      "prevLow": 2.33,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.53,
-          "l": 2.33
-        },
-        {
-          "t": "30/11 16:37:21",
-          "line": "2.5",
-          "h": 1.52,
-          "l": 2.35
-        }
-      ]
-    },
-    {
-      "id": "FB9782",
-      "league": "丹麥超級聯賽",
-      "leagueEn": "Danish Superliga",
-      "home": "奧丹斯",
-      "away": "洛斯查蘭特",
-      "homeEn": "Odense",
-      "awayEn": "Nordsjaelland",
-      "kickoffMs": 1796061600000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.9,
-      "oddsLow": 1.8,
-      "hadHome": 3.3,
-      "hadDraw": 3.8,
-      "hadAway": 1.76,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.9,
-      "openLow": 1.8,
-      "openMarketLambda": 3.3609,
-      "prevHigh": 1.9,
-      "prevLow": 1.8,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.9,
-          "l": 1.8
-        }
-      ]
-    },
-    {
-      "id": "FB9829",
-      "league": "挪威超級聯賽",
-      "leagueEn": "Norwegian Division 1",
-      "home": "利尼史特朗",
-      "away": "咸卡",
-      "homeEn": "Lillestrom",
-      "awayEn": "Ham-Kam",
-      "kickoffMs": 1796061600000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.89,
-      "oddsLow": 1.81,
-      "hadHome": 1.46,
-      "hadDraw": 4.25,
-      "hadAway": 4.7,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.93,
-      "openLow": 1.77,
-      "openMarketLambda": 3.3273,
-      "prevHigh": 1.93,
-      "prevLow": 1.77,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.93,
-          "l": 1.77
-        },
-        {
-          "t": "30/11 16:37:21",
-          "line": "3.0/3.5",
-          "h": 1.89,
-          "l": 1.81
-        }
-      ]
-    },
-    {
-      "id": "FB9889",
-      "league": "國際賽",
-      "leagueEn": "International Matches",
-      "home": "蘇格蘭女足U23",
-      "away": "法國女足U23",
-      "homeEn": "Scotland Women U23",
-      "awayEn": "France Women U23",
-      "kickoffMs": 1796065200000,
-      "line": "3.0/3.5",
-      "oddsHigh": 2.01,
-      "oddsLow": 1.71,
-      "hadHome": 9.0,
-      "hadDraw": 5.25,
-      "hadAway": 1.19,
-      "openLine": "3.0/3.5",
-      "openHigh": 2.01,
-      "openLow": 1.71,
-      "openMarketLambda": 3.2504,
-      "prevHigh": 2.01,
-      "prevLow": 1.71,
-      "isNewMatch": true,
-      "oddsHistory": [
-        {
-          "t": "30/11 16:37:21 (初盤)",
-          "line": "3.0/3.5",
-          "h": 2.01,
-          "l": 1.71
-        }
-      ]
-    },
-    {
-      "id": "FB9890",
-      "league": "國際賽",
-      "leagueEn": "International Matches",
-      "home": "英格蘭女足U23",
-      "away": "比利時女足U23",
-      "homeEn": "England Women U23",
-      "awayEn": "Belgium Women U23",
-      "kickoffMs": 1796065200000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.93,
-      "oddsLow": 1.77,
-      "hadHome": 1.14,
-      "hadDraw": 6.2,
-      "hadAway": 10.0,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.93,
-      "openLow": 1.77,
-      "openMarketLambda": 3.3273,
-      "prevHigh": 1.93,
-      "prevLow": 1.77,
-      "isNewMatch": true,
-      "oddsHistory": [
-        {
-          "t": "30/11 16:37:21 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.93,
-          "l": 1.77
-        }
-      ]
-    },
-    {
-      "id": "FB9783",
-      "league": "西班牙乙組聯賽",
-      "leagueEn": "Spanish Division 2",
-      "home": "奧維多",
-      "away": "幸運切爾達",
-      "homeEn": "Oviedo",
-      "awayEn": "Celta Fortuna",
-      "kickoffMs": 1796067000000,
-      "line": "2.5",
-      "oddsHigh": 1.65,
-      "oddsLow": 2.1,
-      "hadHome": 1.37,
-      "hadDraw": 4.15,
-      "hadAway": 6.2,
-      "openLine": "2.5",
-      "openHigh": 1.65,
-      "openLow": 2.1,
-      "openMarketLambda": 2.9259,
-      "prevHigh": 1.65,
-      "prevLow": 2.1,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.65,
-          "l": 2.1
-        }
-      ]
-    },
-    {
-      "id": "FB9735",
-      "league": "意大利甲組聯賽",
-      "leagueEn": "Italian Division 1",
-      "home": "卡利亞里",
-      "away": "AC米蘭",
-      "homeEn": "Cagliari",
-      "awayEn": "AC Milan",
-      "kickoffMs": 1796067900000,
-      "line": "2.5",
-      "oddsHigh": 1.75,
-      "oddsLow": 1.95,
-      "hadHome": 4.35,
-      "hadDraw": 3.65,
-      "hadAway": 1.59,
-      "openLine": "2.5",
-      "openHigh": 1.75,
-      "openLow": 1.95,
-      "openMarketLambda": 2.7853,
-      "prevHigh": 1.75,
-      "prevLow": 1.95,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.75,
-          "l": 1.95
-        }
-      ]
-    },
-    {
-      "id": "FB9743",
-      "league": "西班牙甲組聯賽",
-      "leagueEn": "Spanish Division 1",
-      "home": "愛斯賓奴",
-      "away": "基達菲",
-      "homeEn": "Espanyol",
-      "awayEn": "Getafe",
-      "kickoffMs": 1796068800000,
-      "line": "2.5",
-      "oddsHigh": 2.38,
-      "oddsLow": 1.51,
-      "hadHome": 1.86,
-      "hadDraw": 2.98,
-      "hadAway": 3.85,
-      "openLine": "2.5",
-      "openHigh": 2.38,
-      "openLow": 1.51,
-      "openMarketLambda": 2.2407,
-      "prevHigh": 2.38,
-      "prevLow": 1.51,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 2.38,
-          "l": 1.51
-        }
-      ]
-    },
-    {
-      "id": "FB9745",
-      "league": "葡萄牙超級聯賽",
-      "leagueEn": "Portuguese Premier",
-      "home": "AC卡薩比亞",
-      "away": "布拉加",
-      "homeEn": "Casa Pia AC",
-      "awayEn": "Braga",
-      "kickoffMs": 1796069700000,
-      "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.82,
-      "hadHome": 6.1,
-      "hadDraw": 3.9,
-      "hadAway": 1.4,
-      "openLine": "2.5",
-      "openHigh": 1.88,
-      "openLow": 1.82,
-      "openMarketLambda": 2.6413,
-      "prevHigh": 1.88,
-      "prevLow": 1.82,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "2.5",
-          "h": 1.88,
-          "l": 1.82
-        }
-      ]
-    },
-    {
-      "id": "FB9746",
-      "league": "葡萄牙超級聯賽",
-      "leagueEn": "Portuguese Premier",
-      "home": "賓菲加",
-      "away": "法馬利卡奧",
-      "homeEn": "Benfica",
-      "awayEn": "Famalicao",
-      "kickoffMs": 1796069700000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.84,
-      "oddsLow": 1.86,
-      "hadHome": 1.09,
-      "hadDraw": 7.0,
-      "hadAway": 15.0,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.84,
-      "openLow": 1.86,
-      "openMarketLambda": 3.4289,
-      "prevHigh": 1.84,
-      "prevLow": 1.86,
-      "isNewMatch": false,
-      "oddsHistory": [
-        {
-          "t": "28/11 03:56 (初盤)",
-          "line": "3.0/3.5",
-          "h": 1.84,
-          "l": 1.86
-        }
-      ]
-    },
     {
       "id": "FB9855",
       "league": "烏拉圭盃",
@@ -472,9 +20,9 @@
       "line": "2.5",
       "oddsHigh": 1.94,
       "oddsLow": 1.76,
-      "hadHome": 3.2,
-      "hadDraw": 3.15,
-      "hadAway": 1.99,
+      "hadHome": 3.15,
+      "hadDraw": 3.1,
+      "hadAway": 2.03,
       "openLine": "2.5",
       "openHigh": 1.94,
       "openLow": 1.76,
@@ -488,6 +36,37 @@
           "line": "2.5",
           "h": 1.94,
           "l": 1.76
+        }
+      ]
+    },
+    {
+      "id": "FB9947",
+      "league": "國際賽",
+      "leagueEn": "International Matches",
+      "home": "泰國女足",
+      "away": "馬拉維女足",
+      "homeEn": "Thailand Women",
+      "awayEn": "Malawi Women",
+      "kickoffMs": 1796108400000,
+      "line": "3.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.87,
+      "hadHome": 8.75,
+      "hadDraw": 6.25,
+      "hadAway": 1.16,
+      "openLine": "3.5",
+      "openHigh": 1.83,
+      "openLow": 1.87,
+      "openMarketLambda": 3.6979,
+      "prevHigh": 1.83,
+      "prevLow": 1.87,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.5",
+          "h": 1.83,
+          "l": 1.87
         }
       ]
     },
@@ -512,7 +91,7 @@
       "openMarketLambda": 3.5826,
       "prevHigh": 1.92,
       "prevLow": 1.78,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -543,7 +122,7 @@
       "openMarketLambda": 3.7108,
       "prevHigh": 1.82,
       "prevLow": 1.88,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -563,24 +142,30 @@
       "awayEn": "Shanghai Port",
       "kickoffMs": 1796119200000,
       "line": "2.5",
-      "oddsHigh": 1.67,
-      "oddsLow": 2.07,
-      "hadHome": 2.66,
-      "hadDraw": 3.35,
-      "hadAway": 2.18,
+      "oddsHigh": 1.55,
+      "oddsLow": 2.29,
+      "hadHome": 2.36,
+      "hadDraw": 3.45,
+      "hadAway": 2.38,
       "openLine": "2.5",
       "openHigh": 1.67,
       "openLow": 2.07,
       "openMarketLambda": 2.8976,
       "prevHigh": 1.67,
       "prevLow": 2.07,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
           "line": "2.5",
           "h": 1.67,
           "l": 2.07
+        },
+        {
+          "t": "01/12 05:39:26",
+          "line": "2.5",
+          "h": 1.55,
+          "l": 2.29
         }
       ]
     },
@@ -596,16 +181,16 @@
       "line": "3.0/3.5",
       "oddsHigh": 2.04,
       "oddsLow": 1.69,
-      "hadHome": 1.48,
-      "hadDraw": 4.1,
-      "hadAway": 4.65,
+      "hadHome": 1.41,
+      "hadDraw": 4.25,
+      "hadAway": 5.3,
       "openLine": "3.0/3.5",
       "openHigh": 2.04,
       "openLow": 1.69,
       "openMarketLambda": 3.2236,
       "prevHigh": 2.04,
       "prevLow": 1.69,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -636,7 +221,7 @@
       "openMarketLambda": 3.4175,
       "prevHigh": 1.85,
       "prevLow": 1.85,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -667,13 +252,292 @@
       "openMarketLambda": 2.7071,
       "prevHigh": 1.82,
       "prevLow": 1.88,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
           "line": "2.5",
           "h": 1.82,
           "l": 1.88
+        }
+      ]
+    },
+    {
+      "id": "FB9943",
+      "league": "盃賽",
+      "leagueEn": "Cup Competition",
+      "home": "埃及國家銀行",
+      "away": "索莫哈",
+      "homeEn": "National Bank of Egypt",
+      "awayEn": "Smouha",
+      "kickoffMs": 1796137200000,
+      "line": "2.5",
+      "oddsHigh": 2.92,
+      "oddsLow": 1.34,
+      "hadHome": 2.43,
+      "hadDraw": 2.58,
+      "hadAway": 3.0,
+      "openLine": "2.5",
+      "openHigh": 2.92,
+      "openLow": 1.34,
+      "openMarketLambda": 1.9676,
+      "prevHigh": 2.92,
+      "prevLow": 1.34,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 2.92,
+          "l": 1.34
+        }
+      ]
+    },
+    {
+      "id": "FB9935",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "斯洛文尼亞女足",
+      "away": "荷蘭女足",
+      "homeEn": "Slovenia Women",
+      "awayEn": "Netherlands Women",
+      "kickoffMs": 1796140800000,
+      "line": "3.0/3.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.75,
+      "hadHome": 14.0,
+      "hadDraw": 7.0,
+      "hadAway": 1.09,
+      "openLine": "3.0/3.5",
+      "openHigh": 1.95,
+      "openLow": 1.75,
+      "openMarketLambda": 3.3049,
+      "prevHigh": 1.95,
+      "prevLow": 1.75,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.0/3.5",
+          "h": 1.95,
+          "l": 1.75
+        }
+      ]
+    },
+    {
+      "id": "FB9936",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "芬蘭女足",
+      "away": "意大利女足",
+      "homeEn": "Finland Women",
+      "awayEn": "Italy Women",
+      "kickoffMs": 1796142600000,
+      "line": "2.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.75,
+      "hadHome": 3.6,
+      "hadDraw": 3.25,
+      "hadAway": 1.82,
+      "openLine": "2.5",
+      "openHigh": 1.95,
+      "openLow": 1.75,
+      "openMarketLambda": 2.5659,
+      "prevHigh": 1.95,
+      "prevLow": 1.75,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.95,
+          "l": 1.75
+        }
+      ]
+    },
+    {
+      "id": "FB9948",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "烏茲別克女足",
+      "away": "加納女足",
+      "homeEn": "Uzbekistan Women",
+      "awayEn": "Ghana Women",
+      "kickoffMs": 1796142600000,
+      "line": "2.5",
+      "oddsHigh": 1.72,
+      "oddsLow": 2.0,
+      "hadHome": 9.75,
+      "hadDraw": 5.0,
+      "hadAway": 1.2,
+      "openLine": "2.5",
+      "openHigh": 1.72,
+      "openLow": 2.0,
+      "openMarketLambda": 2.8299,
+      "prevHigh": 1.72,
+      "prevLow": 2.0,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.72,
+          "l": 2.0
+        }
+      ]
+    },
+    {
+      "id": "FB9891",
+      "league": "德國盃",
+      "leagueEn": "German Cup",
+      "home": "史特加",
+      "away": "特雷斯登",
+      "homeEn": "Stuttgart",
+      "awayEn": "Dresden",
+      "kickoffMs": 1796144400000,
+      "line": "3.5",
+      "oddsHigh": 1.75,
+      "oddsLow": 1.95,
+      "hadHome": 1.17,
+      "hadDraw": 6.0,
+      "hadAway": 8.75,
+      "openLine": "3.5",
+      "openHigh": 1.75,
+      "openLow": 1.95,
+      "openMarketLambda": 3.8025,
+      "prevHigh": 1.75,
+      "prevLow": 1.95,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.5",
+          "h": 1.75,
+          "l": 1.95
+        }
+      ]
+    },
+    {
+      "id": "FB9893",
+      "league": "德國盃",
+      "leagueEn": "German Cup",
+      "home": "基爾",
+      "away": "科隆",
+      "homeEn": "Holstein Kiel",
+      "awayEn": "Cologne",
+      "kickoffMs": 1796144400000,
+      "line": "2.5",
+      "oddsHigh": 1.61,
+      "oddsLow": 2.17,
+      "hadHome": 3.75,
+      "hadDraw": 3.55,
+      "hadAway": 1.71,
+      "openLine": "2.5",
+      "openHigh": 1.61,
+      "openLow": 2.17,
+      "openMarketLambda": 2.9878,
+      "prevHigh": 1.61,
+      "prevLow": 2.17,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.61,
+          "l": 2.17
+        }
+      ]
+    },
+    {
+      "id": "FB9932",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "烏克蘭女足",
+      "away": "英格蘭女足",
+      "homeEn": "Ukraine Women",
+      "awayEn": "England Women",
+      "kickoffMs": 1796144400000,
+      "line": "4.5",
+      "oddsHigh": 2.2,
+      "oddsLow": 1.59,
+      "hadHome": 45.0,
+      "hadDraw": 12.0,
+      "hadAway": 1.005,
+      "openLine": "4.5",
+      "openHigh": 2.2,
+      "openLow": 1.59,
+      "openMarketLambda": 4.2482,
+      "prevHigh": 2.2,
+      "prevLow": 1.59,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "4.5",
+          "h": 2.2,
+          "l": 1.59
+        }
+      ]
+    },
+    {
+      "id": "FB9933",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "波蘭女足",
+      "away": "愛爾蘭女足",
+      "homeEn": "Poland Women",
+      "awayEn": "Republic of Ireland Women",
+      "kickoffMs": 1796144400000,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.82,
+      "hadHome": 2.48,
+      "hadDraw": 3.15,
+      "hadAway": 2.41,
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.82,
+      "openMarketLambda": 2.6413,
+      "prevHigh": 1.88,
+      "prevLow": 1.82,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.88,
+          "l": 1.82
+        }
+      ]
+    },
+    {
+      "id": "FB9937",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "葡萄牙女足",
+      "away": "冰島女足",
+      "homeEn": "Portugal Women",
+      "awayEn": "Iceland Women",
+      "kickoffMs": 1796144400000,
+      "line": "2.5",
+      "oddsHigh": 1.9,
+      "oddsLow": 1.8,
+      "hadHome": 1.8,
+      "hadDraw": 3.3,
+      "hadAway": 3.6,
+      "openLine": "2.5",
+      "openHigh": 1.9,
+      "openLow": 1.8,
+      "openMarketLambda": 2.6196,
+      "prevHigh": 1.9,
+      "prevLow": 1.8,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.9,
+          "l": 1.8
         }
       ]
     },
@@ -698,13 +562,106 @@
       "openMarketLambda": 3.4175,
       "prevHigh": 1.85,
       "prevLow": 1.85,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
           "line": "3.0/3.5",
           "h": 1.85,
           "l": 1.85
+        }
+      ]
+    },
+    {
+      "id": "FB9930",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "瑞士女足",
+      "away": "奧地利女足",
+      "homeEn": "Switzerland Women",
+      "awayEn": "Austria Women",
+      "kickoffMs": 1796148000000,
+      "line": "2.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 1.9,
+      "hadHome": 1.73,
+      "hadDraw": 3.4,
+      "hadAway": 3.8,
+      "openLine": "2.5",
+      "openHigh": 1.8,
+      "openLow": 1.9,
+      "openMarketLambda": 2.7293,
+      "prevHigh": 1.8,
+      "prevLow": 1.9,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.8,
+          "l": 1.9
+        }
+      ]
+    },
+    {
+      "id": "FB9942",
+      "league": "西班牙盃",
+      "leagueEn": "Spanish Cup",
+      "home": "安迪基拉",
+      "away": "利雲特",
+      "homeEn": "Antequera",
+      "awayEn": "Levante",
+      "kickoffMs": 1796148000000,
+      "line": "2.5",
+      "oddsHigh": 1.62,
+      "oddsLow": 2.15,
+      "hadHome": 4.55,
+      "hadDraw": 3.8,
+      "hadAway": 1.54,
+      "openLine": "2.5",
+      "openHigh": 1.62,
+      "openLow": 2.15,
+      "openMarketLambda": 2.971,
+      "prevHigh": 1.62,
+      "prevLow": 2.15,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.62,
+          "l": 2.15
+        }
+      ]
+    },
+    {
+      "id": "FB9928",
+      "league": "西班牙盃",
+      "leagueEn": "Spanish Cup",
+      "home": "侯爾斯卡",
+      "away": "基羅納",
+      "homeEn": "Huesca",
+      "awayEn": "Girona",
+      "kickoffMs": 1796149800000,
+      "line": "2.5",
+      "oddsHigh": 1.87,
+      "oddsLow": 1.83,
+      "hadHome": 3.95,
+      "hadDraw": 3.3,
+      "hadAway": 1.73,
+      "openLine": "2.5",
+      "openHigh": 1.87,
+      "openLow": 1.83,
+      "openMarketLambda": 2.6522,
+      "prevHigh": 1.87,
+      "prevLow": 1.83,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.87,
+          "l": 1.83
         }
       ]
     },
@@ -729,7 +686,7 @@
       "openMarketLambda": 3.1222,
       "prevHigh": 1.53,
       "prevLow": 2.33,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -749,8 +706,8 @@
       "awayEn": "Excelsior",
       "kickoffMs": 1796151600000,
       "line": "2.5",
-      "oddsHigh": 1.84,
-      "oddsLow": 1.86,
+      "oddsHigh": 1.79,
+      "oddsLow": 1.91,
       "hadHome": 3.65,
       "hadDraw": 3.35,
       "hadAway": 1.78,
@@ -760,13 +717,174 @@
       "openMarketLambda": 2.685,
       "prevHigh": 1.84,
       "prevLow": 1.86,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
           "line": "2.5",
           "h": 1.84,
           "l": 1.86
+        },
+        {
+          "t": "01/12 05:39:26",
+          "line": "2.5",
+          "h": 1.79,
+          "l": 1.91
+        }
+      ]
+    },
+    {
+      "id": "FB9925",
+      "league": "西班牙盃",
+      "leagueEn": "Spanish Cup",
+      "home": "阿爾巴塞特",
+      "away": "拉斯彭馬斯",
+      "homeEn": "Albacete",
+      "awayEn": "Las Palmas",
+      "kickoffMs": 1796151600000,
+      "line": "2.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 1.9,
+      "hadHome": 2.01,
+      "hadDraw": 3.2,
+      "hadAway": 3.1,
+      "openLine": "2.5",
+      "openHigh": 1.8,
+      "openLow": 1.9,
+      "openMarketLambda": 2.7293,
+      "prevHigh": 1.8,
+      "prevLow": 1.9,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.8,
+          "l": 1.9
+        }
+      ]
+    },
+    {
+      "id": "FB9949",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "南非女足",
+      "away": "厄瓜多爾女足",
+      "homeEn": "South Africa Women",
+      "awayEn": "Ecuador Women",
+      "kickoffMs": 1796151600000,
+      "line": "2.5",
+      "oddsHigh": 2.19,
+      "oddsLow": 1.6,
+      "hadHome": 1.96,
+      "hadDraw": 3.05,
+      "hadAway": 3.4,
+      "openLine": "2.5",
+      "openHigh": 2.19,
+      "openLow": 1.6,
+      "openMarketLambda": 2.369,
+      "prevHigh": 2.19,
+      "prevLow": 1.6,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 2.19,
+          "l": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FB9931",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "威爾斯女足",
+      "away": "挪威女足",
+      "homeEn": "Wales Women",
+      "awayEn": "Norway Women",
+      "kickoffMs": 1796152500000,
+      "line": "2.5",
+      "oddsHigh": 1.85,
+      "oddsLow": 1.85,
+      "hadHome": 6.75,
+      "hadDraw": 4.1,
+      "hadAway": 1.34,
+      "openLine": "2.5",
+      "openHigh": 1.85,
+      "openLow": 1.85,
+      "openMarketLambda": 2.6741,
+      "prevHigh": 1.85,
+      "prevLow": 1.85,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.85,
+          "l": 1.85
+        }
+      ]
+    },
+    {
+      "id": "FB9934",
+      "league": "女子世盃外",
+      "leagueEn": "Women World Championship Qualifiers",
+      "home": "蘇格蘭女足",
+      "away": "瑞典女足",
+      "homeEn": "Scotland Women",
+      "awayEn": "Sweden Women",
+      "kickoffMs": 1796153100000,
+      "line": "2.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 1.9,
+      "hadHome": 6.25,
+      "hadDraw": 4.05,
+      "hadAway": 1.37,
+      "openLine": "2.5",
+      "openHigh": 1.8,
+      "openLow": 1.9,
+      "openMarketLambda": 2.7293,
+      "prevHigh": 1.8,
+      "prevLow": 1.9,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.8,
+          "l": 1.9
+        }
+      ]
+    },
+    {
+      "id": "FB9922",
+      "league": "瑞士盃",
+      "leagueEn": "Swiss Cup",
+      "home": "洛桑",
+      "away": "草蜢",
+      "homeEn": "Lausanne",
+      "awayEn": "Grasshoppers",
+      "kickoffMs": 1796153400000,
+      "line": "2.5",
+      "oddsHigh": 1.59,
+      "oddsLow": 2.2,
+      "hadHome": 1.89,
+      "hadDraw": 3.5,
+      "hadAway": 3.15,
+      "openLine": "2.5",
+      "openHigh": 1.59,
+      "openLow": 2.2,
+      "openMarketLambda": 3.0164,
+      "prevHigh": 1.59,
+      "prevLow": 2.2,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.59,
+          "l": 2.2
         }
       ]
     },
@@ -791,7 +909,7 @@
       "openMarketLambda": 3.0717,
       "prevHigh": 1.56,
       "prevLow": 2.27,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -822,7 +940,7 @@
       "openMarketLambda": 2.6631,
       "prevHigh": 1.86,
       "prevLow": 1.84,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -853,7 +971,7 @@
       "openMarketLambda": 2.9259,
       "prevHigh": 1.65,
       "prevLow": 2.1,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -873,24 +991,30 @@
       "awayEn": "Bromley",
       "kickoffMs": 1796154300000,
       "line": "3.5",
-      "oddsHigh": 2.19,
-      "oddsLow": 1.6,
+      "oddsHigh": 2.25,
+      "oddsLow": 1.57,
       "hadHome": 1.35,
-      "hadDraw": 4.5,
-      "hadAway": 5.8,
+      "hadDraw": 4.45,
+      "hadAway": 5.9,
       "openLine": "3.5",
       "openHigh": 2.19,
       "openLow": 1.6,
       "openMarketLambda": 3.3113,
       "prevHigh": 2.19,
       "prevLow": 1.6,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
           "line": "3.5",
           "h": 2.19,
           "l": 1.6
+        },
+        {
+          "t": "01/12 05:39:26",
+          "line": "3.5",
+          "h": 2.25,
+          "l": 1.57
         }
       ]
     },
@@ -915,7 +1039,7 @@
       "openMarketLambda": 3.0549,
       "prevHigh": 1.57,
       "prevLow": 2.25,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -946,7 +1070,7 @@
       "openMarketLambda": 2.9259,
       "prevHigh": 1.65,
       "prevLow": 2.1,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -977,7 +1101,7 @@
       "openMarketLambda": 3.1607,
       "prevHigh": 1.51,
       "prevLow": 2.38,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -1008,7 +1132,7 @@
       "openMarketLambda": 2.7853,
       "prevHigh": 1.75,
       "prevLow": 1.95,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -1039,7 +1163,7 @@
       "openMarketLambda": 2.696,
       "prevHigh": 1.83,
       "prevLow": 1.87,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -1070,13 +1194,75 @@
       "openMarketLambda": 3.2395,
       "prevHigh": 2.02,
       "prevLow": 1.7,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
           "line": "3.0/3.5",
           "h": 2.02,
           "l": 1.7
+        }
+      ]
+    },
+    {
+      "id": "FB9896",
+      "league": "德國盃",
+      "leagueEn": "German Cup",
+      "home": "拜仁慕尼黑",
+      "away": "哈化柏林",
+      "homeEn": "Bayern Munich",
+      "awayEn": "Hertha Berlin",
+      "kickoffMs": 1796154300000,
+      "line": "3.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 1.9,
+      "hadHome": 1.19,
+      "hadDraw": 5.7,
+      "hadAway": 8.25,
+      "openLine": "3.5",
+      "openHigh": 1.8,
+      "openLow": 1.9,
+      "openMarketLambda": 3.7369,
+      "prevHigh": 1.8,
+      "prevLow": 1.9,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.5",
+          "h": 1.8,
+          "l": 1.9
+        }
+      ]
+    },
+    {
+      "id": "FB9897",
+      "league": "德國盃",
+      "leagueEn": "German Cup",
+      "home": "慕遜加柏",
+      "away": "達斯泰特",
+      "homeEn": "Monchengladbach",
+      "awayEn": "Darmstadt",
+      "kickoffMs": 1796154300000,
+      "line": "3.5",
+      "oddsHigh": 1.98,
+      "oddsLow": 1.73,
+      "hadHome": 1.3,
+      "hadDraw": 4.8,
+      "hadAway": 6.3,
+      "openLine": "3.5",
+      "openHigh": 1.98,
+      "openLow": 1.73,
+      "openMarketLambda": 3.5136,
+      "prevHigh": 1.98,
+      "prevLow": 1.73,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.5",
+          "h": 1.98,
+          "l": 1.73
         }
       ]
     },
@@ -1101,7 +1287,7 @@
       "openMarketLambda": 3.0046,
       "prevHigh": 1.6,
       "prevLow": 2.19,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -1132,7 +1318,7 @@
       "openMarketLambda": 3.1006,
       "prevHigh": 1.54,
       "prevLow": 2.3,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -1163,7 +1349,7 @@
       "openMarketLambda": 3.5136,
       "prevHigh": 1.98,
       "prevLow": 1.73,
-      "isNewMatch": true,
+      "isNewMatch": false,
       "oddsHistory": [
         {
           "t": "30/11 16:37:21 (初盤)",
@@ -1174,113 +1360,51 @@
       ]
     },
     {
-      "id": "FB9885",
-      "league": "荷蘭盃",
-      "leagueEn": "Dutch Cup",
-      "home": "幸運薛達",
-      "away": "川迪",
-      "homeEn": "Fortuna Sittard",
-      "awayEn": "Twente",
-      "kickoffMs": 1796241600000,
-      "line": "3.5",
+      "id": "FB9903",
+      "league": "意大利盃",
+      "leagueEn": "Italian Cup",
+      "home": "國際米蘭",
+      "away": "熱拿亞",
+      "homeEn": "Inter Milan",
+      "awayEn": "Genoa",
+      "kickoffMs": 1796155200000,
+      "line": "3.0/3.5",
       "oddsHigh": 1.95,
       "oddsLow": 1.75,
-      "hadHome": 6.6,
-      "hadDraw": 4.95,
-      "hadAway": 1.28,
-      "openLine": "3.5",
+      "hadHome": 1.13,
+      "hadDraw": 6.0,
+      "hadAway": 11.5,
+      "openLine": "3.0/3.5",
       "openHigh": 1.95,
       "openLow": 1.75,
-      "openMarketLambda": 3.5447,
+      "openMarketLambda": 3.3049,
       "prevHigh": 1.95,
       "prevLow": 1.75,
       "isNewMatch": true,
       "oddsHistory": [
         {
-          "t": "30/11 16:37:21 (初盤)",
-          "line": "3.5",
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.0/3.5",
           "h": 1.95,
           "l": 1.75
         }
       ]
     },
     {
-      "id": "FB9888",
-      "league": "美國職業聯賽",
-      "leagueEn": "US Major League",
-      "home": "新英倫革命",
-      "away": "費城聯",
-      "homeEn": "New England Revolution",
-      "awayEn": "Philadelphia Union",
-      "kickoffMs": 1796256000000,
-      "line": "2.5",
-      "oddsHigh": 1.55,
-      "oddsLow": 2.29,
-      "hadHome": 2.93,
-      "hadDraw": 3.35,
-      "hadAway": 2.03,
-      "openLine": "2.5",
-      "openHigh": 1.55,
-      "openLow": 2.29,
-      "openMarketLambda": 3.0886,
-      "prevHigh": 1.55,
-      "prevLow": 2.29,
-      "isNewMatch": true,
-      "oddsHistory": [
-        {
-          "t": "30/11 16:37:21 (初盤)",
-          "line": "2.5",
-          "h": 1.55,
-          "l": 2.29
-        }
-      ]
-    },
-    {
-      "id": "FB9887",
-      "league": "美國職業聯賽",
-      "leagueEn": "US Major League",
-      "home": "聖路易城SC",
-      "away": "FC洛杉磯",
-      "homeEn": "St. Louis City SC",
-      "awayEn": "Los Angeles FC",
-      "kickoffMs": 1796259600000,
-      "line": "2.5",
-      "oddsHigh": 1.72,
-      "oddsLow": 2.0,
-      "hadHome": 2.58,
-      "hadDraw": 3.15,
-      "hadAway": 2.34,
-      "openLine": "2.5",
-      "openHigh": 1.72,
-      "openLow": 2.0,
-      "openMarketLambda": 2.8299,
-      "prevHigh": 1.72,
-      "prevLow": 2.0,
-      "isNewMatch": true,
-      "oddsHistory": [
-        {
-          "t": "30/11 16:37:21 (初盤)",
-          "line": "2.5",
-          "h": 1.72,
-          "l": 2.0
-        }
-      ]
-    },
-    {
-      "id": "FB9886",
-      "league": "美國職業聯賽",
-      "leagueEn": "US Major League",
-      "home": "聖荷西地震",
-      "away": "侯斯頓戴拿模",
-      "homeEn": "San Jose Earthquakes",
-      "awayEn": "Houston Dynamo",
-      "kickoffMs": 1796266800000,
+      "id": "FB9923",
+      "league": "西班牙盃",
+      "leagueEn": "Spanish Cup",
+      "home": "卡達真拿",
+      "away": "艾爾切",
+      "homeEn": "Cartagena",
+      "awayEn": "CF Elche",
+      "kickoffMs": 1796155200000,
       "line": "2.5",
       "oddsHigh": 1.71,
       "oddsLow": 2.01,
-      "hadHome": 1.84,
-      "hadDraw": 3.3,
-      "hadAway": 3.5,
+      "hadHome": 3.45,
+      "hadDraw": 3.4,
+      "hadAway": 1.82,
       "openLine": "2.5",
       "openHigh": 1.71,
       "openLow": 2.01,
@@ -1290,7 +1414,7 @@
       "isNewMatch": true,
       "oddsHistory": [
         {
-          "t": "30/11 16:37:21 (初盤)",
+          "t": "01/12 05:39:26 (初盤)",
           "line": "2.5",
           "h": 1.71,
           "l": 2.01
@@ -1298,64 +1422,405 @@
       ]
     },
     {
-      "id": "FB9884",
-      "league": "荷蘭盃",
-      "leagueEn": "Dutch Cup",
-      "home": "安曼",
-      "away": "烏德勒支",
-      "homeEn": "Emmen",
-      "awayEn": "Utrecht",
-      "kickoffMs": 1796319900000,
-      "line": "3.0/3.5",
-      "oddsHigh": 2.01,
-      "oddsLow": 1.71,
-      "hadHome": 4.35,
-      "hadDraw": 3.95,
-      "hadAway": 1.54,
-      "openLine": "3.0/3.5",
-      "openHigh": 2.01,
-      "openLow": 1.71,
-      "openMarketLambda": 3.2504,
-      "prevHigh": 2.01,
-      "prevLow": 1.71,
+      "id": "FB9940",
+      "league": "亞冠精英盃",
+      "leagueEn": "Asian Champions League Elite",
+      "home": "全北汽車",
+      "away": "大阪飛腳",
+      "homeEn": "Jeonbuk Motors",
+      "awayEn": "Gamba Osaka",
+      "kickoffMs": 1796205600000,
+      "line": "2.5",
+      "oddsHigh": 1.75,
+      "oddsLow": 1.95,
+      "hadHome": 2.03,
+      "hadDraw": 3.35,
+      "hadAway": 2.93,
+      "openLine": "2.5",
+      "openHigh": 1.75,
+      "openLow": 1.95,
+      "openMarketLambda": 2.7853,
+      "prevHigh": 1.75,
+      "prevLow": 1.95,
       "isNewMatch": true,
       "oddsHistory": [
         {
-          "t": "30/11 16:37:21 (初盤)",
-          "line": "3.0/3.5",
-          "h": 2.01,
-          "l": 1.71
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.75,
+          "l": 1.95
         }
       ]
     },
     {
-      "id": "FB9883",
-      "league": "荷蘭盃",
-      "leagueEn": "Dutch Cup",
-      "home": "阿積士",
-      "away": "丹保殊",
-      "homeEn": "Ajax",
-      "awayEn": "Den Bosch",
-      "kickoffMs": 1796328000000,
-      "line": "3.5",
-      "oddsHigh": 1.55,
-      "oddsLow": 2.29,
-      "hadHome": 1.07,
-      "hadDraw": 8.0,
-      "hadAway": 15.0,
-      "openLine": "3.5",
-      "openHigh": 1.55,
-      "openLow": 2.29,
-      "openMarketLambda": 4.1558,
-      "prevHigh": 1.55,
-      "prevLow": 2.29,
+      "id": "FB9944",
+      "league": "南韓乙組聯賽",
+      "leagueEn": "Korean Division 2",
+      "home": "FC大邱",
+      "away": "FC華城",
+      "homeEn": "Daegu FC",
+      "awayEn": "Hwaseong FC",
+      "kickoffMs": 1796205600000,
+      "line": "2.5",
+      "oddsHigh": 1.69,
+      "oddsLow": 2.04,
+      "hadHome": 1.77,
+      "hadDraw": 3.3,
+      "hadAway": 3.75,
+      "openLine": "2.5",
+      "openHigh": 1.69,
+      "openLow": 2.04,
+      "openMarketLambda": 2.8694,
+      "prevHigh": 1.69,
+      "prevLow": 2.04,
       "isNewMatch": true,
       "oddsHistory": [
         {
-          "t": "30/11 16:37:21 (初盤)",
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.69,
+          "l": 2.04
+        }
+      ]
+    },
+    {
+      "id": "FB9945",
+      "league": "南韓乙組聯賽",
+      "leagueEn": "Korean Division 2",
+      "home": "首爾衣戀",
+      "away": "釜山偶像",
+      "homeEn": "Seoul E-Land",
+      "awayEn": "Busan I'Park",
+      "kickoffMs": 1796205600000,
+      "line": "2.5",
+      "oddsHigh": 1.69,
+      "oddsLow": 2.04,
+      "hadHome": 1.76,
+      "hadDraw": 3.35,
+      "hadAway": 3.75,
+      "openLine": "2.5",
+      "openHigh": 1.69,
+      "openLow": 2.04,
+      "openMarketLambda": 2.8694,
+      "prevHigh": 1.69,
+      "prevLow": 2.04,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.69,
+          "l": 2.04
+        }
+      ]
+    },
+    {
+      "id": "FB9941",
+      "league": "亞冠精英盃",
+      "leagueEn": "Asian Champions League Elite",
+      "home": "泰港",
+      "away": "鹿島鹿角",
+      "homeEn": "Port FC",
+      "awayEn": "Kashima Antlers",
+      "kickoffMs": 1796213700000,
+      "line": "3.0/3.5",
+      "oddsHigh": 1.87,
+      "oddsLow": 1.83,
+      "hadHome": 6.0,
+      "hadDraw": 4.8,
+      "hadAway": 1.32,
+      "openLine": "3.0/3.5",
+      "openHigh": 1.87,
+      "openLow": 1.83,
+      "openMarketLambda": 3.3948,
+      "prevHigh": 1.87,
+      "prevLow": 1.83,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.0/3.5",
+          "h": 1.87,
+          "l": 1.83
+        }
+      ]
+    },
+    {
+      "id": "FB9892",
+      "league": "德國盃",
+      "leagueEn": "German Cup",
+      "home": "利華古遜",
+      "away": "RB萊比錫",
+      "homeEn": "Leverkusen",
+      "awayEn": "RB Leipzig",
+      "kickoffMs": 1796230800000,
+      "line": "3.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 1.9,
+      "hadHome": 1.75,
+      "hadDraw": 3.95,
+      "hadAway": 3.25,
+      "openLine": "3.5",
+      "openHigh": 1.8,
+      "openLow": 1.9,
+      "openMarketLambda": 3.7369,
+      "prevHigh": 1.8,
+      "prevLow": 1.9,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
           "line": "3.5",
-          "h": 1.55,
-          "l": 2.29
+          "h": 1.8,
+          "l": 1.9
+        }
+      ]
+    },
+    {
+      "id": "FB9898",
+      "league": "德國盃",
+      "leagueEn": "German Cup",
+      "home": "凱沙羅頓",
+      "away": "弗賴堡",
+      "homeEn": "Kaiserslautern",
+      "awayEn": "Freiburg",
+      "kickoffMs": 1796230800000,
+      "line": "3.0/3.5",
+      "oddsHigh": 2.1,
+      "oddsLow": 1.65,
+      "hadHome": 5.1,
+      "hadDraw": 4.05,
+      "hadAway": 1.45,
+      "openLine": "3.0/3.5",
+      "openHigh": 2.1,
+      "openLow": 1.65,
+      "openMarketLambda": 3.1707,
+      "prevHigh": 2.1,
+      "prevLow": 1.65,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.0/3.5",
+          "h": 2.1,
+          "l": 1.65
+        }
+      ]
+    },
+    {
+      "id": "FB9929",
+      "league": "西班牙盃",
+      "leagueEn": "Spanish Cup",
+      "home": "施奧達",
+      "away": "卡迪斯",
+      "homeEn": "Ceuta",
+      "awayEn": "Cadiz",
+      "kickoffMs": 1796232600000,
+      "line": "2.5",
+      "oddsHigh": 1.82,
+      "oddsLow": 1.88,
+      "hadHome": 2.18,
+      "hadDraw": 3.15,
+      "hadAway": 2.8,
+      "openLine": "2.5",
+      "openHigh": 1.82,
+      "openLow": 1.88,
+      "openMarketLambda": 2.7071,
+      "prevHigh": 1.82,
+      "prevLow": 1.88,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.82,
+          "l": 1.88
+        }
+      ]
+    },
+    {
+      "id": "FB9904",
+      "league": "西班牙甲組聯賽",
+      "leagueEn": "Spanish Division 1",
+      "home": "皇家蘇斯達",
+      "away": "皇家馬德里",
+      "homeEn": "Real Sociedad",
+      "awayEn": "Real Madrid",
+      "kickoffMs": 1796234400000,
+      "line": "3.5",
+      "oddsHigh": 1.7,
+      "oddsLow": 2.02,
+      "hadHome": 5.2,
+      "hadDraw": 4.9,
+      "hadAway": 1.35,
+      "openLine": "3.5",
+      "openHigh": 1.7,
+      "openLow": 2.02,
+      "openMarketLambda": 3.8813,
+      "prevHigh": 1.7,
+      "prevLow": 2.02,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.5",
+          "h": 1.7,
+          "l": 2.02
+        }
+      ]
+    },
+    {
+      "id": "FB9926",
+      "league": "西班牙盃",
+      "leagueEn": "Spanish Cup",
+      "home": "聖安德魯",
+      "away": "伊巴",
+      "homeEn": "Sant Andreu",
+      "awayEn": "Eibar",
+      "kickoffMs": 1796234400000,
+      "line": "2.5",
+      "oddsHigh": 1.72,
+      "oddsLow": 2.0,
+      "hadHome": 3.65,
+      "hadDraw": 3.45,
+      "hadAway": 1.76,
+      "openLine": "2.5",
+      "openHigh": 1.72,
+      "openLow": 2.0,
+      "openMarketLambda": 2.8299,
+      "prevHigh": 1.72,
+      "prevLow": 2.0,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.72,
+          "l": 2.0
+        }
+      ]
+    },
+    {
+      "id": "FB9939",
+      "league": "瑞士盃",
+      "leagueEn": "Swiss Cup",
+      "home": "聖加倫",
+      "away": "盧加諾",
+      "homeEn": "St. Gallen",
+      "awayEn": "Lugano",
+      "kickoffMs": 1796236200000,
+      "line": "3.0/3.5",
+      "oddsHigh": 1.97,
+      "oddsLow": 1.74,
+      "hadHome": 2.19,
+      "hadDraw": 3.55,
+      "hadAway": 2.53,
+      "openLine": "3.0/3.5",
+      "openHigh": 1.97,
+      "openLow": 1.74,
+      "openMarketLambda": 3.2886,
+      "prevHigh": 1.97,
+      "prevLow": 1.74,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.0/3.5",
+          "h": 1.97,
+          "l": 1.74
+        }
+      ]
+    },
+    {
+      "id": "FB9924",
+      "league": "西班牙盃",
+      "leagueEn": "Spanish Cup",
+      "home": "艾美利亞",
+      "away": "CF格蘭納達",
+      "homeEn": "Almeria",
+      "awayEn": "CF Granada",
+      "kickoffMs": 1796238000000,
+      "line": "2.5",
+      "oddsHigh": 1.73,
+      "oddsLow": 1.98,
+      "hadHome": 1.67,
+      "hadDraw": 3.5,
+      "hadAway": 4.0,
+      "openLine": "2.5",
+      "openHigh": 1.73,
+      "openLow": 1.98,
+      "openMarketLambda": 2.8132,
+      "prevHigh": 1.73,
+      "prevLow": 1.98,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 1.73,
+          "l": 1.98
+        }
+      ]
+    },
+    {
+      "id": "FB9927",
+      "league": "西班牙盃",
+      "leagueEn": "Spanish Cup",
+      "home": "沙巴度爾",
+      "away": "希杭",
+      "homeEn": "Sabadell",
+      "awayEn": "Gijon",
+      "kickoffMs": 1796238000000,
+      "line": "2.5",
+      "oddsHigh": 2.22,
+      "oddsLow": 1.58,
+      "hadHome": 2.01,
+      "hadDraw": 2.96,
+      "hadAway": 3.35,
+      "openLine": "2.5",
+      "openHigh": 2.22,
+      "openLow": 1.58,
+      "openMarketLambda": 2.3447,
+      "prevHigh": 2.22,
+      "prevLow": 1.58,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "2.5",
+          "h": 2.22,
+          "l": 1.58
+        }
+      ]
+    },
+    {
+      "id": "FB9908",
+      "league": "英格蘭超級聯賽",
+      "leagueEn": "English Premier League",
+      "home": "車路士",
+      "away": "水晶宮",
+      "homeEn": "Chelsea",
+      "awayEn": "Crystal Palace",
+      "kickoffMs": 1796239800000,
+      "line": "3.0/3.5",
+      "oddsHigh": 1.9,
+      "oddsLow": 1.8,
+      "hadHome": 1.49,
+      "hadDraw": 4.15,
+      "hadAway": 4.65,
+      "openLine": "3.0/3.5",
+      "openHigh": 1.9,
+      "openLow": 1.8,
+      "openMarketLambda": 3.3609,
+      "prevHigh": 1.9,
+      "prevLow": 1.8,
+      "isNewMatch": true,
+      "oddsHistory": [
+        {
+          "t": "01/12 05:39:26 (初盤)",
+          "line": "3.0/3.5",
+          "h": 1.9,
+          "l": 1.8
         }
       ]
     }
