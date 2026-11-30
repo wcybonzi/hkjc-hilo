@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>足智彩「入球大細」全自動正期望值 (+EV) 精算系統 v21</title>
+  <title>足智彩「入球大細」全自動正期望值 (+EV) 精算系統 v22</title>
   <style>
     :root {
       --bg-dark: #09101d; --bg-card: #121c30; --bg-panel: #1a2742; --border: #293a5a;
@@ -48,7 +48,7 @@
     @media (min-width: 860px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
     .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
     .kpi-label { font-size: 0.73rem; color: var(--text-muted); }
-    .kpi-value { font-size: 1.34rem; font-weight: 800; margin-top: 2px; }
+    .kpi-value { font-size: 1.32rem; font-weight: 800; margin-top: 2px; }
     .controls-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .filter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .filter-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex: 1; }
@@ -110,14 +110,14 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-badge">足智彩 v21 正期望值 (+EV) 精算升級版</span>
+        <span class="brand-badge">足智彩 v22 消除細盤偏誤・全英語對齊版</span>
         <div>
-          <h1>入球大細全自動量化系統（雙變量泊松解算・真實得失球 GF/GA・亞洲讓球線精確 EV・落飛確認防追高）</h1>
-          <p>Dixon-Coles 1X2 雙變量入球解算 + ESPN 實戰得失球率 + 整數/半一線走水精確期望值 + 扣除馬會抽水後嚴格正 EV 篩選</p>
+          <h1>入球大細全自動正期望值 (+EV) 系統（動態高球線校準・38聯賽 GF/GA 實戰對齊・中英雙語馬會直連）</h1>
+          <p>消除高球線拉低偏誤 + 港超/青年賽動態基準 + 馬會英文隊名全自動對齊 38 聯賽真實得失球 + 嚴格扣水正 EV 篩選</p>
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn-gold" onclick="syncNow(true)">↻ 立即同步新賽事與賠率</button>
+        <button class="btn-gold" onclick="syncNow(true)">立即同步新賽事與賠率</button>
         <button class="btn-outline" onclick="openCloudModal()">雲端倉庫設定</button>
         <button class="btn-outline" onclick="openPasteModal()">貼上馬會賠率</button>
         <button class="btn-primary" onclick="openAddModal()">+ 新增賽事</button>
@@ -129,11 +129,11 @@
     <div class="sync-inner">
       <div class="sync-status">
         <span class="pulse-dot" id="pulseDot"></span>
-        <strong>雙引擎零快取跟盤</strong>
+        <strong>雙語零快取跟盤</strong>
         <span class="feed-pill ok" id="hktClockPill">香港時間：計算中</span>
         <span class="feed-pill wait" id="hkjcPill">馬會雲端：連線中</span>
         <span class="feed-pill wait" id="cloudTimePill">馬會實時抓盤：讀取中</span>
-        <span class="feed-pill wait" id="espnPill">GF/GA 攻防校準：待命</span>
+        <span class="feed-pill wait" id="espnPill">38聯賽 GF/GA：待命</span>
         <span style="color:var(--hkjc-gold);font-weight:700;" id="nextSyncLabel">下次同步：45秒</span>
       </div>
       <div class="sync-controls">
@@ -150,29 +150,29 @@
   <div class="container">
     <div class="strategy-strip">
       <div class="strategy-group">
-        <strong style="color:var(--hkjc-gold);">🎯 扣水後真實正期望值 (+EV) 門檻：</strong>
+        <strong style="color:var(--hkjc-gold);">扣水後真實正期望值 (+EV) 門檻：</strong>
         <div class="mode-quick-btns">
-          <button class="mode-btn" id="modeBtn_strict" onclick="setStrategyMode('strict')">嚴謹精選 (真實EV ≥ +2.0%)</button>
-          <button class="mode-btn active" id="modeBtn_standard" onclick="setStrategyMode('standard')">標準實戰 (真實EV ≥ +0.5%)</button>
-          <button class="mode-btn" id="modeBtn_active" onclick="setStrategyMode('active')">積極捕捉 (真實EV > +0.05%)</button>
+          <button class="mode-btn" id="modeBtn_strict" onclick="setStrategyMode('strict')">嚴謹精選 (真實EV &ge; +2.0%)</button>
+          <button class="mode-btn active" id="modeBtn_standard" onclick="setStrategyMode('standard')">標準實戰 (真實EV &ge; +0.5%)</button>
+          <button class="mode-btn" id="modeBtn_active" onclick="setStrategyMode('active')">積極捕捉 (真實EV &gt; +0.05%)</button>
         </div>
       </div>
       <div class="strategy-group">
-        <strong style="color:#fda4af;">🔥 落飛同向確認 / 逆向否決門檻（不虛增入球）：</strong>
+        <strong style="color:#fda4af;">落飛同向確認 / 逆向否決門檻（不虛增入球）：</strong>
         <select class="sync-select" id="dropThresholdSelect" onchange="setDropThreshold(this.value)">
-          <option value="2.0">賠率落飛 ≥ 2.0% (靈敏確認)</option>
-          <option value="3.0" selected>賠率落飛 ≥ 3.0% (標準實戰)</option>
-          <option value="4.5">賠率落飛 ≥ 4.5% (強勢資金)</option>
-          <option value="6.5">賠率落飛 ≥ 6.5% (重注異動)</option>
+          <option value="2.0">賠率落飛 &ge; 2.0% (靈敏確認)</option>
+          <option value="3.0" selected>賠率落飛 &ge; 3.0% (標準實戰)</option>
+          <option value="4.5">賠率落飛 &ge; 4.5% (強勢資金)</option>
+          <option value="6.5">賠率落飛 &ge; 6.5% (重注異動)</option>
         </select>
       </div>
     </div>
 
     <div class="kpi-grid">
       <div class="kpi-card"><div class="kpi-label">顯示中未開賽正盤</div><div class="kpi-value" id="kpiTotal">0</div></div>
-      <div class="kpi-card"><div class="kpi-label">建議投注 (扣水後 +EV)</div><div class="kpi-value" style="color:var(--bet-green);" id="kpiBet">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">建議投注 (大 / 細均衡正EV)</div><div class="kpi-value" style="color:var(--bet-green);" id="kpiBet">0</div></div>
       <div class="kpi-card"><div class="kpi-label">輕注觀望 (邊際 / 等高水)</div><div class="kpi-value" style="color:var(--bet-amber);" id="kpiHold">0</div></div>
-      <div class="kpi-card"><div class="kpi-label">🔥 顯著落飛 / 變盤或移線</div><div class="kpi-value" style="color:var(--drop-fire);" id="kpiDrop">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">顯著落飛 / 變盤或移線</div><div class="kpi-value" style="color:var(--drop-fire);" id="kpiDrop">0</div></div>
       <div class="kpi-card"><div class="kpi-label">嚴守紀律放棄 (負 EV)</div><div class="kpi-value" style="color:var(--pass-red);" id="kpiPass">0</div></div>
     </div>
 
@@ -180,10 +180,10 @@
       <div class="filter-row">
         <div class="filter-bar">
           <button class="chip active" data-filter="all" onclick="setFilter('all', this)">全部未開賽賽事</button>
-          <button class="chip" data-filter="bet" onclick="setFilter('bet', this)">✅ 建議投注 (真實 +EV)</button>
-          <button class="chip" data-filter="hold" onclick="setFilter('hold', this)">⚡ 輕注觀望 (等高水)</button>
-          <button class="chip" data-filter="moved" onclick="setFilter('moved', this)">🔄 賠率或球線已變動</button>
-          <button class="chip" data-filter="drop" onclick="setFilter('drop', this)">🔥 顯著落飛確認</button>
+          <button class="chip" data-filter="bet" onclick="setFilter('bet', this)">建議投注 (真實 +EV)</button>
+          <button class="chip" data-filter="hold" onclick="setFilter('hold', this)">輕注觀望 (等高水)</button>
+          <button class="chip" data-filter="moved" onclick="setFilter('moved', this)">賠率或球線已變動</button>
+          <button class="chip" data-filter="drop" onclick="setFilter('drop', this)">顯著落飛確認</button>
           <button class="chip" data-filter="over" onclick="setFilter('over', this)">專看傾向「大」</button>
           <button class="chip" data-filter="under" onclick="setFilter('under', this)">專看傾向「細」</button>
           <button class="chip" data-filter="pass" onclick="setFilter('pass', this)">放棄投注 (負 EV)</button>
@@ -201,20 +201,20 @@
           <button class="chip chip-time" data-tfilter="24" onclick="setTimeFilter('24', this)">24 小時內開賽</button>
           <button class="chip chip-time" data-tfilter="48" onclick="setTimeFilter('48', this)">48 小時內開賽</button>
         </div>
-        <input type="text" id="searchInput" class="sync-select" style="min-width:230px;" placeholder="搜尋編號 / 聯賽 / 球隊名稱..." oninput="renderAll()" />
+        <input type="text" id="searchInput" class="sync-select" style="min-width:230px;" placeholder="搜尋編號 / 聯賽 / 中英文隊名..." oninput="renderAll()" />
       </div>
     </div>
 
     <div class="workspace">
       <div class="match-list" id="matchList"></div>
       <div class="inspector" id="inspectorPanel">
-        <div style="color:var(--text-muted);font-size:0.84rem;">請點選左側任何一場賽事，檢視雙變量泊松解算、真實 GF/GA 攻防率、亞洲球線走水精算及初盤移線時間軸。</div>
+        <div style="color:var(--text-muted);font-size:0.84rem;">請點選左側任何一場賽事，檢視雙變量泊松解算、38聯賽真實 GF/GA 攻防率、動態權重分配及初盤移線時間軸。</div>
       </div>
     </div>
 
     <div class="log-box">
       <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:#7dd3fc;font-weight:800;">
-        <span>即時雲端跟盤與正期望值 (+EV) 精算診斷日誌 (v21)</span>
+        <span>即時雲端跟盤與正期望值 (+EV) 精算診斷日誌 (v22)</span>
         <span>香港時間 HKT (UTC+8)</span>
       </div>
       <div id="syncLogs"></div>
@@ -256,10 +256,10 @@
     <div class="modal">
       <h3>手動新增分析賽事</h3>
       <input id="addCode" placeholder="賽事編號 (如 FB9901)" />
-      <input id="addLeague" placeholder="聯賽名稱 (如 英格蘭超級聯賽)" />
+      <input id="addLeague" placeholder="聯賽名稱 (如 香港超級聯賽 / 英格蘭超級聯賽)" />
       <input id="addHome" placeholder="主隊名稱" />
       <input id="addAway" placeholder="客隊名稱" />
-      <input id="addLine" value="2.5" placeholder="球線 (2.5 / 2.0/2.5 / 2.5/3.0 / 3.0)" />
+      <input id="addLine" value="2.5" placeholder="球線 (2.5 / 2.0/2.5 / 2.5/3.0 / 3.0 / 3.5)" />
       <input id="addHigh" type="number" step="0.01" value="1.85" placeholder="大盤賠率" />
       <input id="addLow" type="number" step="0.01" value="1.85" placeholder="細盤賠率" />
       <div style="display:flex;justify-content:flex-end;gap:8px;">
@@ -270,16 +270,16 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "hkjc_v21_matches";
-    const ODDS_MEM_KEY = "hkjc_v21_odds_memory";
-    const CFG_KEY = "hkjc_v21_cfg";
+    const STORAGE_KEY = "hkjc_v22_matches";
+    const ODDS_MEM_KEY = "hkjc_v22_odds_memory";
+    const CFG_KEY = "hkjc_v22_cfg";
 
     let matches = Array.of();
     let selectedId = null;
     let activeFilter = "all";
     let activeTimeFilter = "all";
-    let strategyMode = localStorage.getItem("hkjc_v21_mode") || localStorage.getItem("hkjc_v20_mode") || "standard";
-    let dropThreshold = parseFloat(localStorage.getItem("hkjc_v21_drop") || localStorage.getItem("hkjc_v20_drop") || "3.0");
+    let strategyMode = localStorage.getItem("hkjc_v22_mode") || localStorage.getItem("hkjc_v21_mode") || "standard";
+    let dropThreshold = parseFloat(localStorage.getItem("hkjc_v22_drop") || localStorage.getItem("hkjc_v21_drop") || "3.0");
     let syncIntervalSec = 45;
     let countdown = 45;
 
@@ -296,13 +296,23 @@
     })();
 
     const LEAGUE_PROFILES = Array.of(
-      { keys: "德甲,德國甲組,德乙,德國乙組,荷甲,荷乙,瑞士超,挪超,挪威超,瑞典超,冰島", avg: 3.06, tag: "高入球聯賽" },
-      { keys: "美國職業,美職,MLS,澳洲職業,澳職,亞冠,亞冠2,亞洲聯賽冠軍,日職,日本職業,J1", avg: 2.94, tag: "開放進攻聯賽" },
-      { keys: "英超,英格蘭超級,英冠,丹超,比甲,奧甲,蘇超,歐聯,歐洲聯賽冠軍,歐霸,歐協聯,自由盃", avg: 2.86, tag: "中高入球聯賽" },
-      { keys: "意甲,意大利甲組,法甲,法國甲組,葡超,土超,沙特職,韓職,南韓職業,墨西哥,墨超,智利", avg: 2.72, tag: "標準均衡聯賽" },
-      { keys: "西甲,西班牙甲組,英甲,英乙,德丙,法乙,荷蘭盃,英足盃,英聯盃", avg: 2.61, tag: "中段節奏聯賽" },
-      { keys: "日乙,J2,日丙,巴甲,巴西甲組,哥倫比亞,秘魯,南球盃,國際賽,世盃外,歐國聯", avg: 2.44, tag: "審慎防守聯賽" },
-      { keys: "西乙,意乙,阿甲,阿根廷,巴乙,希超,埃及,摩洛哥,非洲,烏拉圭,厄瓜多爾", avg: 2.22, tag: "極低入球聯賽" }
+      { keys: "新超,新加坡,港超,香港超級,菁英盃,足總盃初級,青年,U23,U21,U20,U19,U18,後備,女子歐聯", avg: 3.44, tag: "超高入球賽事" },
+      { keys: "德甲,德國甲組,德乙,德國乙組,荷甲,荷乙,瑞士超,瑞士挑,挪超,挪威超,瑞典超,冰島,卡塔爾,阿聯酋", avg: 3.08, tag: "高入球聯賽" },
+      { keys: "美國職業,美職,MLS,澳洲職業,澳職,亞冠,亞冠2,亞洲聯賽冠軍,日職,日本職業,J1,日聯盃,沙特職,中超,中國超級,泰超,馬超", avg: 2.95, tag: "開放進攻聯賽" },
+      { keys: "英超,英格蘭超級,丹超,比甲,奧甲,蘇超,歐聯,歐洲聯賽冠軍,歐霸,歐協聯,英聯盃,英足盃,德國盃,荷蘭盃,芬超,捷甲", avg: 2.88, tag: "中高入球聯賽" },
+      { keys: "意甲,意大利甲組,法甲,法國甲組,葡超,土超,韓職,南韓職業,K1,墨西哥,墨超,智利,波蘭超,克亞甲,自由盃", avg: 2.72, tag: "標準均衡聯賽" },
+      { keys: "西甲,西班牙甲組,英冠,英甲,英乙,德丙,法乙,蘇冠,韓K2,澳足盃", avg: 2.62, tag: "中段節奏聯賽" },
+      { keys: "日乙,J2,日丙,巴甲,巴西甲組,哥倫比亞,秘魯,南球盃,國際賽,世盃外,歐國聯,亞洲盃", avg: 2.45, tag: "審慎防守聯賽" },
+      { keys: "西乙,意乙,阿甲,阿根廷,巴乙,希超,埃及,摩洛哥,非洲,烏拉圭,厄瓜多爾,伊朗", avg: 2.24, tag: "極低入球聯賽" }
+    );
+
+    const EN_LEAGUE_PROFILES = Array.of(
+      { keys: "hong kong,singapore,youth,u21,u20,u19,reserve,eerste divisie,bundesliga 2,super league switzerland", avg: 3.32, tag: "高入球聯賽" },
+      { keys: "bundesliga,eredivisie,eliteserien,allsvenskan,mls,major league soccer,a-league,j1 league,saudi,chinese super", avg: 3.00, tag: "開放進攻聯賽" },
+      { keys: "premier league,champions league,europa,pro league,scottish premiership,superliga", avg: 2.88, tag: "中高入球聯賽" },
+      { keys: "serie a,ligue 1,primeira liga,super lig,k league 1,liga mx", avg: 2.72, tag: "標準均衡聯賽" },
+      { keys: "laliga,la liga,championship,league one,league two,ligue 2", avg: 2.60, tag: "中段節奏聯賽" },
+      { keys: "j2 league,serie b,la liga 2,segunda,liga profesional,primera nacional", avg: 2.30, tag: "審慎低球聯賽" }
     );
 
     const TEAM_EN_DICT = {
@@ -314,12 +324,59 @@
       "溫哥華白浪": "vancouver whitecaps", "波特蘭伐木者": "portland timbers", "皇家鹽湖城": "real salt lake",
       "明尼蘇達聯": "minnesota united", "拿舒維爾": "nashville sc", "夏洛特": "charlotte fc",
       "曼城": "manchester city", "阿仙奴": "arsenal", "利物浦": "liverpool", "車路士": "chelsea",
-      "曼聯": "manchester united", "熱刺": "tottenham", "紐卡素": "newcastle", "阿士東維拉": "aston villa",
+      "曼聯": "manchester united", "熱刺": "tottenham hotspur", "紐卡素": "newcastle united", "阿士東維拉": "aston villa",
       "皇家馬德里": "real madrid", "巴塞隆拿": "barcelona", "馬德里體育會": "atletico madrid",
-      "拜仁慕尼黑": "bayern munich", "多蒙特": "dortmund", "利華古遜": "leverkusen",
-      "國際米蘭": "inter milan", "AC米蘭": "ac milan", "祖雲達斯": "juventus", "拿玻里": "napoli",
+      "拜仁慕尼黑": "bayern munich", "多蒙特": "borussia dortmund", "利華古遜": "bayer leverkusen",
+      "國際米蘭": "internazionale", "AC米蘭": "ac milan", "祖雲達斯": "juventus", "拿玻里": "napoli",
       "巴黎聖日耳門": "paris saint-germain", "馬賽": "marseille", "摩納哥": "monaco"
     };
+
+    const GENERIC_CLUB_WORDS = new Set(
+      "fc,sc,cf,afc,ac,bk,fk,sk,if,ik,cd,ud,sd,rc,rcd,sv,vfb,vfl,tsg,fsv,bsc,club,de,la,el,al,real,sporting,athletic,atletico,united,city,town,rovers,wanderers,albion,county,olympique,calcio,1899,1904,1909".split(",")
+    );
+
+    function normalizeClubKey(raw) {
+      if (!raw) return "";
+      return String(raw)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/&/g, " and ")
+        .replace(/[^a-z\s]/g, " ")
+        .replace(/\b(football club|soccer club|fc|sc|cf|afc)\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function matchTeamStatsSafe(rawQuery, exactMap, entriesList) {
+      const qNorm = normalizeClubKey(rawQuery);
+      if (!qNorm || qNorm.length < 3) return null;
+      if (exactMap.has(qNorm)) return exactMap.get(qNorm);
+
+      const qTokens = qNorm.split(" ").filter(t => t.length >= 2);
+      const qDistinct = qTokens.filter(t => !GENERIC_CLUB_WORDS.has(t));
+      if (!qDistinct.length) return null;
+
+      let bestHit = null;
+      let bestScore = 0;
+
+      for (const cand of entriesList) {
+        if (cand.normKey === qNorm) return cand.val;
+        const sharedDistinct = qDistinct.filter(t => cand.distinctTokens.includes(t));
+        if (!sharedDistinct.length) continue;
+
+        const minDistinctLen = Math.min(qDistinct.length, cand.distinctTokens.length);
+        if (sharedDistinct.length >= minDistinctLen && minDistinctLen >= 1) {
+          const allTokensOverlap = qTokens.filter(t => cand.allTokens.includes(t)).length;
+          const score = sharedDistinct.length * 10 + allTokensOverlap - Math.abs(cand.allTokens.length - qTokens.length);
+          if (score > bestScore) {
+            bestScore = score;
+            bestHit = cand.val;
+          }
+        }
+      }
+      return bestScore >= 9 ? bestHit : null;
+    }
 
     function addLog(msg) {
       const box = document.getElementById("syncLogs");
@@ -354,14 +411,29 @@
       }).format(new Date(tsMs));
     }
 
-    function getLeagueProfile(leagueName) {
+    function getLeagueProfile(leagueName, leagueEn, refMarketLambda) {
       const ln = String(leagueName || "");
       for (const p of LEAGUE_PROFILES) {
         for (const k of p.keys.split(",")) {
-          if (k && ln.includes(k)) return { avg: p.avg, tag: k + "基準 (" + p.avg.toFixed(2) + "球)" };
+          if (k && ln.includes(k)) {
+            return { avg: p.avg, tag: k + "基準 (" + p.avg.toFixed(2) + "球)", known: true };
+          }
         }
       }
-      return { avg: 2.66, tag: "全球聯賽基準 (2.66球)" };
+      const lEn = String(leagueEn || "").toLowerCase();
+      if (lEn) {
+        for (const p of EN_LEAGUE_PROFILES) {
+          for (const k of p.keys.split(",")) {
+            if (k && lEn.includes(k)) {
+              return { avg: p.avg, tag: p.tag + " (" + p.avg.toFixed(2) + "球)", known: true };
+            }
+          }
+        }
+      }
+      const adaptiveAvg = (typeof refMarketLambda === "number" && refMarketLambda > 1.2)
+        ? Math.min(3.85, Math.max(2.05, 0.72 * refMarketLambda + 0.28 * 2.68))
+        : 2.68;
+      return { avg: adaptiveAvg, tag: "動態賽事基準 (" + adaptiveAvg.toFixed(2) + "球)", known: false };
     }
 
     function poissonPmf(k, lambda) {
@@ -370,7 +442,6 @@
       return Math.exp(-lambda + k * Math.log(lambda) - lf);
     }
 
-    // Exact Single-Line Win, Push, Loss & Real-Money EV Calculator (handles .0 integer & .5 half lines)
     function calcSingleLineOutcome(singleLine, lambda, oddsH, oddsL) {
       const L = Number(singleLine) || 2.5;
       const isInt = Math.abs(L - Math.round(L)) < 0.01;
@@ -394,7 +465,6 @@
       return { pOverWin, pPush, pUnderWin, evOver, evUnder };
     }
 
-    // Exact Asian Split/Quarter & Integer Line Calculator (averages half-stakes on L1/L2)
     function calcAsianLineMetrics(lineStr, lambda, oddsH = 1.85, oddsL = 1.85) {
       const clean = String(lineStr || "2.5").trim();
       if (clean.includes("/")) {
@@ -429,7 +499,6 @@
       };
     }
 
-    // Solves exact market-implied total goals (lambda) under proportional fair odds for ANY Asian line
     function solveMarketImpliedLambda(lineStr, oddsH, oddsL) {
       const h = Math.max(1.04, parseFloat(oddsH) || 1.85);
       const l = Math.max(1.04, parseFloat(oddsL) || 1.85);
@@ -437,7 +506,7 @@
       const fairH = h * overround;
       const fairL = l * overround;
 
-      let lo = 0.65, hi = 5.60;
+      let lo = 0.65, hi = 5.80;
       for (let iter = 0; iter < 30; iter++) {
         const mid = 0.5 * (lo + hi);
         const m = calcAsianLineMetrics(lineStr, mid, fairH, fairL);
@@ -447,7 +516,6 @@
       return 0.5 * (lo + hi);
     }
 
-    // Power-method 1X2 de-vigging (accounts for favorite-longshot bias on heavy underdogs)
     function deVig1X2Power(h, d, a) {
       let lo = 0.50, hi = 1.60;
       for (let iter = 0; iter < 22; iter++) {
@@ -464,9 +532,8 @@
       return { pH: pH / norm, pD: pD / norm, pA: pA / norm };
     }
 
-    // Exact Dixon-Coles (1997) 1X2 probability matrix for candidate (lambdaHome, lambdaAway)
     function dixonColes1X2Probs(lh, la) {
-      const maxG = 11;
+      const maxG = 12;
       const px = Array.from({ length: maxG }, (_, i) => poissonPmf(i, lh));
       const py = Array.from({ length: maxG }, (_, j) => poissonPmf(j, la));
       const rho = Math.max(-0.065, -0.45 / Math.max(1.0, lh, la));
@@ -490,25 +557,19 @@
       return { pH: pH / tot, pD: pD / tot, pA: pA / tot };
     }
 
-    // Calibrated 2D Bivariate Dixon-Coles Solver: solves (lambdaHome, lambdaAway) directly from 1X2 odds without double-counting
-    function computeHadCrossPoolLambda(m, leagueAvg) {
+    function computeHadCrossPoolLambda(m, leaguePrior) {
       const h = parseFloat(m.hadHome) || 0;
       const d = parseFloat(m.hadDraw) || 0;
       const a = parseFloat(m.hadAway) || 0;
-      if (h <= 1.02 || a <= 1.02) {
-        return { lambda: leagueAvg, lambdaH: 0.54 * leagueAvg, lambdaA: 0.46 * leagueAvg, note: "無主客和盤・採用聯賽基準", active: false };
-      }
-
-      // If Draw odds missing, only solve share at leagueAvg without inventing draw bonuses
-      if (d <= 1.05) {
-        return { lambda: leagueAvg, lambdaH: 0.54 * leagueAvg, lambdaA: 0.46 * leagueAvg, note: "僅主客賠率・採用聯賽總球基準", active: false };
+      if (h <= 1.02 || a <= 1.02 || d <= 1.05) {
+        return { lambda: leaguePrior, lambdaH: 0.54 * leaguePrior, lambdaA: 0.46 * leaguePrior, note: "無完整1X2・採用基準", active: false };
       }
 
       const { pH: targetH, pD: targetD, pA: targetA } = deVig1X2Power(h, d, a);
       const targetDiff = targetH - targetA;
 
       function solveHomeShareForTotal(totalGoals) {
-        let sLo = 0.05, sHi = 0.95;
+        let sLo = 0.04, sHi = 0.96;
         for (let it = 0; it < 15; it++) {
           const sMid = 0.5 * (sLo + sHi);
           const res = dixonColes1X2Probs(totalGoals * sMid, totalGoals * (1 - sMid));
@@ -518,24 +579,22 @@
         return 0.5 * (sLo + sHi);
       }
 
-      let tLo = 1.45, tHi = 4.45;
-      for (let outer = 0; outer < 17; outer++) {
+      let tLo = 1.40, tHi = 4.65;
+      for (let outer = 0; outer < 18; outer++) {
         const tMid = 0.5 * (tLo + tHi);
         const sStar = solveHomeShareForTotal(tMid);
         const res = dixonColes1X2Probs(tMid * sStar, tMid * (1 - sStar));
-        // Draw probability decreases monotonically as totalGoals increases for fixed skill gap
         if (res.pD > targetD) tLo = tMid;
         else tHi = tMid;
       }
 
       const solvedTotalRaw = 0.5 * (tLo + tHi);
       const solvedShare = solveHomeShareForTotal(solvedTotalRaw);
-      // Mild empirical Bayesian shrinkage (80% solved 1X2 total + 20% league prior) prevents extreme tail noise
-      const calibratedTotal = Math.min(4.25, Math.max(1.60, 0.80 * solvedTotalRaw + 0.20 * leagueAvg));
+      const calibratedTotal = Math.min(4.50, Math.max(1.55, 0.90 * solvedTotalRaw + 0.10 * leaguePrior));
       const lambdaH = calibratedTotal * solvedShare;
       const lambdaA = calibratedTotal * (1 - solvedShare);
 
-      const note = "1X2雙變量解算 λ主" + lambdaH.toFixed(2) + " + λ客" + lambdaA.toFixed(2) + " = " + calibratedTotal.toFixed(2) + "球";
+      const note = "1X2解算 主" + lambdaH.toFixed(2) + "+客" + lambdaA.toFixed(2) + "=" + calibratedTotal.toFixed(2) + "球";
       return { lambda: calibratedTotal, lambdaH, lambdaA, note, active: true };
     }
 
@@ -563,7 +622,6 @@
       const lineShifted = openLine !== lineStr;
       const impliedLambdaShift = marketLambda - openMarketLambda;
 
-      // Same-line percentage drop OR cross-line implied goal shift converted to equivalent steam %
       const sameLineDropH = !lineShifted && openH > 1.01 ? ((openH - oddsH) / openH) * 100 : 0;
       const sameLineDropL = !lineShifted && openL > 1.01 ? ((openL - oddsL) / openL) * 100 : 0;
       const shiftEquivPct = impliedLambdaShift * 18.0;
@@ -576,7 +634,7 @@
       const maxAbsDrop = Math.max(dropPctH, dropPctL, Math.abs(sameLineDropH), Math.abs(sameLineDropL));
       const hasSignificantDrop = maxAbsDrop >= dropThreshold || Math.abs(impliedLambdaShift) >= 0.14;
 
-      const profile = getLeagueProfile(m.league);
+      const profile = getLeagueProfile(m.league, m.leagueEn, openMarketLambda);
       const hadInfo = computeHadCrossPoolLambda(m, profile.avg);
       const hasForm = typeof m.formGoalsAvg === "number" && m.formGoalsAvg > 0.5;
       const formLambda = hasForm ? m.formGoalsAvg : profile.avg;
@@ -586,26 +644,24 @@
       if (m.ctxParkBus) contextShift -= 0.18;
       if (m.ctxHeavyRain) contextShift -= 0.22;
 
-      // Independent fundamental goal model (NO dropGoalShift added after steam has moved!)
-      let indepLambda = profile.avg;
-      let marketAnchorWeight = 0.35;
-      if (hadInfo.active && hasForm) {
-        indepLambda = 0.45 * hadInfo.lambda + 0.35 * formLambda + 0.20 * profile.avg;
-        marketAnchorWeight = 0.22;
-      } else if (hadInfo.active) {
-        indepLambda = 0.62 * hadInfo.lambda + 0.38 * profile.avg;
-        marketAnchorWeight = 0.28;
-      } else if (hasForm) {
-        indepLambda = 0.60 * formLambda + 0.40 * profile.avg;
-        marketAnchorWeight = 0.30;
+      let rawFinal = marketLambda;
+      let weightNote = "";
+      if (hasForm && hadInfo.active) {
+        rawFinal = 0.30 * marketLambda + 0.34 * hadInfo.lambda + 0.28 * formLambda + 0.08 * profile.avg;
+        weightNote = "完整數據權重 (盤口30% + 1X2 34% + GF/GA 28% + 聯賽8%)";
+      } else if (hasForm && !hadInfo.active) {
+        rawFinal = 0.45 * marketLambda + 0.43 * formLambda + 0.12 * profile.avg;
+        weightNote = "實戰攻防權重 (盤口45% + GF/GA 43% + 聯賽12%)";
+      } else if (!hasForm && hadInfo.active) {
+        rawFinal = 0.55 * marketLambda + 0.33 * hadInfo.lambda + 0.12 * profile.avg;
+        weightNote = "防拉低動態權重 (盤口55% + 1X2 33% + 聯賽12%)";
+      } else {
+        rawFinal = 0.75 * marketLambda + 0.25 * profile.avg;
+        weightNote = "保守錨定權重 (盤口75% + 動態基準25%)";
       }
 
-      const lambdaFinal = Math.min(
-        4.35,
-        Math.max(1.50, marketAnchorWeight * marketLambda + (1 - marketAnchorWeight) * indepLambda + contextShift)
-      );
+      const lambdaFinal = Math.min(4.65, Math.max(1.45, rawFinal + contextShift));
 
-      // Exact Asian Line Win / Push / Loss & Post-Vig Expected Value
       const asian = calcAsianLineMetrics(lineStr, lambdaFinal, oddsH, oddsL);
       const rawEvOverPct = asian.evOver * 100;
       const rawEvUnderPct = asian.evUnder * 100;
@@ -628,7 +684,6 @@
         ? (dropPctL >= (dropThreshold + 0.8) || impliedLambdaShift <= -0.15)
         : (dropPctH >= (dropThreshold + 0.8) || impliedLambdaShift >= 0.15);
 
-      // Strictly gate BET recommendations on positive post-vig Expected Value (rawEvPct > 0)
       const modeMap = {
         strict:   { betEv: 2.0,  holdEv: 0.5 },
         standard: { betEv: 0.5,  holdEv: -0.4 },
@@ -656,7 +711,7 @@
         tier = "pass";
         verdictText = reverseSteamBlocked ? "放棄 (逆向資金警示)" : "放棄投注 (負期望值)";
         reason = reverseSteamBlocked
-          ? ("市場隱含入球或落飛方向與模型相反（初盤 " + openMarketLambda.toFixed(2) + "球 → 現盤 " + marketLambda.toFixed(2) + "球），嚴格規避。")
+          ? ("市場隱含入球或落飛方向與模型相反（初盤 " + openMarketLambda.toFixed(2) + "球 變為 現盤 " + marketLambda.toFixed(2) + "球），嚴格規避。")
           : ("扣除馬會抽水後最高 EV 僅 " + (rawEvPct >= 0 ? "+" : "") + rawEvPct.toFixed(2) + "%，無正期望值空間，嚴守紀律放棄。");
       }
 
@@ -666,7 +721,7 @@
         openMarketLambda, marketLambda, impliedLambdaShift,
         hasAnyMove, maxAbsDrop, hasSignificantDrop, steamConfirmed, reverseSteamBlocked,
         vigPct, vigFreeOver, vigFreeUnder, profile, hadInfo, formLambda, hasForm,
-        indepLambda, lambdaFinal, asian,
+        weightNote, lambdaFinal, asian,
         modelOver: asian.settledOverProb, modelUnder: asian.settledUnderProb,
         rawEvOverPct, rawEvUnderPct, rawEvPct,
         bestSide, bestSideLabel, bestEdge, pickedOdds, tier, verdictText, reason
@@ -674,7 +729,7 @@
     }
 
     function detectGithubRepo() {
-      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || localStorage.getItem("hkjc_v20_cfg") || "{}");
+      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || localStorage.getItem("hkjc_v21_cfg") || "{}");
       if (saved.owner && saved.repo) return { owner: saved.owner, repo: saved.repo, branch: saved.branch || "" };
       const host = location.hostname;
       const pathSegs = location.pathname.split("/").filter(Boolean);
@@ -783,9 +838,8 @@
       throw new Error("無法讀取雲端 data/hkjc_hilo.json，請點選右上角「雲端倉庫設定」確認用戶名與倉庫名。");
     }
 
-    // Preserves openLine, openHigh, openLow & openMarketLambda even when HKJC shifts the goal line (e.g. 2.5 -> 2.5/3.0)
     function mergeMatchWithOddsMemory(incomingList, cloudStamp) {
-      const mem = JSON.parse(localStorage.getItem(ODDS_MEM_KEY) || localStorage.getItem("hkjc_v20_odds_memory") || "{}");
+      const mem = JSON.parse(localStorage.getItem(ODDS_MEM_KEY) || localStorage.getItem("hkjc_v21_odds_memory") || "{}");
       const prevMap = new Map(matches.map(x => Array.of(x.id, x)));
       const nowMs = Date.now();
       const cutoffMs = nowMs - 2 * 60 * 1000;
@@ -812,7 +866,6 @@
         const finalH = prevObj.manualLock ? prevObj.oddsHigh : curH;
         const finalL = prevObj.manualLock ? prevObj.oddsLow : curL;
 
-        // Preserve original opening line & opening implied goal total across line shifts!
         const openLine = String(item.openLine || localEntry.openLine || curLine).trim();
         const openHigh = parseFloat(item.openHigh) || parseFloat(localEntry.openHigh) || finalH;
         const openLow = parseFloat(item.openLow) || parseFloat(localEntry.openLow) || finalL;
@@ -905,11 +958,17 @@
       }
     }
 
-    // Pulls actual Goals For (GF) and Goals Against (GA) per game from ESPN Standings & Scoreboard APIs (zero win-rate proxy!)
     async function syncGlobalTeamForm() {
       const pill = document.getElementById("espnPill");
-      const leagues = "eng.1,eng.2,esp.1,ger.1,ger.2,ita.1,fra.1,usa.1,mex.1,bra.1,arg.1,jpn.1,aus.1,ned.1,por.1,sco.1,tur.1,bel.1,swe.1,nor.1,uefa.champions,uefa.europa,afc.champions".split(",");
-      const teamMetrics = new Map();
+      const leagues = (
+        "eng.1,eng.2,eng.3,eng.4,esp.1,esp.2,ger.1,ger.2,ita.1,ita.2,fra.1,fra.2," +
+        "ned.1,ned.2,por.1,sco.1,bel.1,tur.1,aut.1,sui.1,den.1,swe.1,nor.1,gre.1," +
+        "usa.1,mex.1,bra.1,bra.2,arg.1,chi.1,col.1,jpn.1,aus.1,kor.1,chn.1,ksa.1," +
+        "uefa.champions,uefa.europa,uefa.europa.conf,afc.champions,conmebol.libertadores"
+      ).split(",");
+
+      const exactMap = new Map();
+      const entriesList = Array.of();
 
       await Promise.allSettled(leagues.map(async (lg) => {
         try {
@@ -926,8 +985,7 @@
 
           for (const ent of entries) {
             const tm = ent.team || {};
-            const name = String(tm.displayName || "").toLowerCase().trim();
-            const shortName = String(tm.shortDisplayName || "").toLowerCase().trim();
+            const namesRaw = Array.of(tm.displayName, tm.shortDisplayName, tm.name).filter(Boolean);
             const stats = Array.isArray(ent.stats) ? ent.stats : Array.of();
 
             const findStat = (statNames) => {
@@ -942,54 +1000,60 @@
             const gf = findStat("pointsFor,goalsFor,GF,F");
             const ga = findStat("pointsAgainst,goalsAgainst,GA,A");
 
-            if (name && gp && gp >= 3 && gf !== null && ga !== null) {
+            if (namesRaw.length && gp && gp >= 3 && gf !== null && ga !== null) {
               totalGoalsLeague += gf;
               totalTeamGames += gp;
-              parsedTeams.push({ name, shortName, gp, gfPg: gf / gp, gaPg: ga / gp });
+              parsedTeams.push({ namesRaw, gp, gfPg: gf / gp, gaPg: ga / gp });
             }
           }
 
-          const lgMatchAvg = totalTeamGames > 0 ? Math.min(3.65, Math.max(1.95, (2.0 * totalGoalsLeague) / totalTeamGames)) : 2.70;
+          const lgMatchAvg = totalTeamGames > 0 ? Math.min(3.75, Math.max(1.95, (2.0 * totalGoalsLeague) / totalTeamGames)) : 2.70;
           for (const pt of parsedTeams) {
-            const weight = pt.gp / (pt.gp + 6);
+            const weight = pt.gp / (pt.gp + 5);
             const halfLg = 0.5 * lgMatchAvg;
             const adjGf = weight * pt.gfPg + (1 - weight) * halfLg;
             const adjGa = weight * pt.gaPg + (1 - weight) * halfLg;
-            const obj = { gfPg: adjGf, gaPg: adjGa, rawGfPg: pt.gfPg, rawGaPg: pt.gaPg, gp: pt.gp, lgAvg: lgMatchAvg };
-            teamMetrics.set(pt.name, obj);
-            if (pt.shortName && pt.shortName.length >= 3) teamMetrics.set(pt.shortName, obj);
+            const statObj = { gfPg: adjGf, gaPg: adjGa, rawGfPg: pt.gfPg, rawGaPg: pt.gaPg, gp: pt.gp, lgAvg: lgMatchAvg };
+
+            for (const nr of pt.namesRaw) {
+              const nk = normalizeClubKey(nr);
+              if (!nk || nk.length < 3) continue;
+              if (!exactMap.has(nk)) {
+                exactMap.set(nk, statObj);
+                const allTokens = nk.split(" ").filter(t => t.length >= 2);
+                const distinctTokens = allTokens.filter(t => !GENERIC_CLUB_WORDS.has(t));
+                if (distinctTokens.length) {
+                  entriesList.push({ normKey: nk, allTokens, distinctTokens, val: statObj });
+                }
+              }
+            }
           }
         } catch (e) {}
       }));
 
       let aligned = 0;
       for (const m of matches) {
-        const hEn = String(m.homeEn || TEAM_EN_DICT[m.home] || "").toLowerCase().trim();
-        const aEn = String(m.awayEn || TEAM_EN_DICT[m.away] || "").toLowerCase().trim();
-        let hStat = null, aStat = null;
+        const hEnRaw = m.homeEn || TEAM_EN_DICT[m.home] || "";
+        const aEnRaw = m.awayEn || TEAM_EN_DICT[m.away] || "";
+        const hStat = matchTeamStatsSafe(hEnRaw, exactMap, entriesList);
+        const aStat = matchTeamStatsSafe(aEnRaw, exactMap, entriesList);
 
-        if (hEn || aEn) {
-          for (const entry of teamMetrics.entries()) {
-            const k = entry.at(0), val = entry.at(1);
-            if (!hStat && hEn && hEn.length >= 3 && (k === hEn || k.includes(hEn) || hEn.includes(k))) hStat = val;
-            if (!aStat && aEn && aEn.length >= 3 && (k === aEn || k.includes(aEn) || aEn.includes(k))) aStat = val;
-          }
-        }
-
-        const baseAvg = getLeagueProfile(m.league).avg;
+        const baseAvg = getLeagueProfile(m.league, m.leagueEn, m.openMarketLambda).avg;
         if (hStat && aStat) {
           const lgAvg = 0.5 * (hStat.lgAvg + aStat.lgAvg);
           const avgTeamG = Math.max(0.85, 0.5 * lgAvg);
           const expHome = (hStat.gfPg / avgTeamG) * (aStat.gaPg / avgTeamG) * (0.54 * lgAvg);
           const expAway = (aStat.gfPg / avgTeamG) * (hStat.gaPg / avgTeamG) * (0.46 * lgAvg);
-          m.formGoalsAvg = Number(Math.min(4.30, Math.max(1.55, expHome + expAway)).toFixed(2));
+          const multTot = expHome + expAway;
+          const addTot = 0.5 * ((hStat.gfPg + aStat.gaPg) + (aStat.gfPg + hStat.gaPg));
+          m.formGoalsAvg = Number(Math.min(4.45, Math.max(1.55, 0.75 * multTot + 0.25 * addTot)).toFixed(2));
           m.formDetail = "主場均入" + hStat.rawGfPg.toFixed(2) + "/失" + hStat.rawGaPg.toFixed(2) + "・客場均入" + aStat.rawGfPg.toFixed(2) + "/失" + aStat.rawGaPg.toFixed(2);
           aligned++;
         } else if (hStat || aStat) {
           const single = hStat || aStat;
           const teamTot = single.gfPg + single.gaPg;
-          m.formGoalsAvg = Number((0.55 * teamTot + 0.45 * baseAvg).toFixed(2));
-          m.formDetail = "單邊GF/GA (" + (single.rawGfPg + single.rawGaPg).toFixed(2) + "球/場) + 聯賽基準";
+          m.formGoalsAvg = Number((0.60 * teamTot + 0.40 * baseAvg).toFixed(2));
+          m.formDetail = "單邊實戰GF+GA (" + (single.rawGfPg + single.rawGaPg).toFixed(2) + "球/場)";
           aligned++;
         } else {
           m.formGoalsAvg = null;
@@ -999,7 +1063,7 @@
 
       if (pill) {
         pill.className = "feed-pill ok";
-        pill.textContent = "GF/GA 攻防已對齊：" + aligned + " 場";
+        pill.textContent = "38聯賽 GF/GA 已對齊：" + aligned + " 場";
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(matches));
       renderAll();
@@ -1009,7 +1073,7 @@
       const hkjcPill = document.getElementById("hkjcPill");
       const cloudTimePill = document.getElementById("cloudTimePill");
       try {
-        if (manual) addLog("正在同步最新馬會賽事與即時賠率 (ETag + jsDelivr 雙通道)...");
+        if (manual) addLog("正在同步最新馬會中英雙語賽事與即時賠率...");
         const { data, mode } = await fetchZeroCacheCloudJson(manual);
         const rawList = Array.isArray(data) ? data : (data.matches || Array.of());
         const cloudHkt = data.updatedAtHkt || formatHktNow();
@@ -1017,6 +1081,7 @@
         const cloudChanged = Number(data.oddsChangedCount || 0);
         const cloudFreshScraped = Number(data.scrapedFreshCount ?? rawList.length);
         const cloudNewAdded = Number(data.newMatchesAddedCount || 0);
+        const enMatched = Number(data.englishNamesCount || rawList.filter(x => x.homeEn && x.awayEn).length);
 
         const { merged, changedThisSync, newlyAddedThisSync } = mergeMatchWithOddsMemory(rawList, cloudHkt);
         matches = merged;
@@ -1024,7 +1089,7 @@
         if (!selectedId && matches.length > 0) selectedId = matches.at(0).id;
 
         hkjcPill.className = "feed-pill ok";
-        hkjcPill.textContent = "馬會雲端：" + matches.length + " 場 (" + mode + ")";
+        hkjcPill.textContent = "馬會雲端：" + matches.length + " 場 (英文名" + enMatched + "場｜" + mode + ")";
 
         cloudTimePill.className = cloudFreshScraped > 0 ? "feed-pill ok" : "feed-pill wait";
         cloudTimePill.textContent = "馬會實時抓盤：" + cloudFreshScraped + "場 (新+" + Math.max(cloudNewAdded, newlyAddedThisSync) + "・變盤" + Math.max(cloudChanged, changedThisSync) + ") @ " + cloudHkt;
@@ -1033,8 +1098,8 @@
           lastCloudUpdatedIso = cloudIso;
           addLog(
             "同步完成 (" + mode + ")：雲端更新於 " + cloudHkt +
-            "｜實時抓獲 " + cloudFreshScraped + " 場｜新增賽事 +" + Math.max(cloudNewAdded, newlyAddedThisSync) +
-            " 場｜賠率/球線變動 " + Math.max(cloudChanged, changedThisSync) + " 場。"
+            "｜實時抓獲 " + cloudFreshScraped + " 場 (英文隊名 " + enMatched + " 場)｜新增 +" +
+            Math.max(cloudNewAdded, newlyAddedThisSync) + " 場｜變盤 " + Math.max(cloudChanged, changedThisSync) + " 場。"
           );
           syncGlobalTeamForm();
         }
@@ -1050,7 +1115,7 @@
 
     function setStrategyMode(mode) {
       strategyMode = mode;
-      localStorage.setItem("hkjc_v21_mode", mode);
+      localStorage.setItem("hkjc_v22_mode", mode);
       "strict,standard,active".split(",").forEach(k => {
         const el = document.getElementById("modeBtn_" + k);
         if (el) el.classList.toggle("active", k === mode);
@@ -1060,7 +1125,7 @@
 
     function setDropThreshold(val) {
       dropThreshold = parseFloat(val) || 3.0;
-      localStorage.setItem("hkjc_v21_drop", String(dropThreshold));
+      localStorage.setItem("hkjc_v22_drop", String(dropThreshold));
       renderAll();
     }
 
@@ -1082,8 +1147,8 @@
       if (lineShifted) return '<span style="color:var(--hkjc-gold);font-size:0.68rem;">移線</span>';
       const diff = openVal - curVal;
       const diffPct = openVal > 1.01 ? (diff / openVal) * 100 : 0;
-      if (diff >= 0.01) return '<span class="odd-down">▼' + diffPct.toFixed(1) + '%</span>';
-      if (diff <= -0.01) return '<span class="odd-up">▲' + Math.abs(diffPct).toFixed(1) + '%</span>';
+      if (diff >= 0.01) return '<span class="odd-down">-' + diffPct.toFixed(1) + '%</span>';
+      if (diff <= -0.01) return '<span class="odd-up">+' + Math.abs(diffPct).toFixed(1) + '%</span>';
       return '<span style="color:var(--text-muted);font-size:0.68rem;">持平</span>';
     }
 
@@ -1093,9 +1158,12 @@
 
       const evaluated = matches.map(m => ({ m, ev: evaluateMatch(m) }));
       const dropOrMovedCount = evaluated.filter(x => x.ev.hasSignificantDrop || x.ev.hasAnyMove).length;
+      const betList = evaluated.filter(x => x.ev.tier === "bet");
+      const betOverCnt = betList.filter(x => x.ev.bestSide === "OVER").length;
+      const betUnderCnt = betList.length - betOverCnt;
 
       document.getElementById("kpiTotal").textContent = evaluated.length;
-      document.getElementById("kpiBet").textContent = evaluated.filter(x => x.ev.tier === "bet").length;
+      document.getElementById("kpiBet").textContent = betList.length + " (大" + betOverCnt + "/細" + betUnderCnt + ")";
       document.getElementById("kpiHold").textContent = evaluated.filter(x => x.ev.tier === "hold").length;
       document.getElementById("kpiDrop").textContent = evaluated.filter(x => x.ev.hasSignificantDrop).length + " / " + dropOrMovedCount;
       document.getElementById("kpiPass").textContent = evaluated.filter(x => x.ev.tier === "pass").length;
@@ -1116,7 +1184,7 @@
           if (m.kickoffMs - nowMs > hrs * 3600000) return false;
         }
         if (q) {
-          const hay = (m.id + " " + m.league + " " + m.home + " " + m.away + " " + (m.homeEn || "") + " " + (m.awayEn || "")).toLowerCase();
+          const hay = (m.id + " " + m.league + " " + (m.leagueEn || "") + " " + m.home + " " + m.away + " " + (m.homeEn || "") + " " + (m.awayEn || "")).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1146,7 +1214,7 @@
           const dg = formatDateHeaderHkt(m.kickoffMs);
           if (dg !== lastDateGroup) {
             lastDateGroup = dg;
-            html += '<div class="date-group-header"><span>📅 ' + dg + '</span><span class="date-group-sub">香港時間 HKT</span></div>';
+            html += '<div class="date-group-header"><span>' + dg + '</span><span class="date-group-sub">香港時間 HKT</span></div>';
           }
         }
         const vClass = ev.tier === "bet" ? "v-bet" : (ev.tier === "hold" ? "v-hold" : "v-pass");
@@ -1156,28 +1224,29 @@
 
         let moveTag = '<span class="tele-tag">初盤 (' + ev.openLine + ') ' + ev.openH.toFixed(2) + ' / ' + ev.openL.toFixed(2) + '</span>';
         if (ev.lineShifted) {
-          moveTag = '<span class="tele-tag drop">🔀 球線變動：' + ev.openLine + ' → ' + ev.lineStr + '（隱含 ' + ev.openMarketLambda.toFixed(2) + '→' + ev.marketLambda.toFixed(2) + '球）</span>';
+          moveTag = '<span class="tele-tag drop">球線變動：' + ev.openLine + ' 變 ' + ev.lineStr + '（隱含 ' + ev.openMarketLambda.toFixed(2) + ' 變 ' + ev.marketLambda.toFixed(2) + '球）</span>';
         } else if (ev.hasSignificantDrop) {
-          moveTag = '<span class="tele-tag drop">🔥 ' + (ev.sameLineDropH >= ev.sameLineDropL ? '大盤落飛 ' + ev.openH.toFixed(2) + '→' + ev.oddsH.toFixed(2) + ' (▼' + ev.sameLineDropH.toFixed(1) + '%)' : '細盤落飛 ' + ev.openL.toFixed(2) + '→' + ev.oddsL.toFixed(2) + ' (▼' + ev.sameLineDropL.toFixed(1) + '%)') + '</span>';
+          moveTag = '<span class="tele-tag drop">' + (ev.sameLineDropH >= ev.sameLineDropL ? '大盤落飛 ' + ev.openH.toFixed(2) + ' 變 ' + ev.oddsH.toFixed(2) + ' (-' + ev.sameLineDropH.toFixed(1) + '%)' : '細盤落飛 ' + ev.openL.toFixed(2) + ' 變 ' + ev.oddsL.toFixed(2) + ' (-' + ev.sameLineDropL.toFixed(1) + '%)') + '</span>';
         } else if (ev.hasAnyMove) {
-          moveTag = '<span class="tele-tag good">🔄 變盤：大 ' + ev.openH.toFixed(2) + '→' + ev.oddsH.toFixed(2) + ' ｜ 細 ' + ev.openL.toFixed(2) + '→' + ev.oddsL.toFixed(2) + '</span>';
+          moveTag = '<span class="tele-tag good">變盤：大 ' + ev.openH.toFixed(2) + ' 變 ' + ev.oddsH.toFixed(2) + ' ｜ 細 ' + ev.openL.toFixed(2) + ' 變 ' + ev.oddsL.toFixed(2) + '</span>';
         }
 
-        const newBadge = m.isNewMatch ? '<span class="tele-tag newtag">✨ 新開盤賽事</span>' : '';
+        const newBadge = m.isNewMatch ? '<span class="tele-tag newtag">新開盤賽事</span>' : '';
         const pushNote = ev.asian.pPush > 0.005 ? ('・走水 ' + Math.round(ev.asian.pPush * 100) + '%') : '';
 
         html += '<div class="match-card' + isSel + movedCls + newCls + '" onclick="selectMatch(\'' + m.id + '\')">' +
           '<div class="card-top">' +
-            '<div><span class="ko-badge">🕒 ' + formatKickoffHkt(m.kickoffMs) + '</span><span class="fb-code">' + m.id + '</span><span>' + (m.league || "足球賽事") + '</span></div>' +
+            '<div><span class="ko-badge">' + formatKickoffHkt(m.kickoffMs) + '</span><span class="fb-code">' + m.id + '</span><span>' + (m.league || "足球賽事") + '</span></div>' +
             '<span class="line-pill">球線 ' + ev.lineStr + (ev.lineShifted ? ' (初' + ev.openLine + ')' : '') + '</span>' +
           '</div>' +
           '<div class="teams-row">' +
-            '<div class="teams-title">' + m.home + ' <span style="color:var(--text-muted);font-weight:500;">對</span> ' + m.away + '</div>' +
+            '<div><div class="teams-title">' + m.home + ' <span style="color:var(--text-muted);font-weight:500;">對</span> ' + m.away + '</div>' +
+            ((m.homeEn && m.awayEn) ? '<div style="font-size:0.70rem;color:var(--text-muted);">' + m.homeEn + ' vs ' + m.awayEn + '</div>' : '') + '</div>' +
             '<span class="verdict-badge ' + vClass + '">' + ev.verdictText + '</span>' +
           '</div>' +
           '<div class="metrics-strip">' +
             '<div><span class="m-label">即時大 / 細 (' + ev.lineStr + ')</span><span class="m-val">' + ev.oddsH.toFixed(2) + ' ' + formatOddMove(ev.openH, ev.oddsH, ev.lineShifted) + ' / ' + ev.oddsL.toFixed(2) + ' ' + formatOddMove(ev.openL, ev.oddsL, ev.lineShifted) + '</span></div>' +
-            '<div><span class="m-label">獨立模型 vs 盤口隱含</span><span class="m-val" style="color:var(--hkjc-gold);">' + ev.lambdaFinal.toFixed(2) + ' / ' + ev.marketLambda.toFixed(2) + '球</span></div>' +
+            '<div><span class="m-label">模型預期 vs 盤口隱含</span><span class="m-val" style="color:var(--hkjc-gold);">' + ev.lambdaFinal.toFixed(2) + ' / ' + ev.marketLambda.toFixed(2) + '球</span></div>' +
             '<div><span class="m-label">精確大 / 細率' + pushNote + '</span><span class="m-val">' + Math.round(ev.asian.pOverWin * 100) + '% / ' + Math.round(ev.asian.pUnderWin * 100) + '%</span></div>' +
             '<div><span class="m-label">扣水後真實期望值 (EV)</span><span class="m-val" style="color:' + (ev.rawEvPct > 0 ? '#34d399' : '#f87171') + ';">' + (ev.rawEvPct >= 0 ? '+' : '') + ev.rawEvPct.toFixed(2) + '%</span></div>' +
           '</div>' +
@@ -1186,7 +1255,7 @@
             moveTag +
             '<span class="tele-tag sofa">' + ev.profile.tag + '</span>' +
             '<span class="tele-tag">' + ev.hadInfo.note + '</span>' +
-            (ev.hasForm ? '<span class="tele-tag good">⚽ 實戰GF/GA：' + ev.formLambda.toFixed(2) + '球</span>' : '') +
+            (ev.hasForm ? '<span class="tele-tag good">實戰GF/GA：' + ev.formLambda.toFixed(2) + '球</span>' : '') +
           '</div>' +
           '<div style="margin-top:8px;font-size:0.74rem;color:var(--text-muted);">' + ev.reason + '</div>' +
         '</div>';
@@ -1212,27 +1281,29 @@
       const vClass = ev.tier === "bet" ? "v-bet" : (ev.tier === "hold" ? "v-hold" : "v-pass");
       const histHtml = (m.oddsHistory || Array.of()).slice().reverse().map(h =>
         '<div style="display:flex;justify-content:space-between;border-bottom:1px dashed rgba(148,163,184,0.12);padding:3px 0;">' +
-        '<span>' + h.t + (h.line ? ' [' + h.line + ']' : '') + '</span><span>大 <strong>' + Number(h.h).toFixed(2) + '</strong> / 細 <strong>' + Number(h.l).toFixed(2) + '</strong></span></div>'
+        '<span>' + h.t + (h.line ? ' (' + h.line + ')' : '') + '</span><span>大 <strong>' + Number(h.h).toFixed(2) + '</strong> / 細 <strong>' + Number(h.l).toFixed(2) + '</strong></span></div>'
       ).join("") || "<div>等待下輪變盤紀錄...</div>";
 
       panel.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">' +
           '<div><h2 style="font-size:1.08rem;">' + m.id + ' ' + m.home + ' 對 ' + m.away + '</h2>' +
+          ((m.homeEn && m.awayEn) ? '<div style="font-size:0.75rem;color:#7dd3fc;">' + m.homeEn + ' vs ' + m.awayEn + '</div>' : '') +
           '<div style="font-size:0.76rem;color:var(--text-muted);">' + (m.league || "") + ' ・ 開賽：' + formatKickoffHkt(m.kickoffMs) + '</div></div>' +
           '<span class="verdict-badge ' + vClass + '">' + ev.verdictText + '</span>' +
         '</div>' +
 
-        '<div class="section-title">v21 嚴謹精算五大支柱分解（不追高落飛・嚴格扣水正EV）</div>' +
+        '<div class="section-title">v22 動態防偏誤精算分解（消除高球線誤判細盤・嚴格扣水正EV）</div>' +
         '<div class="factor-box">' +
-          '<div class="factor-row"><span>1. Dixon-Coles 1X2 雙變量解算</span><strong>' + ev.hadInfo.lambda.toFixed(2) + ' 球 (' + (ev.hadInfo.active ? 'λ主' + ev.hadInfo.lambdaH.toFixed(2) + '/λ客' + ev.hadInfo.lambdaA.toFixed(2) : '基準') + ')</strong></div>' +
-          '<div class="factor-row"><span>2. ESPN 實戰得失球率 (GF+GA/場)</span><strong>' + ev.formLambda.toFixed(2) + ' 球 ' + (ev.hasForm ? '(真實攻防)' : '(聯賽基準)') + '</strong></div>' +
+          '<div class="factor-row"><span>動態權重配置</span><strong style="color:#7dd3fc;font-size:0.74rem;">' + ev.weightNote + '</strong></div>' +
+          '<div class="factor-row"><span>1. Dixon-Coles 1X2 雙變量解算</span><strong>' + ev.hadInfo.lambda.toFixed(2) + ' 球 (' + (ev.hadInfo.active ? '主' + ev.hadInfo.lambdaH.toFixed(2) + '/客' + ev.hadInfo.lambdaA.toFixed(2) : '基準') + ')</strong></div>' +
+          '<div class="factor-row"><span>2. 38聯賽實戰得失球率 (GF+GA/場)</span><strong>' + ev.formLambda.toFixed(2) + ' 球 ' + (ev.hasForm ? '(已對齊真實攻防)' : '(未對齊・已自動降低基準權重)') + '</strong></div>' +
           (m.formDetail ? '<div class="factor-row"><span style="color:var(--text-muted);font-size:0.72rem;">球隊真實攻防明細</span><span style="color:#7dd3fc;font-size:0.72rem;">' + m.formDetail + '</span></div>' : '') +
-          '<div class="factor-row"><span>3. 聯賽歷史入球基準</span><strong>' + ev.profile.avg.toFixed(2) + ' 球</strong></div>' +
-          '<div class="factor-row"><span>4. 初盤隱含入球 → 現盤隱含入球</span><strong>' + ev.openMarketLambda.toFixed(2) + ' 球 (' + ev.openLine + ') → ' + ev.marketLambda.toFixed(2) + ' 球 (' + ev.lineStr + ')</strong></div>' +
-          '<div class="factor-row"><span>5. 落飛/移線信號（僅作確認或逆向否決）</span><strong style="color:' + (ev.reverseSteamBlocked ? '#f87171' : (ev.steamConfirmed ? '#34d399' : '#cbd5e1')) + ';">' + (ev.reverseSteamBlocked ? '⚠️ 逆向資金否決' : (ev.steamConfirmed ? '✅ 同向資金確認' : '中性盤路')) + '</strong></div>' +
-          '<div class="factor-row"><span>最終模型預期總入球 (λ)</span><strong style="color:var(--hkjc-gold);">' + ev.lambdaFinal.toFixed(2) + ' 球</strong></div>' +
+          '<div class="factor-row"><span>3. 聯賽 / 動態賽事基準</span><strong>' + ev.profile.avg.toFixed(2) + ' 球 (' + (ev.profile.known ? '已知聯賽' : '動態防偏誤基準') + ')</strong></div>' +
+          '<div class="factor-row"><span>4. 初盤隱含入球 變 現盤隱含入球</span><strong>' + ev.openMarketLambda.toFixed(2) + ' 球 (' + ev.openLine + ') 變 ' + ev.marketLambda.toFixed(2) + ' 球 (' + ev.lineStr + ')</strong></div>' +
+          '<div class="factor-row"><span>5. 落飛/移線信號（確認或逆向否決）</span><strong style="color:' + (ev.reverseSteamBlocked ? '#f87171' : (ev.steamConfirmed ? '#34d399' : '#cbd5e1')) + ';">' + (ev.reverseSteamBlocked ? '逆向資金否決' : (ev.steamConfirmed ? '同向資金確認' : '中性盤路')) + '</strong></div>' +
+          '<div class="factor-row"><span>最終模型預期總入球</span><strong style="color:var(--hkjc-gold);">' + ev.lambdaFinal.toFixed(2) + ' 球</strong></div>' +
           '<div class="factor-row"><span>亞洲球線 (' + ev.lineStr + ') 大贏 / 走水 / 細贏率</span><strong>' + (ev.asian.pOverWin * 100).toFixed(1) + '% / ' + (ev.asian.pPush * 100).toFixed(1) + '% / ' + (ev.asian.pUnderWin * 100).toFixed(1) + '%</strong></div>' +
-          '<div class="factor-row"><span>大盤真實 EV / 細盤真實 EV (馬會抽水 ' + ev.vigPct.toFixed(1) + '%)</span><strong style="color:' + (ev.rawEvPct > 0 ? '#34d399' : '#f87171') + ';">' + (ev.rawEvOverPct >= 0 ? '+' : '') + ev.rawEvOverPct.toFixed(2) + '% / ' + (ev.rawEvUnderPct >= 0 ? '+' : '') + ev.rawEvUnderPct.toFixed(2) + '%</strong></div>' +
+          '<div class="factor-row"><span>大盤真實 EV / 細盤真實 EV (抽水 ' + ev.vigPct.toFixed(1) + '%)</span><strong style="color:' + (ev.rawEvPct > 0 ? '#34d399' : '#f87171') + ';">' + (ev.rawEvOverPct >= 0 ? '+' : '') + ev.rawEvOverPct.toFixed(2) + '% / ' + (ev.rawEvUnderPct >= 0 ? '+' : '') + ev.rawEvUnderPct.toFixed(2) + '%</strong></div>' +
         '</div>' +
 
         '<div class="section-title">初盤 (' + ev.openLine + ') vs 最新馬會賠率 (' + ev.lineStr + ') 時間軸</div>' +
@@ -1243,7 +1314,7 @@
             '<div class="odds-cell"><label>最新「大」賠率 (' + ev.lineStr + ')</label><input type="number" step="0.01" value="' + ev.oddsH.toFixed(2) + '" onchange="updateMatchField(\'' + m.id + '\', \'oddsHigh\', this.value)" /></div>' +
             '<div class="odds-cell"><label>最新「細」賠率 (' + ev.lineStr + ')</label><input type="number" step="0.01" value="' + ev.oddsL.toFixed(2) + '" onchange="updateMatchField(\'' + m.id + '\', \'oddsLow\', this.value)" /></div>' +
           '</div>' +
-          (m.manualLock ? '<div style="margin-top:6px;"><button class="btn-outline" style="padding:4px 9px;font-size:0.72rem;" onclick="unlockManualOdds(\'' + m.id + '\')">🔓 解除手動鎖定，恢復自動跟隨馬會雲端賠率</button></div>' : '') +
+          (m.manualLock ? '<div style="margin-top:6px;"><button class="btn-outline" style="padding:4px 9px;font-size:0.72rem;" onclick="unlockManualOdds(\'' + m.id + '\')">解除手動鎖定，恢復自動跟隨馬會雲端賠率</button></div>' : '') +
           '<div style="margin-top:9px;font-size:0.73rem;color:#93c5fd;font-weight:700;">馬會賠率與球線變動時間軸：</div>' +
           '<div class="history-list">' + histHtml + '</div>' +
         '</div>' +
@@ -1365,12 +1436,12 @@
 
     function hardResetCache() {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("hkjc_v21_matches");
       localStorage.removeItem("hkjc_v20_matches");
-      localStorage.removeItem("hkjc_v19_matches");
       cachedCommitEtag = "";
       cachedCommitSha = "";
       cachedCloudPayload = null;
-      location.href = location.pathname + "?v=21&t=" + Date.now();
+      location.href = location.pathname + "?v=22&t=" + Date.now();
     }
 
     function init() {
