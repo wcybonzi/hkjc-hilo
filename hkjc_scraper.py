@@ -25,6 +25,15 @@ def line_rank(line_str):
     return LINE_PRIORITY.get(str(line_str or "").strip(), 999)
 
 
+def has_cjk(text):
+    return any("\u4e00" <= ch <= "\u9fff" for ch in str(text or ""))
+
+
+def is_ascii_english(text):
+    s = str(text or "").strip()
+    return bool(s) and not has_cjk(s) and any("a" <= c.lower() <= "z" for c in s)
+
+
 def poisson_pmf(k, lam):
     if lam <= 0:
         return 1.0 if k == 0 else 0.0
@@ -51,7 +60,6 @@ def single_line_ev(single_line, lam, odds_h, odds_l):
 
 
 def solve_market_implied_lambda(line_str, odds_h, odds_l):
-    """Computes exact vig-free implied goal total for integer, half, or split Asian lines."""
     h = max(1.04, float(odds_h or 1.85))
     l = max(1.04, float(odds_l or 1.85))
     overround = (1.0 / h) + (1.0 / l)
@@ -60,7 +68,7 @@ def solve_market_implied_lambda(line_str, odds_h, odds_l):
     clean = str(line_str or "2.5").strip()
     parts = [float(x) for x in clean.split("/") if x] if "/" in clean else [float(clean or 2.5)]
 
-    lo, hi = 0.65, 5.60
+    lo, hi = 0.65, 5.80
     for _ in range(30):
         mid = 0.5 * (lo + hi)
         if len(parts) == 2:
@@ -69,7 +77,8 @@ def solve_market_implied_lambda(line_str, odds_h, odds_l):
             eo2, eu2 = single_line_ev(l2, mid, fair_h, fair_l)
             diff = 0.5 * (eo1 + eo2) - 0.5 * (eu1 + eu2)
         else:
-            eo, eu = single_line_ev(parts[0], mid, fair_h, fair_l)
+            l0, = parts
+            eo, eu = single_line_ev(l0, mid, fair_h, fair_l)
             diff = eo - eu
         if diff < 0:
             lo = mid
@@ -113,7 +122,6 @@ def parse_odd_float(raw_val):
 
 
 def parse_kickoff_to_ms(val):
-    """Parses ONLY real kick-off clock timestamps; ignores date-only midnight strings."""
     if not val:
         return 0
     s = str(val).strip()
@@ -133,13 +141,39 @@ def parse_kickoff_to_ms(val):
         return 0
 
 
-def extract_team_names(node, side_key):
+def extract_bilingual_names(node, side_key):
     t = node.get(side_key) or {}
     if isinstance(t, dict):
-        ch = t.get("name_ch") or t.get("nameCh") or t.get("chName") or t.get("name") or ""
+        ch = t.get("name_ch") or t.get("nameCh") or t.get("chName") or ""
         en = t.get("name_en") or t.get("nameEn") or t.get("enName") or ""
+        generic_name = str(t.get("name") or t.get("shortName") or "").strip()
+        if generic_name:
+            if has_cjk(generic_name) and not ch:
+                ch = generic_name
+            elif is_ascii_english(generic_name) and not en:
+                en = generic_name
         return str(ch).strip(), str(en).strip()
-    return str(t).strip(), ""
+    raw_str = str(t).strip()
+    if has_cjk(raw_str):
+        return raw_str, ""
+    if is_ascii_english(raw_str):
+        return "", raw_str
+    return raw_str, ""
+
+
+def extract_bilingual_league(tourn):
+    if isinstance(tourn, dict):
+        ch = tourn.get("name_ch") or tourn.get("nameCh") or tourn.get("shortName_ch") or ""
+        en = tourn.get("name_en") or tourn.get("nameEn") or tourn.get("shortName_en") or ""
+        generic_name = str(tourn.get("name") or tourn.get("shortName") or "").strip()
+        if generic_name:
+            if has_cjk(generic_name) and not ch:
+                ch = generic_name
+            elif is_ascii_english(generic_name) and not en:
+                en = generic_name
+        return str(ch).strip(), str(en).strip()
+    s = str(tourn or "").strip()
+    return (s, "") if has_cjk(s) else ("", s)
 
 
 def extract_pools_from_match(node):
@@ -175,253 +209,213 @@ def extract_pools_from_match(node):
                 cond = normalize_line(ln.get("condition") or ln.get("line") or pool.get("condition") or "")
                 high_odd, low_odd = 0.0, 0.0
                 for comb in (ln.get("combinations") or ln.get("selections") or []):
-                    c_cond = normalize_line(comb.get("line") or comb.get("condition") or cond)
-                    if c_cond:
-                        cond = c_cond
-                    sel = str(comb.get("str") or comb.get("selection") or comb.get("name_ch") or "").upper()
+                    sel = str(comb.get("str") or comb.get("selection") or comb.get("code") or "").upper()
                     odd = parse_odd_float(comb.get("currentOdds") or comb.get("odds"))
-                    if sel in ("H", "HIGH", "OVER", "大") and odd > 1.01:
+                    if sel in ("H", "HIGH", "OVER", "O", "大") and 1.04 <= odd <= 7.50:
                         high_odd = odd
-                    elif sel in ("L", "LOW", "UNDER", "細") and odd > 1.01:
+                    elif sel in ("L", "LOW", "UNDER", "U", "細") and 1.04 <= odd <= 7.50:
                         low_odd = odd
-                if cond and 1.06 <= high_odd <= 9.50 and 1.06 <= low_odd <= 9.50:
-                    hilo_candidates[cond] = (high_odd, low_odd)
+                if high_odd > 1.0 and low_odd > 1.0:
+                    key = cond if cond else "2.5"
+                    hilo_candidates[key] = (key, high_odd, low_odd)
 
     for pref in PREFERRED_LINES:
         if pref in hilo_candidates:
-            h_val, l_val = hilo_candidates[pref]
-            best_hilo = (pref, h_val, l_val)
+            best_hilo = hilo_candidates[pref]
             break
-
     if not best_hilo and hilo_candidates:
-        first_line = next(iter(hilo_candidates.keys()))
-        h_val, l_val = hilo_candidates[first_line]
-        best_hilo = (first_line, h_val, l_val)
+        best_hilo = next(iter(hilo_candidates.values()))
 
     return best_hilo, had
 
 
-def upsert_match_record(collected, front_id, league, home_ch, away_ch, home_en, away_en, ko_ms, best_hilo, had):
-    existing = collected.get(front_id)
-    if existing and not best_hilo:
-        if had["H"] > 1.0:
-            existing["hadHome"] = round(had["H"], 2)
-        if had["D"] > 1.0:
-            existing["hadDraw"] = round(had["D"], 2)
-        if had["A"] > 1.0:
-            existing["hadAway"] = round(had["A"], 2)
-        if ko_ms > 0 and not existing.get("kickoffMs"):
-            existing["kickoffMs"] = ko_ms
-        return
-
-    if not (home_ch and away_ch and best_hilo):
-        return
-
-    line_str, h_odd, l_odd = best_hilo
-    if not existing:
-        collected[front_id] = {
-            "id": front_id,
-            "league": str(league or "足球賽事").strip(),
-            "home": home_ch,
-            "away": away_ch,
-            "homeEn": home_en,
-            "awayEn": away_en,
-            "kickoffMs": ko_ms,
-            "line": line_str,
-            "oddsHigh": round(h_odd, 2),
-            "oddsLow": round(l_odd, 2),
-            "hadHome": round(had["H"], 2) if had["H"] > 1 else 0,
-            "hadDraw": round(had["D"], 2) if had["D"] > 1 else 0,
-            "hadAway": round(had["A"], 2) if had["A"] > 1 else 0,
-        }
-    else:
-        if line_rank(line_str) <= line_rank(existing["line"]):
-            existing["line"] = line_str
-            existing["oddsHigh"] = round(h_odd, 2)
-            existing["oddsLow"] = round(l_odd, 2)
-        if home_en and not existing.get("homeEn"):
-            existing["homeEn"] = home_en
-        if away_en and not existing.get("awayEn"):
-            existing["awayEn"] = away_en
-        if league and existing.get("league") in ("", "足球賽事"):
-            existing["league"] = str(league).strip()
-        if ko_ms > 0:
-            existing["kickoffMs"] = ko_ms
-        if had["H"] > 1.0:
-            existing["hadHome"] = round(had["H"], 2)
-        if had["D"] > 1.0:
-            existing["hadDraw"] = round(had["D"], 2)
-        if had["A"] > 1.0:
-            existing["hadAway"] = round(had["A"], 2)
-
-
-def walk_graphql_matches(obj, collected, now_ms):
+def walk_graphql_matches(obj, collected, had_cache, en_cache, now_ms):
     if isinstance(obj, list):
         for item in obj:
-            walk_graphql_matches(item, collected, now_ms)
+            walk_graphql_matches(item, collected, had_cache, en_cache, now_ms)
         return
     if not isinstance(obj, dict):
         return
 
-    raw_id = str(obj.get("frontEndId") or obj.get("matchId") or obj.get("code") or "").strip()
-    has_teams = bool(obj.get("homeTeam") and obj.get("awayTeam"))
-    has_pools = bool(obj.get("foPools") or obj.get("pools") or obj.get("oddsPools"))
+    front_id = str(obj.get("frontEndId") or obj.get("matchCode") or "").strip().upper()
+    has_teams = ("homeTeam" in obj and "awayTeam" in obj)
 
-    if (raw_id.upper().startswith("FB") or (raw_id and has_teams)) and (has_teams or has_pools):
-        front_id = raw_id.upper() if raw_id.upper().startswith("FB") else f"FB{raw_id}"
-        status_raw = str(obj.get("status") or obj.get("matchStatus") or "").upper()
+    if front_id.startswith("FB") and has_teams:
+        status_raw = str(obj.get("status") or obj.get("matchStatus") or "DEFINED").upper()
         if status_raw in LIVE_OR_DONE_STATUSES:
-            collected.pop(front_id, None)
             return
 
-        ko_ms = (
-            parse_kickoff_to_ms(obj.get("kickOffTime"))
-            or parse_kickoff_to_ms(obj.get("matchTime"))
-            or parse_kickoff_to_ms(obj.get("esst"))
-        )
-        if ko_ms > 0 and ko_ms < (now_ms - 120_000):
-            collected.pop(front_id, None)
+        ko_raw = obj.get("kickOffTime") or obj.get("matchTime") or obj.get("startTime") or ""
+        ko_ms = parse_kickoff_to_ms(ko_raw)
+        if ko_ms > 0 and ko_ms <= now_ms - 60_000:
             return
 
-        home_ch, home_en = extract_team_names(obj, "homeTeam")
-        away_ch, away_en = extract_team_names(obj, "awayTeam")
-        tourn = obj.get("tournament") or {}
-        league = (
-            tourn.get("name_ch") or tourn.get("nameCh") or tourn.get("shortName_ch") or "足球賽事"
-            if isinstance(tourn, dict) else str(tourn or "足球賽事")
-        )
+        home_ch, home_en = extract_bilingual_names(obj, "homeTeam")
+        away_ch, away_en = extract_bilingual_names(obj, "awayTeam")
+        league_ch, league_en = extract_bilingual_league(obj.get("tournament"))
+
+        if home_en or away_en or league_en:
+            prev_en = en_cache.get(front_id, {})
+            en_cache[front_id] = {
+                "homeEn": home_en or prev_en.get("homeEn", ""),
+                "awayEn": away_en or prev_en.get("awayEn", ""),
+                "leagueEn": league_en or prev_en.get("leagueEn", "")
+            }
 
         best_hilo, had = extract_pools_from_match(obj)
-        upsert_match_record(collected, front_id, league, home_ch, away_ch, home_en, away_en, ko_ms, best_hilo, had)
-        return
+        if had["H"] > 1.0 and had["A"] > 1.0:
+            had_cache[front_id] = had
+            if front_id in collected:
+                collected[front_id]["hadHome"] = had["H"]
+                collected[front_id]["hadDraw"] = had["D"]
+                collected[front_id]["hadAway"] = had["A"]
+
+        cached_en = en_cache.get(front_id, {})
+        final_home_en = home_en or cached_en.get("homeEn", "")
+        final_away_en = away_en or cached_en.get("awayEn", "")
+        final_league_en = league_en or cached_en.get("leagueEn", "")
+
+        if front_id in collected:
+            if home_ch:
+                collected[front_id]["home"] = home_ch
+            if away_ch:
+                collected[front_id]["away"] = away_ch
+            if league_ch:
+                collected[front_id]["league"] = league_ch
+            if final_home_en:
+                collected[front_id]["homeEn"] = final_home_en
+            if final_away_en:
+                collected[front_id]["awayEn"] = final_away_en
+            if final_league_en:
+                collected[front_id]["leagueEn"] = final_league_en
+
+        if best_hilo and (home_ch or final_home_en) and (away_ch or final_away_en):
+            line_str, h_odd, l_odd = best_hilo
+            merged_had = had if had["H"] > 1.0 else had_cache.get(front_id, {"H": 0.0, "D": 0.0, "A": 0.0})
+            existing = collected.get(front_id)
+
+            should_take = False
+            if not existing:
+                should_take = True
+            else:
+                new_rank = line_rank(line_str)
+                old_rank = line_rank(existing["line"])
+                if new_rank < old_rank:
+                    should_take = True
+                elif new_rank == old_rank:
+                    should_take = True
+
+            if should_take:
+                prev_home_ch = existing.get("home", "") if existing else ""
+                prev_away_ch = existing.get("away", "") if existing else ""
+                prev_league_ch = existing.get("league", "") if existing else ""
+                collected[front_id] = {
+                    "id": front_id,
+                    "league": league_ch or prev_league_ch or final_league_en or "足球賽事",
+                    "leagueEn": final_league_en,
+                    "home": home_ch or prev_home_ch or final_home_en,
+                    "away": away_ch or prev_away_ch or final_away_en,
+                    "homeEn": final_home_en,
+                    "awayEn": final_away_en,
+                    "kickoffMs": ko_ms or (existing.get("kickoffMs", 0) if existing else 0),
+                    "line": line_str,
+                    "oddsHigh": round(h_odd, 2),
+                    "oddsLow": round(l_odd, 2),
+                    "hadHome": merged_had["H"],
+                    "hadDraw": merged_had["D"],
+                    "hadAway": merged_had["A"]
+                }
 
     for v in obj.values():
         if isinstance(v, (dict, list)):
-            walk_graphql_matches(v, collected, now_ms)
+            walk_graphql_matches(v, collected, had_cache, en_cache, now_ms)
 
 
-def patch_pagination_vars(node, start_idx, end_idx):
-    mutated = False
-    if isinstance(node, list):
-        for elem in node:
-            if patch_pagination_vars(elem, start_idx, end_idx):
-                mutated = True
-    elif isinstance(node, dict):
-        if "startIndex" in node or "endIndex" in node:
-            node["startIndex"] = start_idx
-            node["endIndex"] = end_idx
-            mutated = True
-        for val in node.values():
-            if isinstance(val, (dict, list)) and patch_pagination_vars(val, start_idx, end_idx):
-                mutated = True
-    return mutated
+DOM_EXTRACT_JS = r"""
+() => {
+  const rows = [];
+  const textBlocks = Array.from(document.querySelectorAll('tr, div[class*="match"], div[class*="row"], div[class*="coupon"]'));
+  const seen = new Set();
+  const openBr = String.fromCharCode(91);
+  const closeBr = String.fromCharCode(93);
+
+  for (const el of textBlocks) {
+    const txt = (el.innerText || '').replace(/\s+/g, ' ').trim();
+    if (!txt || txt.length > 460) continue;
+    const codeMatch = txt.match(/\b(FB\d{4})\b/);
+    if (!codeMatch) continue;
+    const code = codeMatch.at(1);
+    if (seen.has(code)) continue;
+
+    let line = '2.5';
+    const bIdx = txt.indexOf(openBr);
+    const eIdx = bIdx >= 0 ? txt.indexOf(closeBr, bIdx + 1) : -1;
+    if (bIdx >= 0 && eIdx > bIdx && (eIdx - bIdx) <= 10) {
+      const cand = txt.slice(bIdx + 1, eIdx).trim();
+      if (/^\d+(\.\d+)?(\/\d+(\.\d+)?)?$/.test(cand)) line = cand;
+    }
+
+    const vsMatch = txt.match(/([^\d\s]{2,28}(?:\s+[A-Za-z0-9.&'-]{2,20}){0,3})\s+(?:對|vs|VS|v)\s+([^\d\s]{2,28}(?:\s+[A-Za-z0-9.&'-]{2,20}){0,3})/);
+    const oddsMatches = txt.match(/\b[1-6]\.\d{2}\b/g) || [];
+    if (vsMatch && oddsMatches.length >= 2) {
+      seen.add(code);
+      const dtMatch = txt.match(/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})/);
+      rows.push({
+        id: code,
+        home: vsMatch.at(1).trim(),
+        away: vsMatch.at(2).trim(),
+        line: line,
+        oddsHigh: parseFloat(oddsMatches.at(-2)),
+        oddsLow: parseFloat(oddsMatches.at(-1)),
+        dmStr: dtMatch ? dtMatch.at(0) : ''
+      });
+    }
+  }
+  return rows;
+}
+"""
 
 
-async def scroll_all_containers(page, steps=24):
-    await page.mouse.move(720, 520)
-    for _ in range(steps):
-        await page.mouse.wheel(0, 1700)
-        await page.evaluate(
-            """() => {
-                window.scrollBy(0, 1700);
-                const nodes = document.querySelectorAll('div, main, section');
-                for (const el of nodes) {
-                    if (el.scrollHeight > el.clientHeight + 250 && el.clientHeight > 250) {
-                        el.scrollTop += 1700;
-                    }
-                }
-                const btns = Array.from(document.querySelectorAll('button, div, span'));
-                for (const b of btns) {
-                    const t = (b.textContent || '').trim();
-                    if (t === '顯示更多' || t === '更多賽事' || t === 'Load More') {
-                        try { b.click(); } catch (e) {}
-                    }
-                }
-            }"""
-        )
-        await page.wait_for_timeout(240)
-
-
-async def extract_dom_fallback(page, collected, now_ms, now_dt):
+def parse_ddmm_hhmm_hkt(dm_str, now_hkt):
+    if not dm_str:
+        return 0
+    m = re.match(r"(\d{2})/(\d{2})\s+(\d{2}):(\d{2})", dm_str.strip())
+    if not m:
+        return 0
+    dd, mm, hh, mi = (int(x) for x in m.groups())
+    yr = now_hkt.year
+    if mm == 1 and now_hkt.month == 12:
+        yr += 1
     try:
-        raw_blocks = await page.evaluate(
-            """() => {
-                const out = [];
-                const walker = document.querySelectorAll('div, tr, li, section');
-                for (const el of walker) {
-                    const txt = (el.innerText || '').trim();
-                    if (txt.length >= 18 && txt.length <= 360 && /FB\\d{4}/.test(txt) && /\\d+\\.\\d{2}/.test(txt)) {
-                        out.push(txt);
-                    }
-                }
-                return out;
-            }"""
-        )
+        dt = datetime(yr, mm, dd, hh, mi, tzinfo=HKT)
+        return int(dt.timestamp() * 1000)
     except Exception:
         return 0
 
-    added_or_updated = 0
-    for blk in raw_blocks:
-        m_fb = re.search(r"(FB\d{4})", blk)
-        if not m_fb:
-            continue
-        fid = m_fb.group(1).upper()
 
-        m_ko = re.search(r"(\d{1,2})/(\d{1,2})\s+(\d{1,2}):(\d{2})", blk)
-        ko_ms = 0
-        if m_ko:
-            day_i, mon_i, hr_i, min_i = map(int, m_ko.groups())
-            yr = now_dt.year
-            if mon_i == 1 and now_dt.month == 12:
-                yr += 1
-            try:
-                ko_dt = datetime(yr, mon_i, day_i, hr_i, min_i, tzinfo=HKT)
-                ko_ms = int(ko_dt.timestamp() * 1000)
-            except Exception:
-                ko_ms = 0
-
-        if ko_ms > 0 and ko_ms < (now_ms - 120_000):
-            continue
-
-        m_teams = re.search(r"([^\n\r\d]{2,18})\s*(?:對|vs|VS|v)\s*([^\n\r\d]{2,18})", blk)
-        home_ch = m_teams.group(1).strip() if m_teams else ""
-        away_ch = m_teams.group(2).strip() if m_teams else ""
-
-        m_line = re.search(r"(?:球線|\b)(1\.5/2\.0|2\.0/2\.5|2\.5/3\.0|3\.0/3\.5|2\.5|2\.0|3\.0|3\.5)(?:\b)", blk)
-        line_str = m_line.group(1) if m_line else "2.5"
-
-        odds_found = [float(x) for x in re.findall(r"\b(\d+\.\d{2})\b", blk) if 1.08 <= float(x) <= 8.50]
-        if len(odds_found) >= 2 and (home_ch or fid in collected):
-            h_odd, l_odd = odds_found[:2]
-            ex = collected.get(fid)
-            if ex:
-                if ko_ms > 0 and not ex.get("kickoffMs"):
-                    ex["kickoffMs"] = ko_ms
-            elif home_ch and away_ch:
-                upsert_match_record(
-                    collected, fid, "足球賽事", home_ch, away_ch, "", "",
-                    ko_ms, (line_str, h_odd, l_odd), {"H": 0.0, "D": 0.0, "A": 0.0}
-                )
-                added_or_updated += 1
-    return added_or_updated
-
-
-async def main():
+async def scrape_hkjc():
     prev_mem = load_previous_memory()
     now_dt = datetime.now(HKT)
     now_ms = int(now_dt.timestamp() * 1000)
-    now_label = now_dt.strftime("%d/%m %H:%M")
 
     collected = {}
+    had_cache = {}
+    en_cache = {}
     gql_templates = {}
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        browser = await p.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]
+        )
         context = await browser.new_context(
+            viewport={"width": 1440, "height": 2600},
             locale="zh-HK",
             timezone_id="Asia/Hong_Kong",
-            viewport={"width": 1440, "height": 2400},
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+            )
         )
         page = await context.new_page()
 
@@ -430,159 +424,216 @@ async def main():
             await cdp.send("Network.enable")
             await cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
         except Exception as e:
-            print(f"CDP cache-disable note: {e}")
+            print("CDP cache disable warning:", e)
 
-        current_stage = "INIT"
-
-        async def handle_response(resp):
-            url = resp.url
-            if "graphql" not in url.lower() and "info.cld.hkjc.com" not in url.lower():
+        async def on_response(response):
+            url = response.url
+            if "graphql" not in url.lower() or response.status != 200:
                 return
             try:
-                req = resp.request
+                req = response.request
                 if req.method == "POST" and req.post_data:
-                    parsed_post = json.loads(req.post_data)
-                    hdrs = {
-                        k: v for k, v in req.headers.items()
-                        if k.lower() not in ("content-length", "host", "connection")
-                    }
-                    gql_templates[current_stage] = (url, parsed_post, hdrs)
-                payload = await resp.json()
-                walk_graphql_matches(payload, collected, now_ms)
+                    body_json = json.loads(req.post_data)
+                    if isinstance(body_json, dict) and "variables" in body_json:
+                        p_str = json.dumps(body_json)
+                        lang_key = "en" if ('"en"' in p_str.lower() or "/en/" in page.url.lower()) else "ch"
+                        if "HIL" in p_str.upper() and lang_key not in gql_templates:
+                            hdrs = {
+                                k: v for k, v in req.headers.items()
+                                if k.lower() in ("content-type", "accept", "origin", "referer", "user-agent")
+                            }
+                            gql_templates[lang_key] = (url, body_json, hdrs)
+                data = await response.json()
+                walk_graphql_matches(data, collected, had_cache, en_cache, now_ms)
             except Exception:
                 pass
 
-        page.on("response", handle_response)
+        page.on("response", on_response)
 
-        current_stage = "HAD"
-        try:
-            await page.goto("https://bet.hkjc.com/ch/football/had", wait_until="domcontentloaded", timeout=35000)
-            await page.wait_for_timeout(2800)
-            await scroll_all_containers(page, steps=16)
-        except Exception as e:
-            print(f"HAD navigation note: {e}")
+        # 1) Scrape Chinese HAD + Chinese HiLo + English HiLo for automatic bilingual alignment
+        pages_to_visit = (
+            ("https://bet.hkjc.com/ch/football/had", "ch", 8),
+            ("https://bet.hkjc.com/ch/football/hil", "ch", 20),
+            ("https://bet.hkjc.com/en/football/hil", "en", 16),
+        )
 
-        current_stage = "HIL"
-        try:
-            await page.goto("https://bet.hkjc.com/ch/football/hil", wait_until="domcontentloaded", timeout=35000)
-            await page.wait_for_timeout(3200)
-            await scroll_all_containers(page, steps=24)
-            await extract_dom_fallback(page, collected, now_ms, now_dt)
-        except Exception as e:
-            print(f"HIL navigation note: {e}")
+        for target_url, lang_tag, scroll_steps in pages_to_visit:
+            try:
+                await page.goto(target_url, wait_until="domcontentloaded", timeout=40000)
+                await page.wait_for_timeout(3200)
+                for _ in range(scroll_steps):
+                    await page.mouse.wheel(0, 1500)
+                    await page.wait_for_timeout(300)
 
-        for stage_key in ("HAD", "HIL"):
-            tmpl = gql_templates.get(stage_key)
-            if not tmpl:
-                continue
-            gql_url, base_body, req_hdrs = tmpl
-            for start_idx in (1, 101, 201, 301):
-                patched_body = copy.deepcopy(base_body)
-                if not patch_pagination_vars(patched_body, start_idx, start_idx + 99):
-                    break
+                if "hil" in target_url:
+                    dom_rows = await page.evaluate(DOM_EXTRACT_JS)
+                    for r in (dom_rows or []):
+                        fid = r["id"]
+                        ko_dom = parse_ddmm_hhmm_hkt(r.get("dmStr", ""), now_dt)
+                        if ko_dom > 0 and ko_dom <= now_ms - 60_000:
+                            continue
+                        if lang_tag == "en":
+                            en_cache[fid] = {
+                                "homeEn": r["home"],
+                                "awayEn": r["away"],
+                                "leagueEn": en_cache.get(fid, {}).get("leagueEn", "")
+                            }
+                            if fid in collected:
+                                collected[fid]["homeEn"] = r["home"]
+                                collected[fid]["awayEn"] = r["away"]
+                        elif fid not in collected:
+                            had_m = had_cache.get(fid, {"H": 0.0, "D": 0.0, "A": 0.0})
+                            en_m = en_cache.get(fid, {})
+                            collected[fid] = {
+                                "id": fid,
+                                "league": "足智彩賽事",
+                                "leagueEn": en_m.get("leagueEn", ""),
+                                "home": r["home"],
+                                "away": r["away"],
+                                "homeEn": en_m.get("homeEn", ""),
+                                "awayEn": en_m.get("awayEn", ""),
+                                "kickoffMs": ko_dom,
+                                "line": r["line"],
+                                "oddsHigh": round(float(r["oddsHigh"]), 2),
+                                "oddsLow": round(float(r["oddsLow"]), 2),
+                                "hadHome": had_m["H"],
+                                "hadDraw": had_m["D"],
+                                "hadAway": had_m["A"]
+                            }
+            except Exception as e:
+                print(f"Page visit note ({target_url}): {e}")
+
+        # 2) Replay paginated GraphQL batches (both Chinese & English) up to 400 matches
+        start_d = now_dt.strftime("%Y-%m-%d")
+        end_d = (now_dt + timedelta(days=8)).strftime("%Y-%m-%d")
+        for lang_key, (gql_url, base_payload, gql_headers) in list(gql_templates.items()):
+            for s_idx, e_idx in ((1, 100), (101, 200), (201, 300), (301, 400)):
+                mod_body = copy.deepcopy(base_payload)
+                vars_dict = mod_body.get("variables")
+                if isinstance(vars_dict, dict):
+                    if "startIndex" in vars_dict:
+                        vars_dict["startIndex"] = s_idx
+                    if "endIndex" in vars_dict:
+                        vars_dict["endIndex"] = e_idx
+                    if "startDate" in vars_dict and vars_dict["startDate"]:
+                        vars_dict["startDate"] = start_d
+                    if "endDate" in vars_dict and vars_dict["endDate"]:
+                        vars_dict["endDate"] = end_d
                 try:
-                    api_resp = await context.request.post(
+                    resp = await context.request.post(
                         gql_url,
-                        data=json.dumps(patched_body),
-                        headers=req_hdrs,
+                        data=json.dumps(mod_body),
+                        headers=gql_headers,
                         timeout=15000
                     )
-                    if api_resp.ok:
-                        res_json = await api_resp.json()
-                        walk_graphql_matches(res_json, collected, now_ms)
-                except Exception as e:
-                    print(f"Pagination note ({stage_key} {start_idx}): {e}")
+                    if resp.ok:
+                        j_data = await resp.json()
+                        walk_graphql_matches(j_data, collected, had_cache, en_cache, now_ms)
+                except Exception:
+                    pass
 
-        await context.close()
         await browser.close()
 
     scraped_fresh_count = len(collected)
-    print(f"Freshly scraped from HKJC on this run: {scraped_fresh_count} matches.")
-
     if scraped_fresh_count == 0:
-        print("ERROR: 0 live matches extracted from HKJC! Failing loudly so stale data is never masked.", file=sys.stderr)
+        print("ERROR: 0 live matches scraped from HKJC! Failing loudly so stale odds are not recycled.")
         sys.exit(1)
 
+    now_hkt_str = now_dt.strftime("%d/%m %H:%M:%S")
     final_matches = []
     changed_count = 0
-    new_matches_count = 0
+    new_added_count = 0
+    english_names_count = 0
 
-    for mid, cur in collected.items():
-        if cur["kickoffMs"] > 0 and cur["kickoffMs"] < (now_ms - 120_000):
+    for fid, cur in collected.items():
+        if cur["kickoffMs"] and cur["kickoffMs"] <= now_ms - 60_000:
             continue
 
-        old = prev_mem.get(mid)
-        is_brand_new = old is None
-        if is_brand_new and len(prev_mem) > 0:
-            new_matches_count += 1
+        en_info = en_cache.get(fid, {})
+        if not cur.get("homeEn") and en_info.get("homeEn"):
+            cur["homeEn"] = en_info["homeEn"]
+        if not cur.get("awayEn") and en_info.get("awayEn"):
+            cur["awayEn"] = en_info["awayEn"]
+        if not cur.get("leagueEn") and en_info.get("leagueEn"):
+            cur["leagueEn"] = en_info["leagueEn"]
 
-        old = old or {}
-        # Preserve original opening line, opening odds & opening implied goal total across line shifts!
-        open_line = str(old.get("openLine") or old.get("line") or cur["line"]).strip()
-        open_h = float(old.get("openHigh") or cur["oddsHigh"])
-        open_l = float(old.get("openLow") or cur["oddsLow"])
-        open_mkt_lam = float(old.get("openMarketLambda") or 0.0)
-        if open_mkt_lam <= 0.5:
+        prev = prev_mem.get(fid, {})
+        is_brand_new = not bool(prev)
+        if is_brand_new and len(prev_mem) > 0:
+            new_added_count += 1
+
+        if not cur.get("homeEn") and prev.get("homeEn"):
+            cur["homeEn"] = prev["homeEn"]
+        if not cur.get("awayEn") and prev.get("awayEn"):
+            cur["awayEn"] = prev["awayEn"]
+        if not cur.get("leagueEn") and prev.get("leagueEn"):
+            cur["leagueEn"] = prev["leagueEn"]
+
+        if cur.get("homeEn") and cur.get("awayEn"):
+            english_names_count += 1
+
+        open_line = str(prev.get("openLine") or prev.get("line") or cur["line"]).strip()
+        open_h = float(prev.get("openHigh") or cur["oddsHigh"])
+        open_l = float(prev.get("openLow") or cur["oddsLow"])
+        open_mkt_lam = float(prev.get("openMarketLambda") or 0.0)
+        if open_mkt_lam < 0.5:
             open_mkt_lam = solve_market_implied_lambda(open_line, open_h, open_l)
 
-        last_line = str(old.get("line") or cur["line"]).strip()
-        last_h = float(old.get("oddsHigh") or cur["oddsHigh"])
-        last_l = float(old.get("oddsLow") or cur["oddsLow"])
-
-        history = list(old.get("oddsHistory") or [])
-        if not history:
-            history.append({"t": now_label + " (初盤)", "line": open_line, "h": round(open_h, 2), "l": round(open_l, 2)})
+        last_line = str(prev.get("line") or open_line).strip()
+        last_h = float(prev.get("oddsHigh") or open_h)
+        last_l = float(prev.get("oddsLow") or open_l)
 
         moved = (cur["line"] != last_line) or abs(cur["oddsHigh"] - last_h) >= 0.01 or abs(cur["oddsLow"] - last_l) >= 0.01
         if moved:
             changed_count += 1
-            history.append({"t": now_label, "line": cur["line"], "h": cur["oddsHigh"], "l": cur["oddsLow"]})
-            history = history[max(0, len(history) - 16):]
+            prev_h, prev_l = last_h, last_l
+        else:
+            prev_h = float(prev.get("prevHigh") or open_h)
+            prev_l = float(prev.get("prevLow") or open_l)
 
-        prev_h = last_h if moved else float(old.get("prevHigh") or open_h)
-        prev_l = last_l if moved else float(old.get("prevLow") or open_l)
+        hist = list(prev.get("oddsHistory") or [])
+        if not hist:
+            hist.append({"t": now_hkt_str + " (初盤)", "line": open_line, "h": open_h, "l": open_l})
+        else:
+            last_pt = hist[-1]
+            last_pt_line = str(last_pt.get("line") or cur["line"])
+            if last_pt_line != cur["line"] or abs(float(last_pt.get("h", 0)) - cur["oddsHigh"]) >= 0.01 or abs(float(last_pt.get("l", 0)) - cur["oddsLow"]) >= 0.01:
+                hist.append({"t": now_hkt_str, "line": cur["line"], "h": cur["oddsHigh"], "l": cur["oddsLow"]})
+                hist = hist[-16:]
 
-        same_open_line = (open_line == cur["line"])
-        drop_h = round(((open_h - cur["oddsHigh"]) / open_h) * 100, 2) if (same_open_line and open_h > 1.01) else 0.0
-        drop_l = round(((open_l - cur["oddsLow"]) / open_l) * 100, 2) if (same_open_line and open_l > 1.01) else 0.0
-
-        cur.update({
-            "openLine": open_line,
-            "openHigh": round(open_h, 2),
-            "openLow": round(open_l, 2),
-            "openMarketLambda": round(open_mkt_lam, 4),
-            "prevHigh": round(prev_h, 2),
-            "prevLow": round(prev_l, 2),
-            "dropPctHigh": drop_h,
-            "dropPctLow": drop_l,
-            "isNewMatch": bool(is_brand_new and len(prev_mem) > 0),
-            "oddsHistory": history,
-            "updatedAtHkt": now_label
-        })
+        cur["openLine"] = open_line
+        cur["openHigh"] = round(open_h, 2)
+        cur["openLow"] = round(open_l, 2)
+        cur["openMarketLambda"] = round(open_mkt_lam, 4)
+        cur["prevHigh"] = round(prev_h, 2)
+        cur["prevLow"] = round(prev_l, 2)
+        cur["isNewMatch"] = is_brand_new and len(prev_mem) > 0
+        cur["oddsHistory"] = hist
         final_matches.append(cur)
 
     final_matches.sort(key=lambda x: (x["kickoffMs"] if x["kickoffMs"] > 0 else 9_999_999_999_999, x["id"]))
 
     os.makedirs("data", exist_ok=True)
-    output_payload = {
-        "version": "v21",
+    out_payload = {
+        "version": "v22",
         "updatedAtIso": now_dt.isoformat(),
-        "updatedAtHkt": now_dt.strftime("%d/%m (%a) %H:%M:%S HKT"),
-        "matchCount": len(final_matches),
+        "updatedAtHkt": now_hkt_str,
+        "count": len(final_matches),
         "scrapedFreshCount": scraped_fresh_count,
-        "newMatchesAddedCount": new_matches_count,
+        "englishNamesCount": english_names_count,
+        "newMatchesAddedCount": new_added_count,
         "oddsChangedCount": changed_count,
         "matches": final_matches
     }
 
     with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(output_payload, f, ensure_ascii=False, indent=2)
+        json.dump(out_payload, f, ensure_ascii=False, indent=2)
 
     print(
-        f"Done ({now_label} HKT): {len(final_matches)} live matches saved | "
-        f"+{new_matches_count} new matches | {changed_count} odds/line updates."
+        f"[{now_hkt_str} HKT] Saved {len(final_matches)} live HKJC matches "
+        f"(English names: {english_names_count} | New: +{new_added_count} | Odds/Line moved: {changed_count})."
     )
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(scrape_hkjc())
