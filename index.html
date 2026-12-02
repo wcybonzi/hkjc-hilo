@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>足智彩「入球大細」全自動正期望值 (+EV) 精算系統 v23</title>
+  <title>足智彩「入球大細」全自動正期望值 (+EV) 精算系統 v24</title>
   <style>
     :root {
       --bg-dark: #09101d; --bg-card: #121c30; --bg-panel: #1a2742; --border: #293a5a;
@@ -39,8 +39,8 @@
     .feed-pill.err { border-color: rgba(239,68,68,0.5); color: #fca5a5; }
     .sync-select { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700; }
     .container { max-width: 1440px; margin: 16px auto; padding: 0 15px; }
-    .stale-alert { display: none; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.55); color: #fde68a; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.78rem; font-weight: 700; }
-    .stale-alert.show { display: block; }
+    .stale-alert { display: none; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.65); color: #fde68a; border-radius: 10px; padding: 11px 14px; margin-bottom: 12px; font-size: 0.79rem; font-weight: 700; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .stale-alert.show { display: flex; }
     .strategy-strip { background: linear-gradient(90deg, rgba(251,191,36,0.15) 0%, rgba(26,39,66,0.96) 52%, rgba(251,113,133,0.14) 100%); border: 1px solid rgba(251,191,36,0.55); border-radius: 12px; padding: 12px 15px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.80rem; }
     .strategy-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .mode-quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -112,14 +112,15 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-badge">足智彩 v23 去縮減精算・全賽事防漏版</span>
+        <span class="brand-badge">足智彩 v24 雙核心破防抓盤・多通道競速版</span>
         <div>
-          <h1>入球大細全自動量化系統（解除盤口過度錨定・修復雲端全賽事抓盤・38聯賽 GF/GA 對齊）</h1>
-          <p>獨立攻防模型去縮減校準 + 145隊中英內建詞庫 + 馬會雙語全頁深層抓盤 + 雲端時效即時監測</p>
+          <h1>入球大細全自動量化系統（雙瀏覽器反封鎖抓盤・多通道最新時戳競速・38聯賽 GF/GA 精算）</h1>
+          <p>Chromium+Firefox 雙引擎自動切換 + 頁內原生 TLS 分頁抓盤 + 去縮減獨立攻防模型 + 一鍵直達 Actions</p>
         </div>
       </div>
       <div class="header-actions">
         <button class="btn-gold" onclick="syncNow(true)">立即同步最新賽事與賠率</button>
+        <button class="btn-outline" onclick="openGithubActions()">檢視雲端抓盤狀態</button>
         <button class="btn-outline" onclick="openCloudModal()">雲端倉庫設定</button>
         <button class="btn-outline" onclick="openPasteModal()">貼上馬會賠率</button>
         <button class="btn-primary" onclick="openAddModal()">+ 新增賽事</button>
@@ -131,7 +132,7 @@
     <div class="sync-inner">
       <div class="sync-status">
         <span class="pulse-dot" id="pulseDot"></span>
-        <strong>雙語實時跟盤</strong>
+        <strong>多通道最新時戳跟盤</strong>
         <span class="feed-pill ok" id="hktClockPill">香港時間：計算中</span>
         <span class="feed-pill wait" id="hkjcPill">馬會雲端：連線中</span>
         <span class="feed-pill wait" id="cloudTimePill">馬會抓盤時間：讀取中</span>
@@ -150,7 +151,13 @@
   </div>
 
   <div class="container">
-    <div class="stale-alert" id="staleAlertBanner"></div>
+    <div class="stale-alert" id="staleAlertBanner">
+      <span id="staleAlertText"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-gold" style="padding:6px 11px;font-size:0.75rem;" onclick="openGithubActions()">前往 GitHub Actions 啟用 / 觸發抓盤</button>
+        <button class="btn-outline" style="padding:6px 11px;font-size:0.75rem;" onclick="syncNow(true)">重新檢查雲端檔案</button>
+      </div>
+    </div>
 
     <div class="strategy-strip">
       <div class="strategy-group">
@@ -219,7 +226,7 @@
 
     <div class="log-box">
       <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:#7dd3fc;font-weight:800;">
-        <span>即時雲端跟盤與精算診斷日誌 (v23)</span>
+        <span>即時雲端跟盤與精算診斷日誌 (v24)</span>
         <span>香港時間 HKT (UTC+8)</span>
       </div>
       <div id="syncLogs"></div>
@@ -275,16 +282,16 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "hkjc_v23_matches";
-    const ODDS_MEM_KEY = "hkjc_v23_odds_memory";
-    const CFG_KEY = "hkjc_v23_cfg";
+    const STORAGE_KEY = "hkjc_v24_matches";
+    const ODDS_MEM_KEY = "hkjc_v24_odds_memory";
+    const CFG_KEY = "hkjc_v24_cfg";
 
     let matches = Array.of();
     let selectedId = null;
     let activeFilter = "all";
     let activeTimeFilter = "all";
-    let strategyMode = localStorage.getItem("hkjc_v23_mode") || "standard";
-    let dropThreshold = parseFloat(localStorage.getItem("hkjc_v23_drop") || localStorage.getItem("hkjc_v22_drop") || "3.0");
+    let strategyMode = localStorage.getItem("hkjc_v24_mode") || localStorage.getItem("hkjc_v23_mode") || "standard";
+    let dropThreshold = parseFloat(localStorage.getItem("hkjc_v24_drop") || localStorage.getItem("hkjc_v23_drop") || "3.0");
     let syncIntervalSec = 45;
     let countdown = 45;
 
@@ -320,7 +327,6 @@
       { keys: "j2 league,serie b,la liga 2,segunda,liga profesional,primera nacional", avg: 2.30, tag: "審慎低球聯賽" }
     );
 
-    // 145+ frequent HKJC Chinese -> English club mappings so GF/GA aligns immediately even on Chinese-only feeds
     const TEAM_EN_DICT = {
       "曼城": "manchester city", "阿仙奴": "arsenal", "利物浦": "liverpool", "車路士": "chelsea",
       "曼聯": "manchester united", "熱刺": "tottenham hotspur", "紐卡素": "newcastle united", "阿士東維拉": "aston villa",
@@ -679,9 +685,6 @@
       if (m.ctxParkBus) contextShift -= 0.18;
       if (m.ctxHeavyRain) contextShift -= 0.22;
 
-      // v23 De-Shrunk Independent Model + Light Bayesian Market Anchor:
-      // Prevents over-anchoring to marketLambda so real GF/GA and 1X2 cross-pool discrepancies survive HKJC's 8%+ vig,
-      // while avoiding high-line Under bias when team form is absent.
       let indepLambda = marketLambda;
       let rawFinal = marketLambda;
       let weightNote = "";
@@ -695,7 +698,6 @@
         rawFinal = 0.72 * indepLambda + 0.28 * marketLambda;
         weightNote = "實戰攻防主導 (GF/GA 57.6% + 盤口錨28% + 聯賽14.4%)";
       } else if (!hasForm && hadInfo.active) {
-        // High-line safe: 1X2 solver scales naturally on 3.0/3.5 lines while capturing HAD-vs-HIL cross-pool gaps
         const safePrior = marketLambda > profile.avg + 0.35 ? (0.65 * marketLambda + 0.35 * profile.avg) : profile.avg;
         indepLambda = 0.76 * hadInfo.lambda + 0.24 * safePrior;
         rawFinal = 0.68 * indepLambda + 0.32 * marketLambda;
@@ -747,7 +749,6 @@
             tier = "hold";
           }
         } else {
-          // Active HKJC mode: accounts for HKJC's ~8.5% vig while strictly requiring strong vig-free edge
           if (rawEvPct >= 0.0 || (bestEdge >= 2.3 && rawEvPct >= -1.65)) {
             tier = "bet";
           } else if (bestEdge >= 1.4 && rawEvPct >= -2.8) {
@@ -788,7 +789,7 @@
     }
 
     function detectGithubRepo() {
-      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || localStorage.getItem("hkjc_v22_cfg") || localStorage.getItem("hkjc_v21_cfg") || "{}");
+      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || localStorage.getItem("hkjc_v23_cfg") || localStorage.getItem("hkjc_v22_cfg") || "{}");
       if (saved.owner && saved.repo) return { owner: saved.owner, repo: saved.repo, branch: saved.branch || "" };
       const host = location.hostname;
       const pathSegs = location.pathname.split("/").filter(Boolean);
@@ -800,6 +801,15 @@
         if (owner && repo) return { owner, repo, branch: saved.branch || "" };
       }
       return { owner: saved.owner || "", repo: saved.repo || "", branch: saved.branch || "" };
+    }
+
+    function openGithubActions() {
+      const { owner, repo } = detectGithubRepo();
+      if (owner && repo) {
+        window.open("https://github.com/" + owner + "/" + repo + "/actions", "_blank", "noopener");
+      } else {
+        openCloudModal();
+      }
     }
 
     async function fetchImmutableJsonBySha(owner, repo, sha) {
@@ -816,29 +826,30 @@
       return null;
     }
 
+    function payloadTimestampMs(p) {
+      if (!p || typeof p !== "object") return 0;
+      const ts = p.updatedAtIso ? Date.parse(p.updatedAtIso) : 0;
+      return isNaN(ts) ? 0 : ts;
+    }
+
+    // v24 Multi-Channel Timestamp Race: always selects whichever GitHub channel holds the NEWEST updatedAtIso
     async function fetchZeroCacheCloudJson(manualBust = false) {
       const { owner, repo, branch } = detectGithubRepo();
       const branchesToTry = branch ? Array.of(branch) : (detectedBranch ? Array.of(detectedBranch) : "main,master".split(","));
+      const candidates = Array.of();
 
       if (owner && repo) {
-        // 1) Primary: ETag + Immutable Commit SHA (Zero CDN delay, Zero GitHub quota on 304)
         for (const br of branchesToTry) {
+          // Channel A: GitHub Commits API ETag + Immutable Commit SHA
           try {
             const headers = { "Accept": "application/vnd.github+json" };
             if (cachedCommitEtag && detectedBranch === br && !manualBust) {
               headers["If-None-Match"] = cachedCommitEtag;
             }
-            const shaUrl = "https://api.github.com/repos/" + owner + "/" + repo + "/commits/" + br;
-            const shaRes = await fetch(shaUrl, { headers, cache: "no-store" });
-
+            const shaRes = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/commits/" + br, { headers, cache: "no-store" });
             if (shaRes.status === 304 && cachedCloudPayload && cachedCommitSha) {
-              return {
-                data: cachedCloudPayload,
-                mode: "ETag最新 (" + cachedCommitSha.slice(0, 7) + ")",
-                sha: cachedCommitSha
-              };
+              return { data: cachedCloudPayload, mode: "ETag最新 (" + cachedCommitSha.slice(0, 7) + ")", sha: cachedCommitSha };
             }
-
             if (shaRes.ok) {
               detectedBranch = br;
               const newEtag = shaRes.headers.get("etag") || "";
@@ -855,63 +866,86 @@
               }
             }
           } catch (e) {}
-        }
 
-        // 2) Secondary: GitHub Raw (max 5-min TTL, much fresher than unpurged jsDelivr)
-        for (const br of branchesToTry) {
-          try {
-            const rawRes = await fetch(
-              "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + br + "/data/hkjc_hilo.json?t=" + Date.now(),
-              { cache: "no-store" }
-            );
-            if (rawRes.ok) {
-              const j = await rawRes.json();
-              cachedCloudPayload = j;
-              return { data: j, mode: "雲端Raw直連 (" + br + ")", sha: "" };
-            }
-          } catch (e) {}
-        }
-
-        // 3) Tertiary: jsDelivr with explicit purge
-        for (const br of branchesToTry) {
-          try {
+          // Channel B & C Race (when API quota is 403 or manual refresh): compare Contents Raw, GitHub Raw, and purged jsDelivr
+          if (manualBust) {
             await fetch("https://purge.jsdelivr.net/gh/" + owner + "/" + repo + "@" + br + "/data/hkjc_hilo.json", { cache: "no-store" }).catch(() => {});
-            const jsdRes = await fetch(
-              "https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + br + "/data/hkjc_hilo.json?t=" + Date.now(),
-              { cache: "no-store" }
-            );
-            if (jsdRes.ok) {
-              const j = await jsdRes.json();
-              cachedCloudPayload = j;
-              return { data: j, mode: "jsDelivr通道 (" + br + ")", sha: "" };
+          }
+
+          const parallelChecks = Array.of(
+            {
+              label: "GitHub API直讀 (" + br + ")",
+              url: "https://api.github.com/repos/" + owner + "/" + repo + "/contents/data/hkjc_hilo.json?ref=" + br,
+              headers: { "Accept": "application/vnd.github.raw+json" }
+            },
+            {
+              label: "GitHub Raw (" + br + ")",
+              url: "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + br + "/data/hkjc_hilo.json?t=" + Date.now(),
+              headers: {}
+            },
+            {
+              label: "jsDelivr (" + br + ")",
+              url: "https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + br + "/data/hkjc_hilo.json?t=" + Date.now(),
+              headers: {}
             }
-          } catch (e) {}
+          );
+
+          const settled = await Promise.allSettled(parallelChecks.map(async (ch) => {
+            const r = await fetch(ch.url, { headers: ch.headers, cache: "no-store" });
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            const j = await r.json();
+            return { data: j, mode: ch.label, ts: payloadTimestampMs(j) };
+          }));
+
+          for (const s of settled) {
+            if (s.status === "fulfilled" && s.value && s.value.data) {
+              candidates.push(s.value);
+            }
+          }
+          if (candidates.length > 0) {
+            detectedBranch = br;
+            break;
+          }
         }
       }
 
-      const localRes = await fetch("./data/hkjc_hilo.json?t=" + Date.now(), { cache: "no-store" });
-      if (localRes.ok) return { data: await localRes.json(), mode: "同源檔案模式", sha: "" };
+      try {
+        const localRes = await fetch("./data/hkjc_hilo.json?t=" + Date.now(), { cache: "no-store" });
+        if (localRes.ok) {
+          const lj = await localRes.json();
+          candidates.push({ data: lj, mode: "同源檔案模式", ts: payloadTimestampMs(lj) });
+        }
+      } catch (e) {}
+
+      if (candidates.length > 0) {
+        candidates.sort((a, b) => b.ts - a.ts);
+        const winner = candidates.at(0);
+        cachedCloudPayload = winner.data;
+        return { data: winner.data, mode: winner.mode, sha: "" };
+      }
+
       throw new Error("無法讀取雲端 data/hkjc_hilo.json，請點選右上角「雲端倉庫設定」確認用戶名與倉庫名。");
     }
 
-    function updateStaleBanner(cloudIso, cloudHkt, matchCount) {
+    function updateStaleBanner(cloudIso, cloudHkt, matchCount, engineUsed) {
       const banner = document.getElementById("staleAlertBanner");
-      if (!banner) return;
+      const textEl = document.getElementById("staleAlertText");
+      if (!banner || !textEl) return;
       if (!cloudIso) {
         banner.classList.remove("show");
         return;
       }
       const ageMin = Math.round((Date.now() - Date.parse(cloudIso)) / 60000);
-      if (!isNaN(ageMin) && ageMin > 35) {
+      if (!isNaN(ageMin) && ageMin > 30) {
         banner.className = "stale-alert show";
-        banner.textContent = "雲端抓盤時效提醒：目前雲端檔案最後更新於 " + cloudHkt + "（距今約 " + ageMin + " 分鐘，剩餘未開賽 " + matchCount + " 場）。請確認已更新 Box 2 與 Box 3，並在 GitHub 倉庫上方「Actions」分頁點擊 Run workflow 觸發最新馬會抓盤！";
+        textEl.textContent = "雲端抓盤時效提醒：目前雲端檔案最後更新於 " + cloudHkt + "（距今約 " + ageMin + " 分鐘，剩餘未開賽 " + matchCount + " 場）。請確認已更新 Box 2 與 Box 3，並點擊右側按鈕檢查 GitHub Actions 是否已啟用並亮綠燈！";
       } else {
         banner.classList.remove("show");
       }
     }
 
     function mergeMatchWithOddsMemory(incomingList, cloudStamp) {
-      const mem = JSON.parse(localStorage.getItem(ODDS_MEM_KEY) || localStorage.getItem("hkjc_v22_odds_memory") || "{}");
+      const mem = JSON.parse(localStorage.getItem(ODDS_MEM_KEY) || localStorage.getItem("hkjc_v23_odds_memory") || "{}");
       const prevMap = new Map(matches.map(x => Array.of(x.id, x)));
       const nowMs = Date.now();
       const cutoffMs = nowMs - 2 * 60 * 1000;
@@ -1138,13 +1172,13 @@
       const hkjcPill = document.getElementById("hkjcPill");
       const cloudTimePill = document.getElementById("cloudTimePill");
       try {
-        if (manual) addLog("正在同步最新馬會中英雙語賽事與即時賠率...");
+        if (manual) addLog("正在多通道競速同步最新馬會中英雙語賽事與即時賠率...");
         const { data, mode } = await fetchZeroCacheCloudJson(manual);
         const rawList = Array.isArray(data) ? data : (data.matches || Array.of());
         const cloudHkt = data.updatedAtHkt || formatHktNow();
         const cloudIso = data.updatedAtIso || "";
+        const engineUsed = data.engineUsed || "chromium";
         const cloudChanged = Number(data.oddsChangedCount || 0);
-        const cloudFreshScraped = Number(data.scrapedFreshCount ?? rawList.length);
         const cloudNewAdded = Number(data.newMatchesAddedCount || 0);
         const enMatched = Number(data.englishNamesCount || rawList.filter(x => x.homeEn && x.awayEn).length);
 
@@ -1153,10 +1187,10 @@
 
         if (!selectedId && matches.length > 0) selectedId = matches.at(0).id;
 
-        updateStaleBanner(cloudIso, cloudHkt, matches.length);
+        updateStaleBanner(cloudIso, cloudHkt, matches.length, engineUsed);
 
         const ageMin = cloudIso ? Math.round((Date.now() - Date.parse(cloudIso)) / 60000) : 0;
-        const isStale = !isNaN(ageMin) && ageMin > 35;
+        const isStale = !isNaN(ageMin) && ageMin > 30;
 
         hkjcPill.className = "feed-pill ok";
         hkjcPill.textContent = "馬會雲端：" + matches.length + " 場 (英名" + enMatched + "｜" + mode + ")";
@@ -1167,7 +1201,7 @@
         if (manual || cloudIso !== lastCloudUpdatedIso || changedThisSync > 0 || newlyAddedThisSync > 0) {
           lastCloudUpdatedIso = cloudIso;
           addLog(
-            "同步完成 (" + mode + ")：雲端抓盤時間 " + cloudHkt +
+            "同步完成 (" + mode + " / 引擎:" + engineUsed + ")：抓盤時間 " + cloudHkt +
             "｜未開賽 " + matches.length + " 場 (英文名 " + enMatched + " 場)｜新增 +" +
             Math.max(cloudNewAdded, newlyAddedThisSync) + " 場｜變盤 " + Math.max(cloudChanged, changedThisSync) + " 場。"
           );
@@ -1185,7 +1219,7 @@
 
     function setStrategyMode(mode) {
       strategyMode = mode;
-      localStorage.setItem("hkjc_v23_mode", mode);
+      localStorage.setItem("hkjc_v24_mode", mode);
       "strict,standard,active".split(",").forEach(k => {
         const el = document.getElementById("modeBtn_" + k);
         if (el) el.classList.toggle("active", k === mode);
@@ -1195,7 +1229,7 @@
 
     function setDropThreshold(val) {
       dropThreshold = parseFloat(val) || 3.0;
-      localStorage.setItem("hkjc_v23_drop", String(dropThreshold));
+      localStorage.setItem("hkjc_v24_drop", String(dropThreshold));
       renderAll();
     }
 
@@ -1367,7 +1401,7 @@
           '<span class="verdict-badge ' + vClass + '">' + ev.verdictText + '</span>' +
         '</div>' +
 
-        '<div class="section-title">v23 去縮減獨立模型精算分解（解除盤口過度錨定）</div>' +
+        '<div class="section-title">v24 去縮減獨立模型精算分解</div>' +
         '<div class="factor-box">' +
           '<div class="factor-row"><span>動態權重配置</span><strong style="color:#7dd3fc;font-size:0.73rem;">' + ev.weightNote + '</strong></div>' +
           '<div class="factor-row"><span>1. Dixon-Coles 1X2 雙變量解算</span><strong>' + ev.hadInfo.lambda.toFixed(2) + ' 球 (' + (ev.hadInfo.active ? '主' + ev.hadInfo.lambdaH.toFixed(2) + '/客' + ev.hadInfo.lambdaA.toFixed(2) : '基準') + ')</strong></div>' +
@@ -1512,12 +1546,12 @@
 
     function hardResetCache() {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("hkjc_v23_matches");
       localStorage.removeItem("hkjc_v22_matches");
-      localStorage.removeItem("hkjc_v21_matches");
       cachedCommitEtag = "";
       cachedCommitSha = "";
       cachedCloudPayload = null;
-      location.href = location.pathname + "?v=23&t=" + Date.now();
+      location.href = location.pathname + "?v=24&t=" + Date.now();
     }
 
     function init() {
@@ -1526,7 +1560,7 @@
       if (dropSel) dropSel.value = dropThreshold.toFixed(1);
 
       try {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("hkjc_v23_matches") || "[]");
         if (Array.isArray(cached) && cached.length) {
           matches = cached;
           selectedId = matches.at(0).id;
