@@ -1,4 +1,4 @@
-name: HKJC HiLo Live Odds & Drop Sync (v23)
+name: HKJC HiLo Live Odds & Drop Sync (v24)
 
 on:
   schedule:
@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'index.html'
       - 'hkjc_scraper.py'
       - '.github/workflows/hkjc_sync.yml'
 
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   sync-hkjc-odds:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -31,25 +32,29 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Playwright & OS Browser Dependencies
+      - name: Install Dual Browser Engines (Chromium + Firefox) & OS Libraries
         run: |
           pip install -q playwright
-          playwright install --with-deps chromium
+          playwright install --with-deps chromium firefox
 
       - name: Scrape Live Bilingual HKJC Matches & Odds
         run: python hkjc_scraper.py
 
-      - name: Commit, Push & Purge CDN Cache Immediately
+      - name: Conflict-Proof Commit, Push & CDN Cache Purge
         run: |
+          cp data/hkjc_hilo.json /tmp/hkjc_hilo_fresh.json
+          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
           git config user.name "hkjc-sync-bot"
           git config user.email "actions@github.com"
+          git fetch origin "$BRANCH_NAME"
+          git reset --hard "origin/$BRANCH_NAME"
+          mkdir -p data
+          cp /tmp/hkjc_hilo_fresh.json data/hkjc_hilo.json
           git add data/hkjc_hilo.json
           if git diff --staged --quiet; then
             echo "No changes detected."
             exit 0
           fi
-          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
-          git commit -m "Live HKJC bilingual odds & English team sync (v23)"
-          git pull --rebase origin "$BRANCH_NAME" || true
+          git commit -m "Live HKJC dual-engine bilingual sync (v24)"
           git push origin "HEAD:$BRANCH_NAME"
           curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${BRANCH_NAME}/data/hkjc_hilo.json" || true
