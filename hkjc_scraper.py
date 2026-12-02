@@ -21,32 +21,46 @@ PREFERRED_LINES = ("2.5", "2.0/2.5", "2.5/3.0", "2.0", "3.0", "3.0/3.5", "1.5/2.
 LINE_PRIORITY = {ln: idx for idx, ln in enumerate(PREFERRED_LINES)}
 
 DIRECT_GQL_ENDPOINT = "https://info.cld.hkjc.com/graphql/base/"
-DIRECT_GQL_QUERY = """
-query matchList($startIndex: Int, $endIndex: Int, $startDate: String, $endDate: String, $oddsTypes: [FootballOddsType]!) {
-  matches(startIndex: $startIndex, endIndex: $endIndex, startDate: $startDate, endDate: $endDate, fbOddsTypesM: $oddsTypes) {
+
+# Uses inline enum literals (HIL, HAD) so GraphQL infers enum types automatically without variable-type mismatches
+INLINE_ENUM_LIST = chr(91) + "HIL, HAD" + chr(93)
+DIRECT_GQL_QUERY = f"""
+query matchList($startIndex: Int, $endIndex: Int, $startDate: String, $endDate: String) {{
+  matches(startIndex: $startIndex, endIndex: $endIndex, startDate: $startDate, endDate: $endDate, fbOddsTypesM: {INLINE_ENUM_LIST}) {{
     id
     frontEndId
     matchDate
     kickOffTime
     status
-    homeTeam { name_ch name_en }
-    awayTeam { name_ch name_en }
-    tournament { name_ch name_en }
-    foPools(oddsTypes: $oddsTypes) {
+    homeTeam {{ name_ch name_en }}
+    awayTeam {{ name_ch name_en }}
+    tournament {{ name_ch name_en }}
+    foPools(oddsTypes: {INLINE_ENUM_LIST}) {{
       oddsType
       status
-      lines {
+      lines {{
         lineId
         status
         condition
-        combinations {
+        combinations {{
           str
           status
           currentOdds
-        }
-      }
-    }
-  }
+        }}
+      }}
+    }}
+  }}
+}}
+"""
+
+STEALTH_INIT_JS = r"""
+() => {
+  try {
+    Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+    window.chrome = window.chrome || { runtime: {} };
+    Object.defineProperty(navigator, 'languages', { get: () => Array.of('zh-HK', 'zh-TW', 'zh', 'en-US', 'en') });
+    Object.defineProperty(navigator, 'plugins', { get: () => Array.of(1, 2, 3, 4) });
+  } catch (e) {}
 }
 """
 
@@ -144,7 +158,7 @@ def parse_odd_float(raw_val):
         return 0.0
     s = str(raw_val).strip().replace(",", "")
     if "@" in s:
-        s = s.split("@")[-1]
+        s = s.rsplit("@", 1).pop()
     try:
         return float(s)
     except Exception:
@@ -162,7 +176,7 @@ def parse_kickoff_to_ms(val):
         return 0
     try:
         if s.endswith("Z"):
-            s = s[:-1] + "+00:00"
+            s = s[:len(s) - 1] + "+00:00"
         dt = datetime.fromisoformat(s)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=HKT)
@@ -361,7 +375,7 @@ def walk_graphql_matches(obj, collected, had_cache, en_cache, now_ms):
 
 DOM_EXTRACT_JS = r"""
 () => {
-  const rows = [];
+  const rows = Array.of();
   const allNodes = Array.from(document.querySelectorAll('tr, div[class*="match"], div[class*="row"], div[class*="item"]'));
   const seen = new Set();
   const openBr = String.fromCharCode(91);
@@ -369,8 +383,8 @@ DOM_EXTRACT_JS = r"""
 
   for (const el of allNodes) {
     const txt = (el.innerText || '').replace(/\s+/g, ' ').trim();
-    if (!txt || txt.length > 360) continue;
-    const allCodes = txt.match(/\bFB\d{4}\b/g) || [];
+    if (!txt || txt.length > 380) continue;
+    const allCodes = txt.match(/\bFB\d{4}\b/g) || Array.of();
     if (allCodes.length !== 1) continue;
     const code = allCodes.at(0);
     if (seen.has(code)) continue;
@@ -384,7 +398,7 @@ DOM_EXTRACT_JS = r"""
     }
 
     const vsMatch = txt.match(/([^\d\s]{2,28}(?:\s+[A-Za-z0-9.&'-]{2,20}){0,3})\s+(?:對|vs|VS|v)\s+([^\d\s]{2,28}(?:\s+[A-Za-z0-9.&'-]{2,20}){0,3})/);
-    const oddsMatches = txt.match(/\b[1-6]\.\d{2}\b/g) || [];
+    const oddsMatches = txt.match(/\b[1-6]\.\d{2}\b/g) || Array.of();
     if (vsMatch && oddsMatches.length >= 2) {
       seen.add(code);
       const dtMatch = txt.match(/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})/);
@@ -400,6 +414,25 @@ DOM_EXTRACT_JS = r"""
     }
   }
   return rows;
+}
+"""
+
+INPAGE_GQL_FETCH_JS = r"""
+async ({ url, bodyStr }) => {
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: bodyStr,
+      credentials: 'omit',
+      cache: 'no-store'
+    });
+    if (!r.ok) return { ok: false, status: r.status };
+    const data = await r.json();
+    return { ok: true, data };
+  } catch (err) {
+    return { ok: false, err: String(err) };
+  }
 }
 """
 
@@ -421,20 +454,193 @@ def parse_ddmm_hhmm_hkt(dm_str, now_hkt):
         return 0
 
 
-async def wait_until_hkjc_populated(page, max_wait_ms=18000):
+async def wait_until_hkjc_populated(page, collected, before_cnt, max_wait_ms=22000):
     waited = 0
-    step = 800
+    step = 900
     while waited < max_wait_ms:
+        if len(collected) > before_cnt:
+            await page.wait_for_timeout(1200)
+            return True
         try:
             has_fb = await page.evaluate("() => /FB\\d{4}/.test(document.body ? document.body.innerText : '')")
             if has_fb:
-                await page.wait_for_timeout(900)
+                await page.wait_for_timeout(1000)
                 return True
         except Exception:
             pass
         await page.wait_for_timeout(step)
         waited += step
     return False
+
+
+async def run_engine_scrape(p, engine_name, now_dt, now_ms, start_d, end_d, collected, had_cache, en_cache):
+    gql_templates = {}
+    if engine_name == "chromium":
+        browser = await p.chromium.launch(
+            headless=True,
+            args=[
+                "--no-sandbox",
+                "--disable-setuid-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-blink-features=AutomationControlled",
+                "--window-size=1440,2600"
+            ]
+        )
+        ver = browser.version
+        native_ua = (
+            f"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            f"(KHTML, like Gecko) Chrome/{ver} Safari/537.36"
+        )
+        context = await browser.new_context(
+            viewport={"width": 1440, "height": 2600},
+            locale="zh-HK",
+            timezone_id="Asia/Hong_Kong",
+            user_agent=native_ua
+        )
+    else:
+        browser = await p.firefox.launch(headless=True)
+        context = await browser.new_context(
+            viewport={"width": 1440, "height": 2600},
+            locale="zh-HK",
+            timezone_id="Asia/Hong_Kong"
+        )
+
+    await context.add_init_script(STEALTH_INIT_JS)
+    page = await context.new_page()
+
+    if engine_name == "chromium":
+        try:
+            cdp = await context.new_cdp_session(page)
+            await cdp.send("Network.enable")
+            await cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
+        except Exception:
+            pass
+
+    async def on_response(response):
+        url = response.url
+        if "graphql" not in url.lower() or response.status != 200:
+            return
+        try:
+            req = response.request
+            if req.method == "POST" and req.post_data:
+                body_json = json.loads(req.post_data)
+                if isinstance(body_json, dict) and "variables" in body_json:
+                    p_str = json.dumps(body_json)
+                    lang_key = "en" if ('"en"' in p_str.lower() or "/en/" in page.url.lower()) else "ch"
+                    if ("HIL" in p_str.upper() or "MATCH" in p_str.upper()) and lang_key not in gql_templates:
+                        gql_templates[lang_key] = (url, body_json)
+            data = await response.json()
+            walk_graphql_matches(data, collected, had_cache, en_cache, now_ms)
+        except Exception:
+            pass
+
+    page.on("response", on_response)
+
+    pages_to_visit = (
+        ("https://bet.hkjc.com/ch/football/home", "ch", 8),
+        ("https://bet.hkjc.com/ch/football/hil", "ch", 28),
+        ("https://bet.hkjc.com/en/football/hil", "en", 22),
+    )
+
+    for target_url, lang_tag, scroll_steps in pages_to_visit:
+        try:
+            before_cnt = len(collected)
+            resp = await page.goto(target_url, wait_until="domcontentloaded", timeout=50000)
+            status_code = resp.status if resp else 0
+            await wait_until_hkjc_populated(page, collected, before_cnt, max_wait_ms=20000)
+            title_txt = await page.title()
+            print(f"[{engine_name}] Visited {target_url} (HTTP {status_code} | title='{title_txt[:40]}' | collected={len(collected)})")
+
+            for _ in range(scroll_steps):
+                await page.mouse.wheel(0, 1600)
+                await page.wait_for_timeout(320)
+
+            if "hil" in target_url:
+                dom_rows = await page.evaluate(DOM_EXTRACT_JS)
+                for r in (dom_rows or []):
+                    fid = r["id"]
+                    ko_dom = parse_ddmm_hhmm_hkt(r.get("dmStr", ""), now_dt)
+                    if ko_dom > 0 and ko_dom <= now_ms - 60_000:
+                        continue
+                    if lang_tag == "en":
+                        en_cache[fid] = {
+                            "homeEn": r["home"],
+                            "awayEn": r["away"],
+                            "leagueEn": en_cache.get(fid, {}).get("leagueEn", "")
+                        }
+                        if fid in collected:
+                            collected[fid]["homeEn"] = r["home"]
+                            collected[fid]["awayEn"] = r["away"]
+                    elif fid not in collected:
+                        had_m = had_cache.get(fid, {"H": 0.0, "D": 0.0, "A": 0.0})
+                        en_m = en_cache.get(fid, {})
+                        collected[fid] = {
+                            "id": fid,
+                            "league": "足智彩賽事",
+                            "leagueEn": en_m.get("leagueEn", ""),
+                            "home": r["home"],
+                            "away": r["away"],
+                            "homeEn": en_m.get("homeEn", ""),
+                            "awayEn": en_m.get("awayEn", ""),
+                            "kickoffMs": ko_dom,
+                            "line": r["line"],
+                            "oddsHigh": round(float(r["oddsHigh"]), 2),
+                            "oddsLow": round(float(r["oddsLow"]), 2),
+                            "hadHome": had_m["H"],
+                            "hadDraw": had_m["D"],
+                            "hadAway": had_m["A"]
+                        }
+        except Exception as e:
+            print(f"[{engine_name}] Navigation note ({target_url}): {e}")
+
+    # Replay intercepted GraphQL templates INSIDE the live browser tab (shares real browser TLS + session)
+    for lang_key, (gql_url, base_payload) in list(gql_templates.items()):
+        for s_idx, e_idx in ((1, 100), (101, 200), (201, 300), (301, 400)):
+            mod_body = copy.deepcopy(base_payload)
+            vars_dict = mod_body.get("variables")
+            if isinstance(vars_dict, dict):
+                if "startIndex" in vars_dict:
+                    vars_dict["startIndex"] = s_idx
+                if "endIndex" in vars_dict:
+                    vars_dict["endIndex"] = e_idx
+                if "startDate" in vars_dict and vars_dict["startDate"]:
+                    vars_dict["startDate"] = start_d
+                if "endDate" in vars_dict and vars_dict["endDate"]:
+                    vars_dict["endDate"] = end_d
+            try:
+                res_obj = await page.evaluate(
+                    INPAGE_GQL_FETCH_JS,
+                    {"url": gql_url, "bodyStr": json.dumps(mod_body)}
+                )
+                if isinstance(res_obj, dict) and res_obj.get("ok") and res_obj.get("data"):
+                    walk_graphql_matches(res_obj["data"], collected, had_cache, en_cache, now_ms)
+            except Exception:
+                pass
+
+    # Inline-Enum Direct GraphQL fallback executed inside the live browser tab
+    if len(collected) < 25:
+        for s_idx, e_idx in ((1, 100), (101, 200), (201, 300)):
+            direct_payload = {
+                "operationName": "matchList",
+                "query": DIRECT_GQL_QUERY,
+                "variables": {
+                    "startIndex": s_idx,
+                    "endIndex": e_idx,
+                    "startDate": start_d,
+                    "endDate": end_d
+                }
+            }
+            try:
+                res_obj = await page.evaluate(
+                    INPAGE_GQL_FETCH_JS,
+                    {"url": DIRECT_GQL_ENDPOINT, "bodyStr": json.dumps(direct_payload)}
+                )
+                if isinstance(res_obj, dict) and res_obj.get("ok") and res_obj.get("data"):
+                    walk_graphql_matches(res_obj["data"], collected, had_cache, en_cache, now_ms)
+            except Exception:
+                pass
+
+    await browser.close()
 
 
 async def scrape_hkjc():
@@ -447,170 +653,18 @@ async def scrape_hkjc():
     collected = {}
     had_cache = {}
     en_cache = {}
-    gql_templates = {}
+    engine_used = "chromium-stealth"
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(
-            headless=True,
-            args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]
-        )
-        context = await browser.new_context(
-            viewport={"width": 1440, "height": 2600},
-            locale="zh-HK",
-            timezone_id="Asia/Hong_Kong",
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
-            )
-        )
-        page = await context.new_page()
-
-        try:
-            cdp = await context.new_cdp_session(page)
-            await cdp.send("Network.enable")
-            await cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
-        except Exception as e:
-            print("CDP cache disable warning:", e)
-
-        async def on_response(response):
-            url = response.url
-            if "graphql" not in url.lower() or response.status != 200:
-                return
-            try:
-                req = response.request
-                if req.method == "POST" and req.post_data:
-                    body_json = json.loads(req.post_data)
-                    if isinstance(body_json, dict) and "variables" in body_json:
-                        p_str = json.dumps(body_json)
-                        lang_key = "en" if ('"en"' in p_str.lower() or "/en/" in page.url.lower()) else "ch"
-                        if ("HIL" in p_str.upper() or "MATCH" in p_str.upper()) and lang_key not in gql_templates:
-                            hdrs = {
-                                k: v for k, v in req.headers.items()
-                                if k.lower() in ("content-type", "accept", "origin", "referer", "user-agent")
-                            }
-                            gql_templates[lang_key] = (url, body_json, hdrs)
-                data = await response.json()
-                walk_graphql_matches(data, collected, had_cache, en_cache, now_ms)
-            except Exception:
-                pass
-
-        page.on("response", on_response)
-
-        pages_to_visit = (
-            ("https://bet.hkjc.com/ch/football/had", "ch", 12),
-            ("https://bet.hkjc.com/ch/football/hil", "ch", 26),
-            ("https://bet.hkjc.com/en/football/hil", "en", 20),
-        )
-
-        for target_url, lang_tag, scroll_steps in pages_to_visit:
-            try:
-                await page.goto(target_url, wait_until="domcontentloaded", timeout=45000)
-                await wait_until_hkjc_populated(page, max_wait_ms=18000)
-
-                for _ in range(scroll_steps):
-                    await page.mouse.wheel(0, 1600)
-                    await page.wait_for_timeout(320)
-
-                if "hil" in target_url:
-                    dom_rows = await page.evaluate(DOM_EXTRACT_JS)
-                    for r in (dom_rows or []):
-                        fid = r["id"]
-                        ko_dom = parse_ddmm_hhmm_hkt(r.get("dmStr", ""), now_dt)
-                        if ko_dom > 0 and ko_dom <= now_ms - 60_000:
-                            continue
-                        if lang_tag == "en":
-                            en_cache[fid] = {
-                                "homeEn": r["home"],
-                                "awayEn": r["away"],
-                                "leagueEn": en_cache.get(fid, {}).get("leagueEn", "")
-                            }
-                            if fid in collected:
-                                collected[fid]["homeEn"] = r["home"]
-                                collected[fid]["awayEn"] = r["away"]
-                        elif fid not in collected:
-                            had_m = had_cache.get(fid, {"H": 0.0, "D": 0.0, "A": 0.0})
-                            en_m = en_cache.get(fid, {})
-                            collected[fid] = {
-                                "id": fid,
-                                "league": "足智彩賽事",
-                                "leagueEn": en_m.get("leagueEn", ""),
-                                "home": r["home"],
-                                "away": r["away"],
-                                "homeEn": en_m.get("homeEn", ""),
-                                "awayEn": en_m.get("awayEn", ""),
-                                "kickoffMs": ko_dom,
-                                "line": r["line"],
-                                "oddsHigh": round(float(r["oddsHigh"]), 2),
-                                "oddsLow": round(float(r["oddsLow"]), 2),
-                                "hadHome": had_m["H"],
-                                "hadDraw": had_m["D"],
-                                "hadAway": had_m["A"]
-                            }
-            except Exception as e:
-                print(f"Page visit note ({target_url}): {e}")
-
-        # Replay intercepted GraphQL templates across paginated ranges (1..400)
-        for lang_key, (gql_url, base_payload, gql_headers) in list(gql_templates.items()):
-            for s_idx, e_idx in ((1, 100), (101, 200), (201, 300), (301, 400)):
-                mod_body = copy.deepcopy(base_payload)
-                vars_dict = mod_body.get("variables")
-                if isinstance(vars_dict, dict):
-                    if "startIndex" in vars_dict:
-                        vars_dict["startIndex"] = s_idx
-                    if "endIndex" in vars_dict:
-                        vars_dict["endIndex"] = e_idx
-                    if "startDate" in vars_dict and vars_dict["startDate"]:
-                        vars_dict["startDate"] = start_d
-                    if "endDate" in vars_dict and vars_dict["endDate"]:
-                        vars_dict["endDate"] = end_d
-                try:
-                    resp = await context.request.post(
-                        gql_url,
-                        data=json.dumps(mod_body),
-                        headers=gql_headers,
-                        timeout=15000
-                    )
-                    if resp.ok:
-                        j_data = await resp.json()
-                        walk_graphql_matches(j_data, collected, had_cache, en_cache, now_ms)
-                except Exception:
-                    pass
-
-        # Direct GraphQL safety fallback if fewer than 20 matches were found via SPA scroll
-        if len(collected) < 20:
-            for s_idx, e_idx in ((1, 100), (101, 200), (201, 300)):
-                direct_payload = {
-                    "operationName": "matchList",
-                    "query": DIRECT_GQL_QUERY,
-                    "variables": {
-                        "startIndex": s_idx,
-                        "endIndex": e_idx,
-                        "startDate": start_d,
-                        "endDate": end_d,
-                        "oddsTypes": ["HIL", "HAD"]
-                    }
-                }
-                try:
-                    resp = await context.request.post(
-                        DIRECT_GQL_ENDPOINT,
-                        data=json.dumps(direct_payload),
-                        headers={
-                            "Content-Type": "application/json",
-                            "Origin": "https://bet.hkjc.com",
-                            "Referer": "https://bet.hkjc.com/ch/football/hil"
-                        },
-                        timeout=15000
-                    )
-                    if resp.ok:
-                        walk_graphql_matches(await resp.json(), collected, had_cache, en_cache, now_ms)
-                except Exception:
-                    pass
-
-        await browser.close()
+        await run_engine_scrape(p, "chromium", now_dt, now_ms, start_d, end_d, collected, had_cache, en_cache)
+        if len(collected) < 10:
+            print(f"Chromium collected {len(collected)} matches; activating Firefox Gecko failover engine...")
+            engine_used = "firefox-gecko"
+            await run_engine_scrape(p, "firefox", now_dt, now_ms, start_d, end_d, collected, had_cache, en_cache)
 
     scraped_fresh_count = len(collected)
     if scraped_fresh_count == 0:
-        print("ERROR: 0 live matches scraped from HKJC! Failing loudly so stale odds are not recycled.")
+        print("ERROR: Both Chromium and Firefox scraped 0 live matches from HKJC! Check if HKJC is in maintenance.")
         sys.exit(1)
 
     now_hkt_str = now_dt.strftime("%d/%m %H:%M:%S")
@@ -669,11 +723,12 @@ async def scrape_hkjc():
         if not hist:
             hist.append({"t": now_hkt_str + " (初盤)", "line": open_line, "h": open_h, "l": open_l})
         else:
-            last_pt = hist[-1]
+            last_pt = hist[len(hist) - 1]
             last_pt_line = str(last_pt.get("line") or cur["line"])
             if last_pt_line != cur["line"] or abs(float(last_pt.get("h", 0)) - cur["oddsHigh"]) >= 0.01 or abs(float(last_pt.get("l", 0)) - cur["oddsLow"]) >= 0.01:
                 hist.append({"t": now_hkt_str, "line": cur["line"], "h": cur["oddsHigh"], "l": cur["oddsLow"]})
-                hist = hist[-16:]
+                if len(hist) > 16:
+                    hist = hist[len(hist) - 16:]
 
         cur["openLine"] = open_line
         cur["openHigh"] = round(open_h, 2)
@@ -689,7 +744,8 @@ async def scrape_hkjc():
 
     os.makedirs("data", exist_ok=True)
     out_payload = {
-        "version": "v23",
+        "version": "v24",
+        "engineUsed": engine_used,
         "updatedAtIso": now_dt.isoformat(),
         "updatedAtHkt": now_hkt_str,
         "count": len(final_matches),
@@ -704,7 +760,7 @@ async def scrape_hkjc():
         json.dump(out_payload, f, ensure_ascii=False, indent=2)
 
     print(
-        f"[{now_hkt_str} HKT] Saved {len(final_matches)} live HKJC matches "
+        f"[{now_hkt_str} HKT | {engine_used}] Saved {len(final_matches)} live HKJC matches "
         f"(English names: {english_names_count} | New: +{new_added_count} | Odds/Line moved: {changed_count})."
     )
 
