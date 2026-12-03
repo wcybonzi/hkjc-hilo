@@ -4,6 +4,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
@@ -22,7 +23,6 @@ LINE_PRIORITY = {ln: idx for idx, ln in enumerate(PREFERRED_LINES)}
 
 DIRECT_GQL_ENDPOINT = "https://info.cld.hkjc.com/graphql/base/"
 
-# Uses inline enum literals (HIL, HAD) so GraphQL infers enum types automatically without variable-type mismatches
 INLINE_ENUM_LIST = chr(91) + "HIL, HAD" + chr(93)
 DIRECT_GQL_QUERY = f"""
 query matchList($startIndex: Int, $endIndex: Int, $startDate: String, $endDate: String) {{
@@ -78,6 +78,28 @@ def is_ascii_english(text):
     return bool(s) and not has_cjk(s) and any("a" <= c.lower() <= "z" for c in s)
 
 
+def shin_devig_2way(odds_h, odds_l):
+    pi_h = 1.0 / max(1.02, float(odds_h or 1.85))
+    pi_l = 1.0 / max(1.02, float(odds_l or 1.85))
+    s = pi_h + pi_l
+    if s <= 1.0001:
+        return pi_h / s, pi_l / s
+    z_lo, z_hi = 0.0, min(0.45, (s - 1.0) * 1.95)
+    for _ in range(24):
+        z = 0.5 * (z_lo + z_hi)
+        p1 = (math.sqrt(z * z + 4.0 * (1.0 - z) * (pi_h * pi_h / s)) - z) / (2.0 * (1.0 - z))
+        p2 = (math.sqrt(z * z + 4.0 * (1.0 - z) * (pi_l * pi_l / s)) - z) / (2.0 * (1.0 - z))
+        if p1 + p2 > 1.0:
+            z_lo = z
+        else:
+            z_hi = z
+    zs = 0.5 * (z_lo + z_hi)
+    po = (math.sqrt(zs * zs + 4.0 * (1.0 - zs) * (pi_h * pi_h / s)) - zs) / (2.0 * (1.0 - zs))
+    pu = (math.sqrt(zs * zs + 4.0 * (1.0 - zs) * (pi_l * pi_l / s)) - zs) / (2.0 * (1.0 - zs))
+    norm = po + pu
+    return po / norm, pu / norm
+
+
 def poisson_pmf(k, lam):
     if lam <= 0:
         return 1.0 if k == 0 else 0.0
@@ -104,16 +126,14 @@ def single_line_ev(single_line, lam, odds_h, odds_l):
 
 
 def solve_market_implied_lambda(line_str, odds_h, odds_l):
-    h = max(1.04, float(odds_h or 1.85))
-    l = max(1.04, float(odds_l or 1.85))
-    overround = (1.0 / h) + (1.0 / l)
-    fair_h = h * overround
-    fair_l = l * overround
+    p_over, p_under = shin_devig_2way(odds_h, odds_l)
+    fair_h = 1.0 / max(0.03, p_over)
+    fair_l = 1.0 / max(0.03, p_under)
     clean = str(line_str or "2.5").strip()
     parts = [float(x) for x in clean.split("/") if x] if "/" in clean else [float(clean or 2.5)]
 
-    lo, hi = 0.65, 5.80
-    for _ in range(30):
+    lo, hi = 0.65, 5.85
+    for _ in range(28):
         mid = 0.5 * (lo + hi)
         if len(parts) == 2:
             l1, l2 = parts
@@ -454,17 +474,17 @@ def parse_ddmm_hhmm_hkt(dm_str, now_hkt):
         return 0
 
 
-async def wait_until_hkjc_populated(page, collected, before_cnt, max_wait_ms=22000):
+async def wait_until_hkjc_populated(page, collected, before_cnt, max_wait_ms=16000):
     waited = 0
-    step = 900
+    step = 800
     while waited < max_wait_ms:
         if len(collected) > before_cnt:
-            await page.wait_for_timeout(1200)
+            await page.wait_for_timeout(900)
             return True
         try:
             has_fb = await page.evaluate("() => /FB\\d{4}/.test(document.body ? document.body.innerText : '')")
             if has_fb:
-                await page.wait_for_timeout(1000)
+                await page.wait_for_timeout(800)
                 return True
         except Exception:
             pass
@@ -537,23 +557,23 @@ async def run_engine_scrape(p, engine_name, now_dt, now_ms, start_d, end_d, coll
     page.on("response", on_response)
 
     pages_to_visit = (
-        ("https://bet.hkjc.com/ch/football/home", "ch", 8),
-        ("https://bet.hkjc.com/ch/football/hil", "ch", 28),
-        ("https://bet.hkjc.com/en/football/hil", "en", 22),
+        ("https://bet.hkjc.com/ch/football/home", "ch", 6),
+        ("https://bet.hkjc.com/ch/football/hil", "ch", 22),
+        ("https://bet.hkjc.com/en/football/hil", "en", 18),
     )
 
     for target_url, lang_tag, scroll_steps in pages_to_visit:
         try:
             before_cnt = len(collected)
-            resp = await page.goto(target_url, wait_until="domcontentloaded", timeout=50000)
+            resp = await page.goto(target_url, wait_until="domcontentloaded", timeout=45000)
             status_code = resp.status if resp else 0
-            await wait_until_hkjc_populated(page, collected, before_cnt, max_wait_ms=20000)
+            await wait_until_hkjc_populated(page, collected, before_cnt, max_wait_ms=16000)
             title_txt = await page.title()
-            print(f"[{engine_name}] Visited {target_url} (HTTP {status_code} | title='{title_txt[:40]}' | collected={len(collected)})")
+            print(f"Engine={engine_name} | URL={target_url} | HTTP={status_code} | title='{title_txt[:36]}' | collected={len(collected)}")
 
             for _ in range(scroll_steps):
-                await page.mouse.wheel(0, 1600)
-                await page.wait_for_timeout(320)
+                await page.mouse.wheel(0, 1700)
+                await page.wait_for_timeout(260)
 
             if "hil" in target_url:
                 dom_rows = await page.evaluate(DOM_EXTRACT_JS)
@@ -591,9 +611,8 @@ async def run_engine_scrape(p, engine_name, now_dt, now_ms, start_d, end_d, coll
                             "hadAway": had_m["A"]
                         }
         except Exception as e:
-            print(f"[{engine_name}] Navigation note ({target_url}): {e}")
+            print(f"Engine={engine_name} navigation note ({target_url}): {e}")
 
-    # Replay intercepted GraphQL templates INSIDE the live browser tab (shares real browser TLS + session)
     for lang_key, (gql_url, base_payload) in list(gql_templates.items()):
         for s_idx, e_idx in ((1, 100), (101, 200), (201, 300), (301, 400)):
             mod_body = copy.deepcopy(base_payload)
@@ -617,7 +636,6 @@ async def run_engine_scrape(p, engine_name, now_dt, now_ms, start_d, end_d, coll
             except Exception:
                 pass
 
-    # Inline-Enum Direct GraphQL fallback executed inside the live browser tab
     if len(collected) < 25:
         for s_idx, e_idx in ((1, 100), (101, 200), (201, 300)):
             direct_payload = {
@@ -657,14 +675,15 @@ async def scrape_hkjc():
 
     async with async_playwright() as p:
         await run_engine_scrape(p, "chromium", now_dt, now_ms, start_d, end_d, collected, had_cache, en_cache)
-        if len(collected) < 10:
-            print(f"Chromium collected {len(collected)} matches; activating Firefox Gecko failover engine...")
+        if len(collected) < 8:
+            print(f"Chromium collected {len(collected)} matches; installing & launching Firefox on-demand failover...")
+            subprocess.run([sys.executable, "-m", "playwright", "install", "--with-deps", "firefox"], check=False)
             engine_used = "firefox-gecko"
             await run_engine_scrape(p, "firefox", now_dt, now_ms, start_d, end_d, collected, had_cache, en_cache)
 
     scraped_fresh_count = len(collected)
     if scraped_fresh_count == 0:
-        print("ERROR: Both Chromium and Firefox scraped 0 live matches from HKJC! Check if HKJC is in maintenance.")
+        print("ERROR: 0 live matches scraped from HKJC! Check if HKJC is in scheduled maintenance.")
         sys.exit(1)
 
     now_hkt_str = now_dt.strftime("%d/%m %H:%M:%S")
@@ -744,7 +763,7 @@ async def scrape_hkjc():
 
     os.makedirs("data", exist_ok=True)
     out_payload = {
-        "version": "v24",
+        "version": "v25",
         "engineUsed": engine_used,
         "updatedAtIso": now_dt.isoformat(),
         "updatedAtHkt": now_hkt_str,
@@ -760,8 +779,8 @@ async def scrape_hkjc():
         json.dump(out_payload, f, ensure_ascii=False, indent=2)
 
     print(
-        f"[{now_hkt_str} HKT | {engine_used}] Saved {len(final_matches)} live HKJC matches "
-        f"(English names: {english_names_count} | New: +{new_added_count} | Odds/Line moved: {changed_count})."
+        f"HKT={now_hkt_str} | Engine={engine_used} | Saved={len(final_matches)} "
+        f"| English={english_names_count} | New=+{new_added_count} | Moved={changed_count}"
     )
 
 
