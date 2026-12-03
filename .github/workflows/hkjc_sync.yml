@@ -1,9 +1,10 @@
-name: HKJC HiLo Live Odds & Drop Sync (v24)
+name: HKJC HiLo Live Odds & Ensemble Sync (v25)
 
 on:
   schedule:
-    - cron: '0,10,20,30,40,50 0-23 1-31 1-12 0-6'
+    - cron: '7,27,47 0-23 1-31 1-12 0-6'
   workflow_dispatch:
+  repository_dispatch:
   push:
     paths:
       - 'index.html'
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   sync-hkjc-odds:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -32,15 +33,15 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Dual Browser Engines (Chromium + Firefox) & OS Libraries
+      - name: Install Fast Primary Chromium Engine (Firefox Installed Only On-Demand)
         run: |
           pip install -q playwright
-          playwright install --with-deps chromium firefox
+          playwright install --with-deps chromium
 
-      - name: Scrape Live Bilingual HKJC Matches & Odds
+      - name: Scrape Live Bilingual HKJC Matches & Shin Implied Odds
         run: python hkjc_scraper.py
 
-      - name: Conflict-Proof Commit, Push & CDN Cache Purge
+      - name: Conflict-Proof Force-Fresh Commit, Push & CDN Cache Purge
         run: |
           cp data/hkjc_hilo.json /tmp/hkjc_hilo_fresh.json
           BRANCH_NAME="${GITHUB_REF_NAME:-main}"
@@ -55,6 +56,6 @@ jobs:
             echo "No changes detected."
             exit 0
           fi
-          git commit -m "Live HKJC dual-engine bilingual sync (v24)"
+          git commit -m "Live HKJC bilingual ensemble sync (v25)"
           git push origin "HEAD:$BRANCH_NAME"
           curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${BRANCH_NAME}/data/hkjc_hilo.json" || true
