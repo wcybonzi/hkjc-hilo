@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>足智彩「入球大細」全自動正期望值 (+EV) 精算系統 v24</title>
+  <title>足智彩「入球大細」全自動混合精算系統 v25 (Shin去水 + DC-NB雙分佈 + 自動喚醒雲端)</title>
   <style>
     :root {
       --bg-dark: #09101d; --bg-card: #121c30; --bg-panel: #1a2742; --border: #293a5a;
@@ -20,12 +20,13 @@
     .header-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge { background: var(--hkjc-gold); color: #0f172a; font-weight: 900; font-size: 0.78rem; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
-    .brand h1 { font-size: 1.02rem; font-weight: 800; }
-    .brand p { font-size: 0.73rem; color: var(--text-muted); }
+    .brand h1 { font-size: 1.01rem; font-weight: 800; }
+    .brand p { font-size: 0.72rem; color: var(--text-muted); }
     .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button { cursor: pointer; border: none; border-radius: 8px; font-weight: 700; font-size: 0.82rem; padding: 8px 13px; transition: all 0.15s ease; }
+    button { cursor: pointer; border: none; border-radius: 8px; font-weight: 700; font-size: 0.81rem; padding: 8px 13px; transition: all 0.15s ease; }
     .btn-primary { background: var(--accent-blue); color: #082f49; }
     .btn-gold { background: var(--hkjc-gold); color: #0f172a; }
+    .btn-wake { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; }
     .btn-outline { background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border); }
     .btn-outline:hover { background: #243556; }
     .sync-bar { background: #0d1628; border-bottom: 1px solid var(--border); padding: 9px 18px; }
@@ -41,16 +42,18 @@
     .container { max-width: 1440px; margin: 16px auto; padding: 0 15px; }
     .stale-alert { display: none; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.65); color: #fde68a; border-radius: 10px; padding: 11px 14px; margin-bottom: 12px; font-size: 0.79rem; font-weight: 700; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .stale-alert.show { display: flex; }
+    .wake-banner { display: none; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.6); color: #a7f3d0; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.79rem; font-weight: 700; align-items: center; justify-content: space-between; gap: 10px; }
+    .wake-banner.show { display: flex; }
     .strategy-strip { background: linear-gradient(90deg, rgba(251,191,36,0.15) 0%, rgba(26,39,66,0.96) 52%, rgba(251,113,133,0.14) 100%); border: 1px solid rgba(251,191,36,0.55); border-radius: 12px; padding: 12px 15px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.80rem; }
     .strategy-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .mode-quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .mode-btn { padding: 6px 12px; border-radius: 7px; font-size: 0.77rem; font-weight: 800; background: var(--bg-dark); color: var(--text-muted); border: 1px solid var(--border); }
+    .mode-btn { padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 800; background: var(--bg-dark); color: var(--text-muted); border: 1px solid var(--border); }
     .mode-btn.active { background: var(--hkjc-gold); color: #0f172a; border-color: var(--hkjc-gold); }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (min-width: 860px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
     .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
     .kpi-label { font-size: 0.73rem; color: var(--text-muted); }
-    .kpi-value { font-size: 1.32rem; font-weight: 800; margin-top: 2px; }
+    .kpi-value { font-size: 1.28rem; font-weight: 800; margin-top: 2px; }
     .controls-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .filter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .filter-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex: 1; }
@@ -86,12 +89,12 @@
     .live-telemetry { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; font-size: 0.71rem; }
     .tele-tag { background: rgba(26,39,66,0.85); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; color: #cbd5e1; }
     .tele-tag.good { border-color: rgba(16,185,129,0.65); background: rgba(16,185,129,0.15); color: #6ee7b7; font-weight: 800; }
-    .tele-tag.newtag { border-color: rgba(251,191,36,0.65); background: rgba(251,191,36,0.16); color: #fde68a; font-weight: 800; }
+    .tele-tag.kelly { border-color: rgba(251,191,36,0.75); background: rgba(251,191,36,0.18); color: #fde68a; font-weight: 800; }
     .tele-tag.sofa { border-color: rgba(56,189,248,0.5); color: #7dd3fc; }
     .tele-tag.drop { border-color: rgba(251,113,133,0.65); background: var(--drop-fire-bg); color: #fda4af; font-weight: 800; }
     .inspector { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 17px; position: sticky; top: 82px; }
     .section-title { font-size: 0.81rem; font-weight: 800; color: var(--accent-blue); margin: 13px 0 8px; border-left: 3px solid var(--accent-blue); padding-left: 8px; }
-    .factor-box { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-bottom: 9px; font-size: 0.79rem; }
+    .factor-box { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-bottom: 9px; font-size: 0.78rem; }
     .factor-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px dashed rgba(148,163,184,0.14); gap: 8px; }
     .factor-row:last-child { border-bottom: none; }
     .odds-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
@@ -103,7 +106,7 @@
     .log-box { background: #070d19; border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; margin-top: 16px; font-size: 0.73rem; color: var(--text-muted); max-height: 155px; overflow-y: auto; }
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4,8,18,0.82); z-index: 90; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.show { display: flex; }
-    .modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; max-width: 560px; width: 100%; padding: 18px; }
+    .modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; max-width: 580px; width: 100%; padding: 18px; }
     .modal h3 { font-size: 1rem; margin-bottom: 10px; }
     .modal input, .modal textarea { width: 100%; background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; margin-bottom: 10px; }
   </style>
@@ -112,16 +115,16 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-badge">足智彩 v24 雙核心破防抓盤・多通道競速版</span>
+        <span class="brand-badge">足智彩 v25 雙分佈混合精算・自動喚醒版</span>
         <div>
-          <h1>入球大細全自動量化系統（雙瀏覽器反封鎖抓盤・多通道最新時戳競速・38聯賽 GF/GA 精算）</h1>
-          <p>Chromium+Firefox 雙引擎自動切換 + 頁內原生 TLS 分頁抓盤 + 去縮減獨立攻防模型 + 一鍵直達 Actions</p>
+          <h1>入球大細量化系統（Shin去水 + Dixon-Coles×負二項超離散矩陣 + 聯賽效率分層 + 凱利注碼）</h1>
+          <p>網頁直連喚醒雲端抓盤 + 畢氏期望回歸與球隊和局率校準 + 1/4 Kelly 科學注碼評級 (A+ / A / B)</p>
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn-gold" onclick="syncNow(true)">立即同步最新賽事與賠率</button>
-        <button class="btn-outline" onclick="openGithubActions()">檢視雲端抓盤狀態</button>
-        <button class="btn-outline" onclick="openCloudModal()">雲端倉庫設定</button>
+        <button class="btn-wake" onclick="triggerCloudWorkflow(true)">喚醒雲端即時抓盤</button>
+        <button class="btn-gold" onclick="syncNow(true)">讀取最新雲端賠率</button>
+        <button class="btn-outline" onclick="openCloudModal()">雲端與自動喚醒設定</button>
         <button class="btn-outline" onclick="openPasteModal()">貼上馬會賠率</button>
         <button class="btn-primary" onclick="openAddModal()">+ 新增賽事</button>
       </div>
@@ -132,11 +135,11 @@
     <div class="sync-inner">
       <div class="sync-status">
         <span class="pulse-dot" id="pulseDot"></span>
-        <strong>多通道最新時戳跟盤</strong>
+        <strong>v25 混合精算引擎</strong>
         <span class="feed-pill ok" id="hktClockPill">香港時間：計算中</span>
         <span class="feed-pill wait" id="hkjcPill">馬會雲端：連線中</span>
-        <span class="feed-pill wait" id="cloudTimePill">馬會抓盤時間：讀取中</span>
-        <span class="feed-pill wait" id="espnPill">38聯賽 GF/GA：待命</span>
+        <span class="feed-pill wait" id="cloudTimePill">抓盤時效：讀取中</span>
+        <span class="feed-pill wait" id="espnPill">38聯賽畢氏GF/GA：待命</span>
         <span style="color:var(--hkjc-gold);font-weight:700;" id="nextSyncLabel">下次同步：45秒</span>
       </div>
       <div class="sync-controls">
@@ -151,21 +154,27 @@
   </div>
 
   <div class="container">
+    <div class="wake-banner" id="wakeProgressBanner">
+      <span id="wakeProgressText">正在遠端喚醒 GitHub 雲端爬蟲抓取最新馬會賽事與賠率...</span>
+      <button class="btn-outline" style="padding:5px 10px;font-size:0.74rem;" onclick="openGithubActions()">查看 GitHub 執行畫面</button>
+    </div>
+
     <div class="stale-alert" id="staleAlertBanner">
       <span id="staleAlertText"></span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-gold" style="padding:6px 11px;font-size:0.75rem;" onclick="openGithubActions()">前往 GitHub Actions 啟用 / 觸發抓盤</button>
-        <button class="btn-outline" style="padding:6px 11px;font-size:0.75rem;" onclick="syncNow(true)">重新檢查雲端檔案</button>
+        <button class="btn-wake" style="padding:6px 11px;font-size:0.75rem;" onclick="triggerCloudWorkflow(true)">一鍵喚醒雲端即時抓盤</button>
+        <button class="btn-gold" style="padding:6px 11px;font-size:0.75rem;" onclick="openGithubActions()">前往 GitHub Actions 頁面</button>
+        <button class="btn-outline" style="padding:6px 11px;font-size:0.75rem;" onclick="syncNow(true)">重新讀取雲端</button>
       </div>
     </div>
 
     <div class="strategy-strip">
       <div class="strategy-group">
-        <strong style="color:var(--hkjc-gold);">馬會抽水校準投資策略模式：</strong>
+        <strong style="color:var(--hkjc-gold);">Shin去水×雙分佈精算門檻：</strong>
         <div class="mode-quick-btns">
           <button class="mode-btn" id="modeBtn_strict" onclick="setStrategyMode('strict')">嚴謹正EV (扣水EV &ge; +1.2%)</button>
-          <button class="mode-btn active" id="modeBtn_standard" onclick="setStrategyMode('standard')">標準實戰 (正EV 或 去水&ge;3.2%+落飛)</button>
-          <button class="mode-btn" id="modeBtn_active" onclick="setStrategyMode('active')">積極實戰 (去水優勢 &ge; +2.3%)</button>
+          <button class="mode-btn active" id="modeBtn_standard" onclick="setStrategyMode('standard')">標準實戰 (正EV 或 Shin優勢&ge;3.0%+確認)</button>
+          <button class="mode-btn" id="modeBtn_active" onclick="setStrategyMode('active')">積極實戰 (Shin優勢 &ge; +2.2%)</button>
         </div>
       </div>
       <div class="strategy-group">
@@ -181,8 +190,8 @@
 
     <div class="kpi-grid">
       <div class="kpi-card"><div class="kpi-label">顯示中未開賽正盤</div><div class="kpi-value" id="kpiTotal">0</div></div>
-      <div class="kpi-card"><div class="kpi-label">建議投注 (大 / 細分佈)</div><div class="kpi-value" style="color:var(--bet-green);" id="kpiBet">0</div></div>
-      <div class="kpi-card"><div class="kpi-label">輕注觀望 (邊際 / 等高水)</div><div class="kpi-value" style="color:var(--bet-amber);" id="kpiHold">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">建議投注 (A+/A級精選)</div><div class="kpi-value" style="color:var(--bet-green);" id="kpiBet">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">輕注觀望 (B級邊際優勢)</div><div class="kpi-value" style="color:var(--bet-amber);" id="kpiHold">0</div></div>
       <div class="kpi-card"><div class="kpi-label">顯著落飛 / 變盤或移線</div><div class="kpi-value" style="color:var(--drop-fire);" id="kpiDrop">0</div></div>
       <div class="kpi-card"><div class="kpi-label">嚴守紀律放棄 (無優勢)</div><div class="kpi-value" style="color:var(--pass-red);" id="kpiPass">0</div></div>
     </div>
@@ -191,8 +200,8 @@
       <div class="filter-row">
         <div class="filter-bar">
           <button class="chip active" data-filter="all" onclick="setFilter('all', this)">全部未開賽賽事</button>
-          <button class="chip" data-filter="bet" onclick="setFilter('bet', this)">建議投注 (實戰精選)</button>
-          <button class="chip" data-filter="hold" onclick="setFilter('hold', this)">輕注觀望 (邊際優勢)</button>
+          <button class="chip" data-filter="bet" onclick="setFilter('bet', this)">建議投注 (A+ / A 級)</button>
+          <button class="chip" data-filter="hold" onclick="setFilter('hold', this)">輕注觀望 (B 級)</button>
           <button class="chip" data-filter="moved" onclick="setFilter('moved', this)">賠率或球線已變動</button>
           <button class="chip" data-filter="drop" onclick="setFilter('drop', this)">顯著落飛確認</button>
           <button class="chip" data-filter="over" onclick="setFilter('over', this)">專看傾向「大」</button>
@@ -202,7 +211,8 @@
         <select class="sync-select" id="sortSelect" onchange="renderAll()">
           <option value="time">排序：香港開賽時間 (最早優先)</option>
           <option value="ev">排序：最高真實期望值 (+EV%) 優先</option>
-          <option value="edge">排序：最高去水優勢 (Edge%) 優先</option>
+          <option value="kelly">排序：最高 1/4 Kelly 建議注碼優先</option>
+          <option value="edge">排序：最高 Shin 去水優勢優先</option>
           <option value="drop">排序：最大賠率落飛 / 移線幅度優先</option>
         </select>
       </div>
@@ -220,33 +230,38 @@
     <div class="workspace">
       <div class="match-list" id="matchList"></div>
       <div class="inspector" id="inspectorPanel">
-        <div style="color:var(--text-muted);font-size:0.84rem;">請點選左側任何一場賽事，檢視去縮減獨立模型預期入球、Dixon-Coles 1X2 解算、38聯賽真實 GF/GA 攻防率及初盤變動時間軸。</div>
+        <div style="color:var(--text-muted);font-size:0.84rem;">請點選左側任何一場賽事，檢視 Shin (1993) 去水、Dixon-Coles×負二項超離散雙分佈機率、球隊和局率/畢氏回歸攻防及 1/4 Kelly 注碼建議。</div>
       </div>
     </div>
 
     <div class="log-box">
       <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:#7dd3fc;font-weight:800;">
-        <span>即時雲端跟盤與精算診斷日誌 (v24)</span>
+        <span>即時雲端跟盤、自動喚醒與 v25 雙分佈精算日誌</span>
         <span>香港時間 HKT (UTC+8)</span>
       </div>
       <div id="syncLogs"></div>
     </div>
   </div>
 
-  <!-- Cloud Modal -->
+  <!-- Cloud & Auto-Wake Modal -->
   <div class="modal-backdrop" id="cloudModal">
     <div class="modal">
-      <h3>雲端 GitHub 零快取連線設定</h3>
-      <p style="font-size:0.76rem;color:var(--text-muted);margin-bottom:10px;">系統會自動偵測您的 GitHub Pages 帳號、倉庫及分支 (main / master)。如使用自訂網域或本地開啟 HTML，請填寫您的 GitHub 資訊：</p>
-      <label style="font-size:0.76rem;">GitHub 用戶名 (Owner)</label>
+      <h3>雲端倉庫與「網頁自動喚醒抓盤」設定</h3>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;">填寫下方選填的 GitHub Fine-Grained Token（僅儲存在您個人瀏覽器本機，絕不外傳），即使 GitHub 免費排程休眠，每次打開網頁或點擊「喚醒雲端即時抓盤」都會自動觸發馬會最新抓盤！</p>
+      <label style="font-size:0.75rem;">GitHub 用戶名 (Owner)</label>
       <input id="cfgOwner" placeholder="例如 wcybonzi" />
-      <label style="font-size:0.76rem;">倉庫名稱 (Repo)</label>
+      <label style="font-size:0.75rem;">倉庫名稱 (Repo)</label>
       <input id="cfgRepo" placeholder="例如 hkjc-hilo 或 wcybonzi.github.io" />
-      <label style="font-size:0.76rem;">分支名稱 (預設 main)</label>
+      <label style="font-size:0.75rem;">分支名稱 (預設 main)</label>
       <input id="cfgBranch" placeholder="main" />
+      <label style="font-size:0.75rem;color:var(--hkjc-gold);font-weight:700;">GitHub Actions 喚醒權杖 (選填：Actions Read &amp; Write 權限)</label>
+      <input id="cfgToken" type="password" placeholder="貼上 github_pat_... 或 ghp_... 即可啟用網頁自動喚醒抓盤" />
+      <label class="check-row" style="margin-bottom:10px;">
+        <input type="checkbox" id="cfgAutoWake" checked /> 當雲端資料超過 20 分鐘未更新時，打開網頁自動喚醒雲端爬蟲
+      </label>
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button class="btn-outline" onclick="closeModals()">取消</button>
-        <button class="btn-gold" onclick="saveCloudConfig()">儲存並立即同步</button>
+        <button class="btn-gold" onclick="saveCloudConfig()">儲存設定並同步</button>
       </div>
     </div>
   </div>
@@ -282,16 +297,16 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "hkjc_v24_matches";
-    const ODDS_MEM_KEY = "hkjc_v24_odds_memory";
-    const CFG_KEY = "hkjc_v24_cfg";
+    const STORAGE_KEY = "hkjc_v25_matches";
+    const ODDS_MEM_KEY = "hkjc_v25_odds_memory";
+    const CFG_KEY = "hkjc_v25_cfg";
 
     let matches = Array.of();
     let selectedId = null;
     let activeFilter = "all";
     let activeTimeFilter = "all";
-    let strategyMode = localStorage.getItem("hkjc_v24_mode") || localStorage.getItem("hkjc_v23_mode") || "standard";
-    let dropThreshold = parseFloat(localStorage.getItem("hkjc_v24_drop") || localStorage.getItem("hkjc_v23_drop") || "3.0");
+    let strategyMode = localStorage.getItem("hkjc_v25_mode") || localStorage.getItem("hkjc_v24_mode") || "standard";
+    let dropThreshold = parseFloat(localStorage.getItem("hkjc_v25_drop") || localStorage.getItem("hkjc_v24_drop") || "3.0");
     let syncIntervalSec = 45;
     let countdown = 45;
 
@@ -300,31 +315,40 @@
     let cachedCloudPayload = null;
     let detectedBranch = "";
     let lastCloudUpdatedIso = "";
+    let lastAutoWakeMs = 0;
+    let wakePollTimer = null;
 
     const LOG_FACT = (() => {
-      const arr = Array.from({ length: 18 }, () => 0);
-      for (let i = 2; i < 18; i++) arr.splice(i, 1, arr.at(i - 1) + Math.log(i));
+      const arr = Array.from({ length: 22 }, () => 0);
+      for (let i = 2; i < 22; i++) arr.splice(i, 1, arr.at(i - 1) + Math.log(i));
       return arr;
     })();
 
+    // Market Efficiency Tiering (1 = Sharp Syndicate Market, 2 = Semi-Efficient, 3 = Soft/High-Inefficiency)
+    // dispersion = Negative Binomial overdispersion parameter alpha (Var = mu + alpha * mu^2)
     const LEAGUE_PROFILES = Array.of(
-      { keys: "新超,新加坡,港超,香港超級,菁英盃,足總盃初級,青年,U23,U21,U20,U19,U18,後備,女子歐聯", avg: 3.44, tag: "超高入球賽事" },
-      { keys: "德甲,德國甲組,德乙,德國乙組,荷甲,荷乙,瑞士超,瑞士挑,挪超,挪威超,瑞典超,冰島,卡塔爾,阿聯酋", avg: 3.08, tag: "高入球聯賽" },
-      { keys: "美國職業,美職,MLS,澳洲職業,澳職,亞冠,亞冠2,亞洲聯賽冠軍,日職,日本職業,J1,日聯盃,沙特職,中超,中國超級,泰超,馬超", avg: 2.95, tag: "開放進攻聯賽" },
-      { keys: "英超,英格蘭超級,丹超,比甲,奧甲,蘇超,歐聯,歐洲聯賽冠軍,歐霸,歐協聯,英聯盃,英足盃,德國盃,荷蘭盃,芬超,捷甲", avg: 2.88, tag: "中高入球聯賽" },
-      { keys: "意甲,意大利甲組,法甲,法國甲組,葡超,土超,韓職,南韓職業,K1,墨西哥,墨超,智利,波蘭超,克亞甲,自由盃", avg: 2.72, tag: "標準均衡聯賽" },
-      { keys: "西甲,西班牙甲組,英冠,英甲,英乙,德丙,法乙,蘇冠,韓K2,澳足盃", avg: 2.62, tag: "中段節奏聯賽" },
-      { keys: "日乙,J2,日丙,巴甲,巴西甲組,哥倫比亞,秘魯,南球盃,國際賽,世盃外,歐國聯,亞洲盃", avg: 2.45, tag: "審慎防守聯賽" },
-      { keys: "西乙,意乙,阿甲,阿根廷,巴乙,希超,埃及,摩洛哥,非洲,烏拉圭,厄瓜多爾,伊朗", avg: 2.24, tag: "極低入球聯賽" }
+      { keys: "新超,新加坡,港超,香港超級,菁英盃,足總盃初級,青年,U23,U21,U20,U19,U18,後備,女子歐聯", avg: 3.44, disp: 0.085, mktTier: 3, tag: "T3軟盤・超高入球" },
+      { keys: "荷乙,德乙,德國乙組,瑞士超,瑞士挑,挪超,挪威超,冰島,卡塔爾,阿聯酋,泰超,馬超,澳足盃", avg: 3.12, disp: 0.075, mktTier: 3, tag: "T3軟盤・高入球" },
+      { keys: "德甲,德國甲組,荷甲", avg: 3.08, disp: 0.062, mktTier: 1, tag: "T1主力・高入球" },
+      { keys: "美國職業,美職,MLS,澳洲職業,澳職,亞冠,亞冠2,亞洲聯賽冠軍,日職,日本職業,J1,日聯盃,沙特職,中超,中國超級,瑞典超", avg: 2.94, disp: 0.072, mktTier: 2, tag: "T2次級・開放進攻" },
+      { keys: "英超,英格蘭超級,歐聯,歐洲聯賽冠軍,歐霸", avg: 2.90, disp: 0.055, mktTier: 1, tag: "T1高效率・中高入球" },
+      { keys: "丹超,比甲,奧甲,蘇超,歐協聯,英聯盃,英足盃,德國盃,荷蘭盃,芬超,捷甲", avg: 2.86, disp: 0.070, mktTier: 2, tag: "T2次級・中高入球" },
+      { keys: "意甲,意大利甲組,法甲,法國甲組", avg: 2.72, disp: 0.054, mktTier: 1, tag: "T1高效率・均衡聯賽" },
+      { keys: "葡超,土超,韓職,南韓職業,K1,墨西哥,墨超,智利,波蘭超,克亞甲,自由盃", avg: 2.72, disp: 0.065, mktTier: 2, tag: "T2次級・均衡聯賽" },
+      { keys: "西甲,西班牙甲組", avg: 2.62, disp: 0.052, mktTier: 1, tag: "T1高效率・控球聯賽" },
+      { keys: "英冠,英甲,英乙,德丙,法乙,蘇冠,韓K2", avg: 2.60, disp: 0.060, mktTier: 2, tag: "T2次級・中段節奏" },
+      { keys: "日乙,J2,日丙,巴甲,巴西甲組,哥倫比亞,秘魯,南球盃,國際賽,世盃外,歐國聯,亞洲盃", avg: 2.44, disp: 0.058, mktTier: 3, tag: "T3軟盤・審慎防守" },
+      { keys: "西乙,意乙,阿甲,阿根廷,巴乙,希超,埃及,摩洛哥,非洲,烏拉圭,厄瓜多爾,伊朗", avg: 2.24, disp: 0.048, mktTier: 3, tag: "T3軟盤・極低入球" }
     );
 
     const EN_LEAGUE_PROFILES = Array.of(
-      { keys: "hong kong,singapore,youth,u21,u20,u19,reserve,eerste divisie,bundesliga 2,super league switzerland", avg: 3.32, tag: "高入球聯賽" },
-      { keys: "bundesliga,eredivisie,eliteserien,allsvenskan,mls,major league soccer,a-league,j1 league,saudi,chinese super", avg: 3.00, tag: "開放進攻聯賽" },
-      { keys: "premier league,champions league,europa,pro league,scottish premiership,superliga", avg: 2.88, tag: "中高入球聯賽" },
-      { keys: "serie a,ligue 1,primeira liga,super lig,k league 1,liga mx", avg: 2.72, tag: "標準均衡聯賽" },
-      { keys: "laliga,la liga,championship,league one,league two,ligue 2", avg: 2.60, tag: "中段節奏聯賽" },
-      { keys: "j2 league,serie b,la liga 2,segunda,liga profesional,primera nacional", avg: 2.30, tag: "審慎低球聯賽" }
+      { keys: "hong kong,singapore,youth,u21,u20,u19,reserve,eerste divisie,bundesliga 2,super league switzerland", avg: 3.32, disp: 0.080, mktTier: 3, tag: "T3軟盤・高入球" },
+      { keys: "bundesliga,eredivisie", avg: 3.06, disp: 0.062, mktTier: 1, tag: "T1主力・高入球" },
+      { keys: "eliteserien,allsvenskan,mls,major league soccer,a-league,j1 league,saudi,chinese super", avg: 2.96, disp: 0.072, mktTier: 2, tag: "T2次級・開放進攻" },
+      { keys: "premier league,champions league,europa league", avg: 2.88, disp: 0.055, mktTier: 1, tag: "T1高效率・中高入球" },
+      { keys: "serie a,ligue 1,la liga,laliga", avg: 2.68, disp: 0.054, mktTier: 1, tag: "T1高效率・均衡聯賽" },
+      { keys: "primeira liga,super lig,k league 1,liga mx,championship,league one,league two", avg: 2.65, disp: 0.062, mktTier: 2, tag: "T2次級・均衡聯賽" },
+      { keys: "j2 league,serie b,la liga 2,segunda,liga profesional,primera nacional", avg: 2.28, disp: 0.050, mktTier: 3, tag: "T3軟盤・審慎低球" }
     );
 
     const TEAM_EN_DICT = {
@@ -425,7 +449,7 @@
       const div = document.createElement("div");
       div.textContent = formatHktNow() + " | " + msg;
       box.prepend(div);
-      while (box.children.length > 50) box.removeChild(box.lastChild);
+      while (box.children.length > 55) box.removeChild(box.lastChild);
     }
 
     function formatHktNow() {
@@ -457,7 +481,7 @@
       for (const p of LEAGUE_PROFILES) {
         for (const k of p.keys.split(",")) {
           if (k && ln.includes(k)) {
-            return { avg: p.avg, tag: k + "基準 (" + p.avg.toFixed(2) + "球)", known: true };
+            return { avg: p.avg, disp: p.disp, mktTier: p.mktTier, tag: p.tag + " (" + p.avg.toFixed(2) + "球)", known: true };
           }
         }
       }
@@ -466,7 +490,7 @@
         for (const p of EN_LEAGUE_PROFILES) {
           for (const k of p.keys.split(",")) {
             if (k && lEn.includes(k)) {
-              return { avg: p.avg, tag: p.tag + " (" + p.avg.toFixed(2) + "球)", known: true };
+              return { avg: p.avg, disp: p.disp, mktTier: p.mktTier, tag: p.tag + " (" + p.avg.toFixed(2) + "球)", known: true };
             }
           }
         }
@@ -474,7 +498,51 @@
       const adaptiveAvg = (typeof refMarketLambda === "number" && refMarketLambda > 1.2)
         ? Math.min(3.85, Math.max(2.05, 0.72 * refMarketLambda + 0.28 * 2.68))
         : 2.68;
-      return { avg: adaptiveAvg, tag: "動態賽事基準 (" + adaptiveAvg.toFixed(2) + "球)", known: false };
+      return { avg: adaptiveAvg, disp: 0.068, mktTier: 3, tag: "T3動態賽事基準 (" + adaptiveAvg.toFixed(2) + "球)", known: false };
+    }
+
+    // Shin (1993) Insider-Trading De-Vigging for 2-Way Markets (eliminates Favorite-Longshot Bias on unbalanced HKJC HiLo odds)
+    function deVig2WayShin(oddsH, oddsL) {
+      const piH = 1 / Math.max(1.02, oddsH);
+      const piL = 1 / Math.max(1.02, oddsL);
+      const S = piH + piL;
+      if (S <= 1.0001) return { pOver: piH / S, pUnder: piL / S, z: 0 };
+
+      let zLo = 0.0, zHi = Math.min(0.45, (S - 1) * 1.95);
+      for (let it = 0; it < 24; it++) {
+        const z = 0.5 * (zLo + zHi);
+        const p1 = (Math.sqrt(z * z + 4 * (1 - z) * (piH * piH / S)) - z) / (2 * (1 - z));
+        const p2 = (Math.sqrt(z * z + 4 * (1 - z) * (piL * piL / S)) - z) / (2 * (1 - z));
+        if (p1 + p2 > 1) zLo = z;
+        else zHi = z;
+      }
+      const zStar = 0.5 * (zLo + zHi);
+      const pO = (Math.sqrt(zStar * zStar + 4 * (1 - zStar) * (piH * piH / S)) - zStar) / (2 * (1 - zStar));
+      const pU = (Math.sqrt(zStar * zStar + 4 * (1 - zStar) * (piL * piL / S)) - zStar) / (2 * (1 - zStar));
+      const norm = pO + pU;
+      return { pOver: pO / norm, pUnder: pU / norm, z: zStar };
+    }
+
+    // Shin (1993) 3-Way De-Vigging for HKJC 1X2 (HAD) Pool
+    function deVig1X2Shin(h, d, a) {
+      const pi1 = 1 / Math.max(1.02, h);
+      const piX = 1 / Math.max(1.02, d);
+      const pi2 = 1 / Math.max(1.02, a);
+      const S = pi1 + piX + pi2;
+      if (S <= 1.0001) return { pH: pi1 / S, pD: piX / S, pA: pi2 / S };
+
+      let zLo = 0.0, zHi = Math.min(0.45, (S - 1) * 1.45);
+      for (let it = 0; it < 24; it++) {
+        const z = 0.5 * (zLo + zHi);
+        const f = (pi) => (Math.sqrt(z * z + 4 * (1 - z) * (pi * pi / S)) - z) / (2 * (1 - z));
+        if (f(pi1) + f(piX) + f(pi2) > 1) zLo = z;
+        else zHi = z;
+      }
+      const zS = 0.5 * (zLo + zHi);
+      const fn = (pi) => (Math.sqrt(zS * zS + 4 * (1 - zS) * (pi * pi / S)) - zS) / (2 * (1 - zS));
+      const pH = fn(pi1), pD = fn(piX), pA = fn(pi2);
+      const tot = pH + pD + pA;
+      return { pH: pH / tot, pD: pD / tot, pA: pA / tot };
     }
 
     function poissonPmf(k, lambda) {
@@ -483,7 +551,78 @@
       return Math.exp(-lambda + k * Math.log(lambda) - lf);
     }
 
-    function calcSingleLineOutcome(singleLine, lambda, oddsH, oddsL) {
+    // Log-Gamma Stirling/Lanczos helper for Negative Binomial Overdispersion PMF
+    function logGamma(z) {
+      if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+      const g = 7;
+      const coefs = Array.of(
+        0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+        771.32342877765313, -176.61502916214059, 12.507343278686905,
+        -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+      );
+      let x = coefs.at(0);
+      const z1 = z - 1;
+      for (let i = 1; i < g + 2; i++) x += coefs.at(i) / (z1 + i);
+      const t = z1 + g + 0.5;
+      return 0.5 * Math.log(2 * Math.PI) + (z1 + 0.5) * Math.log(t) - t + Math.log(x);
+    }
+
+    function negBinomialPmf(k, mu, alpha) {
+      if (mu <= 0) return k === 0 ? 1 : 0;
+      if (!alpha || alpha <= 0.002) return poissonPmf(k, mu);
+      const r = 1 / alpha;
+      const logP = logGamma(k + r) - logGamma(r) - (k < LOG_FACT.length ? LOG_FACT.at(k) : logGamma(k + 1)) +
+        r * Math.log(r / (r + mu)) + k * Math.log(mu / (r + mu));
+      return Math.exp(logP);
+    }
+
+    // v25 Core Distribution: 65% Bivariate Dixon-Coles 2D Score Matrix + 35% Overdispersed Negative Binomial (NB2)
+    function buildEnsembleTotalGoalsPmf(lambdaTotal, homeShare = 0.54, rhoCustom = -0.105, alphaDisp = 0.062) {
+      const maxK = 16;
+      const lh = Math.max(0.12, lambdaTotal * Math.min(0.88, Math.max(0.12, homeShare)));
+      const la = Math.max(0.12, lambdaTotal - lh);
+      const maxSide = 12;
+
+      const px = Array.from({ length: maxSide }, (_, i) => poissonPmf(i, lh));
+      const py = Array.from({ length: maxSide }, (_, j) => poissonPmf(j, la));
+
+      const rhoBound = Math.max(-0.22, Math.min(0.05, rhoCustom));
+      const safeRho = Math.max(rhoBound, -0.85 / Math.max(1.0, lh * la));
+
+      const dcTotals = Array.from({ length: maxK + 1 }, () => 0);
+      let dcSum = 0;
+
+      for (let i = 0; i < maxSide; i++) {
+        for (let j = 0; j < maxSide; j++) {
+          let tau = 1.0;
+          if (i === 0 && j === 0) tau = 1 - lh * la * safeRho;
+          else if (i === 1 && j === 0) tau = 1 + la * safeRho;
+          else if (i === 0 && j === 1) tau = 1 + lh * safeRho;
+          else if (i === 1 && j === 1) tau = 1 - safeRho;
+
+          const p = Math.max(0, tau * px.at(i) * py.at(j));
+          const totIdx = Math.min(maxK, i + j);
+          dcTotals.splice(totIdx, 1, dcTotals.at(totIdx) + p);
+          dcSum += p;
+        }
+      }
+
+      const pmf = Array.from({ length: maxK + 1 }, () => 0);
+      let ensembleSum = 0;
+      for (let k = 0; k <= maxK; k++) {
+        const pDc = dcSum > 0 ? (dcTotals.at(k) / dcSum) : poissonPmf(k, lambdaTotal);
+        const pNb = negBinomialPmf(k, lambdaTotal, alphaDisp);
+        const blended = 0.65 * pDc + 0.35 * pNb;
+        pmf.splice(k, 1, blended);
+        ensembleSum += blended;
+      }
+      if (ensembleSum > 0) {
+        for (let k = 0; k <= maxK; k++) pmf.splice(k, 1, pmf.at(k) / ensembleSum);
+      }
+      return pmf;
+    }
+
+    function calcSingleLineFromPmf(singleLine, pmf, oddsH, oddsL) {
       const L = Number(singleLine) || 2.5;
       const isInt = Math.abs(L - Math.round(L)) < 0.01;
       let pUnderWin = 0;
@@ -491,28 +630,28 @@
 
       if (isInt) {
         const L0 = Math.round(L);
-        for (let k = 0; k < L0; k++) pUnderWin += poissonPmf(k, lambda);
-        pPush = poissonPmf(L0, lambda);
+        for (let k = 0; k < L0 && k < pmf.length; k++) pUnderWin += pmf.at(k);
+        pPush = L0 < pmf.length ? pmf.at(L0) : 0;
       } else {
         const floorK = Math.floor(L);
-        for (let k = 0; k <= floorK; k++) pUnderWin += poissonPmf(k, lambda);
+        for (let k = 0; k <= floorK && k < pmf.length; k++) pUnderWin += pmf.at(k);
         pPush = 0;
       }
 
       const pOverWin = Math.max(0, 1 - pUnderWin - pPush);
       const evOver = pOverWin * (oddsH - 1) - pUnderWin;
       const evUnder = pUnderWin * (oddsL - 1) - pOverWin;
-
       return { pOverWin, pPush, pUnderWin, evOver, evUnder };
     }
 
-    function calcAsianLineMetrics(lineStr, lambda, oddsH = 1.85, oddsL = 1.85) {
+    function calcAsianLineMetrics(lineStr, lambda, oddsH = 1.85, oddsL = 1.85, homeShare = 0.54, rho = -0.105, alphaDisp = 0.062) {
+      const pmf = buildEnsembleTotalGoalsPmf(lambda, homeShare, rho, alphaDisp);
       const clean = String(lineStr || "2.5").trim();
       if (clean.includes("/")) {
         const segs = clean.split("/").map(Number).filter(n => !isNaN(n));
         if (segs.length === 2) {
-          const s1 = calcSingleLineOutcome(segs.at(0), lambda, oddsH, oddsL);
-          const s2 = calcSingleLineOutcome(segs.at(1), lambda, oddsH, oddsL);
+          const s1 = calcSingleLineFromPmf(segs.at(0), pmf, oddsH, oddsL);
+          const s2 = calcSingleLineFromPmf(segs.at(1), pmf, oddsH, oddsL);
           const pOverWin = 0.5 * s1.pOverWin + 0.5 * s2.pOverWin;
           const pPush = 0.5 * s1.pPush + 0.5 * s2.pPush;
           const pUnderWin = 0.5 * s1.pUnderWin + 0.5 * s2.pUnderWin;
@@ -527,7 +666,7 @@
           };
         }
       }
-      const s = calcSingleLineOutcome(parseFloat(clean) || 2.5, lambda, oddsH, oddsL);
+      const s = calcSingleLineFromPmf(parseFloat(clean) || 2.5, pmf, oddsH, oddsL);
       const settledDenom = Math.max(0.05, s.pOverWin + s.pUnderWin);
       return {
         pOverWin: s.pOverWin,
@@ -540,53 +679,36 @@
       };
     }
 
-    function solveMarketImpliedLambda(lineStr, oddsH, oddsL) {
-      const h = Math.max(1.04, parseFloat(oddsH) || 1.85);
-      const l = Math.max(1.04, parseFloat(oddsL) || 1.85);
-      const overround = (1 / h) + (1 / l);
-      const fairH = h * overround;
-      const fairL = l * overround;
+    // Solves Shin-de-vigged market implied total goals consistently under the Ensemble DC+NB distribution
+    function solveMarketImpliedLambda(lineStr, oddsH, oddsL, homeShare = 0.54, rho = -0.105, alphaDisp = 0.062) {
+      const shin = deVig2WayShin(parseFloat(oddsH) || 1.85, parseFloat(oddsL) || 1.85);
+      const fairH = 1 / Math.max(0.03, shin.pOver);
+      const fairL = 1 / Math.max(0.03, shin.pUnder);
 
-      let lo = 0.65, hi = 5.80;
-      for (let iter = 0; iter < 30; iter++) {
+      let lo = 0.65, hi = 5.85;
+      for (let iter = 0; iter < 28; iter++) {
         const mid = 0.5 * (lo + hi);
-        const m = calcAsianLineMetrics(lineStr, mid, fairH, fairL);
+        const m = calcAsianLineMetrics(lineStr, mid, fairH, fairL, homeShare, rho, alphaDisp);
         if (m.evOver - m.evUnder < 0) lo = mid;
         else hi = mid;
       }
       return 0.5 * (lo + hi);
     }
 
-    function deVig1X2Power(h, d, a) {
-      let lo = 0.50, hi = 1.60;
-      for (let iter = 0; iter < 22; iter++) {
-        const k = 0.5 * (lo + hi);
-        const sum = Math.pow(1 / h, k) + Math.pow(1 / d, k) + Math.pow(1 / a, k);
-        if (sum > 1) lo = k;
-        else hi = k;
-      }
-      const kStar = 0.5 * (lo + hi);
-      const pH = Math.pow(1 / h, kStar);
-      const pD = Math.pow(1 / d, kStar);
-      const pA = Math.pow(1 / a, kStar);
-      const norm = pH + pD + pA;
-      return { pH: pH / norm, pD: pD / norm, pA: pA / norm };
-    }
-
-    function dixonColes1X2Probs(lh, la) {
+    function dixonColes1X2Probs(lh, la, rho = -0.105) {
       const maxG = 12;
       const px = Array.from({ length: maxG }, (_, i) => poissonPmf(i, lh));
       const py = Array.from({ length: maxG }, (_, j) => poissonPmf(j, la));
-      const rho = Math.max(-0.065, -0.45 / Math.max(1.0, lh, la));
+      const safeRho = Math.max(rho, -0.80 / Math.max(1.0, lh * la));
 
       let pH = 0, pD = 0, pA = 0;
       for (let i = 0; i < maxG; i++) {
         for (let j = 0; j < maxG; j++) {
           let tau = 1.0;
-          if (i === 0 && j === 0) tau = 1 - lh * la * rho;
-          else if (i === 1 && j === 0) tau = 1 + la * rho;
-          else if (i === 0 && j === 1) tau = 1 + lh * rho;
-          else if (i === 1 && j === 1) tau = 1 - rho;
+          if (i === 0 && j === 0) tau = 1 - lh * la * safeRho;
+          else if (i === 1 && j === 0) tau = 1 + la * safeRho;
+          else if (i === 0 && j === 1) tau = 1 + lh * safeRho;
+          else if (i === 1 && j === 1) tau = 1 - safeRho;
 
           const p = Math.max(0, tau * px.at(i) * py.at(j));
           if (i > j) pH += p;
@@ -598,22 +720,22 @@
       return { pH: pH / tot, pD: pD / tot, pA: pA / tot };
     }
 
-    function computeHadCrossPoolLambda(m, leaguePrior) {
+    function computeHadCrossPoolLambda(m, leaguePrior, rhoMatch = -0.105) {
       const h = parseFloat(m.hadHome) || 0;
       const d = parseFloat(m.hadDraw) || 0;
       const a = parseFloat(m.hadAway) || 0;
       if (h <= 1.02 || a <= 1.02 || d <= 1.05) {
-        return { lambda: leaguePrior, lambdaH: 0.54 * leaguePrior, lambdaA: 0.46 * leaguePrior, note: "無完整1X2・採用基準", active: false };
+        return { lambda: leaguePrior, lambdaH: 0.54 * leaguePrior, lambdaA: 0.46 * leaguePrior, share: 0.54, note: "無1X2・採用聯賽先驗", active: false };
       }
 
-      const { pH: targetH, pD: targetD, pA: targetA } = deVig1X2Power(h, d, a);
+      const { pH: targetH, pD: targetD, pA: targetA } = deVig1X2Shin(h, d, a);
       const targetDiff = targetH - targetA;
 
       function solveHomeShareForTotal(totalGoals) {
         let sLo = 0.04, sHi = 0.96;
         for (let it = 0; it < 15; it++) {
           const sMid = 0.5 * (sLo + sHi);
-          const res = dixonColes1X2Probs(totalGoals * sMid, totalGoals * (1 - sMid));
+          const res = dixonColes1X2Probs(totalGoals * sMid, totalGoals * (1 - sMid), rhoMatch);
           if ((res.pH - res.pA) < targetDiff) sLo = sMid;
           else sHi = sMid;
         }
@@ -624,19 +746,19 @@
       for (let outer = 0; outer < 18; outer++) {
         const tMid = 0.5 * (tLo + tHi);
         const sStar = solveHomeShareForTotal(tMid);
-        const res = dixonColes1X2Probs(tMid * sStar, tMid * (1 - sStar));
+        const res = dixonColes1X2Probs(tMid * sStar, tMid * (1 - sStar), rhoMatch);
         if (res.pD > targetD) tLo = tMid;
         else tHi = tMid;
       }
 
       const solvedTotalRaw = 0.5 * (tLo + tHi);
       const solvedShare = solveHomeShareForTotal(solvedTotalRaw);
-      const calibratedTotal = Math.min(4.55, Math.max(1.55, 0.92 * solvedTotalRaw + 0.08 * leaguePrior));
+      const calibratedTotal = Math.min(4.55, Math.max(1.55, 0.91 * solvedTotalRaw + 0.09 * leaguePrior));
       const lambdaH = calibratedTotal * solvedShare;
       const lambdaA = calibratedTotal * (1 - solvedShare);
 
-      const note = "1X2解算 主" + lambdaH.toFixed(2) + "+客" + lambdaA.toFixed(2) + "=" + calibratedTotal.toFixed(2) + "球";
-      return { lambda: calibratedTotal, lambdaH, lambdaA, note, active: true };
+      const note = "Shin-DC解算 主" + lambdaH.toFixed(2) + "+客" + lambdaA.toFixed(2) + "=" + calibratedTotal.toFixed(2) + "球";
+      return { lambda: calibratedTotal, lambdaH, lambdaA, share: solvedShare, note, active: true };
     }
 
     function evaluateMatch(m) {
@@ -644,21 +766,35 @@
       const openLine = String(m.openLine || lineStr).trim();
       const oddsH = parseFloat(m.oddsHigh) || 1.85;
       const oddsL = parseFloat(m.oddsLow) || 1.85;
-      const invH = 1 / oddsH, invL = 1 / oddsL;
-      const overround = invH + invL;
+      const overround = (1 / oddsH) + (1 / oddsL);
       const vigPct = (overround - 1) * 100;
-      const vigFreeOver = invH / overround;
-      const vigFreeUnder = invL / overround;
 
-      const marketLambda = solveMarketImpliedLambda(lineStr, oddsH, oddsL);
+      // Shin (1993) Fair Probabilities
+      const shin = deVig2WayShin(oddsH, oddsL);
+      const vigFreeOver = shin.pOver;
+      const vigFreeUnder = shin.pUnder;
+
       const openH = parseFloat(m.openHigh) || oddsH;
       const openL = parseFloat(m.openLow) || oddsL;
       const prevH = parseFloat(m.prevHigh) || openH;
       const prevL = parseFloat(m.prevLow) || openL;
 
-      const openMarketLambda = (typeof m.openMarketLambda === "number" && m.openMarketLambda > 0.5)
+      // Match-specific Draw-Rate correlation (rho) & Overdispersion (alpha)
+      const prelimOpenLambda = (typeof m.openMarketLambda === "number" && m.openMarketLambda > 0.5)
         ? m.openMarketLambda
         : solveMarketImpliedLambda(openLine, openH, openL);
+
+      const profile = getLeagueProfile(m.league, m.leagueEn, prelimOpenLambda);
+      const teamDrawRate = typeof m.formDrawRate === "number" ? m.formDrawRate : 0.25;
+      // High-draw grinders (>29% draw rate) deepen negative rho -> more 0-0 / 1-1 clustering
+      const rhoMatch = Math.max(-0.18, Math.min(-0.04, -0.105 - (teamDrawRate - 0.25) * 0.35));
+      const alphaMatch = Math.max(0.035, Math.min(0.11, profile.disp - (teamDrawRate - 0.25) * 0.08));
+
+      const hadInfo = computeHadCrossPoolLambda(m, profile.avg, rhoMatch);
+      const shareMatch = hadInfo.share || 0.54;
+
+      const marketLambda = solveMarketImpliedLambda(lineStr, oddsH, oddsL, shareMatch, rhoMatch, alphaMatch);
+      const openMarketLambda = solveMarketImpliedLambda(openLine, openH, openL, shareMatch, rhoMatch, alphaMatch);
 
       const lineShifted = openLine !== lineStr;
       const impliedLambdaShift = marketLambda - openMarketLambda;
@@ -673,10 +809,8 @@
         Math.abs(openH - oddsH) >= 0.01 || Math.abs(openL - oddsL) >= 0.01 ||
         Math.abs(prevH - oddsH) >= 0.01 || Math.abs(prevL - oddsL) >= 0.01;
       const maxAbsDrop = Math.max(dropPctH, dropPctL, Math.abs(sameLineDropH), Math.abs(sameLineDropL));
-      const hasSignificantDrop = maxAbsDrop >= dropThreshold || Math.abs(impliedLambdaShift) >= 0.12;
+      const hasSignificantDrop = maxAbsDrop >= dropThreshold || Math.abs(impliedLambdaShift) >= 0.11;
 
-      const profile = getLeagueProfile(m.league, m.leagueEn, openMarketLambda);
-      const hadInfo = computeHadCrossPoolLambda(m, profile.avg);
       const hasForm = typeof m.formGoalsAvg === "number" && m.formGoalsAvg > 0.5;
       const formLambda = hasForm ? m.formGoalsAvg : profile.avg;
 
@@ -685,31 +819,38 @@
       if (m.ctxParkBus) contextShift -= 0.18;
       if (m.ctxHeavyRain) contextShift -= 0.22;
 
+      // Market-Efficiency Bayesian Prior Weighting:
+      // Tier 1 (EPL/UCL/Big 5): Market is sharper -> 38% market anchor
+      // Tier 2 (MLS/J1/K1/Champ): Balanced -> 26% market anchor
+      // Tier 3 (HKPL/J2/Youth/Cups): Softest HKJC lines -> 18% market anchor
+      const tierMktWeight = profile.mktTier === 1 ? 0.38 : (profile.mktTier === 2 ? 0.26 : 0.18);
       let indepLambda = marketLambda;
       let rawFinal = marketLambda;
       let weightNote = "";
 
       if (hasForm && hadInfo.active) {
-        indepLambda = 0.50 * formLambda + 0.38 * hadInfo.lambda + 0.12 * profile.avg;
-        rawFinal = 0.80 * indepLambda + 0.20 * marketLambda;
-        weightNote = "去縮減完整權重 (GF/GA 40% + 1X2 30.4% + 盤口錨20% + 聯賽9.6%)";
+        indepLambda = 0.52 * formLambda + 0.36 * hadInfo.lambda + 0.12 * profile.avg;
+        rawFinal = (1 - tierMktWeight) * indepLambda + tierMktWeight * marketLambda;
+        weightNote = "T" + profile.mktTier + "完整雙分佈 (畢氏GF/GA + Shin-1X2｜盤口錨 " + Math.round(tierMktWeight * 100) + "%)";
       } else if (hasForm && !hadInfo.active) {
+        const wMkt = Math.min(0.45, tierMktWeight + 0.08);
         indepLambda = 0.80 * formLambda + 0.20 * profile.avg;
-        rawFinal = 0.72 * indepLambda + 0.28 * marketLambda;
-        weightNote = "實戰攻防主導 (GF/GA 57.6% + 盤口錨28% + 聯賽14.4%)";
+        rawFinal = (1 - wMkt) * indepLambda + wMkt * marketLambda;
+        weightNote = "T" + profile.mktTier + "畢氏攻防主導 (盤口錨 " + Math.round(wMkt * 100) + "%)";
       } else if (!hasForm && hadInfo.active) {
+        const wMkt = Math.min(0.48, tierMktWeight + 0.10);
         const safePrior = marketLambda > profile.avg + 0.35 ? (0.65 * marketLambda + 0.35 * profile.avg) : profile.avg;
-        indepLambda = 0.76 * hadInfo.lambda + 0.24 * safePrior;
-        rawFinal = 0.68 * indepLambda + 0.32 * marketLambda;
-        weightNote = "跨彩池解算主導 (1X2解算51.7% + 盤口錨32% + 防偏基準16.3%)";
+        indepLambda = 0.78 * hadInfo.lambda + 0.22 * safePrior;
+        rawFinal = (1 - wMkt) * indepLambda + wMkt * marketLambda;
+        weightNote = "T" + profile.mktTier + "跨彩池Shin解算 (盤口錨 " + Math.round(wMkt * 100) + "%)";
       } else {
-        rawFinal = 0.65 * marketLambda + 0.35 * profile.avg;
-        weightNote = "缺1X2與近況・保守基準權重 (盤口65% + 動態基準35%)";
+        rawFinal = 0.68 * marketLambda + 0.32 * profile.avg;
+        weightNote = "缺1X2與近況・保守基準權重";
       }
 
-      const lambdaFinal = Math.min(4.70, Math.max(1.42, rawFinal + contextShift));
+      const lambdaFinal = Math.min(4.75, Math.max(1.40, rawFinal + contextShift));
 
-      const asian = calcAsianLineMetrics(lineStr, lambdaFinal, oddsH, oddsL);
+      const asian = calcAsianLineMetrics(lineStr, lambdaFinal, oddsH, oddsL, shareMatch, rhoMatch, alphaMatch);
       const rawEvOverPct = asian.evOver * 100;
       const rawEvUnderPct = asian.evUnder * 100;
 
@@ -724,14 +865,24 @@
       const pickedOdds = pickOver ? oddsH : oddsL;
 
       const steamConfirmed = pickOver
-        ? (dropPctH >= dropThreshold || impliedLambdaShift >= 0.09)
-        : (dropPctL >= dropThreshold || impliedLambdaShift <= -0.09);
+        ? (dropPctH >= dropThreshold || impliedLambdaShift >= 0.08)
+        : (dropPctL >= dropThreshold || impliedLambdaShift <= -0.08);
 
       const reverseSteamBlocked = pickOver
         ? (dropPctL >= (dropThreshold + 0.8) || impliedLambdaShift <= -0.15)
         : (dropPctH >= (dropThreshold + 0.8) || impliedLambdaShift >= 0.15);
 
+      // Push-Adjusted Quarter-Kelly Staking (0.25x Kelly, capped at 2.5 units)
+      const nonPushProb = Math.max(0.20, 1 - asian.pPush);
+      const netB = Math.max(0.15, pickedOdds - 1);
+      // Effective edge combining post-vig EV and vig-compensated soft-market signal
+      const rawKelly = (rawEvPct / 100) / (netB * nonPushProb);
+      const softKellyProxy = Math.max(0, (bestEdge - 1.8) / 100) / (netB * nonPushProb);
+      const quarterKellyPct = Math.min(3.0, Math.max(0, 0.25 * Math.max(rawKelly, 0.55 * softKellyProxy) * 100));
+      const kellyUnits = Number(Math.min(2.5, Math.max(0.5, quarterKellyPct * 0.95)).toFixed(1));
+
       let tier = "pass";
+      let grade = "-";
       let verdictText = "放棄投注 (無優勢)";
       let reason = "";
 
@@ -739,40 +890,48 @@
         if (strategyMode === "strict") {
           if (rawEvPct >= 1.2) {
             tier = "bet";
-          } else if (rawEvPct >= 0.0 || (bestEdge >= 3.2 && steamConfirmed)) {
+            grade = rawEvPct >= 2.8 ? "A+" : "A";
+          } else if (rawEvPct >= 0.0 || (bestEdge >= 3.0 && steamConfirmed)) {
             tier = "hold";
+            grade = "B";
           }
         } else if (strategyMode === "standard") {
-          if (rawEvPct >= 0.10 || (bestEdge >= 3.2 && rawEvPct >= -1.2 && steamConfirmed)) {
+          if (rawEvPct >= 0.15) {
             tier = "bet";
-          } else if (bestEdge >= 2.1 && rawEvPct >= -2.2) {
+            grade = rawEvPct >= 1.8 ? "A+" : "A";
+          } else if (bestEdge >= 3.0 && rawEvPct >= -1.15 && (steamConfirmed || profile.mktTier >= 2)) {
+            tier = "bet";
+            grade = "A";
+          } else if (bestEdge >= 2.0 && rawEvPct >= -2.1) {
             tier = "hold";
+            grade = "B";
           }
         } else {
-          if (rawEvPct >= 0.0 || (bestEdge >= 2.3 && rawEvPct >= -1.65)) {
+          if (rawEvPct >= 0.0 || (bestEdge >= 2.2 && rawEvPct >= -1.65)) {
             tier = "bet";
-          } else if (bestEdge >= 1.4 && rawEvPct >= -2.8) {
+            grade = rawEvPct >= 1.0 ? "A+" : "A";
+          } else if (bestEdge >= 1.4 && rawEvPct >= -2.7) {
             tier = "hold";
+            grade = "B";
           }
         }
       }
 
       if (tier === "bet") {
-        verdictText = "建議投注：" + bestSideLabel;
+        verdictText = grade + "級推薦：" + bestSideLabel + " (" + kellyUnits + "u)";
         if (rawEvPct >= 0) {
-          reason = "扣水後真實正期望值 +" + rawEvPct.toFixed(2) + "%｜去水優勢 +" + bestEdge.toFixed(1) + "%" +
-            (steamConfirmed ? "（兼獲落飛同向確認）" : "") + "｜模型 " + lambdaFinal.toFixed(2) + "球 vs 盤口 " + marketLambda.toFixed(2) + "球";
+          reason = "扣水後真實正期望值 +" + rawEvPct.toFixed(2) + "%｜Shin去水優勢 +" + bestEdge.toFixed(1) + "%｜建議 1/4 Kelly 注碼 " + kellyUnits + " 注" + (steamConfirmed ? "（落飛同向確認）" : "");
         } else {
-          reason = "去水實戰優勢 +" + bestEdge.toFixed(1) + "%（模型 " + lambdaFinal.toFixed(2) + "球 vs 盤口 " + marketLambda.toFixed(2) + "球｜扣除馬會 " + vigPct.toFixed(1) + "% 抽水後 EV " + rawEvPct.toFixed(2) + "%）";
+          reason = "Shin去水優勢 +" + bestEdge.toFixed(1) + "%（雙分佈預期 " + lambdaFinal.toFixed(2) + "球 vs 盤口 " + marketLambda.toFixed(2) + "球｜建議注碼 " + kellyUnits + " 注）";
         }
       } else if (tier === "hold") {
-        verdictText = "輕注觀望：傾向" + bestSideLabel;
-        reason = "模型傾向" + bestSideLabel + "（去水優勢 +" + bestEdge.toFixed(1) + "%｜扣水EV " + (rawEvPct >= 0 ? "+" : "") + rawEvPct.toFixed(2) + "%），可輕注或待走地高水吸納。";
+        verdictText = "B級觀望：傾向" + bestSideLabel;
+        reason = "具備邊際優勢 +" + bestEdge.toFixed(1) + "%（扣水EV " + (rawEvPct >= 0 ? "+" : "") + rawEvPct.toFixed(2) + "%），建議等待走地升水吸納或輕注 0.5u。";
       } else {
-        verdictText = reverseSteamBlocked ? "放棄 (逆向資金警示)" : "放棄投注 (無優勢)";
+        verdictText = reverseSteamBlocked ? "放棄 (逆向資金否決)" : "放棄投注 (無優勢)";
         reason = reverseSteamBlocked
-          ? ("市場落飛或移線方向與模型相反（初盤 " + openMarketLambda.toFixed(2) + "球 變 現盤 " + marketLambda.toFixed(2) + "球），嚴格規避。")
-          : ("去水差距僅 " + (bestEdge >= 0 ? "+" : "") + bestEdge.toFixed(1) + "%（扣水EV " + (rawEvPct >= 0 ? "+" : "") + rawEvPct.toFixed(2) + "%），未達安全邊際。");
+          ? ("市場資金與模型相反（初盤 " + openMarketLambda.toFixed(2) + "球 變 現盤 " + marketLambda.toFixed(2) + "球），嚴格規避。")
+          : ("Shin去水差距僅 " + (bestEdge >= 0 ? "+" : "") + bestEdge.toFixed(1) + "%（扣水EV " + (rawEvPct >= 0 ? "+" : "") + rawEvPct.toFixed(2) + "%），未達安全邊際。");
       }
 
       return {
@@ -781,16 +940,30 @@
         openMarketLambda, marketLambda, impliedLambdaShift, indepLambda,
         hasAnyMove, maxAbsDrop, hasSignificantDrop, steamConfirmed, reverseSteamBlocked,
         vigPct, vigFreeOver, vigFreeUnder, profile, hadInfo, formLambda, hasForm,
+        rhoMatch, alphaMatch, teamDrawRate,
         weightNote, lambdaFinal, asian,
         modelOver: asian.settledOverProb, modelUnder: asian.settledUnderProb,
         rawEvOverPct, rawEvUnderPct, rawEvPct,
+        kellyUnits, quarterKellyPct, grade,
         bestSide, bestSideLabel, bestEdge, pickedOdds, tier, verdictText, reason
       };
     }
 
+    function getSavedCloudCfg() {
+      return JSON.parse(localStorage.getItem(CFG_KEY) || localStorage.getItem("hkjc_v24_cfg") || localStorage.getItem("hkjc_v23_cfg") || "{}");
+    }
+
     function detectGithubRepo() {
-      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || localStorage.getItem("hkjc_v23_cfg") || localStorage.getItem("hkjc_v22_cfg") || "{}");
-      if (saved.owner && saved.repo) return { owner: saved.owner, repo: saved.repo, branch: saved.branch || "" };
+      const saved = getSavedCloudCfg();
+      if (saved.owner && saved.repo) {
+        return {
+          owner: saved.owner,
+          repo: saved.repo,
+          branch: saved.branch || "",
+          token: saved.token || "",
+          autoWake: saved.autoWake !== false
+        };
+      }
       const host = location.hostname;
       const pathSegs = location.pathname.split("/").filter(Boolean);
       if (host.endsWith(".github.io")) {
@@ -798,9 +971,11 @@
         const firstSeg = pathSegs.at(0) || "";
         const isRootRepo = !firstSeg || firstSeg.endsWith(".html");
         const repo = isRootRepo ? (owner + ".github.io") : firstSeg;
-        if (owner && repo) return { owner, repo, branch: saved.branch || "" };
+        if (owner && repo) {
+          return { owner, repo, branch: saved.branch || "", token: saved.token || "", autoWake: saved.autoWake !== false };
+        }
       }
-      return { owner: saved.owner || "", repo: saved.repo || "", branch: saved.branch || "" };
+      return { owner: saved.owner || "", repo: saved.repo || "", branch: saved.branch || "", token: saved.token || "", autoWake: saved.autoWake !== false };
     }
 
     function openGithubActions() {
@@ -809,6 +984,78 @@
         window.open("https://github.com/" + owner + "/" + repo + "/actions", "_blank", "noopener");
       } else {
         openCloudModal();
+      }
+    }
+
+    // v25 Browser-Direct Cloud Wakeup: triggers workflow_dispatch on GitHub directly from the webpage
+    async function triggerCloudWorkflow(manualClick = false) {
+      const cfg = detectGithubRepo();
+      const wakeBanner = document.getElementById("wakeProgressBanner");
+      const wakeText = document.getElementById("wakeProgressText");
+
+      if (!cfg.owner || !cfg.repo) {
+        openCloudModal();
+        return;
+      }
+      if (!cfg.token) {
+        if (manualClick) {
+          addLog("尚未設定 GitHub 喚醒權杖，已開啟設定視窗（如不想填寫權杖，亦可直接前往 GitHub Actions 點擊 Run workflow）。");
+          openCloudModal();
+        }
+        return;
+      }
+
+      const refBranch = cfg.branch || detectedBranch || "main";
+      try {
+        if (wakeBanner && wakeText) {
+          wakeBanner.className = "wake-banner show";
+          wakeText.textContent = "正在遠端喚醒 GitHub 雲端爬蟲 (hkjc_sync.yml) 抓取最新馬會盤口，約需 50 至 75 秒...";
+        }
+        addLog("已向 GitHub 發送 workflow_dispatch 即時抓盤指令 (分支: " + refBranch + ")...");
+
+        const resp = await fetch(
+          "https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo + "/actions/workflows/hkjc_sync.yml/dispatches",
+          {
+            method: "POST",
+            headers: {
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer " + cfg.token,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ ref: refBranch })
+          }
+        );
+
+        if (resp.status === 204 || resp.ok) {
+          lastAutoWakeMs = Date.now();
+          const prevIso = lastCloudUpdatedIso;
+          let elapsed = 0;
+          if (wakePollTimer) clearInterval(wakePollTimer);
+
+          wakePollTimer = setInterval(async () => {
+            elapsed += 8;
+            if (wakeText) {
+              wakeText.textContent = "雲端爬蟲正在前往足智彩抓取最新賽事與賠率... 已執行 " + elapsed + " 秒（完成後將自動刷新畫面）";
+            }
+            cachedCommitEtag = "";
+            await syncNow(false);
+            if ((lastCloudUpdatedIso && lastCloudUpdatedIso !== prevIso) || elapsed >= 112) {
+              clearInterval(wakePollTimer);
+              wakePollTimer = null;
+              if (wakeBanner) wakeBanner.classList.remove("show");
+              if (lastCloudUpdatedIso && lastCloudUpdatedIso !== prevIso) {
+                addLog("雲端即時抓盤完成！已自動載入最新馬會賽事與即時賠率。");
+              }
+            }
+          }, 8000);
+        } else {
+          if (wakeBanner) wakeBanner.classList.remove("show");
+          addLog("雲端喚醒失敗 (HTTP " + resp.status + ")：請確認權杖具備該倉庫 Actions Read & Write 權限，以及分支名稱正確。");
+          if (manualClick) openCloudModal();
+        }
+      } catch (err) {
+        if (wakeBanner) wakeBanner.classList.remove("show");
+        addLog("雲端喚醒網路錯誤：" + err.message);
       }
     }
 
@@ -832,17 +1079,17 @@
       return isNaN(ts) ? 0 : ts;
     }
 
-    // v24 Multi-Channel Timestamp Race: always selects whichever GitHub channel holds the NEWEST updatedAtIso
     async function fetchZeroCacheCloudJson(manualBust = false) {
-      const { owner, repo, branch } = detectGithubRepo();
+      const cfg = detectGithubRepo();
+      const { owner, repo, branch } = cfg;
       const branchesToTry = branch ? Array.of(branch) : (detectedBranch ? Array.of(detectedBranch) : "main,master".split(","));
       const candidates = Array.of();
 
       if (owner && repo) {
         for (const br of branchesToTry) {
-          // Channel A: GitHub Commits API ETag + Immutable Commit SHA
           try {
             const headers = { "Accept": "application/vnd.github+json" };
+            if (cfg.token) headers["Authorization"] = "Bearer " + cfg.token;
             if (cachedCommitEtag && detectedBranch === br && !manualBust) {
               headers["If-None-Match"] = cachedCommitEtag;
             }
@@ -867,7 +1114,6 @@
             }
           } catch (e) {}
 
-          // Channel B & C Race (when API quota is 403 or manual refresh): compare Contents Raw, GitHub Raw, and purged jsDelivr
           if (manualBust) {
             await fetch("https://purge.jsdelivr.net/gh/" + owner + "/" + repo + "@" + br + "/data/hkjc_hilo.json", { cache: "no-store" }).catch(() => {});
           }
@@ -876,7 +1122,9 @@
             {
               label: "GitHub API直讀 (" + br + ")",
               url: "https://api.github.com/repos/" + owner + "/" + repo + "/contents/data/hkjc_hilo.json?ref=" + br,
-              headers: { "Accept": "application/vnd.github.raw+json" }
+              headers: cfg.token
+                ? { "Accept": "application/vnd.github.raw+json", "Authorization": "Bearer " + cfg.token }
+                : { "Accept": "application/vnd.github.raw+json" }
             },
             {
               label: "GitHub Raw (" + br + ")",
@@ -924,10 +1172,10 @@
         return { data: winner.data, mode: winner.mode, sha: "" };
       }
 
-      throw new Error("無法讀取雲端 data/hkjc_hilo.json，請點選右上角「雲端倉庫設定」確認用戶名與倉庫名。");
+      throw new Error("無法讀取雲端 data/hkjc_hilo.json，請點選右上角「雲端與自動喚醒設定」確認用戶名與倉庫名。");
     }
 
-    function updateStaleBanner(cloudIso, cloudHkt, matchCount, engineUsed) {
+    function updateStaleBannerAndAutoWake(cloudIso, cloudHkt, matchCount) {
       const banner = document.getElementById("staleAlertBanner");
       const textEl = document.getElementById("staleAlertText");
       if (!banner || !textEl) return;
@@ -936,16 +1184,25 @@
         return;
       }
       const ageMin = Math.round((Date.now() - Date.parse(cloudIso)) / 60000);
+      const cfg = detectGithubRepo();
+
+      if (!isNaN(ageMin) && ageMin > 20 && cfg.token && cfg.autoWake && (Date.now() - lastAutoWakeMs > 180000)) {
+        triggerCloudWorkflow(false);
+      }
+
       if (!isNaN(ageMin) && ageMin > 30) {
         banner.className = "stale-alert show";
-        textEl.textContent = "雲端抓盤時效提醒：目前雲端檔案最後更新於 " + cloudHkt + "（距今約 " + ageMin + " 分鐘，剩餘未開賽 " + matchCount + " 場）。請確認已更新 Box 2 與 Box 3，並點擊右側按鈕檢查 GitHub Actions 是否已啟用並亮綠燈！";
+        const tokenHint = cfg.token
+          ? "已啟用自動喚醒權杖，您可點擊右側「一鍵喚醒雲端即時抓盤」立即更新！"
+          : "GitHub 免費排程可能休眠：請點擊「一鍵喚醒雲端即時抓盤」設定 30 秒自動喚醒權杖，或前往 GitHub Actions 點擊 Run workflow！";
+        textEl.textContent = "雲端抓盤時效提醒：最後更新於 " + cloudHkt + "（距今約 " + ageMin + " 分鐘，剩餘未開賽 " + matchCount + " 場）。" + tokenHint;
       } else {
         banner.classList.remove("show");
       }
     }
 
     function mergeMatchWithOddsMemory(incomingList, cloudStamp) {
-      const mem = JSON.parse(localStorage.getItem(ODDS_MEM_KEY) || localStorage.getItem("hkjc_v23_odds_memory") || "{}");
+      const mem = JSON.parse(localStorage.getItem(ODDS_MEM_KEY) || localStorage.getItem("hkjc_v24_odds_memory") || "{}");
       const prevMap = new Map(matches.map(x => Array.of(x.id, x)));
       const nowMs = Date.now();
       const cutoffMs = nowMs - 2 * 60 * 1000;
@@ -1035,6 +1292,7 @@
           oddsHistory: history,
           kickoffMs: koMs,
           formGoalsAvg: typeof item.formGoalsAvg === "number" ? item.formGoalsAvg : prevObj.formGoalsAvg,
+          formDrawRate: typeof item.formDrawRate === "number" ? item.formDrawRate : prevObj.formDrawRate,
           formDetail: item.formDetail || prevObj.formDetail || ""
         });
       }
@@ -1057,6 +1315,7 @@
       }
     }
 
+    // v25 Enhanced Team Analytics: Actual GF/GA + Season Draw Rate (ties/GP) + Pythagorean Luck Regression
     async function syncGlobalTeamForm() {
       const pill = document.getElementById("espnPill");
       const leagues = (
@@ -1098,21 +1357,49 @@
             const gp = findStat("gamesPlayed,GP");
             const gf = findStat("pointsFor,goalsFor,GF,F");
             const ga = findStat("pointsAgainst,goalsAgainst,GA,A");
+            const wins = findStat("wins,W");
+            const ties = findStat("ties,draws,D,T");
 
             if (namesRaw.length && gp && gp >= 3 && gf !== null && ga !== null) {
               totalGoalsLeague += gf;
               totalTeamGames += gp;
-              parsedTeams.push({ namesRaw, gp, gfPg: gf / gp, gaPg: ga / gp });
+              const drawRate = (ties !== null && ties >= 0) ? (ties / gp) : 0.25;
+
+              // Pythagorean Luck Adjustment: regresses unsustainable finishing outliers toward points quality
+              let pythAdjGf = gf / gp;
+              let pythAdjGa = ga / gp;
+              if (wins !== null && ties !== null && (gf + ga) > 0) {
+                const actualPtsShare = (3 * wins + ties) / (3 * gp);
+                const gfPow = Math.pow(Math.max(0.5, gf), 1.35);
+                const gaPow = Math.pow(Math.max(0.5, ga), 1.35);
+                const pythShare = gfPow / (gfPow + gaPow);
+                const luckGap = actualPtsShare - pythShare;
+                // Mild 18% regression if actual points diverge from goal ratio
+                pythAdjGf = (gf / gp) * (1 + 0.14 * luckGap);
+                pythAdjGa = (ga / gp) * (1 - 0.14 * luckGap);
+              }
+
+              parsedTeams.push({
+                namesRaw, gp,
+                gfPg: pythAdjGf, gaPg: pythAdjGa,
+                rawGfPg: gf / gp, rawGaPg: ga / gp,
+                drawRate
+              });
             }
           }
 
           const lgMatchAvg = totalTeamGames > 0 ? Math.min(3.75, Math.max(1.95, (2.0 * totalGoalsLeague) / totalTeamGames)) : 2.70;
           for (const pt of parsedTeams) {
-            const weight = pt.gp / (pt.gp + 5);
+            const weight = pt.gp / (pt.gp + 5.5);
             const halfLg = 0.5 * lgMatchAvg;
             const adjGf = weight * pt.gfPg + (1 - weight) * halfLg;
             const adjGa = weight * pt.gaPg + (1 - weight) * halfLg;
-            const statObj = { gfPg: adjGf, gaPg: adjGa, rawGfPg: pt.gfPg, rawGaPg: pt.gaPg, gp: pt.gp, lgAvg: lgMatchAvg };
+            const adjDraw = weight * pt.drawRate + (1 - weight) * 0.25;
+            const statObj = {
+              gfPg: adjGf, gaPg: adjGa,
+              rawGfPg: pt.rawGfPg, rawGaPg: pt.rawGaPg,
+              drawRate: adjDraw, gp: pt.gp, lgAvg: lgMatchAvg
+            };
 
             for (const nr of pt.namesRaw) {
               const nk = normalizeClubKey(nr);
@@ -1145,24 +1432,29 @@
           const expAway = (aStat.gfPg / avgTeamG) * (hStat.gaPg / avgTeamG) * (0.46 * lgAvg);
           const multTot = expHome + expAway;
           const addTot = 0.5 * ((hStat.gfPg + aStat.gaPg) + (aStat.gfPg + hStat.gaPg));
-          m.formGoalsAvg = Number(Math.min(4.45, Math.max(1.55, 0.75 * multTot + 0.25 * addTot)).toFixed(2));
-          m.formDetail = "主場均入" + hStat.rawGfPg.toFixed(2) + "/失" + hStat.rawGaPg.toFixed(2) + "・客場均入" + aStat.rawGfPg.toFixed(2) + "/失" + aStat.rawGaPg.toFixed(2);
+          m.formGoalsAvg = Number(Math.min(4.45, Math.max(1.55, 0.72 * multTot + 0.28 * addTot)).toFixed(2));
+          m.formDrawRate = Number((0.5 * (hStat.drawRate + aStat.drawRate)).toFixed(3));
+          m.formDetail = "主進" + hStat.rawGfPg.toFixed(2) + "/失" + hStat.rawGaPg.toFixed(2) +
+            "・客進" + aStat.rawGfPg.toFixed(2) + "/失" + aStat.rawGaPg.toFixed(2) +
+            "・和局率" + Math.round(m.formDrawRate * 100) + "%";
           aligned++;
         } else if (hStat || aStat) {
           const single = hStat || aStat;
           const teamTot = single.gfPg + single.gaPg;
-          m.formGoalsAvg = Number((0.62 * teamTot + 0.38 * baseAvg).toFixed(2));
-          m.formDetail = "單邊實戰GF+GA (" + (single.rawGfPg + single.rawGaPg).toFixed(2) + "球/場)";
+          m.formGoalsAvg = Number((0.60 * teamTot + 0.40 * baseAvg).toFixed(2));
+          m.formDrawRate = Number(single.drawRate.toFixed(3));
+          m.formDetail = "單邊畢氏GF+GA (" + (single.rawGfPg + single.rawGaPg).toFixed(2) + "球｜和率" + Math.round(single.drawRate * 100) + "%)";
           aligned++;
         } else {
           m.formGoalsAvg = null;
+          m.formDrawRate = null;
           m.formDetail = "";
         }
       }
 
       if (pill) {
         pill.className = "feed-pill ok";
-        pill.textContent = "38聯賽 GF/GA 對齊：" + aligned + " 場";
+        pill.textContent = "38聯賽畢氏GF/GA：" + aligned + " 場";
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(matches));
       renderAll();
@@ -1172,7 +1464,7 @@
       const hkjcPill = document.getElementById("hkjcPill");
       const cloudTimePill = document.getElementById("cloudTimePill");
       try {
-        if (manual) addLog("正在多通道競速同步最新馬會中英雙語賽事與即時賠率...");
+        if (manual) addLog("正在多通道競速讀取最新馬會賽事與即時賠率...");
         const { data, mode } = await fetchZeroCacheCloudJson(manual);
         const rawList = Array.isArray(data) ? data : (data.matches || Array.of());
         const cloudHkt = data.updatedAtHkt || formatHktNow();
@@ -1187,7 +1479,7 @@
 
         if (!selectedId && matches.length > 0) selectedId = matches.at(0).id;
 
-        updateStaleBanner(cloudIso, cloudHkt, matches.length, engineUsed);
+        updateStaleBannerAndAutoWake(cloudIso, cloudHkt, matches.length);
 
         const ageMin = cloudIso ? Math.round((Date.now() - Date.parse(cloudIso)) / 60000) : 0;
         const isStale = !isNaN(ageMin) && ageMin > 30;
@@ -1196,14 +1488,14 @@
         hkjcPill.textContent = "馬會雲端：" + matches.length + " 場 (英名" + enMatched + "｜" + mode + ")";
 
         cloudTimePill.className = isStale ? "feed-pill err" : "feed-pill ok";
-        cloudTimePill.textContent = "雲端抓盤：" + cloudHkt + (isStale ? (" (已滯後" + ageMin + "分鐘)") : (" (新+" + Math.max(cloudNewAdded, newlyAddedThisSync) + "・變" + Math.max(cloudChanged, changedThisSync) + ")"));
+        cloudTimePill.textContent = "雲端抓盤：" + cloudHkt + (isStale ? (" (滯後" + ageMin + "分)") : (" (新+" + Math.max(cloudNewAdded, newlyAddedThisSync) + "・變" + Math.max(cloudChanged, changedThisSync) + ")"));
 
         if (manual || cloudIso !== lastCloudUpdatedIso || changedThisSync > 0 || newlyAddedThisSync > 0) {
           lastCloudUpdatedIso = cloudIso;
           addLog(
-            "同步完成 (" + mode + " / 引擎:" + engineUsed + ")：抓盤時間 " + cloudHkt +
-            "｜未開賽 " + matches.length + " 場 (英文名 " + enMatched + " 場)｜新增 +" +
-            Math.max(cloudNewAdded, newlyAddedThisSync) + " 場｜變盤 " + Math.max(cloudChanged, changedThisSync) + " 場。"
+            "同步完成 (" + mode + " / " + engineUsed + ")：抓盤時間 " + cloudHkt +
+            "｜未開賽 " + matches.length + " 場｜新增 +" + Math.max(cloudNewAdded, newlyAddedThisSync) +
+            " 場｜變盤 " + Math.max(cloudChanged, changedThisSync) + " 場。"
           );
           syncGlobalTeamForm();
         }
@@ -1219,7 +1511,7 @@
 
     function setStrategyMode(mode) {
       strategyMode = mode;
-      localStorage.setItem("hkjc_v24_mode", mode);
+      localStorage.setItem("hkjc_v25_mode", mode);
       "strict,standard,active".split(",").forEach(k => {
         const el = document.getElementById("modeBtn_" + k);
         if (el) el.classList.toggle("active", k === mode);
@@ -1229,7 +1521,7 @@
 
     function setDropThreshold(val) {
       dropThreshold = parseFloat(val) || 3.0;
-      localStorage.setItem("hkjc_v24_drop", String(dropThreshold));
+      localStorage.setItem("hkjc_v25_drop", String(dropThreshold));
       renderAll();
     }
 
@@ -1300,6 +1592,7 @@
           if (tierRank[b.ev.tier] !== tierRank[a.ev.tier]) return tierRank[b.ev.tier] - tierRank[a.ev.tier];
           return b.ev.rawEvPct - a.ev.rawEvPct;
         }
+        if (sortBy === "kelly") return b.ev.quarterKellyPct - a.ev.quarterKellyPct;
         if (sortBy === "edge") return b.ev.bestEdge - a.ev.bestEdge;
         if (sortBy === "drop") return b.ev.maxAbsDrop - a.ev.maxAbsDrop;
         return (a.m.kickoffMs || 9e15) - (b.m.kickoffMs || 9e15);
@@ -1329,14 +1622,14 @@
 
         let moveTag = '<span class="tele-tag">初盤 (' + ev.openLine + ') ' + ev.openH.toFixed(2) + ' / ' + ev.openL.toFixed(2) + '</span>';
         if (ev.lineShifted) {
-          moveTag = '<span class="tele-tag drop">球線變動：' + ev.openLine + ' 變 ' + ev.lineStr + '（隱含 ' + ev.openMarketLambda.toFixed(2) + ' 變 ' + ev.marketLambda.toFixed(2) + '球）</span>';
+          moveTag = '<span class="tele-tag drop">球線變動：' + ev.openLine + ' &rarr; ' + ev.lineStr + '（隱含 ' + ev.openMarketLambda.toFixed(2) + ' &rarr; ' + ev.marketLambda.toFixed(2) + '球）</span>';
         } else if (ev.hasSignificantDrop) {
-          moveTag = '<span class="tele-tag drop">' + (ev.sameLineDropH >= ev.sameLineDropL ? '大盤落飛 ' + ev.openH.toFixed(2) + ' 變 ' + ev.oddsH.toFixed(2) + ' (-' + ev.sameLineDropH.toFixed(1) + '%)' : '細盤落飛 ' + ev.openL.toFixed(2) + ' 變 ' + ev.oddsL.toFixed(2) + ' (-' + ev.sameLineDropL.toFixed(1) + '%)') + '</span>';
+          moveTag = '<span class="tele-tag drop">' + (ev.sameLineDropH >= ev.sameLineDropL ? '大盤落飛 ' + ev.openH.toFixed(2) + ' &rarr; ' + ev.oddsH.toFixed(2) + ' (-' + ev.sameLineDropH.toFixed(1) + '%)' : '細盤落飛 ' + ev.openL.toFixed(2) + ' &rarr; ' + ev.oddsL.toFixed(2) + ' (-' + ev.sameLineDropL.toFixed(1) + '%)') + '</span>';
         } else if (ev.hasAnyMove) {
-          moveTag = '<span class="tele-tag good">變盤：大 ' + ev.openH.toFixed(2) + ' 變 ' + ev.oddsH.toFixed(2) + ' ｜ 細 ' + ev.openL.toFixed(2) + ' 變 ' + ev.oddsL.toFixed(2) + '</span>';
+          moveTag = '<span class="tele-tag good">變盤：大 ' + ev.openH.toFixed(2) + '&rarr;' + ev.oddsH.toFixed(2) + ' ｜ 細 ' + ev.openL.toFixed(2) + '&rarr;' + ev.oddsL.toFixed(2) + '</span>';
         }
 
-        const newBadge = m.isNewMatch ? '<span class="tele-tag newtag">新開盤賽事</span>' : '';
+        const kellyBadge = ev.tier === "bet" ? '<span class="tele-tag kelly">1/4 Kelly 注碼：' + ev.kellyUnits + ' 注 (' + ev.grade + '級)</span>' : '';
         const pushNote = ev.asian.pPush > 0.005 ? ('・走水 ' + Math.round(ev.asian.pPush * 100) + '%') : '';
         const dispEnHome = m.homeEn || TEAM_EN_DICT[m.home] || "";
         const dispEnAway = m.awayEn || TEAM_EN_DICT[m.away] || "";
@@ -1353,16 +1646,16 @@
           '</div>' +
           '<div class="metrics-strip">' +
             '<div><span class="m-label">即時大 / 細 (' + ev.lineStr + ')</span><span class="m-val">' + ev.oddsH.toFixed(2) + ' ' + formatOddMove(ev.openH, ev.oddsH, ev.lineShifted) + ' / ' + ev.oddsL.toFixed(2) + ' ' + formatOddMove(ev.openL, ev.oddsL, ev.lineShifted) + '</span></div>' +
-            '<div><span class="m-label">模型預期 vs 盤口隱含</span><span class="m-val" style="color:var(--hkjc-gold);">' + ev.lambdaFinal.toFixed(2) + ' / ' + ev.marketLambda.toFixed(2) + '球</span></div>' +
+            '<div><span class="m-label">雙分佈預期 vs Shin盤口</span><span class="m-val" style="color:var(--hkjc-gold);">' + ev.lambdaFinal.toFixed(2) + ' / ' + ev.marketLambda.toFixed(2) + '球</span></div>' +
             '<div><span class="m-label">大 / 細贏率' + pushNote + '</span><span class="m-val">' + Math.round(ev.asian.pOverWin * 100) + '% / ' + Math.round(ev.asian.pUnderWin * 100) + '%</span></div>' +
-            '<div><span class="m-label">去水優勢 ｜ 扣水EV</span><span class="m-val" style="color:' + (ev.rawEvPct >= 0 ? '#34d399' : (ev.bestEdge >= 2.3 ? '#fbbf24' : '#f87171')) + ';">' + (ev.bestEdge >= 0 ? '+' : '') + ev.bestEdge.toFixed(1) + '% ｜ ' + (ev.rawEvPct >= 0 ? '+' : '') + ev.rawEvPct.toFixed(1) + '%</span></div>' +
+            '<div><span class="m-label">Shin優勢 ｜ 扣水EV</span><span class="m-val" style="color:' + (ev.rawEvPct >= 0 ? '#34d399' : (ev.bestEdge >= 2.2 ? '#fbbf24' : '#f87171')) + ';">' + (ev.bestEdge >= 0 ? '+' : '') + ev.bestEdge.toFixed(1) + '% ｜ ' + (ev.rawEvPct >= 0 ? '+' : '') + ev.rawEvPct.toFixed(1) + '%</span></div>' +
           '</div>' +
           '<div class="live-telemetry">' +
-            newBadge +
+            kellyBadge +
             moveTag +
             '<span class="tele-tag sofa">' + ev.profile.tag + '</span>' +
             '<span class="tele-tag">' + ev.hadInfo.note + '</span>' +
-            (ev.hasForm ? '<span class="tele-tag good">實戰GF/GA：' + ev.formLambda.toFixed(2) + '球</span>' : '') +
+            (ev.hasForm ? '<span class="tele-tag good">畢氏GF/GA：' + ev.formLambda.toFixed(2) + '球</span>' : '') +
           '</div>' +
           '<div style="margin-top:8px;font-size:0.74rem;color:var(--text-muted);">' + ev.reason + '</div>' +
         '</div>';
@@ -1395,25 +1688,24 @@
 
       panel.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">' +
-          '<div><h2 style="font-size:1.08rem;">' + m.id + ' ' + m.home + ' 對 ' + m.away + '</h2>' +
-          ((dispEnHome && dispEnAway) ? '<div style="font-size:0.75rem;color:#7dd3fc;text-transform:capitalize;">' + dispEnHome + ' vs ' + dispEnAway + '</div>' : '') +
-          '<div style="font-size:0.76rem;color:var(--text-muted);">' + (m.league || "") + ' ・ 開賽：' + formatKickoffHkt(m.kickoffMs) + '</div></div>' +
+          '<div><h2 style="font-size:1.06rem;">' + m.id + ' ' + m.home + ' 對 ' + m.away + '</h2>' +
+          ((dispEnHome && dispEnAway) ? '<div style="font-size:0.74rem;color:#7dd3fc;text-transform:capitalize;">' + dispEnHome + ' vs ' + dispEnAway + '</div>' : '') +
+          '<div style="font-size:0.75rem;color:var(--text-muted);">' + (m.league || "") + ' ・ 開賽：' + formatKickoffHkt(m.kickoffMs) + '</div></div>' +
           '<span class="verdict-badge ' + vClass + '">' + ev.verdictText + '</span>' +
         '</div>' +
 
-        '<div class="section-title">v24 去縮減獨立模型精算分解</div>' +
+        '<div class="section-title">v25 混合精算分解 (Shin去水 + DC×負二項雙分佈)</div>' +
         '<div class="factor-box">' +
-          '<div class="factor-row"><span>動態權重配置</span><strong style="color:#7dd3fc;font-size:0.73rem;">' + ev.weightNote + '</strong></div>' +
-          '<div class="factor-row"><span>1. Dixon-Coles 1X2 雙變量解算</span><strong>' + ev.hadInfo.lambda.toFixed(2) + ' 球 (' + (ev.hadInfo.active ? '主' + ev.hadInfo.lambdaH.toFixed(2) + '/客' + ev.hadInfo.lambdaA.toFixed(2) : '基準') + ')</strong></div>' +
-          '<div class="factor-row"><span>2. 38聯賽實戰得失球率 (GF+GA/場)</span><strong>' + ev.formLambda.toFixed(2) + ' 球 ' + (ev.hasForm ? '(已對齊真實攻防)' : '(未對齊・採用跨彩池解算)') + '</strong></div>' +
-          (m.formDetail ? '<div class="factor-row"><span style="color:var(--text-muted);font-size:0.72rem;">球隊真實攻防明細</span><span style="color:#7dd3fc;font-size:0.72rem;">' + m.formDetail + '</span></div>' : '') +
-          '<div class="factor-row"><span>3. 聯賽 / 動態賽事基準</span><strong>' + ev.profile.avg.toFixed(2) + ' 球 (' + (ev.profile.known ? '已知聯賽' : '動態防偏基準') + ')</strong></div>' +
-          '<div class="factor-row"><span>4. 初盤隱含入球 變 現盤隱含入球</span><strong>' + ev.openMarketLambda.toFixed(2) + ' 球 (' + ev.openLine + ') 變 ' + ev.marketLambda.toFixed(2) + ' 球 (' + ev.lineStr + ')</strong></div>' +
-          '<div class="factor-row"><span>5. 落飛/移線信號（確認或逆向否決）</span><strong style="color:' + (ev.reverseSteamBlocked ? '#f87171' : (ev.steamConfirmed ? '#34d399' : '#cbd5e1')) + ';">' + (ev.reverseSteamBlocked ? '逆向資金否決' : (ev.steamConfirmed ? '同向資金確認' : '中性盤路')) + '</strong></div>' +
-          '<div class="factor-row"><span>最終模型預期總入球</span><strong style="color:var(--hkjc-gold);">' + ev.lambdaFinal.toFixed(2) + ' 球</strong></div>' +
-          '<div class="factor-row"><span>亞洲球線 (' + ev.lineStr + ') 大贏 / 走水 / 細贏率</span><strong>' + (ev.asian.pOverWin * 100).toFixed(1) + '% / ' + (ev.asian.pPush * 100).toFixed(1) + '% / ' + (ev.asian.pUnderWin * 100).toFixed(1) + '%</strong></div>' +
-          '<div class="factor-row"><span>最高去水優勢 (Vig-Free Edge)</span><strong style="color:#7dd3fc;">' + (ev.bestEdge >= 0 ? '+' : '') + ev.bestEdge.toFixed(2) + '% (' + ev.bestSideLabel + ')</strong></div>' +
-          '<div class="factor-row"><span>大盤扣水EV / 細盤扣水EV (馬會抽水 ' + ev.vigPct.toFixed(1) + '%)</span><strong style="color:' + (ev.rawEvPct > 0 ? '#34d399' : '#fbbf24') + ';">' + (ev.rawEvOverPct >= 0 ? '+' : '') + ev.rawEvOverPct.toFixed(2) + '% / ' + (ev.rawEvUnderPct >= 0 ? '+' : '') + ev.rawEvUnderPct.toFixed(2) + '%</strong></div>' +
+          '<div class="factor-row"><span>聯賽效率分層與動態權重</span><strong style="color:#7dd3fc;font-size:0.73rem;">' + ev.weightNote + '</strong></div>' +
+          '<div class="factor-row"><span>1. Shin-Dixon-Coles 1X2 解算</span><strong>' + ev.hadInfo.lambda.toFixed(2) + ' 球 (' + (ev.hadInfo.active ? '主' + ev.hadInfo.lambdaH.toFixed(2) + '/客' + ev.hadInfo.lambdaA.toFixed(2) : '基準') + ')</strong></div>' +
+          '<div class="factor-row"><span>2. 畢氏回歸實戰 GF+GA 攻防</span><strong>' + ev.formLambda.toFixed(2) + ' 球 ' + (ev.hasForm ? '(已對齊真實攻防)' : '(未對齊・跨彩池主導)') + '</strong></div>' +
+          (m.formDetail ? '<div class="factor-row"><span style="color:var(--text-muted);font-size:0.72rem;">攻防與和局率明細</span><span style="color:#7dd3fc;font-size:0.72rem;">' + m.formDetail + '</span></div>' : '') +
+          '<div class="factor-row"><span>3. 低比分相關係數 / 超離散度</span><strong>rho = ' + ev.rhoMatch.toFixed(3) + ' ｜ alpha = ' + ev.alphaMatch.toFixed(3) + '</strong></div>' +
+          '<div class="factor-row"><span>4. Shin 去水初盤 &rarr; 現盤隱含入球</span><strong>' + ev.openMarketLambda.toFixed(2) + ' 球 (' + ev.openLine + ') &rarr; ' + ev.marketLambda.toFixed(2) + ' 球 (' + ev.lineStr + ')</strong></div>' +
+          '<div class="factor-row"><span>5. 最終混合模型預期總入球</span><strong style="color:var(--hkjc-gold);">' + ev.lambdaFinal.toFixed(2) + ' 球</strong></div>' +
+          '<div class="factor-row"><span>雙分佈 (' + ev.lineStr + ') 大贏 / 走水 / 細贏率</span><strong>' + (ev.asian.pOverWin * 100).toFixed(1) + '% / ' + (ev.asian.pPush * 100).toFixed(1) + '% / ' + (ev.asian.pUnderWin * 100).toFixed(1) + '%</strong></div>' +
+          '<div class="factor-row"><span>Shin 去水優勢 ｜ 扣水真實 EV</span><strong style="color:' + (ev.rawEvPct >= 0 ? '#34d399' : '#fbbf24') + ';">' + (ev.bestEdge >= 0 ? '+' : '') + ev.bestEdge.toFixed(2) + '% ｜ ' + (ev.rawEvPct >= 0 ? '+' : '') + ev.rawEvPct.toFixed(2) + '%</strong></div>' +
+          '<div class="factor-row"><span>科學資金管理 (1/4 Kelly 建議注碼)</span><strong style="color:var(--hkjc-gold);">' + (ev.tier === "bet" ? (ev.kellyUnits + ' 注 (評級 ' + ev.grade + ')') : (ev.tier === "hold" ? '0.5 注輕注或走地' : '0 注 (嚴守紀律放棄)')) + '</strong></div>' +
         '</div>' +
 
         '<div class="section-title">初盤 (' + ev.openLine + ') vs 最新馬會賠率 (' + ev.lineStr + ') 時間軸</div>' +
@@ -1476,6 +1768,8 @@
       document.getElementById("cfgOwner").value = cfg.owner || "";
       document.getElementById("cfgRepo").value = cfg.repo || "";
       document.getElementById("cfgBranch").value = cfg.branch || detectedBranch || "main";
+      document.getElementById("cfgToken").value = cfg.token || "";
+      document.getElementById("cfgAutoWake").checked = cfg.autoWake !== false;
       document.getElementById("cloudModal").classList.add("show");
     }
     function openPasteModal() { document.getElementById("pasteModal").classList.add("show"); }
@@ -1486,7 +1780,9 @@
       const owner = document.getElementById("cfgOwner").value.trim();
       const repo = document.getElementById("cfgRepo").value.trim();
       const branch = document.getElementById("cfgBranch").value.trim();
-      localStorage.setItem(CFG_KEY, JSON.stringify({ owner, repo, branch }));
+      const token = document.getElementById("cfgToken").value.trim();
+      const autoWake = document.getElementById("cfgAutoWake").checked;
+      localStorage.setItem(CFG_KEY, JSON.stringify({ owner, repo, branch, token, autoWake }));
       cachedCommitEtag = "";
       cachedCommitSha = "";
       closeModals();
@@ -1546,12 +1842,11 @@
 
     function hardResetCache() {
       localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem("hkjc_v23_matches");
-      localStorage.removeItem("hkjc_v22_matches");
+      localStorage.removeItem("hkjc_v24_matches");
       cachedCommitEtag = "";
       cachedCommitSha = "";
       cachedCloudPayload = null;
-      location.href = location.pathname + "?v=24&t=" + Date.now();
+      location.href = location.pathname + "?v=25&t=" + Date.now();
     }
 
     function init() {
@@ -1560,7 +1855,7 @@
       if (dropSel) dropSel.value = dropThreshold.toFixed(1);
 
       try {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("hkjc_v23_matches") || "[]");
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("hkjc_v24_matches") || "[]");
         if (Array.isArray(cached) && cached.length) {
           matches = cached;
           selectedId = matches.at(0).id;
