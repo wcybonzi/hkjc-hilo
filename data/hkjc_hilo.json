@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T14:00:52.012555+08:00",
-  "updatedAtHkt": "04/12 14:00:52",
+  "updatedAtIso": "2026-12-04T14:15:44.153409+08:00",
+  "updatedAtHkt": "04/12 14:15:44",
   "count": 60,
   "matches": [
     {
@@ -13,8 +13,8 @@
       "awayEn": "Thailand Women",
       "kickoffMs": 1796367600000,
       "line": "3.0/3.5",
-      "oddsHigh": 1.9,
-      "oddsLow": 1.8,
+      "oddsHigh": 1.86,
+      "oddsLow": 1.84,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
