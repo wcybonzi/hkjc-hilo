@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T17:01:23.931777+08:00",
-  "updatedAtHkt": "04/12 17:01:23",
+  "updatedAtIso": "2026-12-04T17:15:43.235759+08:00",
+  "updatedAtHkt": "04/12 17:15:43",
   "count": 59,
   "matches": [
     {
@@ -13,8 +13,8 @@
       "awayEn": "Kawasaki Frontale",
       "kickoffMs": 1796376600000,
       "line": "3.0/3.5",
-      "oddsHigh": 1.9,
-      "oddsLow": 1.8,
+      "oddsHigh": 2.0,
+      "oddsLow": 1.72,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -88,8 +88,8 @@
       "awayEn": "Al Ittihad",
       "kickoffMs": 1796388900000,
       "line": "2.5",
-      "oddsHigh": 1.53,
-      "oddsLow": 2.33,
+      "oddsHigh": 1.51,
+      "oddsLow": 2.38,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -208,8 +208,8 @@
       "awayEn": "Dresden",
       "kickoffMs": 1796405400000,
       "line": "2.5",
-      "oddsHigh": 1.75,
-      "oddsLow": 1.95,
+      "oddsHigh": 1.71,
+      "oddsLow": 2.01,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -448,8 +448,8 @@
       "awayEn": "Paris Saint Germain",
       "kickoffMs": 1796413500000,
       "line": "3.5",
-      "oddsHigh": 1.97,
-      "oddsLow": 1.74,
+      "oddsHigh": 1.9,
+      "oddsLow": 1.8,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
