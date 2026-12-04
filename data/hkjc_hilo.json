@@ -1,118 +1,8 @@
 {
-  "version": "27.1",
-  "updatedAt": "2026-12-04T20:46:00.845960+08:00",
-  "matchCount": 56,
+  "version": "27.2",
+  "updatedAt": "2026-12-04T21:01:54.528029+08:00",
+  "matchCount": 54,
   "matches": [
-    {
-      "id": "FB0103",
-      "code": "FB0103",
-      "league": "Saudi Pro League",
-      "leagueCh": "沙特職業聯賽",
-      "leagueEn": "Saudi Pro League",
-      "home": "Al Khaleej",
-      "away": "Al Ittihad",
-      "homeCh": "卡赫利",
-      "awayCh": "伊蒂哈德",
-      "homeEn": "Al Khaleej",
-      "awayEn": "Al Ittihad",
-      "kickoff": "2026-12-04T20:55:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.51,
-      "oddsLow": 2.38,
-      "openLine": "2.5",
-      "openHigh": 1.51,
-      "openLow": 2.38,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.51,
-          "oddsLow": 2.38,
-          "openHigh": 1.51,
-          "openLow": 2.38,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 2.12,
-          "oddsLow": 1.64,
-          "openHigh": 2.12,
-          "openLow": 1.64,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.38,
-          "oddsLow": 1.51,
-          "openHigh": 2.38,
-          "openLow": 1.51,
-          "isMain": false
-        }
-      ],
-      "hadHome": 3.55,
-      "hadDraw": 3.85,
-      "hadAway": 1.69,
-      "xgTotal": 2.877,
-      "gamesPlayed": 5,
-      "pinnacle": {
-        "line": "3.0",
-        "over": 1.93,
-        "under": 1.9,
-        "book": "Pinnacle",
-        "tier": 1
-      }
-    },
-    {
-      "id": "FB0013",
-      "code": "FB0013",
-      "league": "Qatar Stars League",
-      "leagueCh": "卡塔爾超級聯賽",
-      "leagueEn": "Qatar Stars League",
-      "home": "Al Shahania",
-      "away": "Al Gharafa",
-      "homeCh": "艾沙哈尼亞",
-      "awayCh": "艾加拉法",
-      "homeEn": "Al Shahania",
-      "awayEn": "Al Gharafa",
-      "kickoff": "2026-12-04T21:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 1.98,
-      "oddsLow": 1.73,
-      "openLine": "3.5",
-      "openHigh": 1.98,
-      "openLow": 1.73,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.98,
-          "oddsLow": 1.73,
-          "openHigh": 1.98,
-          "openLow": 1.73,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 2.25,
-          "oddsLow": 1.57,
-          "openHigh": 2.25,
-          "openLow": 1.57,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.25,
-          "oddsLow": 1.28,
-          "openHigh": 3.25,
-          "openLow": 1.28,
-          "isMain": false
-        }
-      ],
-      "hadHome": 3.45,
-      "hadDraw": 4.0,
-      "hadAway": 1.68,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
     {
       "id": "FB0148",
       "code": "FB0148",
@@ -217,8 +107,8 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "3.5",
-        "over": 1.93,
-        "under": 1.93,
+        "over": 2.01,
+        "under": 1.85,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -663,7 +553,7 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.96,
+        "over": 1.95,
         "under": 1.93,
         "book": "Pinnacle",
         "tier": 1
@@ -1247,8 +1137,8 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "4.25",
-        "over": 1.9,
-        "under": 1.99,
+        "over": 1.94,
+        "under": 1.94,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1506,9 +1396,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.71,
-      "hadDraw": 3.25,
-      "hadAway": 4.15,
+      "hadHome": 1.77,
+      "hadDraw": 3.2,
+      "hadAway": 3.9,
       "xgTotal": 2.395,
       "gamesPlayed": 14,
       "pinnacle": {
@@ -1682,7 +1572,7 @@
       "pinnacle": {
         "line": "3.0",
         "over": 1.82,
-        "under": 2.07,
+        "under": 2.06,
         "book": "Pinnacle",
         "tier": 1
       }
