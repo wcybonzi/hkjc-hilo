@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T17:45:43.112845+08:00",
-  "updatedAtHkt": "04/12 17:45:43",
+  "updatedAtIso": "2026-12-04T18:00:59.476525+08:00",
+  "updatedAtHkt": "04/12 18:00:59",
   "count": 58,
   "matches": [
     {
@@ -223,8 +223,8 @@
       "awayEn": "Viking",
       "kickoffMs": 1796407200000,
       "line": "4.5",
-      "oddsHigh": 2.13,
-      "oddsLow": 1.63,
+      "oddsHigh": 2.05,
+      "oddsLow": 1.68,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
