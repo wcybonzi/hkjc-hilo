@@ -1,6 +1,6 @@
 {
   "version": "27.2",
-  "updatedAt": "2026-12-04T21:01:54.528029+08:00",
+  "updatedAt": "2026-12-04T21:16:22.801883+08:00",
   "matchCount": 54,
   "matches": [
     {
@@ -105,13 +105,7 @@
       "hadAway": 11.0,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "3.5",
-        "over": 2.01,
-        "under": 1.85,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0016",
@@ -267,13 +261,7 @@
       "hadAway": 2.5,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.25",
-        "over": 1.93,
-        "under": 1.95,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0129",
@@ -325,13 +313,7 @@
       "hadAway": 2.47,
       "xgTotal": 4.137,
       "gamesPlayed": 4,
-      "pinnacle": {
-        "line": "3.25",
-        "over": 1.85,
-        "under": 1.98,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0006",
@@ -383,13 +365,7 @@
       "hadAway": 3.75,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.75",
-        "over": 1.96,
-        "under": 1.93,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0005",
@@ -405,49 +381,43 @@
       "awayEn": "Osnabruck",
       "kickoff": "2026-12-05T01:30:00+08:00",
       "line": "2.5",
-      "oddsHigh": 1.67,
-      "oddsLow": 2.07,
+      "oddsHigh": 1.6,
+      "oddsLow": 2.19,
       "openLine": "2.5",
       "openHigh": 1.67,
       "openLow": 2.07,
       "lines": [
         {
           "line": "2.5",
-          "oddsHigh": 1.67,
-          "oddsLow": 2.07,
+          "oddsHigh": 1.6,
+          "oddsLow": 2.19,
           "openHigh": 1.67,
           "openLow": 2.07,
           "isMain": true
         },
         {
           "line": "2.5/3.0",
-          "oddsHigh": 1.84,
-          "oddsLow": 1.86,
+          "oddsHigh": 1.75,
+          "oddsLow": 1.95,
           "openHigh": 1.84,
           "openLow": 1.86,
           "isMain": false
         },
         {
           "line": "3.5",
-          "oddsHigh": 2.7,
-          "oddsLow": 1.39,
+          "oddsHigh": 2.6,
+          "oddsLow": 1.43,
           "openHigh": 2.7,
           "openLow": 1.39,
           "isMain": false
         }
       ],
-      "hadHome": 2.44,
-      "hadDraw": 3.2,
-      "hadAway": 2.44,
+      "hadHome": 2.42,
+      "hadDraw": 3.25,
+      "hadAway": 2.42,
       "xgTotal": 2.995,
       "gamesPlayed": 13,
-      "pinnacle": {
-        "line": "3.0",
-        "over": 2.02,
-        "under": 1.87,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0012",
@@ -609,13 +579,7 @@
       "hadAway": 2.05,
       "xgTotal": 3.945,
       "gamesPlayed": 14,
-      "pinnacle": {
-        "line": "3.0",
-        "over": 1.94,
-        "under": 1.94,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB9995",
@@ -1135,13 +1099,7 @@
       "hadAway": 14.0,
       "xgTotal": 3.303,
       "gamesPlayed": 5,
-      "pinnacle": {
-        "line": "4.25",
-        "over": 1.94,
-        "under": 1.94,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0009",
@@ -1401,13 +1359,7 @@
       "hadAway": 3.9,
       "xgTotal": 2.395,
       "gamesPlayed": 14,
-      "pinnacle": {
-        "line": "2.25",
-        "over": 1.98,
-        "under": 1.93,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0014",
@@ -1569,13 +1521,7 @@
       "hadAway": 16.0,
       "xgTotal": 3.159,
       "gamesPlayed": 5,
-      "pinnacle": {
-        "line": "3.0",
-        "over": 1.82,
-        "under": 2.06,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0020",
@@ -1731,13 +1677,7 @@
       "hadAway": 1.55,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.75",
-        "over": 2.05,
-        "under": 1.83,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0128",
@@ -1841,13 +1781,7 @@
       "hadAway": 2.96,
       "xgTotal": 2.996,
       "gamesPlayed": 17,
-      "pinnacle": {
-        "line": "2.75",
-        "over": 1.85,
-        "under": 2.02,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0032",
@@ -1899,13 +1833,7 @@
       "hadAway": 2.5,
       "xgTotal": 2.053,
       "gamesPlayed": 6,
-      "pinnacle": {
-        "line": "2.25",
-        "over": 2.03,
-        "under": 1.85,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0027",
@@ -1957,13 +1885,7 @@
       "hadAway": 4.1,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.5",
-        "over": 1.95,
-        "under": 1.9,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0025",
@@ -2015,13 +1937,7 @@
       "hadAway": 4.1,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.75",
-        "over": 1.97,
-        "under": 1.88,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0024",
@@ -2073,13 +1989,7 @@
       "hadAway": 2.88,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.25",
-        "over": 1.84,
-        "under": 2.02,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0031",
@@ -2443,13 +2353,7 @@
       "hadAway": 3.45,
       "xgTotal": 2.816,
       "gamesPlayed": 17,
-      "pinnacle": {
-        "line": "2.75",
-        "over": 1.99,
-        "under": 1.88,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0035",
@@ -2501,13 +2405,7 @@
       "hadAway": 2.45,
       "xgTotal": 2.395,
       "gamesPlayed": 17,
-      "pinnacle": {
-        "line": "2.25",
-        "over": 1.88,
-        "under": 1.98,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0205",
@@ -2721,13 +2619,7 @@
       "hadAway": 2.4,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.5",
-        "over": 1.91,
-        "under": 1.96,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0120",
@@ -2883,13 +2775,7 @@
       "hadAway": 3.15,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.75",
-        "over": 1.85,
-        "under": 2.04,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB0099",
@@ -2941,13 +2827,7 @@
       "hadAway": 3.6,
       "xgTotal": 2.285,
       "gamesPlayed": 13,
-      "pinnacle": {
-        "line": "2.75",
-        "over": 1.91,
-        "under": 1.96,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     }
   ]
 }
