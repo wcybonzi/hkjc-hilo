@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T16:46:14.455696+08:00",
-  "updatedAtHkt": "04/12 16:46:14",
+  "updatedAtIso": "2026-12-04T17:01:23.931777+08:00",
+  "updatedAtHkt": "04/12 17:01:23",
   "count": 59,
   "matches": [
     {
@@ -43,8 +43,8 @@
       "awayEn": "Sukhothai",
       "kickoffMs": 1796385600000,
       "line": "2.5",
-      "oddsHigh": 1.64,
-      "oddsLow": 2.12,
+      "oddsHigh": 1.61,
+      "oddsLow": 2.17,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -88,8 +88,8 @@
       "awayEn": "Al Ittihad",
       "kickoffMs": 1796388900000,
       "line": "2.5",
-      "oddsHigh": 1.56,
-      "oddsLow": 2.27,
+      "oddsHigh": 1.53,
+      "oddsLow": 2.33,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
