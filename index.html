@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKJC HiLo Quantitative Sharp Benchmark Engine v27.1 (Global Coverage)</title>
+  <title>HKJC HiLo Quantitative Sharp Benchmark Engine v27.2 (Full Schedule & Global Coverage)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -387,7 +387,7 @@
     <div>
       <div class="brand-title">
         <span id="hdrTitle">⚽ HKJC HiLo Quantitative Sharp Benchmark</span>
-        <span class="badge-ver">v27.1 Global</span>
+        <span class="badge-ver">v27.2 Full Schedule</span>
       </div>
       <div class="status-bar">
         <span class="dot" id="syncDot"></span>
@@ -459,10 +459,11 @@
       </div>
       <div class="filter-group">
         <select class="select-ctrl" id="timeWindowSelect">
-          <option value="all">All Upcoming Kickoffs</option>
+          <option value="all" selected>All Published Kickoffs (Full Board)</option>
           <option value="12">Next 12 Hours</option>
           <option value="24">Next 24 Hours</option>
           <option value="48">Next 48 Hours</option>
+          <option value="72">Next 72 Hours</option>
           <option value="includePast">Include Started / Last Cloud Snapshot</option>
         </select>
         <select class="select-ctrl" id="sortSelect">
@@ -505,7 +506,7 @@
         </div>
         <div class="form-field">
           <label>League Name (English preferred)</label>
-          <input type="text" id="mLeague" placeholder="Qatar Stars League / International" />
+          <input type="text" id="mLeague" placeholder="Eng Premier / Qatar Stars League" />
         </div>
         <div class="form-field">
           <label>Home Team (English)</label>
@@ -572,11 +573,11 @@
   <div class="modal-backdrop" id="modalSettings">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ Global Sharp Waterfall Setup (v27.1: EU+UK + SofaScore + ESPN)</h3>
+        <h3>⚙️ Global Sharp Waterfall Setup (v27.2: 10-Day Full Schedule)</h3>
         <button class="btn" data-close="modalSettings">✕</button>
       </div>
       <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
-        v27.1 upgrades coverage to 4 global layers: <strong>Pinnacle &rarr; Betfair EU/UK Exch &rarr; SofaScore Global (Qatar, Thai, U23 Women) &rarr; 48-League ESPN Feed</strong>:
+        v27.2 pairs your full multi-day HKJC board across 4 global layers: <strong>Pinnacle &rarr; Betfair EU/UK Exch &rarr; SofaScore Global (8-Day Window) &rarr; 36-Slug ESPN Feed</strong>:
       </p>
       <div class="form-grid">
         <div class="form-field full">
@@ -618,7 +619,7 @@
     const MANUAL_STORE_KEY = "hkjc_manual_overrides_v26_2";
     const ODDS_MEM_KEY = "hkjc_opening_memory_v26_2";
     const API_KEY_STORE = "hkjc_odds_api_key_v26_1";
-    const PIN_CACHE_KEY = "hkjc_sharp_events_cache_v27_1";
+    const PIN_CACHE_KEY = "hkjc_sharp_events_cache_v27_2";
     const SCAN_SCOPE_KEY = "hkjc_scan_scope_v27_1";
     const UI_LANG_KEY = "hkjc_ui_lang_v27_0";
     const PIN_CACHE_TTL_MS = 20 * 60 * 1000;
@@ -676,17 +677,15 @@
       "摩洛哥": "Morocco", "塞內加爾": "Senegal", "尼日利亞": "Nigeria", "埃及": "Egypt",
       "喀麥隆": "Cameroon", "加納": "Ghana", "科特迪瓦": "Ivory Coast", "阿爾及利亞": "Algeria",
       "突尼西亞": "Tunisia", "南非": "South Africa", "贊比亞": "Zambia",
-      // Qatar & Middle East
       "艾沙哈尼亞": "Al Shahania", "艾加拉法": "Al Gharafa", "艾薩德": "Al Sadd",
       "艾杜哈尼": "Al Duhail", "艾雷恩": "Al Rayyan", "艾華卡拉": "Al Wakrah",
       "艾阿拉比": "Al Arabi", "烏姆沙拉爾": "Umm Salal", "卡塔爾SC": "Qatar SC",
-      "艾沙amal": "Al Shamal", "艾沙馬爾": "Al Shamal", "艾科爾": "Al Khor",
+      "艾沙馬爾": "Al Shamal", "艾科爾": "Al Khor",
       "尼奧姆": "Neom", "艾科魯特": "Al Kholood", "希拉爾": "Al Hilal", "艾納斯": "Al Nassr",
       "吉達艾阿里": "Al Ahli", "伊蒂哈德": "Al Ittihad", "伊蒂法克": "Al Ettifaq", "沙巴柏": "Al Shabab",
       "卡迪斯亞": "Al Qadsiah", "艾塔亞文": "Al Taawoun", "艾法特": "Al Fateh", "艾菲哈": "Al Fayha",
       "達馬克": "Damac", "利雅得": "Al Riyadh", "艾卡利治": "Al Khaleej", "艾奧魯巴": "Al Orobah",
       "艾維達": "Al Wehda", "艾拉伊德": "Al Raed", "艾奧赫多": "Al Okhdood",
-      // Major European & World Clubs
       "阿仙奴": "Arsenal", "曼城": "Manchester City", "曼聯": "Manchester United",
       "利物浦": "Liverpool", "車路士": "Chelsea", "熱刺": "Tottenham", "紐卡素": "Newcastle",
       "阿士東維拉": "Aston Villa", "白禮頓": "Brighton", "韋斯咸": "West Ham", "富咸": "Fulham",
@@ -792,7 +791,6 @@
       };
     }
 
-    // Normalizes Arabic (-iya -> -ia), Women's & Youth U23/U21 tags across both team & tournament context
     function buildTeamSignature(chName, enName, contextHint = "") {
       const rawCh = String(chName || "").trim();
       let rawEn = hasLatinLetters(enName) ? String(enName).trim() : "";
@@ -858,7 +856,6 @@
     }
 
     function scoreTeamPair(sigHkjc, sigApi, closeTimeMatch = false) {
-      // Never mix two different explicit youth groups (e.g. U23 vs U19)
       if (sigHkjc.youthTag && sigApi.youthTag && sigHkjc.youthTag !== sigApi.youthTag) return 0;
       if ((sigHkjc.hasUtd && sigApi.hasCity) || (sigHkjc.hasCity && sigApi.hasUtd)) return 0;
 
@@ -1030,9 +1027,6 @@
       };
     }
 
-    // =========================================================================
-    // QUANTITATIVE ENGINE v27.1: EXACT QUARTER-LINE DECOMPOSITION & MULTI-LINE CURVE
-    // =========================================================================
     function shinDeVig(oddsArray) {
       const clean = oddsArray.map(o => Math.max(1.01, Number(o) || 1.85));
       const inv = clean.map(o => 1 / o);
@@ -1137,7 +1131,6 @@
       return blended.map(v => v / bSum);
     }
 
-    // Properly converts BOTH "3.5/4.0" AND decimal quarter lines like "3.75" -> [3.5, 4.0]
     function parseSplitLine(lineStr) {
       const raw = String(lineStr || "2.5").trim();
       if (raw.includes("/")) {
@@ -1337,7 +1330,6 @@
       }
       const openRef = openingMem[memKey];
 
-      // Fit multi-line weighted implied lambda across all open HKJC lines
       let sumW = 0;
       let sumLam = 0;
       for (const ln of allLines) {
@@ -1552,9 +1544,6 @@
       };
     }
 
-    // =========================================================================
-    // 4-LAYER GLOBAL SHARP WATERFALL: THE ODDS API (EU+UK) + SOFASCORE + ESPN
-    // =========================================================================
     const LEAGUE_ROUTING_RULES = [
       { hkjc: /英超|eng premier|premier league/i, api: /soccer_epl/i },
       { hkjc: /英冠|championship/i, api: /soccer_efl_champ/i },
@@ -1685,7 +1674,6 @@
       };
     }
 
-    // Expanded 36-slug ESPN Scoreboard & Standings (Includes Qatar qat.1, UAE, Thai, Saudi, Women)
     async function fetchZeroQuotaEspnEvents() {
       const espnSlugs = [
         "eng.1", "eng.2", "eng.3", "esp.1", "esp.2", "ita.1", "ita.2",
@@ -1697,7 +1685,6 @@
       ];
       const out = [];
 
-      // Also fetch Qatar / Saudi / Thai standings for GF+GA form
       const formSlugs = ["qat.1", "ksa.1", "tha.1", "uae.1", "jpn.1", "aus.1"];
       Promise.all(formSlugs.map(async (lg) => {
         try {
@@ -1793,12 +1780,11 @@
       return parsed > 1.01 ? parsed : null;
     }
 
-    // Live Client-Side SofaScore Fallback for Unmatched Niche & U23 Women's Matches
     async function fetchSofaScoreBrowserFallback(unmatchedHkjcList) {
       if (!unmatchedHkjcList || unmatchedHkjcList.length === 0) return [];
       const dateSet = new Set();
       const now = new Date();
-      for (let d = 0; d <= 2; d++) {
+      for (let d = 0; d <= 5; d++) {
         const dt = new Date(now.getTime() + d * 86400000);
         dateSet.add(dt.toISOString().slice(0, 10));
       }
@@ -1823,7 +1809,7 @@
       };
 
       const scheduledPool = [];
-      for (const dStr of Array.from(dateSet).slice(0, 4)) {
+      for (const dStr of Array.from(dateSet).sort().slice(0, 8)) {
         const data =
           await fetchWithTimeout(`https://www.sofascore.com/api/v1/sport/football/scheduled-events/${dStr}`) ||
           await fetchWithTimeout(`https://api.sofascore.com/api/v1/sport/football/scheduled-events/${dStr}`);
@@ -1881,7 +1867,7 @@
       }
 
       const enrichedSofaEvents = [];
-      await Promise.all(matchedSofaTargets.slice(0, 35).map(async ({ hkjcMatch, sofaEv }) => {
+      await Promise.all(matchedSofaTargets.slice(0, 90).map(async ({ hkjcMatch, sofaEv }) => {
         const targetMid = lineMidpoint(hkjcMatch.line || "2.5");
         const oddsData =
           await fetchWithTimeout(`https://www.sofascore.com/api/v1/event/${sofaEv.sofaId}/odds/1/all`, 5000) ||
@@ -1933,7 +1919,6 @@
       const nowMs = Date.now();
       const diagLines = [];
 
-      // Count pre-populated cloud sharp matches from hkjc_scraper.py
       for (const m of rawCloudMatches) {
         const idKey = String(m.id || m.code);
         const leagueCtx = `${m.league || ""} ${m.leagueEn || ""}`;
@@ -1951,7 +1936,8 @@
               diffHr = Math.abs(evTime - m.kickoffMs) / 3600000;
               if (diffHr > 22) continue;
             } else if (evTime) {
-              if (evTime < nowMs - 6 * 3600 * 1000 || evTime > nowMs + 120 * 3600 * 1000) continue;
+              // Expanded to 240 hours (10 full days) so midweek/next-weekend fixtures pair seamlessly
+              if (evTime < nowMs - 6 * 3600 * 1000 || evTime > nowMs + 240 * 3600 * 1000) continue;
             }
 
             const closeTime = diffHr <= 4.5 || /international|friendly|國際賽|女足|women|u2/i.test(`${leagueCtx} ${sev.sportContext || ""}`);
@@ -2076,7 +2062,7 @@
               }
             }
 
-            const maxLeagues = scanScope === "broad" ? 28 : 16;
+            const maxLeagues = scanScope === "broad" ? 28 : 18;
             for (const pk of GLOBAL_PRIORITY_ORDER) {
               if (chosenKeys.size >= maxLeagues) break;
               if (activeSoccer.some(s => s.key === pk)) chosenKeys.add(pk);
@@ -2129,10 +2115,8 @@
         }
       }
 
-      // First pass match with Odds API + ESPN
       matchSharpCatalogToHkjc(sharpEventsWithSigs, espnWithSigs, []);
 
-      // Second pass: run SofaScore Global fallback ONLY for HKJC games still missing sharp odds!
       const stillUnmatched = rawCloudMatches.filter(m => {
         const k = String(m.id || m.code);
         return !pinnacleDataMap.has(k) && !(m.pinnacle && parseFloat(m.pinnacle.over) > 1.02);
@@ -2154,9 +2138,6 @@
       renderAll();
     }
 
-    // =========================================================================
-    // 4-MIRROR CLOUD JSON LOADER
-    // =========================================================================
     function extractMatchesArray(payload) {
       if (!payload) return [];
       if (Array.isArray(payload)) return payload;
@@ -2215,13 +2196,21 @@
           .map((item, idx) => normalizeCloudRecord(item, idx))
           .filter(Boolean);
 
+        let maxKoMs = 0;
+        for (const m of rawCloudMatches) {
+          if (m.kickoffMs && m.kickoffMs > maxKoMs) maxKoMs = m.kickoffMs;
+        }
+        const horizonStr = maxKoMs > 0
+          ? new Date(maxKoMs).toLocaleString("en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Hong_Kong" })
+          : "N/A";
+
         const updRaw = bestPayload.updatedAt || bestPayload.lastUpdated || bestPayload.timestamp;
         const updStr = updRaw
           ? new Date(updRaw).toLocaleString("en-GB", { hour12: false, timeZone: "Asia/Hong_Kong" })
           : new Date().toLocaleTimeString("en-GB", { hour12: false });
 
         dotEl.style.background = rawCloudMatches.length > 0 ? "var(--green)" : "var(--accent)";
-        statusEl.textContent = `Connected (${bestSource}) | Updated HKT: ${updStr} | Loaded ${rawCloudMatches.length} HKJC matches`;
+        statusEl.textContent = `Connected (${bestSource}) | Synced: ${updStr} | Loaded ${rawCloudMatches.length} matches (Through ${horizonStr} HKT)`;
         renderAll();
         populateManualPicker();
       } else {
@@ -2276,9 +2265,6 @@
       evaluatedMatches = out;
     }
 
-    // =========================================================================
-    // UI RENDERING
-    // =========================================================================
     function formatKickoffHkt(item) {
       if (item.kickoffMs) {
         const d = new Date(item.kickoffMs);
@@ -2369,7 +2355,7 @@
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="stat-card" style="text-align:center; padding:32px; color:var(--muted);">
           No matches match the current filter.<br/>
-          Switch filter pills above, or open <strong>⚙️ Pinnacle & Global Feed &rarr; ⚡ Force Refresh Sharp Feed</strong>.
+          Make sure Time Window is set to <strong>All Published Kickoffs (Full Board)</strong> above.
         </div>`;
         return;
       }
@@ -2511,7 +2497,7 @@
         </div>
 
         <div class="detail-section">
-          <h4>🎯 Global Sharp Benchmark & Quantitative Breakdown (v27.1)</h4>
+          <h4>🎯 Global Sharp Benchmark & Quantitative Breakdown (v27.2)</h4>
           <div class="kv-row">
             <span>Benchmark Source</span>
             <strong style="color:var(--accent);">${item.sharpSource}</strong>
@@ -2544,9 +2530,6 @@
       `;
     }
 
-    // =========================================================================
-    // MODALS: MANUAL INPUT, PASTE PARSER & SETTINGS
-    // =========================================================================
     function populateManualPicker() {
       const picker = document.getElementById("manualMatchPicker");
       const currentVal = picker.value;
@@ -2724,7 +2707,7 @@
         manualStore[code] = {
           id: code,
           code,
-          league: "Pasted Match",
+          league,
           home,
           away,
           homeEn: hasLatinLetters(home) ? home : "",
