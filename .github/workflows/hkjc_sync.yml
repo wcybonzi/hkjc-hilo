@@ -1,9 +1,8 @@
-name: HKJC Live Odds 24/7 Auto-Sync (v26.1)
+name: HKJC Live Odds 24/7 Auto-Sync (v26.2)
 
 on:
   workflow_dispatch:
   repository_dispatch:
-    types: [sync-hkjc, cron-ping]
   schedule:
     - cron: '5,25,45 * * * *'
 
@@ -33,7 +32,7 @@ jobs:
           pip install playwright
           playwright install chromium firefox
 
-      - name: Run v26.1 Multi-Line HKJC + ESPN + Pinnacle Scraper
+      - name: Run v26.2 Multi-Line HKJC + ESPN + Pinnacle Scraper
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python hkjc_scraper.py
@@ -46,7 +45,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No odds changes detected."
           else
-            git commit -m "Auto-sync HKJC multi-line odds v26.1"
+            git commit -m "Auto-sync HKJC multi-line odds v26.2"
             git pull --rebase origin main
             git push origin main
             curl -s "https://purge.jsdelivr.net/gh/wcybonzi/hkjc-hilo@main/data/hkjc_hilo.json" || true
