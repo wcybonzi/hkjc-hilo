@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T15:45:36.067148+08:00",
-  "updatedAtHkt": "04/12 15:45:36",
+  "updatedAtIso": "2026-12-04T16:01:20.825070+08:00",
+  "updatedAtHkt": "04/12 16:01:20",
   "count": 60,
   "matches": [
     {
@@ -13,8 +13,8 @@
       "awayEn": "Sydney Utd",
       "kickoffMs": 1796373000000,
       "line": "2.5",
-      "oddsHigh": 1.83,
-      "oddsLow": 1.87,
+      "oddsHigh": 1.8,
+      "oddsLow": 1.9,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -493,8 +493,8 @@
       "awayEn": "Roma",
       "kickoffMs": 1796413500000,
       "line": "2.5",
-      "oddsHigh": 1.71,
-      "oddsLow": 2.01,
+      "oddsHigh": 1.7,
+      "oddsLow": 2.02,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
