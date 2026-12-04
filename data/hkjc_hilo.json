@@ -1,57 +1,8 @@
 {
   "version": "26.3",
-  "updatedAt": "2026-12-04T19:46:02.227634+08:00",
-  "matchCount": 59,
+  "updatedAt": "2026-12-04T20:01:27.891771+08:00",
+  "matchCount": 58,
   "matches": [
-    {
-      "id": "FB9999",
-      "code": "FB9999",
-      "league": "泰國甲組聯賽",
-      "leagueEn": "Thai League 1",
-      "home": "羅勇",
-      "away": "素可泰",
-      "homeEn": "Rayong",
-      "awayEn": "Sukhothai",
-      "kickoff": "2026-12-04T20:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.61,
-      "oddsLow": 2.17,
-      "openLine": "2.5",
-      "openHigh": 1.61,
-      "openLow": 2.17,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.61,
-          "oddsLow": 2.17,
-          "openHigh": 1.61,
-          "openLow": 2.17,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.77,
-          "oddsLow": 1.93,
-          "openHigh": 1.77,
-          "openLow": 1.93,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.6,
-          "oddsLow": 1.43,
-          "openHigh": 2.6,
-          "openLow": 1.43,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.08,
-      "hadDraw": 3.4,
-      "hadAway": 2.8,
-      "xgTotal": 2.647,
-      "gamesPlayed": 30,
-      "pinnacle": null
-    },
     {
       "id": "FB0102",
       "code": "FB0102",
@@ -102,7 +53,7 @@
       "pinnacle": {
         "line": "2.75",
         "over": 1.93,
-        "under": 1.91,
+        "under": 1.9,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -205,7 +156,7 @@
       "gamesPlayed": 12,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.9,
+        "over": 1.91,
         "under": 1.93,
         "book": "Pinnacle",
         "tier": 1
@@ -780,8 +731,8 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.83,
-        "under": 2.07,
+        "over": 1.95,
+        "under": 1.93,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -797,40 +748,40 @@
       "awayEn": "Groningen",
       "kickoff": "2026-12-05T03:00:00+08:00",
       "line": "3.5",
-      "oddsHigh": 2.2,
-      "oddsLow": 1.59,
+      "oddsHigh": 2.13,
+      "oddsLow": 1.63,
       "openLine": "3.0/3.5",
       "openHigh": 1.91,
       "openLow": 1.79,
       "lines": [
         {
           "line": "3.5",
-          "oddsHigh": 2.2,
-          "oddsLow": 1.59,
+          "oddsHigh": 2.13,
+          "oddsLow": 1.63,
           "openHigh": 2.13,
           "openLow": 1.63,
           "isMain": true
         },
         {
           "line": "3.0/3.5",
-          "oddsHigh": 1.97,
-          "oddsLow": 1.74,
+          "oddsHigh": 1.91,
+          "oddsLow": 1.79,
           "openHigh": 1.91,
           "openLow": 1.79,
           "isMain": false
         },
         {
           "line": "4.5",
-          "oddsHigh": 3.55,
-          "oddsLow": 1.24,
+          "oddsHigh": 3.45,
+          "oddsLow": 1.25,
           "openHigh": 3.45,
           "openLow": 1.25,
           "isMain": false
         }
       ],
-      "hadHome": 2.67,
-      "hadDraw": 3.6,
-      "hadAway": 2.08,
+      "hadHome": 2.7,
+      "hadDraw": 3.65,
+      "hadAway": 2.05,
       "xgTotal": 3.945,
       "gamesPlayed": 14,
       "pinnacle": {
@@ -1436,7 +1387,7 @@
       "pinnacle": {
         "line": "3.25",
         "over": 1.83,
-        "under": 2.08,
+        "under": 2.09,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1490,7 +1441,7 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "2.5",
-        "over": 1.88,
+        "over": 1.87,
         "under": 2.04,
         "book": "Pinnacle",
         "tier": 1
@@ -1649,8 +1600,8 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "2.5",
-        "over": 1.97,
-        "under": 1.92,
+        "over": 1.98,
+        "under": 1.9,
         "book": "Pinnacle",
         "tier": 1
       }
