@@ -1,11 +1,67 @@
 {
   "version": "34.0-math",
   "scrapeStatus": "FALLBACK_REFRESH",
-  "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-  "count": 44,
-  "hiloOpenCount": 44,
+  "updatedAt": "2026-12-04T19:17:21.538960+00:00",
+  "count": 34,
+  "hiloOpenCount": 34,
   "latestKickoff": "2026-12-05T20:00:00+08:00",
   "clvLedger": [
+    {
+      "id": "FB9996",
+      "match": "Maastricht vs Dordrecht",
+      "line": "2.5",
+      "clvMaxPct": 12.77,
+      "kickoff": "2026-12-05T03:00:00+08:00"
+    },
+    {
+      "id": "FB9995",
+      "match": "Helmond vs Jong Utrecht",
+      "line": "3.5",
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-05T03:00:00+08:00"
+    },
+    {
+      "id": "FB9994",
+      "match": "Vitesse vs Venlo",
+      "line": "2.5",
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-05T03:00:00+08:00"
+    },
+    {
+      "id": "FB9993",
+      "match": "RKC Waalwijk vs Jong AZ Alkmaar",
+      "line": "3.5",
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-05T03:00:00+08:00"
+    },
+    {
+      "id": "FB9990",
+      "match": "Boulogne Sur Mer vs Pau FC",
+      "line": "2.5",
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-05T03:00:00+08:00"
+    },
+    {
+      "id": "FB9989",
+      "match": "Clermont vs Metz",
+      "line": "2.5",
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-05T03:00:00+08:00"
+    },
+    {
+      "id": "FB9988",
+      "match": "Annecy FC vs Laval",
+      "line": "2.5",
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-05T03:00:00+08:00"
+    },
+    {
+      "id": "FB0003",
+      "match": "Montpellier vs Nantes",
+      "line": "2.5",
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-05T03:00:00+08:00"
+    },
     {
       "id": "FB0012",
       "match": "Molde vs Viking",
@@ -64,570 +120,10 @@
     }
   ],
   "_sharpCache": {
-    "ts": 1796410949.746022,
+    "ts": 1796411839.027273,
     "games": []
   },
   "matches": [
-    {
-      "id": "FB0003",
-      "code": "FB0003",
-      "league": "French Division 2",
-      "leagueCh": "法國乙組聯賽",
-      "leagueEn": "French Division 2",
-      "home": "Montpellier",
-      "away": "Nantes",
-      "homeCh": "蒙彼利埃",
-      "awayCh": "南特",
-      "homeEn": "Montpellier",
-      "awayEn": "Nantes",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 2.02,
-      "oddsLow": 1.7,
-      "openLine": "2.5",
-      "openHigh": 2.02,
-      "openLow": 1.7,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 2.02,
-          "oddsLow": 1.7,
-          "openHigh": 2.02,
-          "openLow": 1.7,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.38,
-          "oddsLow": 1.51,
-          "openHigh": 2.38,
-          "openLow": 1.51,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.45,
-          "oddsLow": 1.25,
-          "openHigh": 3.45,
-          "openLow": 1.25,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.39,
-      "hadDraw": 2.96,
-      "hadAway": 2.65,
-      "xgTotal": 2.372,
-      "gamesPlayed": 13,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 2.292,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9988",
-      "code": "FB9988",
-      "league": "French Division 2",
-      "leagueCh": "法國乙組聯賽",
-      "leagueEn": "French Division 2",
-      "home": "Annecy FC",
-      "away": "Laval",
-      "homeCh": "FC安納西",
-      "awayCh": "拉瓦勒",
-      "homeEn": "Annecy FC",
-      "awayEn": "Laval",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.78,
-      "oddsLow": 1.92,
-      "openLine": "2.5",
-      "openHigh": 1.78,
-      "openLow": 1.92,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.78,
-          "oddsLow": 1.92,
-          "openHigh": 1.78,
-          "openLow": 1.92,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.01,
-          "oddsLow": 1.71,
-          "openHigh": 2.01,
-          "openLow": 1.71,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.88,
-          "oddsLow": 1.35,
-          "openHigh": 2.88,
-          "openLow": 1.35,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.07,
-      "hadDraw": 3.25,
-      "hadAway": 2.93,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 3.025,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9989",
-      "code": "FB9989",
-      "league": "French Division 2",
-      "leagueCh": "法國乙組聯賽",
-      "leagueEn": "French Division 2",
-      "home": "Clermont",
-      "away": "Metz",
-      "homeCh": "克萊蒙特",
-      "awayCh": "梅斯",
-      "homeEn": "Clermont",
-      "awayEn": "Metz",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.75,
-      "oddsLow": 1.95,
-      "openLine": "2.5",
-      "openHigh": 1.75,
-      "openLow": 1.95,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.75,
-          "oddsLow": 1.95,
-          "openHigh": 1.75,
-          "openLow": 1.95,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.95,
-          "oddsLow": 1.75,
-          "openHigh": 1.95,
-          "openLow": 1.75,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.85,
-          "oddsLow": 1.36,
-          "openHigh": 2.85,
-          "openLow": 1.36,
-          "isMain": false
-        }
-      ],
-      "hadHome": 3.15,
-      "hadDraw": 3.3,
-      "hadAway": 1.95,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 2.87,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9990",
-      "code": "FB9990",
-      "league": "French Division 2",
-      "leagueCh": "法國乙組聯賽",
-      "leagueEn": "French Division 2",
-      "home": "Boulogne Sur Mer",
-      "away": "Pau FC",
-      "homeCh": "布羅尼",
-      "awayCh": "FC波城",
-      "homeEn": "Boulogne Sur Mer",
-      "awayEn": "Pau FC",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 2.22,
-      "oddsLow": 1.58,
-      "openLine": "2.5",
-      "openHigh": 2.22,
-      "openLow": 1.58,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 2.22,
-          "oddsLow": 1.58,
-          "openHigh": 2.22,
-          "openLow": 1.58,
-          "isMain": true
-        },
-        {
-          "line": "2.0/2.5",
-          "oddsHigh": 1.93,
-          "oddsLow": 1.77,
-          "openHigh": 1.93,
-          "openLow": 1.77,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.9,
-          "oddsLow": 1.2,
-          "openHigh": 3.9,
-          "openLow": 1.2,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.21,
-      "hadDraw": 2.88,
-      "hadAway": 2.98,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 1.838,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9991",
-      "code": "FB9991",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "Oss",
-      "away": "Almere City",
-      "homeCh": "奧斯",
-      "awayCh": "阿梅爾城",
-      "homeEn": "Oss",
-      "awayEn": "Almere City",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 2.07,
-      "oddsLow": 1.67,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.85,
-      "openLow": 1.85,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 2.07,
-          "oddsLow": 1.67,
-          "openHigh": 2.07,
-          "openLow": 1.67,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 1.85,
-          "oddsLow": 1.85,
-          "openHigh": 1.85,
-          "openLow": 1.85,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.4,
-          "oddsLow": 1.26,
-          "openHigh": 3.4,
-          "openLow": 1.26,
-          "isMain": false
-        }
-      ],
-      "hadHome": 4.4,
-      "hadDraw": 4.15,
-      "hadAway": 1.5,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 3.027,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9992",
-      "code": "FB9992",
-      "league": "Dutch Division 1",
-      "leagueCh": "荷蘭甲組聯賽",
-      "leagueEn": "Dutch Division 1",
-      "home": "Telstar",
-      "away": "Groningen",
-      "homeCh": "泰斯達",
-      "awayCh": "格羅寧根",
-      "homeEn": "Telstar",
-      "awayEn": "Groningen",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 2.13,
-      "oddsLow": 1.63,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.91,
-      "openLow": 1.79,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 2.13,
-          "oddsLow": 1.63,
-          "openHigh": 2.13,
-          "openLow": 1.63,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 1.91,
-          "oddsLow": 1.79,
-          "openHigh": 1.91,
-          "openLow": 1.79,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.45,
-          "oddsLow": 1.25,
-          "openHigh": 3.45,
-          "openLow": 1.25,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.7,
-      "hadDraw": 3.65,
-      "hadAway": 2.05,
-      "xgTotal": 3.945,
-      "gamesPlayed": 14,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 3.948,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9993",
-      "code": "FB9993",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "RKC Waalwijk",
-      "away": "Jong AZ Alkmaar",
-      "homeCh": "華域克",
-      "awayCh": "阿爾克馬爾青年隊",
-      "homeEn": "RKC Waalwijk",
-      "awayEn": "Jong AZ Alkmaar",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 1.81,
-      "oddsLow": 1.89,
-      "openLine": "3.5",
-      "openHigh": 1.81,
-      "openLow": 1.89,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.81,
-          "oddsLow": 1.89,
-          "openHigh": 1.81,
-          "openLow": 1.89,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 2.01,
-          "oddsLow": 1.71,
-          "openHigh": 2.01,
-          "openLow": 1.71,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 2.85,
-          "oddsLow": 1.36,
-          "openHigh": 2.85,
-          "openLow": 1.36,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.49,
-      "hadDraw": 4.35,
-      "hadAway": 4.3,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 3.887,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9994",
-      "code": "FB9994",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "Vitesse",
-      "away": "Venlo",
-      "homeCh": "維迪斯",
-      "awayCh": "芬洛",
-      "homeEn": "Vitesse",
-      "awayEn": "Venlo",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.59,
-      "oddsLow": 2.2,
-      "openLine": "2.5",
-      "openHigh": 1.59,
-      "openLow": 2.2,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.59,
-          "oddsLow": 2.2,
-          "openHigh": 1.59,
-          "openLow": 2.2,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.75,
-          "oddsLow": 1.95,
-          "openHigh": 1.75,
-          "openLow": 1.95,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.58,
-          "oddsLow": 1.44,
-          "openHigh": 2.58,
-          "openLow": 1.44,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.06,
-      "hadDraw": 3.45,
-      "hadAway": 2.8,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 3.094,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9995",
-      "code": "FB9995",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "Helmond",
-      "away": "Jong Utrecht",
-      "homeCh": "靴蒙特",
-      "awayCh": "烏德勒支青年隊",
-      "homeEn": "Helmond",
-      "awayEn": "Jong Utrecht",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 1.94,
-      "oddsLow": 1.76,
-      "openLine": "3.5",
-      "openHigh": 1.94,
-      "openLow": 1.76,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.94,
-          "oddsLow": 1.76,
-          "openHigh": 1.94,
-          "openLow": 1.76,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 2.19,
-          "oddsLow": 1.6,
-          "openHigh": 2.19,
-          "openLow": 1.6,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.15,
-          "oddsLow": 1.3,
-          "openHigh": 3.15,
-          "openLow": 1.3,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.17,
-      "hadDraw": 3.7,
-      "hadAway": 2.49,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 4.382,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB9996",
-      "code": "FB9996",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "Maastricht",
-      "away": "Dordrecht",
-      "homeCh": "馬斯特里赫特",
-      "awayCh": "多德勒支",
-      "homeEn": "Maastricht",
-      "awayEn": "Dordrecht",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.82,
-      "oddsLow": 1.88,
-      "openLine": "2.5",
-      "openHigh": 1.64,
-      "openLow": 2.12,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.82,
-          "oddsLow": 1.88,
-          "openHigh": 1.82,
-          "openLow": 1.88,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.05,
-          "oddsLow": 1.68,
-          "openHigh": 2.05,
-          "openLow": 1.68,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.1,
-          "oddsLow": 1.31,
-          "openHigh": 3.1,
-          "openLow": 1.31,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.97,
-      "hadDraw": 3.25,
-      "hadAway": 3.15,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
-      "formGoals": 3.563,
-      "sharpQuotes": []
-    },
     {
       "id": "FB0004",
       "code": "FB0004",
@@ -680,7 +176,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 3.198,
       "sharpQuotes": []
     },
@@ -736,7 +232,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -791,7 +287,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 2.827,
       "sharpQuotes": []
     },
@@ -847,7 +343,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 3.716,
       "sharpQuotes": []
     },
@@ -903,7 +399,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 2.764,
       "sharpQuotes": []
     },
@@ -959,7 +455,7 @@
       "gamesPlayed": 14,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1014,7 +510,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1069,7 +565,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 3.159,
       "sharpQuotes": []
     },
@@ -1125,7 +621,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1180,7 +676,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1235,7 +731,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1290,7 +786,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 3.289,
       "sharpQuotes": []
     },
@@ -1346,7 +842,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1401,7 +897,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1456,7 +952,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1511,7 +1007,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1566,7 +1062,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1621,7 +1117,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1676,7 +1172,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1731,7 +1227,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1786,7 +1282,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1841,7 +1337,7 @@
       "gamesPlayed": 6,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 3.11,
       "sharpQuotes": []
     },
@@ -1897,7 +1393,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -1952,7 +1448,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -2007,7 +1503,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 2.147,
       "sharpQuotes": []
     },
@@ -2063,7 +1559,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 2.677,
       "sharpQuotes": []
     },
@@ -2119,7 +1615,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -2174,7 +1670,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -2229,7 +1725,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 2.85,
       "sharpQuotes": []
     },
@@ -2285,7 +1781,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 2.349,
       "sharpQuotes": []
     },
@@ -2341,7 +1837,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -2396,7 +1892,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     },
     {
@@ -2451,7 +1947,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "formGoals": 2.788,
       "sharpQuotes": []
     },
@@ -2507,7 +2003,7 @@
       "gamesPlayed": 13,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T19:02:31.839187+00:00",
+      "updatedAt": "2026-12-04T19:17:21.538960+00:00",
       "sharpQuotes": []
     }
   ]
