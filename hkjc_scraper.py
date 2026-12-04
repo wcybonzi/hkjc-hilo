@@ -11,9 +11,9 @@ OUTPUT_PATH = "data/hkjc_hilo.json"
 HKJC_URLS = [
     "https://bet.hkjc.com/en/football/hil",
     "https://bet.hkjc.com/en/football/home",
+    "https://bet.hkjc.com/en/football/had",
 ]
 
-# Expanded 52-League Global ESPN Pool (Standings GF/GA + Scoreboard Kickoffs & Consensus Totals)
 ESPN_LEAGUES = [
     "eng.1", "eng.2", "eng.3", "eng.4", "eng.fa", "eng.league_cup",
     "esp.1", "esp.2", "esp.copa_del_rey",
@@ -138,7 +138,7 @@ def normalize_line_str(raw):
         parts = s.split("/")
         if len(parts) == 2:
             try:
-                p0, p1 = float(parts[0]), float(parts[1])
+                p0, p1 = float(parts[0]), float(parts)
                 fmt = lambda x: f"{x:.1f}" if abs(x * 2 - round(x * 2)) < 0.01 else f"{x:g}"
                 return f"{fmt(p0)}/{fmt(p1)}"
             except Exception:
@@ -283,9 +283,9 @@ def fetch_single_espn_league(args):
             if key:
                 ratings_local[key] = {
                     "raw": t_name,
-                    "gf": (gp * (gf / gp) + 6.0 * lg_avg) / (gp + 6.0),
-                    "ga": (gp * (ga / gp) + 6.0 * lg_avg) / (gp + 6.0),
-                    "lgAvg": lg_avg,
+                    "gf": round((gp * (gf / gp) + 6.0 * lg_avg) / (gp + 6.0), 4),
+                    "ga": round((gp * (ga / gp) + 6.0 * lg_avg) / (gp + 6.0), 4),
+                    "lgAvg": round(lg_avg, 4),
                 }
     except Exception:
         pass
@@ -299,7 +299,7 @@ def fetch_single_espn_league(args):
             if len(comps) < 2:
                 continue
             hc = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-            ac = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
+            ac = next((c for c in comps if c.get("homeAway") == "away"), comps)
             h_name = ((hc.get("team") or {}).get("displayName") or "").strip()
             a_name = ((ac.get("team") or {}).get("displayName") or "").strip()
             if not h_name or not a_name:
@@ -318,12 +318,12 @@ def fetch_single_espn_league(args):
                 "league": lg_name,
                 "kickoff": ev.get("date") or "",
                 "espnQuote": {
-                    "book": "ESPN Global Consensus",
+                    "book": "ESPN Global Mkt",
                     "line": float(ou_line),
                     "over": o_dec,
                     "under": u_dec,
                     "tier": 2,
-                    "weight": 0.45
+                    "weight": 0.50
                 } if (ou_line and o_dec and u_dec) else None
             })
     except Exception:
@@ -363,19 +363,8 @@ def fetch_sharp_consensus_pool(prev_cache, hkjc_matches):
             target_keys.add(oa_key)
 
     sharp_weights = {
-        "pinnacle": 1.0,
-        "betfair_ex_eu": 0.82,
-        "betfair_ex_uk": 0.82,
-        "matchbook": 0.76,
-        "smarkets": 0.70,
-        "marathonbet": 0.52,
-        "coolbet": 0.48,
-        "betsson": 0.44,
-        "nordicbet": 0.42,
-        "unibet_eu": 0.40,
-        "williamhill": 0.38,
-        "betvictor": 0.38,
-        "onexbet": 0.36,
+        "pinnacle": 1.0, "betfair_ex_eu": 0.85, "betfair_ex_uk": 0.85, "matchbook": 0.78,
+        "smarkets": 0.72, "marathonbet": 0.55, "coolbet": 0.48, "unibet_eu": 0.42, "williamhill": 0.40
     }
     tier1_keys = {"pinnacle", "betfair_ex_eu", "betfair_ex_uk", "matchbook", "smarkets"}
     games_out = []
@@ -394,22 +383,13 @@ def fetch_sharp_consensus_pool(prev_cache, hkjc_matches):
             return (2, k)
 
         active.sort(key=rank_sport)
-
-        for sp in active[:24]:
+        for sp in active[:22]:
             try:
-                # Requesting regions=eu,uk without restricting bookmakers returns ALL EU+UK books at the exact same credit cost
-                url = (
-                    f"https://api.the-odds-api.com/v4/sports/{sp['key']}/odds/"
-                    f"?apiKey={api_key}&regions=eu,uk&markets=totals"
-                )
+                url = f"https://api.the-odds-api.com/v4/sports/{sp['key']}/odds/?apiKey={api_key}&regions=eu,uk&markets=totals"
                 for g in fetch_json_url(url, timeout=10):
-                    ko_ts = parse_iso_ts(g.get("commence_time"))
                     quotes = []
                     for bk in (g.get("bookmakers") or []):
                         bkey = bk.get("key", "")
-                        upd_ts = parse_iso_ts(bk.get("last_update"))
-                        if ko_ts and upd_ts and (ko_ts - now_ts < 4500) and (now_ts - upd_ts > 14400):
-                            continue
                         mkt = next((m for m in (bk.get("markets") or []) if m.get("key") == "totals"), None)
                         if not mkt:
                             continue
@@ -422,7 +402,7 @@ def fetch_sharp_consensus_pool(prev_cache, hkjc_matches):
                                 "over": float(o_out["price"]),
                                 "under": float(u_out["price"]),
                                 "tier": 1 if bkey in tier1_keys else 2,
-                                "weight": sharp_weights.get(bkey, 0.30)
+                                "weight": sharp_weights.get(bkey, 0.35)
                             })
                     if quotes:
                         quotes.sort(key=lambda q: (-q["weight"], q["tier"]))
@@ -431,7 +411,7 @@ def fetch_sharp_consensus_pool(prev_cache, hkjc_matches):
                             "away": g.get("away_team"),
                             "league": sp.get("title", ""),
                             "kickoff": g.get("commence_time"),
-                            "quotes": quotes[:6]
+                            "quotes": quotes[:5]
                         })
             except Exception:
                 continue
@@ -491,10 +471,10 @@ def parse_hkjc_graphql(payload, store):
                 walk(item)
 
     walk(payload)
-    parsed_count = 0
+    new_ids = 0
 
-    over_tokens = {"H", "HIGH", "OVER", "O", "00", "HI", "大", "101"}
-    under_tokens = {"L", "LOW", "UNDER", "U", "01", "LO", "細", "102"}
+    over_tokens = {"H", "HIGH", "OVER", "O", "00", "HI", "101"}
+    under_tokens = {"L", "LOW", "UNDER", "U", "01", "LO", "102"}
 
     for m in candidates:
         mid = str(m.get("id") or m.get("frontEndId") or m.get("matchId") or "").strip()
@@ -513,6 +493,9 @@ def parse_hkjc_graphql(payload, store):
         code = str(m.get("frontEndId") or m.get("matchDay") or mid).strip()
         raw_ko = m.get("kickOffTime") or m.get("matchTime") or m.get("startTime") or m.get("matchDate") or ""
         kickoff = normalize_kickoff(raw_ko)
+
+        if mid not in store:
+            new_ids += 1
 
         rec = store.get(mid, {
             "id": mid,
@@ -563,10 +546,9 @@ def parse_hkjc_graphql(payload, store):
                         elif toks & under_tokens:
                             o_lo = odd
 
-                    # Positional 2-way fallback: on HKJC HiLo, combination 0 is High (Over) and combination 1 is Low (Under)
                     if not (o_hi and o_lo) and len(combos) == 2:
                         odd0 = clean_float(combos[0].get("currentOdds") or combos[0].get("odds") or combos[0].get("val"))
-                        odd1 = clean_float(combos[1].get("currentOdds") or combos[1].get("odds") or combos[1].get("val"))
+                        odd1 = clean_float(combos.get("currentOdds") or combos.get("odds") or combos.get("val"))
                         if odd0 and odd1:
                             o_hi, o_lo = odd0, odd1
 
@@ -593,86 +575,117 @@ def parse_hkjc_graphql(payload, store):
                         if not odd:
                             continue
                         toks = collect_comb_tokens(c)
-                        if toks & {"H", "HOME", "00", "主"}:
+                        if toks & {"H", "HOME", "00"}:
                             rec["hadHome"] = odd
-                        elif toks & {"D", "DRAW", "01", "和"}:
+                        elif toks & {"D", "DRAW", "01"}:
                             rec["hadDraw"] = odd
-                        elif toks & {"A", "AWAY", "02", "客"}:
+                        elif toks & {"A", "AWAY", "02"}:
                             rec["hadAway"] = odd
                     if not (rec["hadHome"] and rec["hadDraw"] and rec["hadAway"]) and len(combos) == 3:
                         o0 = clean_float(combos[0].get("currentOdds") or combos[0].get("odds"))
-                        o1 = clean_float(combos[1].get("currentOdds") or combos[1].get("odds"))
-                        o2 = clean_float(combos[2].get("currentOdds") or combos[2].get("odds"))
+                        o1 = clean_float(combos.get("currentOdds") or combos.get("odds"))
+                        o2 = clean_float(combos.get("currentOdds") or combos.get("odds"))
                         if o0 and o1 and o2:
                             rec["hadHome"], rec["hadDraw"], rec["hadAway"] = o0, o1, o2
 
         rec["lines"] = list(line_map.values())
         store[mid] = rec
-        parsed_count += 1
 
-    return parsed_count
+    return new_ids
 
 
-def mutate_pagination_vars(node, start_idx, end_idx, start_date=None, end_date=None):
+def inject_graphql_pagination(body, start_idx, end_idx, start_date=None, end_date=None):
+    """Schema-aware injection: sets startIndex/endIndex/startDate/endDate even when omitted on page 1."""
+    query_str = str(body.get("query") or "")
+    vars_obj = body.get("variables")
+    if not isinstance(vars_obj, dict):
+        vars_obj = {}
+        body["variables"] = vars_obj
+
     changed = False
-    if isinstance(node, dict):
-        if "startIndex" in node and "endIndex" in node:
-            node["startIndex"] = start_idx
-            node["endIndex"] = end_idx
+
+    def apply_dict(d):
+        nonlocal changed
+        if "startIndex" in d or "$startIndex" in query_str:
+            d["startIndex"] = start_idx
+            d["endIndex"] = end_idx
             changed = True
-        elif "offset" in node and "limit" in node:
-            node["offset"] = start_idx - 1
-            node["limit"] = end_idx - start_idx + 1
+        elif "offset" in d or "$offset" in query_str:
+            d["offset"] = start_idx - 1
+            d["limit"] = end_idx - start_idx + 1
             changed = True
-        if start_date is not None and "startDate" in node:
-            node["startDate"] = start_date
+
+        if start_date is not None and ("startDate" in d or "$startDate" in query_str):
+            d["startDate"] = start_date
             changed = True
-        if end_date is not None and "endDate" in node:
-            node["endDate"] = end_date
+        if end_date is not None and ("endDate" in d or "$endDate" in query_str):
+            d["endDate"] = end_date
             changed = True
-        if "featuredMatchesOnly" in node:
-            node["featuredMatchesOnly"] = False
-        for v in node.values():
-            if mutate_pagination_vars(v, start_idx, end_idx, start_date, end_date):
-                changed = True
-    elif isinstance(node, list):
-        for item in node:
-            if mutate_pagination_vars(item, start_idx, end_idx, start_date, end_date):
-                changed = True
+        elif start_date is None and "startDate" in d:
+            d["startDate"] = None
+            d["endDate"] = None
+            changed = True
+
+        if "featuredMatchesOnly" in d or "$featuredMatchesOnly" in query_str:
+            d["featuredMatchesOnly"] = False
+        if "showAllMatches" in d or "$showAllMatches" in query_str:
+            d["showAllMatches"] = True
+
+    apply_dict(vars_obj)
+    for v in vars_obj.values():
+        if isinstance(v, dict):
+            apply_dict(v)
+
     return changed
 
 
 async def run_browser_pass(pw, engine_name="chromium"):
     store = {}
     match_gql_templates = []
-    seen_post_sigs = set()
+    seen_sigs = set()
 
     launcher = getattr(pw, engine_name)
-    args = ["--no-sandbox", "--disable-blink-features=AutomationControlled"] if engine_name == "chromium" else []
+    args = ["--no-sandbox", "--disable-blink-features=AutomationControlled", "--disable-dev-shm-usage"] if engine_name == "chromium" else []
     browser = await launcher.launch(headless=True, args=args)
-    context = await browser.new_context(
-        locale="en-US",
-        timezone_id="Asia/Hong_Kong",
-        viewport={"width": 1440, "height": 2600},
-        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
-    )
+
+    # CRITICAL FIX: Match Chromium's exact native Linux version; keep Firefox 100% native (never spoof Chrome UA on Firefox!)
+    ctx_kwargs = {
+        "locale": "en-US",
+        "timezone_id": "Asia/Hong_Kong",
+        "viewport": {"width": 1440, "height": 2600},
+    }
+    if engine_name == "chromium":
+        native_ver = browser.version or "131.0.0.0"
+        ctx_kwargs["user_agent"] = f"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{native_ver} Safari/537.36"
+
+    context = await browser.new_context(**ctx_kwargs)
+    await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
     page = await context.new_page()
+
+    if engine_name == "chromium":
+        try:
+            cdp = await context.new_cdp_session(page)
+            await cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
+        except Exception:
+            pass
 
     async def on_response(res):
         if "graphql" in res.url.lower() and res.request.method == "POST":
             try:
                 data = await res.json()
-                cnt = parse_hkjc_graphql(data, store)
-                if cnt > 0 and res.request.post_data:
-                    sig = res.request.post_data[:180]
-                    if sig not in seen_post_sigs:
-                        seen_post_sigs.add(sig)
+                before = len(store)
+                parse_hkjc_graphql(data, store)
+                post_raw = res.request.post_data or ""
+                if (len(store) > before or "match" in post_raw.lower() or "fopools" in post_raw.lower()) and post_raw:
+                    sig = post_raw[:200]
+                    if sig not in seen_sigs:
+                        seen_sigs.add(sig)
                         raw_h = await res.request.all_headers()
                         safe_h = {k: v for k, v in raw_h.items() if k.lower() not in ("content-length", "host", "connection", "cookie")}
                         match_gql_templates.append({
                             "url": res.url,
                             "headers": safe_h,
-                            "post_data": res.request.post_data
+                            "post_data": post_raw
                         })
             except Exception:
                 pass
@@ -681,99 +694,113 @@ async def run_browser_pass(pw, engine_name="chromium"):
 
     for url in HKJC_URLS:
         try:
+            print(f"[{engine_name}] Visiting {url} ...")
             await page.goto(url, wait_until="domcontentloaded", timeout=55000)
             await page.wait_for_timeout(4500)
 
-            # Smooth incremental scroll + click any "All" / "More" / pagination controls so lazy batches fire
-            for step in range(28):
+            # Locate the exact virtualized scroll container holding FBxxxx match rows & scroll through all batches
+            for step in range(30):
                 await page.evaluate("""(stepIdx) => {
-                    window.scrollBy(0, 550);
-                    document.querySelectorAll('div, main, section').forEach(el => {
-                        if (el.scrollHeight > el.clientHeight + 60) {
-                            el.scrollTop += 550;
+                    window.scrollBy(0, 650);
+                    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                    let matchNode = null;
+                    while (walker.nextNode()) {
+                        if (/FB\\d{3,4}/.test(walker.currentNode.nodeValue || '')) {
+                            matchNode = walker.currentNode.parentElement;
+                            break;
                         }
+                    }
+                    let cur = matchNode;
+                    while (cur && cur !== document.body) {
+                        if (cur.scrollHeight > cur.clientHeight + 40) {
+                            cur.scrollTop += 700;
+                        }
+                        cur = cur.parentElement;
+                    }
+                    document.querySelectorAll('div, main, section').forEach(el => {
+                        if (el.scrollHeight > el.clientHeight + 80) el.scrollTop += 600;
                     });
-                    if (stepIdx % 6 === 0) {
-                        document.querySelectorAll('button, a, div[role="button"], span').forEach(btn => {
+                    if (stepIdx % 5 === 0) {
+                        document.querySelectorAll('button, a, div[role="button"], li, span').forEach(btn => {
                             const txt = (btn.innerText || '').trim().toLowerCase();
-                            if (txt === 'more' || txt === 'show more' || txt === 'load more' || txt === 'next' || txt === 'all') {
+                            if (txt === 'more' || txt === 'show more' || txt === 'load more' || txt === 'all' ||
+                                /^(mon|tue|wed|thu|fri|sat|sun)(\\s|$)/i.test(txt)) {
                                 try { btn.click(); } catch (e) {}
                             }
                         });
                     }
                 }""", step)
-                await page.wait_for_timeout(260)
+                await page.wait_for_timeout(240)
         except Exception as e:
-            print(f"[{engine_name}] nav warning ({url}): {e}")
+            print(f"[{engine_name}] navigation note ({url}): {e}")
 
     now_hkt = datetime.now(timezone(timedelta(hours=8)))
     d_now = now_hkt.strftime("%Y-%m-%d")
     d_end8 = (now_hkt + timedelta(days=8)).strftime("%Y-%m-%d")
 
-    print(f"[{engine_name}] Initial scroll captured {len(store)} matches & {len(match_gql_templates)} match-bearing GraphQL templates.")
+    print(f"[{engine_name}] Scroll pass captured {len(store)} matches & {len(match_gql_templates)} GraphQL templates.")
 
-    # Replay ONLY verified match-bearing GraphQL templates across full 700-match pagination + 8-day window
+    # Schema-Aware GraphQL Pagination up to 700 matches + Day-by-Day 8-Day Coupon Sweep
     for tmpl in match_gql_templates:
         try:
-            # Pass A: Paginate with None dates (unrestricted full coupon) and wide 8-day dates
             for date_pair in ((None, None), (d_now, d_end8)):
                 s_dt, e_dt = date_pair
-                for start_idx in range(1, 651, 50):
+                empty_streak = 0
+                for start_idx in range(1, 701, 100):
                     body = json.loads(tmpl["post_data"])
-                    vars_obj = body.get("variables")
-                    if not isinstance(vars_obj, dict):
-                        break
-                    changed = mutate_pagination_vars(vars_obj, start_idx, start_idx + 49, s_dt, e_dt)
+                    changed = inject_graphql_pagination(body, start_idx, start_idx + 99, s_dt, e_dt)
                     if not changed and start_idx > 1:
                         break
-
                     resp = await page.evaluate("""async ({url, headers, payload}) => {
                         try {
                             const r = await fetch(url, {
                                 method: 'POST',
+                                credentials: 'include',
                                 headers: Object.assign({'content-type': 'application/json'}, headers),
                                 body: JSON.stringify(payload)
                             });
                             return await r.json();
-                        } catch (e) {
-                            return null;
-                        }
+                        } catch (e) { return null; }
                     }""", {"url": tmpl["url"], "headers": tmpl["headers"], "payload": body})
-
                     if not resp:
                         break
                     added = parse_hkjc_graphql(resp, store)
                     await page.wait_for_timeout(120)
-                    if added == 0 and start_idx > 101:
+                    if added == 0:
+                        empty_streak += 1
+                        if empty_streak >= 2:
+                            break
+                    else:
+                        empty_streak = 0
+
+            # Explicit single-day sweep across Today .. Today+7 to bypass per-query caps
+            for d_off in range(0, 8):
+                day_s = (now_hkt + timedelta(days=d_off)).strftime("%Y-%m-%d")
+                for start_idx in (1, 101, 201):
+                    body = json.loads(tmpl["post_data"])
+                    if not inject_graphql_pagination(body, start_idx, start_idx + 99, day_s, day_s):
                         break
-
-            # Pass B: Day-by-day sweep across Today through Today+7 if startDate exists in variables
-            base_body = json.loads(tmpl["post_data"])
-            if "startDate" in json.dumps(base_body.get("variables") or {}):
-                for d_off in range(0, 8):
-                    day_s = (now_hkt + timedelta(days=d_off)).strftime("%Y-%m-%d")
-                    for start_idx in (1, 101, 201):
-                        body = json.loads(tmpl["post_data"])
-                        mutate_pagination_vars(body.get("variables"), start_idx, start_idx + 99, day_s, day_s)
-                        resp = await page.evaluate("""async ({url, headers, payload}) => {
-                            try {
-                                const r = await fetch(url, {
-                                    method: 'POST',
-                                    headers: Object.assign({'content-type': 'application/json'}, headers),
-                                    body: JSON.stringify(payload)
-                                });
-                                return await r.json();
-                            } catch (e) { return null; }
-                        }""", {"url": tmpl["url"], "headers": tmpl["headers"], "payload": body})
-                        if not resp:
-                            break
-                        added = parse_hkjc_graphql(resp, store)
-                        await page.wait_for_timeout(100)
-                        if added == 0:
-                            break
+                    resp = await page.evaluate("""async ({url, headers, payload}) => {
+                        try {
+                            const r = await fetch(url, {
+                                method: 'POST',
+                                credentials: 'include',
+                                headers: Object.assign({'content-type': 'application/json'}, headers),
+                                body: JSON.stringify(payload)
+                            });
+                            return await r.json();
+                        } catch (e) { return null; }
+                    }""", {"url": tmpl["url"], "headers": tmpl["headers"], "payload": body})
+                    if not resp:
+                        break
+                    added = parse_hkjc_graphql(resp, store)
+                    await page.wait_for_timeout(90)
+                    if added == 0:
+                        break
         except Exception as e:
-            print(f"Replay note: {e}")
+            print(f"[{engine_name}] GraphQL replay note: {e}")
 
+    print(f"[{engine_name}] Total unique HKJC matches after pagination: {len(store)}")
     await browser.close()
     return store
 
@@ -782,8 +809,8 @@ async def scrape_hkjc_resilient():
     async with async_playwright() as pw:
         store = await run_browser_pass(pw, "chromium")
         hilo_cnt = sum(1 for r in store.values() if r["lines"])
-        if hilo_cnt < 5:
-            print("Chromium captured <5 HiLo matches; engaging Firefox failover...")
+        if hilo_cnt < 10:
+            print(f"Chromium captured {hilo_cnt} HiLo matches; running native Firefox pass to merge full coupon...")
             ff_store = await run_browser_pass(pw, "firefox")
             for k, v in ff_store.items():
                 if k not in store or (v["lines"] and not store[k]["lines"]):
@@ -797,7 +824,6 @@ async def scrape_hkjc_resilient():
         if ko_ts and ko_ts < now_ts - 120:
             continue
 
-        # Keep ALL listed HKJC upcoming matches (both open HiLo matches and early HAD-open coupon matches)
         has_hilo = len(rec["lines"]) > 0
         has_had = bool(rec.get("hadHome") and rec.get("hadAway"))
         if not has_hilo and not has_had:
@@ -876,45 +902,60 @@ async def main():
         except Exception:
             pass
 
+    now_ts = datetime.now(timezone.utc).timestamp()
     matches = await scrape_hkjc_resilient()
-    hilo_open_count = sum(1 for m in matches if m.get("hasHilo"))
-    if hilo_open_count == 0:
-        print("Warning: 0 HiLo matches scraped; keeping prior JSON intact.")
-        return
+    scrape_status = "LIVE_HKJC"
+
+    # Never leave JSON frozen for hours: if HKJC is in maintenance/WAF cooldown, re-enrich remaining future matches
+    if not matches and old_matches:
+        print("Notice: Direct HKJC pass returned 0 matches; refreshing remaining future matches with live ESPN/Sharp models.")
+        scrape_status = "FALLBACK_REFRESH"
+        for pm in old_matches.values():
+            ko_ts = parse_iso_ts(pm.get("kickoff"))
+            if not ko_ts or ko_ts > now_ts - 120:
+                matches.append(dict(pm))
+
+    if not matches:
+        raise RuntimeError("0 matches available from both live HKJC scrape and prior cache.")
 
     ratings, espn_fixtures = fetch_espn_parallel()
     sharp_cache = fetch_sharp_consensus_pool(prev_sharp_cache, matches)
     sharp_games = sharp_cache.get("games") or []
     now_iso = datetime.now(timezone.utc).isoformat()
 
+    hilo_open_count = 0
+    form_paired_cnt = 0
     sharp_paired_cnt = 0
+
     for m in matches:
+        if m.get("lines"):
+            m["hasHilo"] = True
+            hilo_open_count += 1
         prev = old_matches.get(str(m["id"]))
         if m.get("hasHilo"):
             m["openLine"] = (prev.get("openLine") if prev and prev.get("openHigh") else None) or m["line"]
             m["openHigh"] = (prev.get("openHigh") if prev and prev.get("openHigh") else None) or m["oddsHigh"]
             m["openLow"] = (prev.get("openLow") if prev and prev.get("openLow") else None) or m["oddsLow"]
-        else:
-            m["openLine"], m["openHigh"], m["openLow"] = None, None, None
 
         m["updatedAt"] = now_iso
         m_ts = parse_iso_ts(m.get("kickoff"))
 
-        # 1. Empirical Bayes Attack x Defense Expected Goals
-        rh = lookup_team_rating(m["home"], m["league"], ratings)
-        ra = lookup_team_rating(m["away"], m["league"], ratings)
+        # 1. Club Attack x Defense Expected Goals (Empirical Bayes Shrunk GF/GA)
+        rh = lookup_team_rating(m["home"], m.get("league", ""), ratings)
+        ra = lookup_team_rating(m["away"], m.get("league", ""), ratings)
         if rh and ra:
             lg_avg = 0.5 * (rh["lgAvg"] + ra["lgAvg"])
-            lam_h = 1.07 * (rh["gf"] * ra["ga"]) / max(0.6, lg_avg)
-            lam_a = 0.93 * (ra["gf"] * rh["ga"]) / max(0.6, lg_avg)
-            m["formGoals"] = round(max(1.15, min(4.85, lam_h + lam_a)), 3)
+            lam_h = 1.06 * (rh["gf"] * ra["ga"]) / max(0.6, lg_avg)
+            lam_a = 0.94 * (ra["gf"] * rh["ga"]) / max(0.6, lg_avg)
+            m["formGoals"] = round(max(1.20, min(4.80, lam_h + lam_a)), 3)
+            form_paired_cnt += 1
 
-        # 2. ESPN Scoreboard Kickoff Backfill & Global Consensus Quote
+        # 2. ESPN Scoreboard Kickoff + Global Sportsbook Totals
         quotes = []
         best_ef, best_ef_sc = None, 0.0
         for ef in espn_fixtures:
             e_ts = parse_iso_ts(ef.get("kickoff"))
-            ok, sc = match_pair_ok(m["home"], m["away"], m["league"], m_ts, ef["home"], ef["away"], ef.get("league", ""), e_ts)
+            ok, sc = match_pair_ok(m["home"], m["away"], m.get("league", ""), m_ts, ef["home"], ef["away"], ef.get("league", ""), e_ts)
             if ok and sc > best_ef_sc:
                 best_ef, best_ef_sc = ef, sc
         if best_ef:
@@ -924,11 +965,11 @@ async def main():
             if best_ef.get("espnQuote"):
                 quotes.append(best_ef["espnQuote"])
 
-        # 3. Multi-Bookmaker EU/UK Sharp Consensus (Pinnacle, Betfair Ex, Matchbook, EU Books)
+        # 3. Optional Tier-1 Sharp Quotes
         best_sg, best_sg_sc = None, 0.0
         for sg in sharp_games:
             s_ts = parse_iso_ts(sg.get("kickoff"))
-            ok, sc = match_pair_ok(m["home"], m["away"], m["league"], m_ts, sg["home"], sg["away"], sg.get("league", ""), s_ts)
+            ok, sc = match_pair_ok(m["home"], m["away"], m.get("league", ""), m_ts, sg["home"], sg["away"], sg.get("league", ""), s_ts)
             if ok and sc > best_sg_sc:
                 best_sg, best_sg_sc = sg, sc
         if best_sg:
@@ -944,7 +985,8 @@ async def main():
 
     latest_ko = matches[-1].get("kickoff") if matches else "N/A"
     payload = {
-        "version": "33.0-en",
+        "version": "34.0-math",
+        "scrapeStatus": scrape_status,
         "updatedAt": now_iso,
         "count": len(matches),
         "hiloOpenCount": hilo_open_count,
@@ -955,7 +997,10 @@ async def main():
     }
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"v33.0 synced {len(matches)} total HKJC matches ({hilo_open_count} open HiLo) | Latest KO: {latest_ko} | Sharp paired: {sharp_paired_cnt} | Clubs rated: {len(ratings)}")
+    print(
+        f"v34.0 [{scrape_status}] saved {len(matches)} matches ({hilo_open_count} open HiLo) | "
+        f"Club GF/GA paired: {form_paired_cnt} | Mkt paired: {sharp_paired_cnt} | Latest KO: {latest_ko}"
+    )
 
 
 if __name__ == "__main__":
