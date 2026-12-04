@@ -1,24 +1,9 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T17:30:51.759070+08:00",
-  "updatedAtHkt": "04/12 17:30:51",
-  "count": 59,
+  "updatedAtIso": "2026-12-04T17:45:43.112845+08:00",
+  "updatedAtHkt": "04/12 17:45:43",
+  "count": 58,
   "matches": [
-    {
-      "id": "FB9987",
-      "league": "日本職業聯賽",
-      "home": "FC東京",
-      "away": "川崎前鋒",
-      "homeEn": "FC Tokyo",
-      "awayEn": "Kawasaki Frontale",
-      "kickoffMs": 1796376600000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.94,
-      "oddsLow": 1.76,
-      "hadHome": 0.0,
-      "hadDraw": 0.0,
-      "hadAway": 0.0
-    },
     {
       "id": "FB0147",
       "league": "國際賽",
@@ -478,8 +463,8 @@
       "awayEn": "Roma",
       "kickoffMs": 1796413500000,
       "line": "2.5",
-      "oddsHigh": 1.74,
-      "oddsLow": 1.97,
+      "oddsHigh": 1.71,
+      "oddsLow": 2.01,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
