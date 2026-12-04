@@ -1,6 +1,6 @@
 {
-  "version": "26.2",
-  "updatedAt": "2026-12-04T18:45:53.450896+08:00",
+  "version": "26.3",
+  "updatedAt": "2026-12-04T19:01:14.608326+08:00",
   "matchCount": 59,
   "matches": [
     {
@@ -94,11 +94,11 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.89,
-      "hadDraw": 3.5,
-      "hadAway": 3.15,
-      "xgTotal": null,
-      "gamesPlayed": null,
+      "hadHome": 1.93,
+      "hadDraw": 3.45,
+      "hadAway": 3.05,
+      "xgTotal": 2.647,
+      "gamesPlayed": 30,
       "pinnacle": null
     },
     {
@@ -146,9 +146,15 @@
       "hadHome": 1.57,
       "hadDraw": 3.8,
       "hadAway": 4.25,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "xgTotal": 3.068,
+      "gamesPlayed": 12,
+      "pinnacle": {
+        "line": "2.75",
+        "over": 1.92,
+        "under": 1.92,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0011",
@@ -244,9 +250,15 @@
       "hadHome": 3.55,
       "hadDraw": 3.85,
       "hadAway": 1.69,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "xgTotal": 2.718,
+      "gamesPlayed": 12,
+      "pinnacle": {
+        "line": "3.0",
+        "over": 1.91,
+        "under": 1.93,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0013",
@@ -393,7 +405,13 @@
       "hadAway": 12.0,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "3.5",
+        "over": 1.94,
+        "under": 1.91,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0016",
@@ -540,7 +558,13 @@
       "hadAway": 2.55,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.25",
+        "over": 1.93,
+        "under": 1.96,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0129",
@@ -587,9 +611,15 @@
       "hadHome": 2.17,
       "hadDraw": 3.75,
       "hadAway": 2.47,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "xgTotal": 3.448,
+      "gamesPlayed": 13,
+      "pinnacle": {
+        "line": "3.25",
+        "over": 1.86,
+        "under": 1.98,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0006",
@@ -638,7 +668,13 @@
       "hadAway": 3.75,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.75",
+        "over": 1.96,
+        "under": 1.93,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0005",
@@ -687,7 +723,13 @@
       "hadAway": 2.44,
       "xgTotal": 2.995,
       "gamesPlayed": 13,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "3.0",
+        "over": 2.01,
+        "under": 1.88,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0012",
@@ -734,8 +776,8 @@
       "hadHome": 3.1,
       "hadDraw": 4.5,
       "hadAway": 1.69,
-      "xgTotal": null,
-      "gamesPlayed": null,
+      "xgTotal": 4.226,
+      "gamesPlayed": 5,
       "pinnacle": null
     },
     {
@@ -785,7 +827,13 @@
       "hadAway": 1.63,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "3.25",
+        "over": 2.07,
+        "under": 1.83,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB9992",
@@ -838,7 +886,8 @@
         "line": "3.0",
         "over": 1.94,
         "under": 1.94,
-        "book": "Pinnacle"
+        "book": "Pinnacle",
+        "tier": 1
       }
     },
     {
@@ -1333,7 +1382,8 @@
         "line": "4.25",
         "over": 1.89,
         "under": 2.0,
-        "book": "Pinnacle"
+        "book": "Pinnacle",
+        "tier": 1
       }
     },
     {
@@ -1434,9 +1484,10 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "3.25",
-        "over": 1.84,
+        "over": 1.83,
         "under": 2.08,
-        "book": "Pinnacle"
+        "book": "Pinnacle",
+        "tier": 1
       }
     },
     {
@@ -1484,9 +1535,15 @@
       "hadHome": 4.25,
       "hadDraw": 3.7,
       "hadAway": 1.59,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "xgTotal": 3.423,
+      "gamesPlayed": 5,
+      "pinnacle": {
+        "line": "2.5",
+        "over": 1.88,
+        "under": 2.03,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB9986",
@@ -1533,8 +1590,8 @@
       "hadHome": 2.02,
       "hadDraw": 3.45,
       "hadAway": 2.88,
-      "xgTotal": null,
-      "gamesPlayed": null,
+      "xgTotal": 3.366,
+      "gamesPlayed": 17,
       "pinnacle": null
     },
     {
@@ -1582,9 +1639,15 @@
       "hadHome": 1.69,
       "hadDraw": 3.25,
       "hadAway": 4.25,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "xgTotal": 2.395,
+      "gamesPlayed": 14,
+      "pinnacle": {
+        "line": "2.25",
+        "over": 1.98,
+        "under": 1.93,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0014",
@@ -1633,7 +1696,13 @@
       "hadAway": 2.28,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.5",
+        "over": 1.97,
+        "under": 1.92,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0008",
@@ -1731,7 +1800,13 @@
       "hadAway": 16.0,
       "xgTotal": 3.159,
       "gamesPlayed": 5,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "3.0",
+        "over": 1.83,
+        "under": 2.06,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0020",
@@ -1882,7 +1957,8 @@
         "line": "2.75",
         "over": 2.05,
         "under": 1.83,
-        "book": "Pinnacle"
+        "book": "Pinnacle",
+        "tier": 1
       }
     },
     {
@@ -1981,7 +2057,13 @@
       "hadAway": 2.96,
       "xgTotal": 2.996,
       "gamesPlayed": 17,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.75",
+        "over": 1.86,
+        "under": 2.01,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0032",
@@ -2030,7 +2112,13 @@
       "hadAway": 2.5,
       "xgTotal": 2.714,
       "gamesPlayed": 16,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.25",
+        "over": 2.03,
+        "under": 1.85,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0027",
@@ -2079,7 +2167,13 @@
       "hadAway": 4.1,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.5",
+        "over": 1.95,
+        "under": 1.9,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0025",
@@ -2132,7 +2226,8 @@
         "line": "2.75",
         "over": 1.97,
         "under": 1.88,
-        "book": "Pinnacle"
+        "book": "Pinnacle",
+        "tier": 1
       }
     },
     {
@@ -2182,7 +2277,13 @@
       "hadAway": 2.88,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.25",
+        "over": 1.84,
+        "under": 2.02,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0031",
@@ -2529,7 +2630,8 @@
         "line": "2.75",
         "over": 1.99,
         "under": 1.88,
-        "book": "Pinnacle"
+        "book": "Pinnacle",
+        "tier": 1
       }
     },
     {
@@ -2583,7 +2685,8 @@
         "line": "2.25",
         "over": 1.88,
         "under": 1.98,
-        "book": "Pinnacle"
+        "book": "Pinnacle",
+        "tier": 1
       }
     },
     {
@@ -2686,7 +2789,8 @@
         "line": "3.25",
         "over": 1.93,
         "under": 1.93,
-        "book": "Pinnacle"
+        "book": "Pinnacle",
+        "tier": 1
       }
     },
     {
@@ -2834,7 +2938,13 @@
       "hadAway": 3.15,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.75",
+        "over": 1.83,
+        "under": 2.03,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0099",
@@ -2883,7 +2993,13 @@
       "hadAway": 3.6,
       "xgTotal": 2.285,
       "gamesPlayed": 13,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "2.75",
+        "over": 1.9,
+        "under": 1.95,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     },
     {
       "id": "FB0096",
@@ -2932,7 +3048,13 @@
       "hadAway": 2.36,
       "xgTotal": 2.823,
       "gamesPlayed": 13,
-      "pinnacle": null
+      "pinnacle": {
+        "line": "3.0",
+        "over": 2.02,
+        "under": 1.84,
+        "book": "Pinnacle",
+        "tier": 1
+      }
     }
   ]
 }
