@@ -1,4 +1,4 @@
-name: HKJC Autonomous Sync v31
+name: HKJC Autonomous Sync v32
 
 on:
   workflow_dispatch:
@@ -45,6 +45,6 @@ jobs:
             git pull --rebase origin main || true
             cp /tmp/hkjc_hilo.json data/hkjc_hilo.json
             git add data/hkjc_hilo.json
-            git diff --staged --quiet || (git commit -m "chore: sync HKJC quant feed v31" && git push)
+            git diff --staged --quiet || (git commit -m "chore: sync HKJC quant feed v32" && git push)
             curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" || true
           fi
