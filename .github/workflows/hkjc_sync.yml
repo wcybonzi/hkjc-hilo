@@ -1,4 +1,4 @@
-name: HKJC Autonomous Sync v33
+name: HKJC Mathematical Auto-Sync v34
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
 
 concurrency:
   group: hkjc-quant-sync
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +29,7 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium firefox
 
-      - name: Run Full-Coupon HKJC + Multi-Book Sharp Sync (v33)
+      - name: Run HKJC Full-Coupon + 4-Factor Mathematical Scraper (v34)
         env:
           LANG: en_US.UTF-8
           TZ: Asia/Hong_Kong
@@ -45,6 +45,6 @@ jobs:
             git pull --rebase origin main || true
             cp /tmp/hkjc_hilo.json data/hkjc_hilo.json
             git add data/hkjc_hilo.json
-            git diff --staged --quiet || (git commit -m "chore: sync HKJC quant feed v33" && git push)
+            git diff --staged --quiet || (git commit -m "chore: sync HKJC math feed v34" && git push)
             curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" || true
           fi
