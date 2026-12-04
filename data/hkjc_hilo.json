@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T14:15:44.153409+08:00",
-  "updatedAtHkt": "04/12 14:15:44",
+  "updatedAtIso": "2026-12-04T14:31:02.943881+08:00",
+  "updatedAtHkt": "04/12 14:31:02",
   "count": 60,
   "matches": [
     {
@@ -28,8 +28,8 @@
       "awayEn": "Sydney Utd",
       "kickoffMs": 1796373000000,
       "line": "2.5",
-      "oddsHigh": 1.75,
-      "oddsLow": 1.95,
+      "oddsHigh": 1.83,
+      "oddsLow": 1.87,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -178,8 +178,8 @@
       "awayEn": "Shabab Al Ahli",
       "kickoffMs": 1796397900000,
       "line": "2.5",
-      "oddsHigh": 1.6,
-      "oddsLow": 2.19,
+      "oddsHigh": 1.61,
+      "oddsLow": 2.17,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
