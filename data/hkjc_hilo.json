@@ -1,6 +1,6 @@
 {
   "version": "26.3",
-  "updatedAt": "2026-12-04T19:01:14.608326+08:00",
+  "updatedAt": "2026-12-04T19:16:04.472350+08:00",
   "matchCount": 59,
   "matches": [
     {
@@ -553,9 +553,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 2.5,
+      "hadHome": 2.55,
       "hadDraw": 2.9,
-      "hadAway": 2.55,
+      "hadAway": 2.5,
       "xgTotal": null,
       "gamesPlayed": null,
       "pinnacle": {
@@ -615,7 +615,7 @@
       "gamesPlayed": 13,
       "pinnacle": {
         "line": "3.25",
-        "over": 1.86,
+        "over": 1.85,
         "under": 1.98,
         "book": "Pinnacle",
         "tier": 1
@@ -829,8 +829,8 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "3.25",
-        "over": 2.07,
-        "under": 1.83,
+        "over": 2.04,
+        "under": 1.85,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -846,40 +846,40 @@
       "awayEn": "Groningen",
       "kickoff": "2026-12-05T03:00:00+08:00",
       "line": "3.5",
-      "oddsHigh": 2.13,
-      "oddsLow": 1.63,
+      "oddsHigh": 2.2,
+      "oddsLow": 1.59,
       "openLine": "3.0/3.5",
       "openHigh": 1.91,
       "openLow": 1.79,
       "lines": [
         {
           "line": "3.5",
-          "oddsHigh": 2.13,
-          "oddsLow": 1.63,
+          "oddsHigh": 2.2,
+          "oddsLow": 1.59,
           "openHigh": 2.13,
           "openLow": 1.63,
           "isMain": true
         },
         {
           "line": "3.0/3.5",
-          "oddsHigh": 1.91,
-          "oddsLow": 1.79,
+          "oddsHigh": 1.97,
+          "oddsLow": 1.74,
           "openHigh": 1.91,
           "openLow": 1.79,
           "isMain": false
         },
         {
           "line": "4.5",
-          "oddsHigh": 3.45,
-          "oddsLow": 1.25,
+          "oddsHigh": 3.55,
+          "oddsLow": 1.24,
           "openHigh": 3.45,
           "openLow": 1.25,
           "isMain": false
         }
       ],
-      "hadHome": 2.66,
+      "hadHome": 2.67,
       "hadDraw": 3.6,
-      "hadAway": 2.09,
+      "hadAway": 2.08,
       "xgTotal": 3.945,
       "gamesPlayed": 14,
       "pinnacle": {
@@ -1380,7 +1380,7 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "4.25",
-        "over": 1.89,
+        "over": 1.88,
         "under": 2.0,
         "book": "Pinnacle",
         "tier": 1
@@ -1484,7 +1484,7 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "3.25",
-        "over": 1.83,
+        "over": 1.84,
         "under": 2.08,
         "book": "Pinnacle",
         "tier": 1
