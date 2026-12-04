@@ -1,24 +1,9 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T12:00:44.575420+08:00",
-  "updatedAtHkt": "04/12 12:00:44",
-  "count": 59,
+  "updatedAtIso": "2026-12-04T12:15:48.271316+08:00",
+  "updatedAtHkt": "04/12 12:15:48",
+  "count": 58,
   "matches": [
-    {
-      "id": "FB0130",
-      "league": "國際賽",
-      "home": "新西蘭女足",
-      "away": "菲律賓女足",
-      "homeEn": "New Zealand Women",
-      "awayEn": "Philippines Women",
-      "kickoffMs": 1796356800000,
-      "line": "2.5",
-      "oddsHigh": 1.56,
-      "oddsLow": 2.27,
-      "hadHome": 0.0,
-      "hadDraw": 0.0,
-      "hadAway": 0.0
-    },
     {
       "id": "FB0131",
       "league": "國際賽",
@@ -73,8 +58,8 @@
       "awayEn": "Malawi Women",
       "kickoffMs": 1796384100000,
       "line": "3.5",
-      "oddsHigh": 1.93,
-      "oddsLow": 1.77,
+      "oddsHigh": 1.79,
+      "oddsLow": 1.91,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
