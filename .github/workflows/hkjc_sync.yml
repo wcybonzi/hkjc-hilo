@@ -1,52 +1,50 @@
-name: HKJC Live Odds 24/7 Auto-Sync (v26.2)
+name: HKJC Autonomous Sync v31
 
 on:
   workflow_dispatch:
   repository_dispatch:
   schedule:
-    - cron: '5,25,45 * * * *'
+    - cron: '7,27,47 * * * *'
+
+concurrency:
+  group: hkjc-quant-sync
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
-concurrency:
-  group: hkjc-odds-sync
-  cancel-in-progress: false
-
 jobs:
-  scrape-and-sync:
+  sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install Playwright and browsers
+      - name: Install Playwright Browsers
         run: |
           pip install playwright
-          playwright install chromium firefox
+          playwright install --with-deps chromium firefox
 
-      - name: Run v26.2 Multi-Line HKJC + ESPN + Pinnacle Scraper
+      - name: Run Autonomous English HKJC + Parallel Sharp Sync
         env:
+          LANG: en_US.UTF-8
+          TZ: Asia/Hong_Kong
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python hkjc_scraper.py
 
-      - name: Commit and Push Updated JSON + Purge CDN
+      - name: Conflict-Proof Commit & Purge CDN
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/hkjc_hilo.json
-          if git diff --staged --quiet; then
-            echo "No odds changes detected."
-          else
-            git commit -m "Auto-sync HKJC multi-line odds v26.2"
-            git pull --rebase origin main
-            git push origin main
-            curl -s "https://purge.jsdelivr.net/gh/wcybonzi/hkjc-hilo@main/data/hkjc_hilo.json" || true
+          if [ -f data/hkjc_hilo.json ]; then
+            cp data/hkjc_hilo.json /tmp/hkjc_hilo.json
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git pull --rebase origin main || true
+            cp /tmp/hkjc_hilo.json data/hkjc_hilo.json
+            git add data/hkjc_hilo.json
+            git diff --staged --quiet || (git commit -m "chore: sync HKJC quant feed v31" && git push)
+            curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" || true
           fi
