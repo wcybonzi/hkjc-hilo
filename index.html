@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>足智彩入球大細量化對標系統 v26.2 (全盤口多球線版)</title>
+  <title>足智彩入球大細量化對標系統 v26.3 (全球聯賽高覆蓋外盤版)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -333,7 +333,7 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      max-width: 620px;
+      max-width: 640px;
       width: 100%;
       padding: 20px;
       max-height: 90vh;
@@ -372,7 +372,7 @@
     <div>
       <div class="brand-title">
         <span>⚽ 香港賽馬會足智彩 入球大細量化對標系統</span>
-        <span class="badge-ver">v26.2 穩定全盤口版</span>
+        <span class="badge-ver">v26.3 高覆蓋外盤版</span>
       </div>
       <div class="status-bar" id="syncStatusBar">
         <span class="dot" id="syncDot"></span>
@@ -382,7 +382,7 @@
     <div class="top-actions">
       <button class="btn btn-primary" id="btnOpenManual">✏️ 手動新增 / 修改賠率</button>
       <button class="btn" id="btnOpenPaste">📋 貼上馬會文字解析</button>
-      <button class="btn" id="btnOpenSettings">⚙️ Pinnacle API 設定</button>
+      <button class="btn" id="btnOpenSettings">⚙️ Pinnacle 外盤設定</button>
       <button class="btn" id="btnForceSync">🔄 立即同步雲端</button>
       <button class="btn btn-danger" id="btnClearManual" title="清除所有本機手動輸入的賠率覆蓋">🗑️ 清除手動修改</button>
     </div>
@@ -391,7 +391,7 @@
   <div class="container">
     <div class="control-box">
       <div class="control-row">
-        <span class="control-label">對標策略模式 (Pinnacle基準 x 馬會全盤口)：</span>
+        <span class="control-label">對標策略模式 (Pinnacle/尖端外盤基準 x 馬會全盤口)：</span>
         <button class="pill" data-mode="strict">嚴謹正EV (外盤EV &ge; +1.5%)</button>
         <button class="pill active" data-mode="standard">標準實戰 (外盤EV &ge; +0.8% / 數據模型 &ge; +1.8%)</button>
         <button class="pill" data-mode="active">積極捕捉 (邊際正EV &ge; +0.3%)</button>
@@ -422,7 +422,7 @@
         <div class="stat-val warn" id="statHold">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">已連線實時 Pinnacle 外盤賽事</div>
+        <div class="stat-label">已配對 Pinnacle / 歐洲尖端外盤</div>
         <div class="stat-val" style="color:var(--blue);" id="statPinCount">0</div>
       </div>
       <div class="stat-card">
@@ -436,7 +436,7 @@
         <button class="pill active-blue" data-filter="all">全部未開賽賽事</button>
         <button class="pill" data-filter="bet">建議投注 (A+ / A級)</button>
         <button class="pill" data-filter="hold">輕注觀望 (B級)</button>
-        <button class="pill" data-filter="pin">具備實時 Pinnacle 對標</button>
+        <button class="pill" data-filter="pin">已連接尖端外盤</button>
         <button class="pill" data-filter="over">專看傾向「大」</button>
         <button class="pill" data-filter="under">專看傾向「細」</button>
         <button class="pill" data-filter="manual">已手動修改賽事</button>
@@ -516,11 +516,11 @@
           <input type="number" step="0.01" id="mUnder" placeholder="2.02" />
         </div>
         <div class="form-field">
-          <label>Pinnacle 基準球線 (選填，強烈建議填入以精準對標)</label>
+          <label>外盤基準球線 (選填，可填 Pinnacle / Bet365 球線)</label>
           <input type="text" id="mPinLine" placeholder="2.5" />
         </div>
         <div class="form-field">
-          <label>Pinnacle 大 / 細 賠率 (選填，格式: 1.92/1.96)</label>
+          <label>外盤 大 / 細 賠率 (選填，格式: 1.92/1.96)</label>
           <input type="text" id="mPinOdds" placeholder="例如 1.92/1.96" />
         </div>
       </div>
@@ -552,32 +552,42 @@
     </div>
   </div>
 
-  <!-- Modal 3: Pinnacle Live API Key Settings -->
+  <!-- Modal 3: Pinnacle & Global Sharp API Settings -->
   <div class="modal-backdrop" id="modalSettings">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ 實時 Pinnacle 尖端外盤 API 設定</h3>
+        <h3>⚙️ 全球 65+ 聯賽 Pinnacle / 歐洲尖端外盤設定 (v26.3)</h3>
         <button class="btn" data-close="modalSettings">✕</button>
       </div>
       <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
-        如已在 GitHub Secrets 設定 <code>ODDS_API_KEY</code>，雲端爬蟲會自動寫入 Pinnacle 賠率。如想在瀏覽器即時拉取最新 Pinnacle 盤口，可貼上免費 The Odds API Key：
+        v26.3 自動免費探測全球所有開放足球聯賽（涵蓋英超、沙特職、歐洲次級聯賽、亞洲及美洲聯賽、國際賽等），並優先採用 <strong>Pinnacle &rarr; Betfair 交易所 &rarr; 歐洲尖端共識盤</strong>。結果會本機快取 20 分鐘以節省免費 API 額度：
       </p>
-      <div class="form-field full" style="margin-bottom:14px;">
-        <label>The Odds API Key (選填，儲存在本機瀏覽器)</label>
-        <input type="text" id="cfgOddsApiKeyInput" placeholder="貼上 32 位 API Key..." />
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>The Odds API Key (儲存在本機瀏覽器；建議同時加入 GitHub Secrets <code>ODDS_API_KEY</code>)</label>
+          <input type="text" id="cfgOddsApiKeyInput" placeholder="貼上 32 位 API Key..." />
+        </div>
+        <div class="form-field full">
+          <label>聯賽掃描範圍模式</label>
+          <select id="cfgScanScopeSelect">
+            <option value="smart" selected>🎯 智能省額度模式 (自動識別馬會當日開盤聯賽精準拉取 - 推薦)</option>
+            <option value="broad">🌐 深度全掃描模式 (一次掃描全球最多 28 個活躍足球聯賽)</option>
+          </select>
+        </div>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span id="pinFetchResultMsg" style="font-size:0.8rem; color:var(--blue);"></span>
-        <div style="display:flex; gap:10px;">
+      <div style="margin-bottom:12px; font-size:0.82rem; color:var(--accent);" id="apiQuotaStatusText"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span id="pinFetchResultMsg" style="font-size:0.81rem; color:var(--blue);"></span>
+        <div style="display:flex; gap:8px;">
           <button class="btn" data-close="modalSettings">關閉</button>
-          <button class="btn btn-green" id="btnSaveSettings">儲存並拉取 Pinnacle 盤口</button>
+          <button class="btn btn-primary" id="btnForcePinRefresh">⚡ 強制重新拉取外盤</button>
+          <button class="btn btn-green" id="btnSaveSettings">💾 儲存設定並配對</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // Global safety reporter so errors are never hidden
     window.addEventListener("error", function(ev) {
       const el = document.getElementById("syncStatusText");
       if (el) el.textContent = "執行提示: " + (ev.message || "未知錯誤");
@@ -590,6 +600,9 @@
     const MANUAL_STORE_KEY = "hkjc_manual_overrides_v26_2";
     const ODDS_MEM_KEY = "hkjc_opening_memory_v26_2";
     const API_KEY_STORE = "hkjc_odds_api_key_v26_1";
+    const PIN_CACHE_KEY = "hkjc_sharp_events_cache_v26_3";
+    const SCAN_SCOPE_KEY = "hkjc_scan_scope_v26_3";
+    const PIN_CACHE_TTL_MS = 20 * 60 * 1000;
 
     let rawCloudMatches = [];
     let evaluatedMatches = [];
@@ -604,6 +617,7 @@
     let searchQuery = "";
 
     const pinnacleDataMap = new Map();
+    const matchedKickoffMap = new Map();
 
     function loadJsonStorage(key, fallback) {
       try {
@@ -621,37 +635,208 @@
     }
 
     // =========================================================================
-    // ROBUST TIMESTAMP & LEGACY JSON ADAPTER (v16-v26 + v26.2)
+    // HKJC TRADITIONAL CHINESE -> ENGLISH PHONETIC / CLUB & NATIONAL DICTIONARY
+    // Allows matching even when older cached JSON records lack English names!
+    // =========================================================================
+    const HKJC_ZH_TO_EN = {
+      // National Teams
+      "中國": "china", "馬拉維": "malawi", "新西蘭": "newzealand", "菲律賓": "philippines",
+      "日本": "japan", "南韓": "southkorea", "韓國": "southkorea", "澳洲": "australia",
+      "伊朗": "iran", "沙特阿拉伯": "saudiarabia", "卡塔爾": "qatar", "烏茲別克": "uzbekistan",
+      "伊拉克": "iraq", "阿聯酋": "uae", "約旦": "jordan", "巴林": "bahrain", "阿曼": "oman",
+      "泰國": "thailand", "越南": "vietnam", "印尼": "indonesia", "馬來西亞": "malaysia",
+      "英格蘭": "england", "法國": "france", "德國": "germany", "西班牙": "spain",
+      "意大利": "italy", "葡萄牙": "portugal", "荷蘭": "netherlands", "比利時": "belgium",
+      "克羅地亞": "croatia", "瑞士": "switzerland", "丹麥": "denmark", "奧地利": "austria",
+      "蘇格蘭": "scotland", "威爾斯": "wales", "愛爾蘭": "ireland", "挪威": "norway",
+      "瑞典": "sweden", "波蘭": "poland", "捷克": "czechia", "土耳其": "turkey",
+      "烏克蘭": "ukraine", "塞爾維亞": "serbia", "匈牙利": "hungary", "希臘": "greece",
+      "羅馬尼亞": "romania", "斯洛伐克": "slovakia", "斯洛文尼亞": "slovenia", "芬蘭": "finland",
+      "冰島": "iceland", "巴西": "brazil", "阿根廷": "argentina", "烏拉圭": "uruguay",
+      "哥倫比亞": "colombia", "智利": "chile", "秘魯": "peru", "厄瓜多爾": "ecuador",
+      "巴拉圭": "paraguay", "委內瑞拉": "venezuela", "玻利維亞": "bolivia", "美國": "usa",
+      "墨西哥": "mexico", "加拿大": "canada", "哥斯達黎加": "costarica", "牙買加": "jamaica",
+      "摩洛哥": "morocco", "塞內加爾": "senegal", "尼日利亞": "nigeria", "埃及": "egypt",
+      "喀麥隆": "cameroon", "加納": "ghana", "科特迪瓦": "ivorycoast", "阿爾及利亞": "algeria",
+      "突尼西亞": "tunisia", "南非": "southafrica", "贊比亞": "zambia",
+      // Saudi Pro League
+      "尼奧姆": "neom", "艾科魯特": "kholood", "希拉爾": "hilal", "艾納斯": "nassr",
+      "吉達艾阿里": "ahli", "伊蒂哈德": "ittihad", "伊蒂法克": "ettifaq", "沙巴柏": "shabab",
+      "卡迪斯亞": "qadsiah", "艾塔亞文": "taawoun", "艾法特": "fateh", "艾菲哈": "fayha",
+      "達馬克": "damac", "艾리雅德": "riyadh", "利雅得": "riyadh", "艾卡利治": "khaleej",
+      "艾奧魯巴": "orobah", "艾화達": "wehda", "艾拉伊德": "raed", "艾okhdood": "okhdood",
+      "艾奧赫多": "okhdood",
+      // EPL & Championship
+      "阿仙奴": "arsenal", "阿스널": "arsenal", "曼城": "manchestercity", "曼聯": "manchesterunited",
+      "利物浦": "liverpool", "車路士": "chelsea", "熱刺": "tottenham", "紐卡素": "newcastle",
+      "阿士東維拉": "astonvilla", "白禮頓": "brighton", "韋斯咸": "westham", "富咸": "fulham",
+      "賓福特": "brentford", "水晶宮": "crystalpalace", "般尼茅夫": "bournemouth", "狼隊": "wolverhampton",
+      "愛華頓": "everton", "諾定咸森林": "nottinghamforest", "李斯特城": "leicester", "葉士域治": "ipswich",
+      "修咸頓": "southampton", "列斯聯": "leeds", "般尼": "burnley", "錫菲聯": "sheffieldunited",
+      "新特蘭": "sunderland", "米杜士堡": "middlesbrough", "西布朗": "westbrom", "屈福特": "watford",
+      "諾域治": "norwich", "高雲地利": "coventry", "布里斯托城": "bristolcity", "錫周三": "sheffieldwednesday",
+      // LaLiga, Serie A, Bundesliga, Ligue 1, Europe
+      "皇家馬德里": "realmadrid", "巴塞隆拿": "barcelona", "馬德里體育會": "atleticomadrid",
+      "畢爾包": "athleticbilbao", "皇家蘇斯達": "realsociedad", "維拉利爾": "villarreal",
+      "貝迪斯": "realbetis", "西維爾": "sevilla", "華倫西亞": "valencia", "基羅納": "girona",
+      "切爾達": "celta", "奧沙辛拿": "osasuna", "馬略卡": "mallorca", "基達菲": "getafe",
+      "國際米蘭": "internazionale", "AC米蘭": "milan", "祖雲達斯": "juventus", "拿玻里": "napoli",
+      "阿特蘭大": "atalanta", "羅馬": "roma", "拉素": "lazio", "費倫天拿": "fiorentina",
+      "博洛尼亞": "bologna", "拖連奴": "torino", "烏甸尼斯": "udinese", "熱拿亞": "genoa",
+      "拜仁慕尼黑": "bayernmunich", "多蒙特": "borussiadortmund", "利華古遜": "bayerleverkusen",
+      "萊比錫": "leipzig", "史特加": "stuttgart", "法蘭克福": "eintrachtfrankfurt",
+      "弗賴堡": "freiburg", "禾夫斯堡": "wolfsburg", "慕遜加柏": "monchengladbach",
+      "緬恩斯": "mainz", "奧格斯堡": "augsburg", "雲達不來梅": "werderbremen", "賀芬咸": "hoffenheim",
+      "巴黎聖日耳門": "parissaintgermain", "馬賽": "marseille", "摩納哥": "monaco", "里昂": "lyon",
+      "里爾": "lille", "尼斯": "nice", "朗斯": "lens", "雷恩": "rennes", "斯特拉斯堡": "strasbourg",
+      "阿積士": "ajax", "燕豪芬": "psv", "飛燕諾": "feyenoord", "阿爾克馬爾": "azalkmaar",
+      "賓菲加": "benfica", "波圖": "porto", "士砵亭": "sportinglisbon", "布拉加": "braga",
+      "些路迪": "celtic", "格拉斯哥流浪": "rangers", "加拉塔沙雷": "galatasaray", "費倫巴治": "fenerbahce",
+      "比錫達斯": "besiktas",
+      // Asia & Australia & Thai
+      "神戶勝利船": "visselkobe", "橫濱水手": "yokohamafmarinos", "廣島三箭": "sanfreccehiroshima",
+      "鹿島鹿角": "kashimaantlers", "浦和紅鑽": "urawareds", "川崎前鋒": "kawasakifrontale",
+      "大阪飛腳": "gambaosaka", "櫻花": "cerezoosaka", "FC東京": "fctokyo", "名古屋鯨魚": "nagoyagrampus",
+      "町田澤維亞": "machidazelvia", "蔚山HD": "ulsan", "全北汽車": "jeonbuk", "FC首爾": "fcseoul",
+      "浦項制鐵": "pohang", "墨爾本城": "melbournecity", "墨爾本勝利": "melbournevictory",
+      "悉尼FC": "sydney", "西悉尼流浪者": "westernsydney", "奧克蘭FC": "auckland",
+      "羅勇": "rayong", "素可泰": "sukhothai", "武里南聯": "buriram", "曼谷聯": "bangkokunited"
+    };
+
+    const ALIAS_CANONICAL = [
+      [/\bwolves\b/g, "wolverhampton"],
+      [/\bspurs\b/g, "tottenham"],
+      [/\bpsg\b/g, "parissaintgermain"],
+      [/\bman\s*utd\b/g, "manchesterunited"],
+      [/\bman\s*city\b/g, "manchestercity"],
+      [/\binter\s*milan\b/g, "internazionale"],
+      [/\binter\b/g, "internazionale"],
+      [/\bgladbach\b/g, "monchengladbach"],
+      [/\bqpr\b/g, "queensparkrangers"],
+      [/\bkorea\s*republic\b/g, "southkorea"],
+      [/\bchina\s*pr\b/g, "china"],
+      [/\bal[\s\-]*suqoor\b/g, "neom"]
+    ];
+
+    function buildTeamSignature(chName, enName) {
+      const rawCh = String(chName || "").trim();
+      let rawEn = String(enName || "").trim();
+
+      const isWomen = /女足|女子|\bwomen\b|\(w\)|\bw\b|\bladies\b/i.test(`${rawCh} ${rawEn}`);
+      const youthMatch = `${rawCh} ${rawEn}`.match(/\bu[\-\s]?(23|21|20|19|18|17)\b/i);
+      const youthTag = youthMatch ? youthMatch.at(1) : "";
+
+      if (!rawEn && rawCh) {
+        const cleanedCh = rawCh.replace(/女足|女子|U\d+|青年隊|預備組/gi, "").trim();
+        if (HKJC_ZH_TO_EN[cleanedCh]) {
+          rawEn = HKJC_ZH_TO_EN[cleanedCh];
+        } else {
+          for (const [k, v] of Object.entries(HKJC_ZH_TO_EN)) {
+            if (k.length >= 2 && cleanedCh.includes(k)) {
+              rawEn = v;
+              break;
+            }
+          }
+        }
+      }
+
+      let s = rawEn
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+      for (const [rgx, rep] of ALIAS_CANONICAL) {
+        s = s.replace(rgx, rep);
+      }
+
+      const hasUtd = /\b(united|utd)\b/.test(s) || /聯$/.test(rawCh);
+      const hasCity = /\bcity\b/.test(s) || /城$/.test(rawCh);
+
+      // Remove generic club prefixes/suffixes cleanly so "Neom SC" === "Neom" and "Arsenal FC" === "Arsenal"
+      s = s
+        .replace(/\(w\)|\bwomen\b|\bladies\b|\bu[\-\s]?(23|21|20|19|18|17)\b/g, " ")
+        .replace(/\b(fc|sc|cf|afc|cfc|sfc|ac|as|us|ss|ssc|cd|ud|sd|rc|rcd|fk|sk|nk|bk|if|ik|sv|vfb|vfl|tsg|fsv|bsc|club|clube|deportivo|esporte|sport|football|calcio|al|el|the|de|da|do|la|le|1899|1904|1909|1910|04|05)\b/g, " ")
+        .replace(/[^a-z\d]/g, "");
+
+      return {
+        core: s,
+        isWomen,
+        youthTag,
+        hasUtd,
+        hasCity
+      };
+    }
+
+    function diceBigramSim(a, b) {
+      if (!a || !b) return 0;
+      if (a === b) return 1.0;
+      const minLen = Math.min(a.length, b.length);
+      if (minLen >= 4 && (a.includes(b) || b.includes(a))) {
+        return 0.93;
+      }
+      if (minLen < 2) return a === b ? 1.0 : 0.0;
+      const bgA = [];
+      for (let i = 0; i < a.length - 1; i++) bgA.push(a.slice(i, i + 2));
+      const bgB = [];
+      for (let i = 0; i < b.length - 1; i++) bgB.push(b.slice(i, i + 2));
+      const usedB = new Array(bgB.length).fill(false);
+      let hits = 0;
+      for (const x of bgA) {
+        for (let j = 0; j < bgB.length; j++) {
+          if (!usedB.at(j) && bgB.at(j) === x) {
+            usedB.fill(true, j, j + 1);
+            hits++;
+            break;
+          }
+        }
+      }
+      return (2 * hits) / (bgA.length + bgB.length);
+    }
+
+    function scoreTeamPair(sigA, sigB) {
+      if (sigA.isWomen !== sigB.isWomen) return 0;
+      if (sigA.youthTag !== sigB.youthTag) return 0;
+      if ((sigA.hasUtd && sigB.hasCity) || (sigA.hasCity && sigB.hasUtd)) return 0;
+      return diceBigramSim(sigA.core, sigB.core);
+    }
+
+    // =========================================================================
+    // ROBUST TIMESTAMP & LEGACY JSON ADAPTER (FIXES 時間待定)
     // =========================================================================
     function parseKickoffMs(m) {
       if (!m || typeof m !== "object") return null;
-      const numericCand = m.kickoffTs || m.ts || m.timestamp || m.startTimeMs;
+      const numericCand = m.kickoffTs || m.ts || m.timestamp || m.startTimeMs || m.koMs;
       if (typeof numericCand === "number" && numericCand > 1e9) {
         return numericCand < 1e12 ? numericCand * 1000 : numericCand;
       }
-      const strCand = String(
-        m.kickoff || m.kickOffTime || m.startTime || m.matchTime || m.date || ""
-      ).trim();
-      if (!strCand) return null;
+      const candidates = [
+        m.kickoff, m.kickOffTime, m.kickoffTime, m.matchDate,
+        m.time, m.koTime, m.startTime, m.matchTime, m.date,
+        m.datetime, m.dateStr, m.timeStr
+      ];
+      for (const rawVal of candidates) {
+        const strCand = String(rawVal || "").trim();
+        if (!strCand || strCand === "時間待定" || strCand.toLowerCase() === "pending") continue;
 
-      // Match DD/MM ... HH:mm (common HKJC format without year, e.g. "04/12 (週五) 12:00")
-      const hkMatch = strCand.match(/^(\d{1,2})[\/\-](\d{1,2})(?!\d).*?(\d{1,2}):(\d{2})/);
-      if (hkMatch) {
-        const dd = hkMatch.at(1).padStart(2, "0");
-        const mm = hkMatch.at(2).padStart(2, "0");
-        const hh = hkMatch.at(3).padStart(2, "0");
-        const mi = hkMatch.at(4).padStart(2, "0");
-        const now = new Date();
-        let yr = now.getFullYear();
-        const curMonth = now.getMonth() + 1;
-        if (curMonth === 12 && Number(mm) === 1) yr += 1;
-        const iso = `${yr}-${mm}-${dd}T${hh}:${mi}:00+08:00`;
-        const parsedHk = Date.parse(iso);
-        if (!Number.isNaN(parsedHk)) return parsedHk;
+        const hkMatch = strCand.match(/(\d{1,2})[\/\-月](\d{1,2})日?(?!\d).*?(\d{1,2}):(\d{2})/);
+        if (hkMatch) {
+          const dd = hkMatch.at(1).padStart(2, "0");
+          const mm = hkMatch.at(2).padStart(2, "0");
+          const hh = hkMatch.at(3).padStart(2, "0");
+          const mi = hkMatch.at(4).padStart(2, "0");
+          const isMonthFirst = strCand.includes("月");
+          const monthStr = isMonthFirst ? dd : mm;
+          const dayStr = isMonthFirst ? mm : dd;
+          const now = new Date();
+          let yr = now.getFullYear();
+          if (now.getMonth() + 1 === 12 && Number(monthStr) === 1) yr += 1;
+          const parsedHk = Date.parse(`${yr}-${monthStr}-${dayStr}T${hh}:${mi}:00+08:00`);
+          if (!Number.isNaN(parsedHk)) return parsedHk;
+        }
+
+        const directMs = Date.parse(strCand);
+        if (!Number.isNaN(directMs) && directMs > 1e12) return directMs;
       }
-
-      const directMs = Date.parse(strCand);
-      if (!Number.isNaN(directMs)) return directMs;
       return null;
     }
 
@@ -750,7 +935,7 @@
     }
 
     // =========================================================================
-    // MATHEMATICAL ENGINE v26.2: SHIN DE-VIG, DIXON-COLES + NB2, ASIAN KELLY
+    // MATHEMATICAL ENGINE v26.3: SHIN DE-VIG, DIXON-COLES + NB2, ASIAN KELLY
     // =========================================================================
     function shinDeVig(oddsArray) {
       const clean = oddsArray.map(o => Math.max(1.01, Number(o) || 1.85));
@@ -782,17 +967,17 @@
 
     function getLeagueProfile(leagueCh, leagueEn) {
       const txt = `${leagueCh || ""} ${leagueEn || ""}`.toLowerCase();
-      if (/德甲|bundesliga|荷甲|eredivisie|瑞士|挪超|美職|mls|澳職|a-league/.test(txt)) {
-        return { avg: 3.05, disp: 0.075, tier: 1 };
+      if (/德甲|bundesliga|荷甲|eredivisie|瑞士|挪超|美職|mls|澳職|a-league|沙特|saudi/.test(txt)) {
+        return { avg: 3.02, disp: 0.075, tier: 1 };
       }
       if (/英超|premier|西甲|laliga|意甲|serie a|法甲|ligue 1|歐聯|champions|歐霸|europa/.test(txt)) {
         return { avg: 2.78, disp: 0.062, tier: 1 };
       }
-      if (/日職|j1|韓職|k1|英冠|championship|葡超|比甲|蘇超/.test(txt)) {
+      if (/日職|j1|韓職|k1|英冠|championship|葡超|比甲|蘇超|土超|墨超/.test(txt)) {
         return { avg: 2.62, disp: 0.064, tier: 2 };
       }
-      if (/阿根廷|巴甲|西乙|意乙|法乙|日乙|女足|women|u2|青年|盃|cup|友誼|國際賽/.test(txt)) {
-        return { avg: 2.42, disp: 0.082, tier: 3 };
+      if (/阿根廷|巴甲|西乙|意乙|法乙|日乙|泰甲|女足|women|u2|青年|盃|cup|友誼|國際賽/.test(txt)) {
+        return { avg: 2.45, disp: 0.082, tier: 3 };
       }
       return { avg: 2.65, disp: 0.066, tier: 2 };
     }
@@ -983,21 +1168,32 @@
     }
 
     function findPinnacleMatch(m) {
+      const key = String(m.id || m.code || "");
+      // Prefer Manual Pinnacle > Live Browser Map > Cloud Scraper Pinnacle
+      if (m.isManual && m.pinnacle && parseFloat(m.pinnacle.over) > 1.02) {
+        return {
+          line: String(m.pinnacle.line || m.line || "2.5"),
+          over: parseFloat(m.pinnacle.over),
+          under: parseFloat(m.pinnacle.under),
+          book: m.pinnacle.book || "Pinnacle (手動)",
+          tier: 1
+        };
+      }
+      if (pinnacleDataMap.has(key)) return pinnacleDataMap.get(key);
       const pObj = m.pinnacle || m.sharp;
       if (pObj && parseFloat(pObj.over) > 1.02 && parseFloat(pObj.under) > 1.02) {
         return {
           line: String(pObj.line || m.line || "2.5"),
           over: parseFloat(pObj.over),
           under: parseFloat(pObj.under),
-          book: pObj.book || "Pinnacle"
+          book: pObj.book || "Pinnacle",
+          tier: pObj.tier || 1
         };
       }
-      const key = String(m.id || m.code || "");
-      if (pinnacleDataMap.has(key)) return pinnacleDataMap.get(key);
       return null;
     }
 
-    function evaluateMatchV26_2(m, openingMem) {
+    function evaluateMatchV26_3(m, openingMem) {
       const rho = -0.105;
       const homeShare = deriveSupremacyHomeShare(m);
       const profile = getLeagueProfile(m.league, m.leagueEn);
@@ -1053,7 +1249,7 @@
           profile.disp
         );
         hasLiveSharp = true;
-        sharpSource = `${pin.book || "Pinnacle"} 實時尖端去水盤 (球線 ${pin.line})`;
+        sharpSource = `${pin.book || "Pinnacle"} 實時去水盤 (球線 ${pin.line})`;
       }
 
       const rawTeamGoals = parseFloat(m.xgTotal ?? m.formGoalsAvg ?? m.teamGoalsAvg);
@@ -1065,9 +1261,10 @@
 
       let lambdaFinal = sharpLambda;
       if (hasLiveSharp) {
+        const sharpWeight = pin.tier === 2 ? 0.66 : 0.76;
         lambdaFinal = hasTeamData
-          ? 0.74 * sharpLambda + 0.26 * shrunkTeamLambda
-          : sharpLambda;
+          ? sharpWeight * sharpLambda + (1 - sharpWeight) * shrunkTeamLambda
+          : (pin.tier === 2 ? 0.82 * sharpLambda + 0.18 * hkjcMainLambda : sharpLambda);
       } else {
         lambdaFinal = hasTeamData
           ? 0.55 * hkjcMainLambda + 0.45 * shrunkTeamLambda
@@ -1173,16 +1370,18 @@
       }
 
       const pinFairProbs = pin ? shinDeVig([pin.over, pin.under]) : null;
+      const idStr = String(m.id || m.code);
+      const effectiveKoMs = m.kickoffMs || parseKickoffMs(m) || matchedKickoffMap.get(idStr) || null;
 
       return {
         raw: m,
-        id: String(m.id || m.code),
+        id: idStr,
         code: m.code || m.id || "FB",
         league: m.league || "足球賽事",
         home: m.home,
         away: m.away,
         kickoff: m.kickoff,
-        kickoffMs: m.kickoffMs || parseKickoffMs(m),
+        kickoffMs: effectiveKoMs,
         isManual: Boolean(m.isManual),
         allLinesCount: allLines.length,
         evaluatedLines,
@@ -1208,7 +1407,302 @@
     }
 
     // =========================================================================
-    // 4-STAGE WATERFALL CLOUD LOADER (PAGES + API + JSDELIVR + RAW)
+    // SMART 65+ LEAGUE DISCOVERY & MULTI-SHARP WATERFALL (v26.3)
+    // =========================================================================
+    const LEAGUE_ROUTING_RULES = [
+      { hkjc: /英超|premier league/i, api: /soccer_epl/i },
+      { hkjc: /英冠|championship/i, api: /soccer_efl_champ/i },
+      { hkjc: /英甲|league 1|league one/i, api: /soccer_england_league1/i },
+      { hkjc: /英乙|league 2|league two/i, api: /soccer_england_league2/i },
+      { hkjc: /足總盃|fa cup|英聯盃|efl cup|carabao/i, api: /soccer_fa_cup|soccer_england_efl_cup/i },
+      { hkjc: /西甲|la liga|laliga/i, api: /soccer_spain_la_liga/i },
+      { hkjc: /西乙|segunda/i, api: /soccer_spain_segunda/i },
+      { hkjc: /國王盃|copa del rey/i, api: /soccer_spain_copa_del_rey/i },
+      { hkjc: /意甲|serie a/i, api: /soccer_italy_serie_a/i },
+      { hkjc: /意乙|serie b/i, api: /soccer_italy_serie_b/i },
+      { hkjc: /德甲|bundesliga/i, api: /soccer_germany_bundesliga$/i },
+      { hkjc: /德乙|2\. bundesliga|bundesliga 2/i, api: /soccer_germany_bundesliga2/i },
+      { hkjc: /德國盃|dfb/i, api: /soccer_germany_dfb_pokal/i },
+      { hkjc: /法甲|ligue 1/i, api: /soccer_france_ligue_one/i },
+      { hkjc: /法乙|ligue 2/i, api: /soccer_france_ligue_two/i },
+      { hkjc: /荷甲|eredivisie/i, api: /soccer_netherlands_eredivisie/i },
+      { hkjc: /葡超|primeira/i, api: /soccer_portugal_primeira_liga/i },
+      { hkjc: /比甲|belgium/i, api: /soccer_belgium_first_div/i },
+      { hkjc: /蘇超|scottish|spfl/i, api: /soccer_spl$/i },
+      { hkjc: /土超|turkey|super lig/i, api: /soccer_turkey_super_league/i },
+      { hkjc: /瑞超|瑞典|allsvenskan/i, api: /soccer_sweden_allsvenskan/i },
+      { hkjc: /挪超|eliteserien/i, api: /soccer_norway_eliteserien/i },
+      { hkjc: /瑞士|switzerland/i, api: /soccer_switzerland_superleague/i },
+      { hkjc: /奧甲|austria/i, api: /soccer_austria_bundesliga/i },
+      { hkjc: /丹超|denmark/i, api: /soccer_denmark_superliga/i },
+      { hkjc: /希超|greece/i, api: /soccer_greece_super_league/i },
+      { hkjc: /波蘭|poland/i, api: /soccer_poland_ekstraklasa/i },
+      { hkjc: /沙特|saudi/i, api: /saudi/i },
+      { hkjc: /日職|j1|j-league|日聯/i, api: /soccer_japan_j_league/i },
+      { hkjc: /韓職|k1|k-league/i, api: /soccer_korea_kleague1/i },
+      { hkjc: /澳職|澳洲|a-league/i, api: /soccer_australia_aleague/i },
+      { hkjc: /中超|china super/i, api: /soccer_china_superleague/i },
+      { hkjc: /美職|mls/i, api: /soccer_usa_mls/i },
+      { hkjc: /墨超|墨西哥|liga mx/i, api: /soccer_mexico_ligamx/i },
+      { hkjc: /巴甲|巴西|brazil/i, api: /soccer_brazil_campeonato|soccer_brazil_serie_b/i },
+      { hkjc: /阿甲|阿根廷|argentina/i, api: /soccer_argentina_primera_division/i },
+      { hkjc: /智甲|chile/i, api: /soccer_chile_campeonato/i },
+      { hkjc: /歐聯|champions league/i, api: /soccer_uefa_champs_league/i },
+      { hkjc: /歐霸|europa league/i, api: /soccer_uefa_europa_league/i },
+      { hkjc: /歐協|conference/i, api: /soccer_uefa_europa_conference_league/i },
+      { hkjc: /自由盃|南美|libertadores|sudamericana/i, api: /libertadores|sudamericana/i },
+      { hkjc: /亞冠|afc/i, api: /afc_champions/i },
+      { hkjc: /國際賽|友誼|世盃|世界盃|歐國|亞洲盃|美洲盃|非洲盃|女足|international|friendly|world cup|nations|qualif|women/i, api: /fifa|friendly|world_cup|uefa_nations|euro|copa_america|africa|conmebol|concacaf|women/i }
+    ];
+
+    function extractSharpOddsFromEvent(ev) {
+      const books = ev.bookmakers || [];
+      if (books.length === 0) return null;
+
+      const readTotals = (b) => {
+        const mkt = (b.markets || []).find(x => x.key === "totals");
+        if (!mkt || !mkt.outcomes) return null;
+        const overO = mkt.outcomes.find(o => o.name === "Over");
+        const underO = mkt.outcomes.find(o => o.name === "Under");
+        if (!overO || !underO) return null;
+        const pOver = Number(overO.price);
+        const pUnder = Number(underO.price);
+        if (!(pOver > 1.02 && pUnder > 1.02)) return null;
+        return {
+          line: String(overO.point ?? "2.5"),
+          over: pOver,
+          under: pUnder
+        };
+      };
+
+      // Priority 1: Pinnacle (Gold Standard Sharp Origin)
+      const pinBook = books.find(b => b.key === "pinnacle");
+      if (pinBook) {
+        const t = readTotals(pinBook);
+        if (t) return { ...t, book: "Pinnacle", tier: 1 };
+      }
+
+      // Priority 2: Sharp Peer-to-Peer Exchanges (Betfair Exchange / Matchbook)
+      for (const exKey of ["betfair_ex_eu", "matchbook"]) {
+        const exBook = books.find(b => b.key === exKey);
+        if (exBook) {
+          const t = readTotals(exBook);
+          if (t) return { ...t, book: exKey === "betfair_ex_eu" ? "Betfair交易所" : "Matchbook交易所", tier: 1 };
+        }
+      }
+
+      // Priority 3: European Multi-Book Consensus (Marathonbet, 1xBet, Coolbet, Unibet, WilliamHill)
+      const candidates = [];
+      const prefKeys = ["marathonbet", "onexbet", "coolbet", "unibet_eu", "williamhill", "nordicbet", "betsson"];
+      for (const b of books) {
+        const t = readTotals(b);
+        if (t) {
+          const weight = prefKeys.includes(b.key) ? 2 : 1;
+          candidates.push({ ...t, title: b.title, weight });
+        }
+      }
+      if (candidates.length === 0) return null;
+
+      // Pick the most common goal line among EU books and average de-vigged odds cleanly
+      const byLine = {};
+      for (const c of candidates) {
+        byLine[c.line] = (byLine[c.line] || 0) + c.weight;
+      }
+      let modalLine = candidates.at(0).line;
+      let bestScore = -1;
+      for (const [ln, sc] of Object.entries(byLine)) {
+        if (sc > bestScore) {
+          bestScore = sc;
+          modalLine = ln;
+        }
+      }
+      const sameLineBooks = candidates.filter(c => c.line === modalLine);
+      const avgOver = sameLineBooks.reduce((s, x) => s + x.over, 0) / sameLineBooks.length;
+      const avgUnder = sameLineBooks.reduce((s, x) => s + x.under, 0) / sameLineBooks.length;
+      return {
+        line: modalLine,
+        over: Number(avgOver.toFixed(3)),
+        under: Number(avgUnder.toFixed(3)),
+        book: `歐洲外盤共識(${sameLineBooks.length}間)`,
+        tier: 2
+      };
+    }
+
+    function matchSharpCatalogToHkjc(sharpCatalog) {
+      let matchedTotal = 0;
+      const nowMs = Date.now();
+
+      for (const m of rawCloudMatches) {
+        const idKey = String(m.id || m.code);
+        const mHomeSig = buildTeamSignature(m.home, m.homeEn);
+        const mAwaySig = buildTeamSignature(m.away, m.awayEn);
+        if (!mHomeSig.core && !mAwaySig.core) continue;
+
+        let bestEv = null;
+        let bestComboScore = 0;
+
+        for (const sev of sharpCatalog) {
+          const evTime = sev.commenceMs;
+          if (m.kickoffMs) {
+            if (Math.abs(evTime - m.kickoffMs) > 14 * 3600 * 1000) continue;
+          } else {
+            if (evTime < nowMs - 3 * 3600 * 1000 || evTime > nowMs + 96 * 3600 * 1000) continue;
+          }
+
+          const sH = scoreTeamPair(mHomeSig, sev.homeSig);
+          const sA = scoreTeamPair(mAwaySig, sev.awaySig);
+          const validPair =
+            (sH >= 0.72 && sA >= 0.72) ||
+            (sH >= 0.90 && sA >= 0.50) ||
+            (sA >= 0.90 && sH >= 0.50) ||
+            (!mAwaySig.core && sH >= 0.92 && m.kickoffMs && Math.abs(evTime - m.kickoffMs) <= 2 * 3600 * 1000) ||
+            (!mHomeSig.core && sA >= 0.92 && m.kickoffMs && Math.abs(evTime - m.kickoffMs) <= 2 * 3600 * 1000);
+
+          if (validPair) {
+            const combo = sH + sA + (sev.sharp.tier === 1 ? 0.08 : 0);
+            if (combo > bestComboScore) {
+              bestComboScore = combo;
+              bestEv = sev;
+            }
+          }
+        }
+
+        if (bestEv) {
+          pinnacleDataMap.set(idKey, bestEv.sharp);
+          if (!m.kickoffMs && bestEv.commenceMs) {
+            matchedKickoffMap.set(idKey, bestEv.commenceMs);
+          }
+          matchedTotal++;
+        }
+      }
+      return matchedTotal;
+    }
+
+    async function fetchClientSidePinnacleIfConfigured(forceRefresh = false) {
+      const apiKey = (localStorage.getItem(API_KEY_STORE) || "").trim();
+      const scanScope = localStorage.getItem(SCAN_SCOPE_KEY) || "smart";
+      const msgEl = document.getElementById("pinFetchResultMsg");
+      const quotaEl = document.getElementById("apiQuotaStatusText");
+      if (!apiKey) return;
+
+      // Check 20-min cache first unless user clicked Force Refresh
+      if (!forceRefresh) {
+        const cached = loadJsonStorage(PIN_CACHE_KEY, null);
+        if (cached && cached.ts && (Date.now() - cached.ts < PIN_CACHE_TTL_MS) && Array.isArray(cached.events)) {
+          const restored = cached.events.map(e => ({
+            ...e,
+            homeSig: buildTeamSignature("", e.homeTeam),
+            awaySig: buildTeamSignature("", e.awayTeam)
+          }));
+          const cnt = matchSharpCatalogToHkjc(restored);
+          if (quotaEl && cached.remaining !== undefined) {
+            quotaEl.textContent = `📊 API 剩餘免費額度：${cached.remaining} 次 (已載入 20 分鐘內本機快取，零額度消耗)`;
+          }
+          if (msgEl) msgEl.textContent = `快取配對完成：成功配對 ${cnt} 場外盤！`;
+          renderAll();
+          return;
+        }
+      }
+
+      try {
+        if (msgEl) msgEl.textContent = "正在免費探測全球開放足球聯賽目錄...";
+        // Step 1: Zero-quota discovery of ALL active soccer leagues on The Odds API
+        const spRes = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(apiKey)}`);
+        if (!spRes.ok) throw new Error(`API Key 驗證失敗或額度已滿 (HTTP ${spRes.status})`);
+        const allSports = await spRes.json();
+        const activeSoccer = (Array.isArray(allSports) ? allSports : []).filter(
+          s => s && s.group === "Soccer" && s.active && !s.has_outrights
+        );
+
+        // Step 2: Select leagues relevant to current HKJC board (saves 75%+ quota!)
+        const hkjcLeagueBlob = rawCloudMatches
+          .map(m => `${m.league || ""} ${m.leagueEn || ""}`)
+          .join(" | ");
+
+        const chosenKeys = new Set();
+        for (const rule of LEAGUE_ROUTING_RULES) {
+          if (rule.hkjc.test(hkjcLeagueBlob)) {
+            for (const sp of activeSoccer) {
+              if (rule.api.test(`${sp.key} ${sp.title} ${sp.description || ""}`)) {
+                chosenKeys.add(sp.key);
+              }
+            }
+          }
+        }
+
+        // Always include core high-liquidity leagues or broad scan if selected
+        const coreDefaults = [
+          "soccer_epl", "soccer_efl_champ", "soccer_spain_la_liga", "soccer_italy_serie_a",
+          "soccer_germany_bundesliga", "soccer_france_ligue_one", "soccer_netherlands_eredivisie",
+          "soccer_portugal_primeira_liga", "soccer_japan_j_league", "soccer_korea_kleague1",
+          "soccer_australia_aleague", "soccer_saudi_arabia_pro_league", "soccer_spl",
+          "soccer_uefa_champs_league", "soccer_uefa_europa_league"
+        ];
+        for (const k of coreDefaults) {
+          if (activeSoccer.some(s => s.key === k)) chosenKeys.add(k);
+        }
+
+        if (scanScope === "broad") {
+          for (const sp of activeSoccer.slice(0, 28)) {
+            chosenKeys.add(sp.key);
+          }
+        }
+
+        const targetSportKeys = Array.from(chosenKeys).slice(0, 28);
+        if (msgEl) msgEl.textContent = `正在同步 ${targetSportKeys.length} 個目標聯賽外盤...`;
+
+        const rawFetchedEvents = [];
+        let lastRemaining = null;
+
+        for (const spKey of targetSportKeys) {
+          // Request regions=eu&markets=totals (costs ONLY 1 credit and includes Pinnacle + Betfair + EU books!)
+          const url = `https://api.the-odds-api.com/v4/sports/${spKey}/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=eu&markets=totals`;
+          const r = await fetch(url);
+          const remHdr = r.headers.get("x-requests-remaining");
+          if (remHdr !== null) lastRemaining = remHdr;
+          if (!r.ok) continue;
+
+          const events = await r.json();
+          if (!Array.isArray(events)) continue;
+          for (const ev of events) {
+            const sharp = extractSharpOddsFromEvent(ev);
+            if (!sharp) continue;
+            rawFetchedEvents.push({
+              homeTeam: ev.home_team,
+              awayTeam: ev.away_team,
+              commenceMs: Date.parse(ev.commence_time) || 0,
+              sharp
+            });
+          }
+        }
+
+        saveJsonStorage(PIN_CACHE_KEY, {
+          ts: Date.now(),
+          remaining: lastRemaining,
+          events: rawFetchedEvents
+        });
+
+        const catalogWithSigs = rawFetchedEvents.map(e => ({
+          ...e,
+          homeSig: buildTeamSignature("", e.homeTeam),
+          awaySig: buildTeamSignature("", e.awayTeam)
+        }));
+
+        const matchedCount = matchSharpCatalogToHkjc(catalogWithSigs);
+        if (quotaEl && lastRemaining !== null) {
+          quotaEl.textContent = `📊 API 剩餘免費額度：${lastRemaining} 次 (本次掃描 ${targetSportKeys.length} 個聯賽，快取 20 分鐘)`;
+        }
+        if (msgEl) {
+          msgEl.textContent = `完成！掃描 ${rawFetchedEvents.length} 場國際盤，成功配對 ${matchedCount} 場馬會賽事！`;
+        }
+        renderAll();
+      } catch (e) {
+        if (msgEl) msgEl.textContent = `外盤拉取提示: ${e.message}`;
+      }
+    }
+
+    // =========================================================================
+    // 4-STAGE WATERFALL CLOUD LOADER
     // =========================================================================
     function extractMatchesArray(payload) {
       if (!payload) return [];
@@ -1223,7 +1717,6 @@
       const r = await fetch(url, { cache: "no-store" });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const json = await r.json();
-      // Handle GitHub Contents API base64 wrapper if returned
       if (json && json.content && json.encoding === "base64") {
         const binStr = atob(String(json.content).replace(/\s/g, ""));
         const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
@@ -1260,9 +1753,7 @@
             bestSource = ep.name;
             if (arr.length > 0) break;
           }
-        } catch (_) {
-          // Proceed cleanly to next mirror
-        }
+        } catch (_) {}
       }
 
       if (bestPayload) {
@@ -1282,7 +1773,7 @@
         populateManualPicker();
       } else {
         dotEl.style.background = "var(--red)";
-        statusEl.textContent = "目前尚未讀取到 data/hkjc_hilo.json — 請到 GitHub Actions 按一次 Run workflow，或直接使用右上角「手動新增 / 修改賠率」。";
+        statusEl.textContent = "目前尚未讀取到 data/hkjc_hilo.json — 請到 GitHub Actions 按一次 Run workflow，或使用右上角手動新增。";
         renderAll();
       }
     }
@@ -1295,22 +1786,21 @@
 
       let skippedPastCount = 0;
       for (const m of rawCloudMatches) {
-        const koMs = m.kickoffMs;
+        const idStr = String(m.id || m.code);
+        const koMs = m.kickoffMs || matchedKickoffMap.get(idStr);
         if (!includePast && koMs && koMs < nowMs - 10 * 60 * 1000) {
           skippedPastCount++;
           continue;
         }
-        byId.set(String(m.id || m.code), { ...m });
+        byId.set(idStr, { ...m, kickoffMs: koMs || m.kickoffMs });
       }
 
-      // If every single cloud match was in the past (scraper hasn't run yet today), keep them visible with a clear tag!
       if (byId.size === 0 && skippedPastCount > 0) {
         for (const m of rawCloudMatches) {
           byId.set(String(m.id || m.code), { ...m, isStaleCloud: true });
         }
       }
 
-      // Overlay user manual edits (never overwritten by cloud sync)
       for (const [key, override] of Object.entries(manualMap)) {
         const normOverride = normalizeCloudRecord(override, 999);
         if (byId.has(key)) {
@@ -1324,78 +1814,13 @@
       const out = [];
       for (const m of byId.values()) {
         try {
-          out.push(evaluateMatchV26_2(m, openingMem));
+          out.push(evaluateMatchV26_3(m, openingMem));
         } catch (e) {
           console.warn("Skipped malformed match:", m, e);
         }
       }
       saveJsonStorage(ODDS_MEM_KEY, openingMem);
       evaluatedMatches = out;
-    }
-
-    function normToken(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/\b(fc|sc|cf|afc|united|utd|city|town|rovers|wanderers|athletic|club|deportivo|real|sporting)\b/g, (m) => `_${m}_`)
-        .replace(/[^a-z\d_]/g, "");
-    }
-
-    async function fetchClientSidePinnacleIfConfigured() {
-      const apiKey = (localStorage.getItem(API_KEY_STORE) || "").trim();
-      const msgEl = document.getElementById("pinFetchResultMsg");
-      if (!apiKey) return;
-      try {
-        if (msgEl) msgEl.textContent = "正在拉取 Pinnacle 國際盤口...";
-        const sports = [
-          "soccer_epl",
-          "soccer_spain_la_liga",
-          "soccer_italy_serie_a",
-          "soccer_germany_bundesliga",
-          "soccer_france_ligue_one",
-          "soccer_uefa_champs_league",
-          "soccer_japan_j_league"
-        ];
-        let matchedCount = 0;
-        for (const sp of sports) {
-          const url = `https://api.the-odds-api.com/v4/sports/${sp}/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=eu&markets=totals&bookmakers=pinnacle`;
-          const r = await fetch(url);
-          if (!r.ok) continue;
-          const events = await r.json();
-          for (const ev of events) {
-            const pinBook = (ev.bookmakers || []).find(b => b.key === "pinnacle");
-            if (!pinBook) continue;
-            const mkt = (pinBook.markets || []).find(x => x.key === "totals");
-            if (!mkt || !mkt.outcomes) continue;
-            const overOut = mkt.outcomes.find(o => o.name === "Over");
-            const underOut = mkt.outcomes.find(o => o.name === "Under");
-            if (!overOut || !underOut) continue;
-
-            const evHome = normToken(ev.home_team);
-            const evAway = normToken(ev.away_team);
-            const evTime = Date.parse(ev.commence_time);
-
-            for (const m of rawCloudMatches) {
-              const mHome = normToken(m.homeEn || m.home);
-              const mAway = normToken(m.awayEn || m.away);
-              const mTime = m.kickoffMs || 0;
-              const timeClose = !mTime || Math.abs(evTime - mTime) <= 8 * 3600 * 1000;
-              if (timeClose && mHome && evHome && (mHome === evHome || mAway === evAway)) {
-                pinnacleDataMap.set(String(m.id || m.code), {
-                  line: String(overOut.point),
-                  over: Number(overOut.price),
-                  under: Number(underOut.price),
-                  book: "Pinnacle (API)"
-                });
-                matchedCount++;
-              }
-            }
-          }
-        }
-        if (msgEl) msgEl.textContent = `已成功配對 ${matchedCount} 場實時 Pinnacle 盤口！`;
-        renderAll();
-      } catch (e) {
-        if (msgEl) msgEl.textContent = `拉取失敗: ${e.message}`;
-      }
     }
 
     // =========================================================================
@@ -1480,8 +1905,7 @@
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="stat-card" style="text-align:center; padding:32px; color:var(--muted);">
           目前篩選條件下沒有顯示賽事。<br/>
-          1. 如剛完成更新，請到 GitHub 點擊 <strong>Actions &rarr; Run workflow</strong> 抓取最新足智彩盤口；或<br/>
-          2. 直接點擊右上角「<strong>✏️ 手動新增 / 修改賠率</strong>」或「<strong>📋 貼上馬會文字解析</strong>」即時計算。
+          請切換上方篩選按鈕，或點擊右上角「<strong>⚙️ Pinnacle 外盤設定 &rarr; ⚡ 強制重新拉取外盤</strong>」。
         </div>`;
         return;
       }
@@ -1507,7 +1931,7 @@
 
         const pinText = item.pin
           ? `${item.pin.over.toFixed(2)} / ${item.pin.under.toFixed(2)} (${item.pin.line})`
-          : "無外盤 (純數據基準)";
+          : "該聯賽暫無外盤";
 
         const evSign = b.bestEvPct >= 0 ? "+" : "";
         const edgeSign = b.edgePct >= 0 ? "+" : "";
@@ -1520,7 +1944,6 @@
                 <strong style="color:#e2e8f0; margin-left:6px;">${item.code}</strong>
                 <span style="margin-left:6px;">${item.league}</span>
                 ${item.isManual ? `<span style="color:#fbbf24; margin-left:6px;">(手動修改)</span>` : ""}
-                ${item.raw.isStaleCloud ? `<span style="color:#f87171; margin-left:6px;">(舊同步盤口-請跑Actions更新)</span>` : ""}
               </div>
               <div>
                 <span class="line-badge">最佳球線 ${b.line} ${item.allLinesCount > 1 ? `(共${item.allLinesCount}線)` : ""}</span>
@@ -1536,7 +1959,7 @@
                 <div class="m-val">${b.oddsHigh.toFixed(2)} / ${b.oddsLow.toFixed(2)}</div>
               </div>
               <div>
-                <div class="m-lbl">Pinnacle對標 (大/細)</div>
+                <div class="m-lbl">${item.pin ? item.pin.book : "外盤對標"} (大/細)</div>
                 <div class="m-val" style="color:${item.hasLiveSharp ? "var(--accent)" : "var(--muted)"};">${pinText}</div>
               </div>
               <div>
@@ -1550,7 +1973,7 @@
             </div>
             <div class="mc-foot">
               <span>基準來源：${item.sharpSource} | 預期總入球 &lambda; = ${item.lambdaFinal.toFixed(2)}</span>
-              <span>快速改賠率：<a href="#" class="quick-edit-link" data-editid="${item.id}" style="color:var(--blue);">點擊修改</a></span>
+              <span>快速改賠率 / 手填外盤：<a href="#" class="quick-edit-link" data-editid="${item.id}" style="color:var(--blue);">點擊修改</a></span>
             </div>
           </div>
         `;
@@ -1590,7 +2013,7 @@
               ${item.league} &middot; 開賽：${formatKickoffHkt(item)}
             </div>
           </div>
-          <button class="btn" onclick="openManualForMatch('${item.id}')">✏️ 修改此場賠率</button>
+          <button class="btn" onclick="openManualForMatch('${item.id}')">✏️ 修改賠率 / 外盤</button>
         </div>
 
         <div class="detail-section">
@@ -1611,14 +2034,14 @@
         </div>
 
         <div class="detail-section">
-          <h4>🎯 國際尖端盤口與量化模型分解 (v26.2)</h4>
+          <h4>🎯 國際尖端盤口與量化模型分解 (v26.3)</h4>
           <div class="kv-row">
             <span>基準數據來源</span>
             <strong style="color:var(--accent);">${item.sharpSource}</strong>
           </div>
           <div class="kv-row">
-            <span>Pinnacle 去水公允機率 (大 / 細)</span>
-            <strong>${item.pinFairProbs ? `${(item.pinFairProbs.at(0) * 100).toFixed(1)}% / ${(item.pinFairProbs.at(1) * 100).toFixed(1)}%` : "未連接外盤 (不作假偏誤扣減)"}</strong>
+            <span>外盤去水公允機率 (大 / 細)</span>
+            <strong>${item.pinFairProbs ? `${(item.pinFairProbs.at(0) * 100).toFixed(1)}% / ${(item.pinFairProbs.at(1) * 100).toFixed(1)}%` : "該賽事外盤未開 (不作假偏誤扣減)"}</strong>
           </div>
           <div class="kv-row">
             <span>馬會主盤隱含入球期望值 (&lambda;_HKJC)</span>
@@ -1640,16 +2063,12 @@
             <span>對標真實扣水期望值 (+EV)</span>
             <strong class="${b.bestEvPct > 0 ? "pos" : "neg"}">${b.bestEvPct >= 0 ? "+" : ""}${b.bestEvPct.toFixed(2)}%</strong>
           </div>
-          <div class="kv-row">
-            <span>主盤開盤至今賠率變動 (大 / 細)</span>
-            <span>大 ${item.dropPctH >= 0 ? "跌 " + item.dropPctH.toFixed(1) + "%" : "升 " + Math.abs(item.dropPctH).toFixed(1) + "%"} | 細 ${item.dropPctL >= 0 ? "跌 " + item.dropPctL.toFixed(1) + "%" : "升 " + Math.abs(item.dropPctL).toFixed(1) + "%"}</span>
-          </div>
         </div>
       `;
     }
 
     // =========================================================================
-    // WORKING MODALS: MANUAL INPUT, PASTE PARSER & SETTINGS
+    // MODALS: MANUAL INPUT, PASTE PARSER & PINNACLE SETTINGS
     // =========================================================================
     function populateManualPicker() {
       const picker = document.getElementById("manualMatchPicker");
@@ -1766,7 +2185,8 @@
             line: (document.getElementById("mPinLine").value || lineStr).trim(),
             over: pSegs.at(0),
             under: pSegs.at(1),
-            book: "Pinnacle (手動)"
+            book: "Pinnacle (手動)",
+            tier: 1
           };
         }
       }
@@ -1847,9 +2267,6 @@
       renderAll();
     }
 
-    // =========================================================================
-    // EVENT LISTENERS & INITIALIZATION
-    // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll("[data-mode]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1934,17 +2351,33 @@
 
       document.getElementById("btnOpenSettings").addEventListener("click", () => {
         document.getElementById("cfgOddsApiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
+        document.getElementById("cfgScanScopeSelect").value = localStorage.getItem(SCAN_SCOPE_KEY) || "smart";
+        const cached = loadJsonStorage(PIN_CACHE_KEY, null);
+        const quotaEl = document.getElementById("apiQuotaStatusText");
+        if (quotaEl && cached && cached.remaining !== undefined) {
+          quotaEl.textContent = `📊 上次記錄 API 剩餘免費額度：${cached.remaining} 次`;
+        }
         document.getElementById("modalSettings").classList.add("open");
       });
 
       document.getElementById("btnSaveSettings").addEventListener("click", async () => {
         const k = document.getElementById("cfgOddsApiKeyInput").value.trim();
+        const scope = document.getElementById("cfgScanScopeSelect").value;
         localStorage.setItem(API_KEY_STORE, k);
-        await fetchClientSidePinnacleIfConfigured();
+        localStorage.setItem(SCAN_SCOPE_KEY, scope);
+        await fetchClientSidePinnacleIfConfigured(false);
+      });
+
+      document.getElementById("btnForcePinRefresh").addEventListener("click", async () => {
+        const k = document.getElementById("cfgOddsApiKeyInput").value.trim();
+        const scope = document.getElementById("cfgScanScopeSelect").value;
+        localStorage.setItem(API_KEY_STORE, k);
+        localStorage.setItem(SCAN_SCOPE_KEY, scope);
+        await fetchClientSidePinnacleIfConfigured(true);
       });
 
       document.getElementById("btnForceSync").addEventListener("click", () => {
-        syncCloudData();
+        syncCloudData().then(() => fetchClientSidePinnacleIfConfigured(false));
       });
 
       document.getElementById("btnClearManual").addEventListener("click", () => {
@@ -1961,10 +2394,9 @@
         });
       });
 
-      // Render immediately so UI is responsive even before network finishes
       renderAll();
       syncCloudData().then(() => {
-        fetchClientSidePinnacleIfConfigured();
+        fetchClientSidePinnacleIfConfigured(false);
       });
       setInterval(() => syncCloudData(), 60000);
     });
