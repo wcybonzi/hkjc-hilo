@@ -1,216 +1,38 @@
 {
-  "version": "27.2",
-  "updatedAt": "2026-12-04T21:16:22.801883+08:00",
-  "matchCount": 54,
-  "matches": [
+  "version": "34.0-math",
+  "scrapeStatus": "FALLBACK_REFRESH",
+  "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+  "count": 50,
+  "hiloOpenCount": 50,
+  "latestKickoff": "2026-12-05T20:00:00+08:00",
+  "clvLedger": [
     {
-      "id": "FB0148",
-      "code": "FB0148",
-      "league": "International Matches",
-      "leagueCh": "國際賽",
-      "leagueEn": "International Matches",
-      "home": "Portugal Women U23",
-      "away": "England Women U23",
-      "homeCh": "葡萄牙女足U23",
-      "awayCh": "英格蘭女足U23",
-      "homeEn": "Portugal Women U23",
-      "awayEn": "England Women U23",
-      "kickoff": "2026-12-04T23:00:00+08:00",
+      "id": "FB0015",
+      "match": "Al Sailiya vs Al Duhail",
       "line": "3.5",
-      "oddsHigh": 2.22,
-      "oddsLow": 1.58,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.98,
-      "openLow": 1.73,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 2.22,
-          "oddsLow": 1.58,
-          "openHigh": 2.22,
-          "openLow": 1.58,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 1.98,
-          "oddsLow": 1.73,
-          "openHigh": 1.98,
-          "openLow": 1.73,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.8,
-          "oddsLow": 1.21,
-          "openHigh": 3.7,
-          "openLow": 1.22,
-          "isMain": false
-        }
-      ],
-      "hadHome": 5.2,
-      "hadDraw": 4.4,
-      "hadAway": 1.39,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0105",
-      "code": "FB0105",
-      "league": "Saudi Pro League",
-      "leagueCh": "沙特職業聯賽",
-      "leagueEn": "Saudi Pro League",
-      "home": "Al Ahli Jeddah",
-      "away": "Al Faisaly FC",
-      "homeCh": "吉達艾阿里",
-      "awayCh": "費薩里FC",
-      "homeEn": "Al Ahli Jeddah",
-      "awayEn": "Al Faisaly FC",
-      "kickoff": "2026-12-04T23:15:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 1.85,
-      "oddsLow": 1.85,
-      "openLine": "3.5",
-      "openHigh": 1.86,
-      "openLow": 1.84,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.85,
-          "oddsLow": 1.85,
-          "openHigh": 1.86,
-          "openLow": 1.84,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 2.08,
-          "oddsLow": 1.66,
-          "openHigh": 2.08,
-          "openLow": 1.66,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 2.98,
-          "oddsLow": 1.33,
-          "openHigh": 2.98,
-          "openLow": 1.33,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.12,
-      "hadDraw": 6.7,
-      "hadAway": 11.0,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-04T23:30:00+08:00"
     },
     {
       "id": "FB0016",
-      "code": "FB0016",
-      "league": "UAE Pro League",
-      "leagueCh": "阿聯酋職業聯賽",
-      "leagueEn": "UAE Pro League",
-      "home": "Al Nasr SC",
-      "away": "Shabab Al Ahli",
-      "homeCh": "阿爾納沙",
-      "awayCh": "沙比阿爾阿里",
-      "homeEn": "Al Nasr SC",
-      "awayEn": "Shabab Al Ahli",
-      "kickoff": "2026-12-04T23:25:00+08:00",
+      "match": "Al Nasr SC vs Shabab Al Ahli",
       "line": "2.5",
-      "oddsHigh": 1.61,
-      "oddsLow": 2.17,
-      "openLine": "2.5",
-      "openHigh": 1.61,
-      "openLow": 2.17,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.61,
-          "oddsLow": 2.17,
-          "openHigh": 1.61,
-          "openLow": 2.17,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.76,
-          "oddsLow": 1.94,
-          "openHigh": 1.76,
-          "openLow": 1.94,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.5,
-          "oddsLow": 1.46,
-          "openHigh": 2.5,
-          "openLow": 1.46,
-          "isMain": false
-        }
-      ],
-      "hadHome": 3.25,
-      "hadDraw": 3.55,
-      "hadAway": 1.84,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "clvMaxPct": 0.0,
+      "kickoff": "2026-12-04T23:25:00+08:00"
     },
     {
-      "id": "FB0015",
-      "code": "FB0015",
-      "league": "Qatar Stars League",
-      "leagueCh": "卡塔爾超級聯賽",
-      "leagueEn": "Qatar Stars League",
-      "home": "Al Sailiya",
-      "away": "Al Duhail",
-      "homeCh": "艾塞利亞",
-      "awayCh": "艾杜哈尼",
-      "homeEn": "Al Sailiya",
-      "awayEn": "Al Duhail",
-      "kickoff": "2026-12-04T23:30:00+08:00",
+      "id": "FB0105",
+      "match": "Al Ahli Jeddah vs Al Faisaly FC",
       "line": "3.5",
-      "oddsHigh": 1.74,
-      "oddsLow": 1.97,
-      "openLine": "3.5",
-      "openHigh": 1.74,
-      "openLow": 1.97,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.74,
-          "oddsLow": 1.97,
-          "openHigh": 1.74,
-          "openLow": 1.97,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 1.92,
-          "oddsLow": 1.78,
-          "openHigh": 1.92,
-          "openLow": 1.78,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 2.7,
-          "oddsLow": 1.39,
-          "openHigh": 2.7,
-          "openLow": 1.39,
-          "isMain": false
-        }
-      ],
-      "hadHome": 12.5,
-      "hadDraw": 7.25,
-      "hadAway": 1.09,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
+      "clvMaxPct": 0.54,
+      "kickoff": "2026-12-04T23:15:00+08:00"
+    }
+  ],
+  "_sharpCache": {
+    "ts": 1796401931.454474,
+    "games": []
+  },
+  "matches": [
     {
       "id": "FB0017",
       "code": "FB0017",
@@ -261,111 +83,11 @@
       "hadAway": 2.5,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0129",
-      "code": "FB0129",
-      "league": "Saudi Pro League",
-      "leagueCh": "沙特職業聯賽",
-      "leagueEn": "Saudi Pro League",
-      "home": "Al Nassr",
-      "away": "Al Qadsiah",
-      "homeCh": "艾納斯",
-      "awayCh": "艾卡迪沙",
-      "homeEn": "Al Nassr",
-      "awayEn": "Al Qadsiah",
-      "kickoff": "2026-12-05T01:30:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 1.95,
-      "oddsLow": 1.75,
-      "openLine": "3.5",
-      "openHigh": 1.95,
-      "openLow": 1.75,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.95,
-          "oddsLow": 1.75,
-          "openHigh": 1.95,
-          "openLow": 1.75,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 2.2,
-          "oddsLow": 1.59,
-          "openHigh": 2.2,
-          "openLow": 1.59,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.2,
-          "oddsLow": 1.29,
-          "openHigh": 3.2,
-          "openLow": 1.29,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.17,
-      "hadDraw": 3.75,
-      "hadAway": 2.47,
-      "xgTotal": 4.137,
-      "gamesPlayed": 4,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0006",
-      "code": "FB0006",
-      "league": "German Division 2",
-      "leagueCh": "德國乙組聯賽",
-      "leagueEn": "German Division 2",
-      "home": "Bielefeld",
-      "away": "Dresden",
-      "homeCh": "比勒費爾德",
-      "awayCh": "特雷斯登",
-      "homeEn": "Bielefeld",
-      "awayEn": "Dresden",
-      "kickoff": "2026-12-05T01:30:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.71,
-      "oddsLow": 2.01,
-      "openLine": "2.5",
-      "openHigh": 1.71,
-      "openLow": 2.01,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.71,
-          "oddsLow": 2.01,
-          "openHigh": 1.71,
-          "openLow": 2.01,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.91,
-          "oddsLow": 1.79,
-          "openHigh": 1.91,
-          "openLow": 1.79,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.85,
-          "oddsLow": 1.36,
-          "openHigh": 2.85,
-          "openLow": 1.36,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.73,
-      "hadDraw": 3.45,
-      "hadAway": 3.75,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.843,
+      "sharpQuotes": []
     },
     {
       "id": "FB0005",
@@ -417,7 +139,123 @@
       "hadAway": 2.42,
       "xgTotal": 2.995,
       "gamesPlayed": 13,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.953,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0006",
+      "code": "FB0006",
+      "league": "German Division 2",
+      "leagueCh": "德國乙組聯賽",
+      "leagueEn": "German Division 2",
+      "home": "Bielefeld",
+      "away": "Dresden",
+      "homeCh": "比勒費爾德",
+      "awayCh": "特雷斯登",
+      "homeEn": "Bielefeld",
+      "awayEn": "Dresden",
+      "kickoff": "2026-12-05T01:30:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.71,
+      "oddsLow": 2.01,
+      "openLine": "2.5",
+      "openHigh": 1.71,
+      "openLow": 2.01,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.71,
+          "oddsLow": 2.01,
+          "openHigh": 1.71,
+          "openLow": 2.01,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 1.91,
+          "oddsLow": 1.79,
+          "openHigh": 1.91,
+          "openLow": 1.79,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.85,
+          "oddsLow": 1.36,
+          "openHigh": 2.85,
+          "openLow": 1.36,
+          "isMain": false
+        }
+      ],
+      "hadHome": 1.73,
+      "hadDraw": 3.45,
+      "hadAway": 3.75,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.09,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0129",
+      "code": "FB0129",
+      "league": "Saudi Pro League",
+      "leagueCh": "沙特職業聯賽",
+      "leagueEn": "Saudi Pro League",
+      "home": "Al Nassr",
+      "away": "Al Qadsiah",
+      "homeCh": "艾納斯",
+      "awayCh": "艾卡迪沙",
+      "homeEn": "Al Nassr",
+      "awayEn": "Al Qadsiah",
+      "kickoff": "2026-12-05T01:30:00+08:00",
+      "line": "3.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.75,
+      "openLine": "3.5",
+      "openHigh": 1.95,
+      "openLow": 1.75,
+      "lines": [
+        {
+          "line": "3.5",
+          "oddsHigh": 1.95,
+          "oddsLow": 1.75,
+          "openHigh": 1.95,
+          "openLow": 1.75,
+          "isMain": true
+        },
+        {
+          "line": "3.5/4.0",
+          "oddsHigh": 2.2,
+          "oddsLow": 1.59,
+          "openHigh": 2.2,
+          "openLow": 1.59,
+          "isMain": false
+        },
+        {
+          "line": "4.5",
+          "oddsHigh": 3.2,
+          "oddsLow": 1.29,
+          "openHigh": 3.2,
+          "openLow": 1.29,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.17,
+      "hadDraw": 3.75,
+      "hadAway": 2.47,
+      "xgTotal": 4.137,
+      "gamesPlayed": 4,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.327,
+      "sharpQuotes": []
     },
     {
       "id": "FB0012",
@@ -469,7 +307,11 @@
       "hadAway": 1.65,
       "xgTotal": 4.226,
       "gamesPlayed": 5,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 4.573,
+      "sharpQuotes": []
     },
     {
       "id": "FB0022",
@@ -521,481 +363,11 @@
       "hadAway": 1.63,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": {
-        "line": "3.0",
-        "over": 1.95,
-        "under": 1.93,
-        "book": "Pinnacle",
-        "tier": 1
-      }
-    },
-    {
-      "id": "FB9992",
-      "code": "FB9992",
-      "league": "Dutch Division 1",
-      "leagueCh": "荷蘭甲組聯賽",
-      "leagueEn": "Dutch Division 1",
-      "home": "Telstar",
-      "away": "Groningen",
-      "homeCh": "泰斯達",
-      "awayCh": "格羅寧根",
-      "homeEn": "Telstar",
-      "awayEn": "Groningen",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 2.13,
-      "oddsLow": 1.63,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.91,
-      "openLow": 1.79,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 2.13,
-          "oddsLow": 1.63,
-          "openHigh": 2.13,
-          "openLow": 1.63,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 1.91,
-          "oddsLow": 1.79,
-          "openHigh": 1.91,
-          "openLow": 1.79,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.45,
-          "oddsLow": 1.25,
-          "openHigh": 3.45,
-          "openLow": 1.25,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.7,
-      "hadDraw": 3.65,
-      "hadAway": 2.05,
-      "xgTotal": 3.945,
-      "gamesPlayed": 14,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9995",
-      "code": "FB9995",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "Helmond",
-      "away": "Jong Utrecht",
-      "homeCh": "靴蒙特",
-      "awayCh": "烏德勒支青年隊",
-      "homeEn": "Helmond",
-      "awayEn": "Jong Utrecht",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 1.94,
-      "oddsLow": 1.76,
-      "openLine": "3.5",
-      "openHigh": 1.94,
-      "openLow": 1.76,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.94,
-          "oddsLow": 1.76,
-          "openHigh": 1.94,
-          "openLow": 1.76,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 2.19,
-          "oddsLow": 1.6,
-          "openHigh": 2.19,
-          "openLow": 1.6,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.15,
-          "oddsLow": 1.3,
-          "openHigh": 3.15,
-          "openLow": 1.3,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.17,
-      "hadDraw": 3.7,
-      "hadAway": 2.49,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9996",
-      "code": "FB9996",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "Maastricht",
-      "away": "Dordrecht",
-      "homeCh": "馬斯特里赫特",
-      "awayCh": "多德勒支",
-      "homeEn": "Maastricht",
-      "awayEn": "Dordrecht",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.82,
-      "oddsLow": 1.88,
-      "openLine": "2.5",
-      "openHigh": 1.64,
-      "openLow": 2.12,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.82,
-          "oddsLow": 1.88,
-          "openHigh": 1.82,
-          "openLow": 1.88,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.05,
-          "oddsLow": 1.68,
-          "openHigh": 2.05,
-          "openLow": 1.68,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.1,
-          "oddsLow": 1.31,
-          "openHigh": 3.1,
-          "openLow": 1.31,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.97,
-      "hadDraw": 3.25,
-      "hadAway": 3.15,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9991",
-      "code": "FB9991",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "Oss",
-      "away": "Almere City",
-      "homeCh": "奧斯",
-      "awayCh": "阿梅爾城",
-      "homeEn": "Oss",
-      "awayEn": "Almere City",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 2.07,
-      "oddsLow": 1.67,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.85,
-      "openLow": 1.85,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 2.07,
-          "oddsLow": 1.67,
-          "openHigh": 2.07,
-          "openLow": 1.67,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 1.85,
-          "oddsLow": 1.85,
-          "openHigh": 1.85,
-          "openLow": 1.85,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.4,
-          "oddsLow": 1.26,
-          "openHigh": 3.4,
-          "openLow": 1.26,
-          "isMain": false
-        }
-      ],
-      "hadHome": 4.4,
-      "hadDraw": 4.15,
-      "hadAway": 1.5,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9993",
-      "code": "FB9993",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "RKC Waalwijk",
-      "away": "Jong AZ Alkmaar",
-      "homeCh": "華域克",
-      "awayCh": "阿爾克馬爾青年隊",
-      "homeEn": "RKC Waalwijk",
-      "awayEn": "Jong AZ Alkmaar",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 1.81,
-      "oddsLow": 1.89,
-      "openLine": "3.5",
-      "openHigh": 1.81,
-      "openLow": 1.89,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.81,
-          "oddsLow": 1.89,
-          "openHigh": 1.81,
-          "openLow": 1.89,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 2.01,
-          "oddsLow": 1.71,
-          "openHigh": 2.01,
-          "openLow": 1.71,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 2.85,
-          "oddsLow": 1.36,
-          "openHigh": 2.85,
-          "openLow": 1.36,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.49,
-      "hadDraw": 4.35,
-      "hadAway": 4.3,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9994",
-      "code": "FB9994",
-      "league": "Dutch Division 2",
-      "leagueCh": "荷蘭乙組聯賽",
-      "leagueEn": "Dutch Division 2",
-      "home": "Vitesse",
-      "away": "Venlo",
-      "homeCh": "維迪斯",
-      "awayCh": "芬洛",
-      "homeEn": "Vitesse",
-      "awayEn": "Venlo",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.59,
-      "oddsLow": 2.2,
-      "openLine": "2.5",
-      "openHigh": 1.59,
-      "openLow": 2.2,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.59,
-          "oddsLow": 2.2,
-          "openHigh": 1.59,
-          "openLow": 2.2,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.75,
-          "oddsLow": 1.95,
-          "openHigh": 1.75,
-          "openLow": 1.95,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.58,
-          "oddsLow": 1.44,
-          "openHigh": 2.58,
-          "openLow": 1.44,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.06,
-      "hadDraw": 3.45,
-      "hadAway": 2.8,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9988",
-      "code": "FB9988",
-      "league": "French Division 2",
-      "leagueCh": "法國乙組聯賽",
-      "leagueEn": "French Division 2",
-      "home": "Annecy FC",
-      "away": "Laval",
-      "homeCh": "FC安納西",
-      "awayCh": "拉瓦勒",
-      "homeEn": "Annecy FC",
-      "awayEn": "Laval",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.78,
-      "oddsLow": 1.92,
-      "openLine": "2.5",
-      "openHigh": 1.78,
-      "openLow": 1.92,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.78,
-          "oddsLow": 1.92,
-          "openHigh": 1.78,
-          "openLow": 1.92,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.01,
-          "oddsLow": 1.71,
-          "openHigh": 2.01,
-          "openLow": 1.71,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.88,
-          "oddsLow": 1.35,
-          "openHigh": 2.88,
-          "openLow": 1.35,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.07,
-      "hadDraw": 3.25,
-      "hadAway": 2.93,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9990",
-      "code": "FB9990",
-      "league": "French Division 2",
-      "leagueCh": "法國乙組聯賽",
-      "leagueEn": "French Division 2",
-      "home": "Boulogne Sur Mer",
-      "away": "Pau FC",
-      "homeCh": "布羅尼",
-      "awayCh": "FC波城",
-      "homeEn": "Boulogne Sur Mer",
-      "awayEn": "Pau FC",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 2.22,
-      "oddsLow": 1.58,
-      "openLine": "2.5",
-      "openHigh": 2.22,
-      "openLow": 1.58,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 2.22,
-          "oddsLow": 1.58,
-          "openHigh": 2.22,
-          "openLow": 1.58,
-          "isMain": true
-        },
-        {
-          "line": "2.0/2.5",
-          "oddsHigh": 1.93,
-          "oddsLow": 1.77,
-          "openHigh": 1.93,
-          "openLow": 1.77,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.9,
-          "oddsLow": 1.2,
-          "openHigh": 3.9,
-          "openLow": 1.2,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.21,
-      "hadDraw": 2.88,
-      "hadAway": 2.98,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9989",
-      "code": "FB9989",
-      "league": "French Division 2",
-      "leagueCh": "法國乙組聯賽",
-      "leagueEn": "French Division 2",
-      "home": "Clermont",
-      "away": "Metz",
-      "homeCh": "克萊蒙特",
-      "awayCh": "梅斯",
-      "homeEn": "Clermont",
-      "awayEn": "Metz",
-      "kickoff": "2026-12-05T03:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.75,
-      "oddsLow": 1.95,
-      "openLine": "2.5",
-      "openHigh": 1.75,
-      "openLow": 1.95,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.75,
-          "oddsLow": 1.95,
-          "openHigh": 1.75,
-          "openLow": 1.95,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.95,
-          "oddsLow": 1.75,
-          "openHigh": 1.95,
-          "openLow": 1.75,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.85,
-          "oddsLow": 1.36,
-          "openHigh": 2.85,
-          "openLow": 1.36,
-          "isMain": false
-        }
-      ],
-      "hadHome": 3.15,
-      "hadDraw": 3.3,
-      "hadAway": 1.95,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.519,
+      "sharpQuotes": []
     },
     {
       "id": "FB0003",
@@ -1047,7 +419,515 @@
       "hadAway": 2.65,
       "xgTotal": 2.372,
       "gamesPlayed": 13,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.292,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9988",
+      "code": "FB9988",
+      "league": "French Division 2",
+      "leagueCh": "法國乙組聯賽",
+      "leagueEn": "French Division 2",
+      "home": "Annecy FC",
+      "away": "Laval",
+      "homeCh": "FC安納西",
+      "awayCh": "拉瓦勒",
+      "homeEn": "Annecy FC",
+      "awayEn": "Laval",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.78,
+      "oddsLow": 1.92,
+      "openLine": "2.5",
+      "openHigh": 1.78,
+      "openLow": 1.92,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.78,
+          "oddsLow": 1.92,
+          "openHigh": 1.78,
+          "openLow": 1.92,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 2.01,
+          "oddsLow": 1.71,
+          "openHigh": 2.01,
+          "openLow": 1.71,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.88,
+          "oddsLow": 1.35,
+          "openHigh": 2.88,
+          "openLow": 1.35,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.07,
+      "hadDraw": 3.25,
+      "hadAway": 2.93,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.025,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9989",
+      "code": "FB9989",
+      "league": "French Division 2",
+      "leagueCh": "法國乙組聯賽",
+      "leagueEn": "French Division 2",
+      "home": "Clermont",
+      "away": "Metz",
+      "homeCh": "克萊蒙特",
+      "awayCh": "梅斯",
+      "homeEn": "Clermont",
+      "awayEn": "Metz",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.75,
+      "oddsLow": 1.95,
+      "openLine": "2.5",
+      "openHigh": 1.75,
+      "openLow": 1.95,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.75,
+          "oddsLow": 1.95,
+          "openHigh": 1.75,
+          "openLow": 1.95,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 1.95,
+          "oddsLow": 1.75,
+          "openHigh": 1.95,
+          "openLow": 1.75,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.85,
+          "oddsLow": 1.36,
+          "openHigh": 2.85,
+          "openLow": 1.36,
+          "isMain": false
+        }
+      ],
+      "hadHome": 3.15,
+      "hadDraw": 3.3,
+      "hadAway": 1.95,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.87,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9990",
+      "code": "FB9990",
+      "league": "French Division 2",
+      "leagueCh": "法國乙組聯賽",
+      "leagueEn": "French Division 2",
+      "home": "Boulogne Sur Mer",
+      "away": "Pau FC",
+      "homeCh": "布羅尼",
+      "awayCh": "FC波城",
+      "homeEn": "Boulogne Sur Mer",
+      "awayEn": "Pau FC",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 2.22,
+      "oddsLow": 1.58,
+      "openLine": "2.5",
+      "openHigh": 2.22,
+      "openLow": 1.58,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 2.22,
+          "oddsLow": 1.58,
+          "openHigh": 2.22,
+          "openLow": 1.58,
+          "isMain": true
+        },
+        {
+          "line": "2.0/2.5",
+          "oddsHigh": 1.93,
+          "oddsLow": 1.77,
+          "openHigh": 1.93,
+          "openLow": 1.77,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 3.9,
+          "oddsLow": 1.2,
+          "openHigh": 3.9,
+          "openLow": 1.2,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.21,
+      "hadDraw": 2.88,
+      "hadAway": 2.98,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 1.838,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9991",
+      "code": "FB9991",
+      "league": "Dutch Division 2",
+      "leagueCh": "荷蘭乙組聯賽",
+      "leagueEn": "Dutch Division 2",
+      "home": "Oss",
+      "away": "Almere City",
+      "homeCh": "奧斯",
+      "awayCh": "阿梅爾城",
+      "homeEn": "Oss",
+      "awayEn": "Almere City",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "3.5",
+      "oddsHigh": 2.07,
+      "oddsLow": 1.67,
+      "openLine": "3.0/3.5",
+      "openHigh": 1.85,
+      "openLow": 1.85,
+      "lines": [
+        {
+          "line": "3.5",
+          "oddsHigh": 2.07,
+          "oddsLow": 1.67,
+          "openHigh": 2.07,
+          "openLow": 1.67,
+          "isMain": true
+        },
+        {
+          "line": "3.0/3.5",
+          "oddsHigh": 1.85,
+          "oddsLow": 1.85,
+          "openHigh": 1.85,
+          "openLow": 1.85,
+          "isMain": false
+        },
+        {
+          "line": "4.5",
+          "oddsHigh": 3.4,
+          "oddsLow": 1.26,
+          "openHigh": 3.4,
+          "openLow": 1.26,
+          "isMain": false
+        }
+      ],
+      "hadHome": 4.4,
+      "hadDraw": 4.15,
+      "hadAway": 1.5,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.027,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9992",
+      "code": "FB9992",
+      "league": "Dutch Division 1",
+      "leagueCh": "荷蘭甲組聯賽",
+      "leagueEn": "Dutch Division 1",
+      "home": "Telstar",
+      "away": "Groningen",
+      "homeCh": "泰斯達",
+      "awayCh": "格羅寧根",
+      "homeEn": "Telstar",
+      "awayEn": "Groningen",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "3.5",
+      "oddsHigh": 2.13,
+      "oddsLow": 1.63,
+      "openLine": "3.0/3.5",
+      "openHigh": 1.91,
+      "openLow": 1.79,
+      "lines": [
+        {
+          "line": "3.5",
+          "oddsHigh": 2.13,
+          "oddsLow": 1.63,
+          "openHigh": 2.13,
+          "openLow": 1.63,
+          "isMain": true
+        },
+        {
+          "line": "3.0/3.5",
+          "oddsHigh": 1.91,
+          "oddsLow": 1.79,
+          "openHigh": 1.91,
+          "openLow": 1.79,
+          "isMain": false
+        },
+        {
+          "line": "4.5",
+          "oddsHigh": 3.45,
+          "oddsLow": 1.25,
+          "openHigh": 3.45,
+          "openLow": 1.25,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.7,
+      "hadDraw": 3.65,
+      "hadAway": 2.05,
+      "xgTotal": 3.945,
+      "gamesPlayed": 14,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.948,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9993",
+      "code": "FB9993",
+      "league": "Dutch Division 2",
+      "leagueCh": "荷蘭乙組聯賽",
+      "leagueEn": "Dutch Division 2",
+      "home": "RKC Waalwijk",
+      "away": "Jong AZ Alkmaar",
+      "homeCh": "華域克",
+      "awayCh": "阿爾克馬爾青年隊",
+      "homeEn": "RKC Waalwijk",
+      "awayEn": "Jong AZ Alkmaar",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "3.5",
+      "oddsHigh": 1.81,
+      "oddsLow": 1.89,
+      "openLine": "3.5",
+      "openHigh": 1.81,
+      "openLow": 1.89,
+      "lines": [
+        {
+          "line": "3.5",
+          "oddsHigh": 1.81,
+          "oddsLow": 1.89,
+          "openHigh": 1.81,
+          "openLow": 1.89,
+          "isMain": true
+        },
+        {
+          "line": "3.5/4.0",
+          "oddsHigh": 2.01,
+          "oddsLow": 1.71,
+          "openHigh": 2.01,
+          "openLow": 1.71,
+          "isMain": false
+        },
+        {
+          "line": "4.5",
+          "oddsHigh": 2.85,
+          "oddsLow": 1.36,
+          "openHigh": 2.85,
+          "openLow": 1.36,
+          "isMain": false
+        }
+      ],
+      "hadHome": 1.49,
+      "hadDraw": 4.35,
+      "hadAway": 4.3,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.887,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9994",
+      "code": "FB9994",
+      "league": "Dutch Division 2",
+      "leagueCh": "荷蘭乙組聯賽",
+      "leagueEn": "Dutch Division 2",
+      "home": "Vitesse",
+      "away": "Venlo",
+      "homeCh": "維迪斯",
+      "awayCh": "芬洛",
+      "homeEn": "Vitesse",
+      "awayEn": "Venlo",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.59,
+      "oddsLow": 2.2,
+      "openLine": "2.5",
+      "openHigh": 1.59,
+      "openLow": 2.2,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.59,
+          "oddsLow": 2.2,
+          "openHigh": 1.59,
+          "openLow": 2.2,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 1.75,
+          "oddsLow": 1.95,
+          "openHigh": 1.75,
+          "openLow": 1.95,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.58,
+          "oddsLow": 1.44,
+          "openHigh": 2.58,
+          "openLow": 1.44,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.06,
+      "hadDraw": 3.45,
+      "hadAway": 2.8,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.094,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9995",
+      "code": "FB9995",
+      "league": "Dutch Division 2",
+      "leagueCh": "荷蘭乙組聯賽",
+      "leagueEn": "Dutch Division 2",
+      "home": "Helmond",
+      "away": "Jong Utrecht",
+      "homeCh": "靴蒙特",
+      "awayCh": "烏德勒支青年隊",
+      "homeEn": "Helmond",
+      "awayEn": "Jong Utrecht",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "3.5",
+      "oddsHigh": 1.94,
+      "oddsLow": 1.76,
+      "openLine": "3.5",
+      "openHigh": 1.94,
+      "openLow": 1.76,
+      "lines": [
+        {
+          "line": "3.5",
+          "oddsHigh": 1.94,
+          "oddsLow": 1.76,
+          "openHigh": 1.94,
+          "openLow": 1.76,
+          "isMain": true
+        },
+        {
+          "line": "3.5/4.0",
+          "oddsHigh": 2.19,
+          "oddsLow": 1.6,
+          "openHigh": 2.19,
+          "openLow": 1.6,
+          "isMain": false
+        },
+        {
+          "line": "4.5",
+          "oddsHigh": 3.15,
+          "oddsLow": 1.3,
+          "openHigh": 3.15,
+          "openLow": 1.3,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.17,
+      "hadDraw": 3.7,
+      "hadAway": 2.49,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 4.382,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9996",
+      "code": "FB9996",
+      "league": "Dutch Division 2",
+      "leagueCh": "荷蘭乙組聯賽",
+      "leagueEn": "Dutch Division 2",
+      "home": "Maastricht",
+      "away": "Dordrecht",
+      "homeCh": "馬斯特里赫特",
+      "awayCh": "多德勒支",
+      "homeEn": "Maastricht",
+      "awayEn": "Dordrecht",
+      "kickoff": "2026-12-05T03:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.82,
+      "oddsLow": 1.88,
+      "openLine": "2.5",
+      "openHigh": 1.64,
+      "openLow": 2.12,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.82,
+          "oddsLow": 1.88,
+          "openHigh": 1.82,
+          "openLow": 1.88,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 2.05,
+          "oddsLow": 1.68,
+          "openHigh": 2.05,
+          "openLow": 1.68,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 3.1,
+          "oddsLow": 1.31,
+          "openHigh": 3.1,
+          "openLow": 1.31,
+          "isMain": false
+        }
+      ],
+      "hadHome": 1.97,
+      "hadDraw": 3.25,
+      "hadAway": 3.15,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.563,
+      "sharpQuotes": []
     },
     {
       "id": "FB0004",
@@ -1099,7 +979,11 @@
       "hadAway": 14.0,
       "xgTotal": 3.303,
       "gamesPlayed": 5,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.198,
+      "sharpQuotes": []
     },
     {
       "id": "FB0009",
@@ -1151,7 +1035,10 @@
       "hadAway": 9.25,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0001",
@@ -1203,59 +1090,11 @@
       "hadAway": 1.26,
       "xgTotal": 2.787,
       "gamesPlayed": 5,
-      "pinnacle": null
-    },
-    {
-      "id": "FB9997",
-      "code": "FB9997",
-      "league": "Italian Division 1",
-      "leagueCh": "意大利甲組聯賽",
-      "leagueEn": "Italian Division 1",
-      "home": "Bologna",
-      "away": "Roma",
-      "homeCh": "博洛尼亞",
-      "awayCh": "羅馬",
-      "homeEn": "Bologna",
-      "awayEn": "Roma",
-      "kickoff": "2026-12-05T03:45:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.71,
-      "oddsLow": 2.01,
-      "openLine": "2.5",
-      "openHigh": 1.71,
-      "openLow": 2.01,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.71,
-          "oddsLow": 2.01,
-          "openHigh": 1.71,
-          "openLow": 2.01,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.91,
-          "oddsLow": 1.79,
-          "openHigh": 1.91,
-          "openLow": 1.79,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.88,
-          "oddsLow": 1.35,
-          "openHigh": 2.88,
-          "openLow": 1.35,
-          "isMain": false
-        }
-      ],
-      "hadHome": 4.45,
-      "hadDraw": 3.75,
-      "hadAway": 1.56,
-      "xgTotal": 2.871,
-      "gamesPlayed": 5,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.827,
+      "sharpQuotes": []
     },
     {
       "id": "FB9986",
@@ -1307,7 +1146,67 @@
       "hadAway": 2.88,
       "xgTotal": 3.366,
       "gamesPlayed": 17,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.716,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB9997",
+      "code": "FB9997",
+      "league": "Italian Division 1",
+      "leagueCh": "意大利甲組聯賽",
+      "leagueEn": "Italian Division 1",
+      "home": "Bologna",
+      "away": "Roma",
+      "homeCh": "博洛尼亞",
+      "awayCh": "羅馬",
+      "homeEn": "Bologna",
+      "awayEn": "Roma",
+      "kickoff": "2026-12-05T03:45:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.71,
+      "oddsLow": 2.01,
+      "openLine": "2.5",
+      "openHigh": 1.71,
+      "openLow": 2.01,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.71,
+          "oddsLow": 2.01,
+          "openHigh": 1.71,
+          "openLow": 2.01,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 1.91,
+          "oddsLow": 1.79,
+          "openHigh": 1.91,
+          "openLow": 1.79,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.88,
+          "oddsLow": 1.35,
+          "openHigh": 2.88,
+          "openLow": 1.35,
+          "isMain": false
+        }
+      ],
+      "hadHome": 4.45,
+      "hadDraw": 3.75,
+      "hadAway": 1.56,
+      "xgTotal": 2.871,
+      "gamesPlayed": 5,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.764,
+      "sharpQuotes": []
     },
     {
       "id": "FB0002",
@@ -1359,65 +1258,10 @@
       "hadAway": 3.9,
       "xgTotal": 2.395,
       "gamesPlayed": 14,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0014",
-      "code": "FB0014",
-      "league": "English Championship",
-      "leagueCh": "英格蘭冠軍聯賽",
-      "leagueEn": "English Championship",
-      "home": "Sheff Utd",
-      "away": "West Ham",
-      "homeCh": "錫菲聯",
-      "awayCh": "韋斯咸",
-      "homeEn": "Sheff Utd",
-      "awayEn": "West Ham",
-      "kickoff": "2026-12-05T04:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.9,
-      "oddsLow": 1.8,
-      "openLine": "2.5",
-      "openHigh": 1.9,
-      "openLow": 1.8,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.9,
-          "oddsLow": 1.8,
-          "openHigh": 1.9,
-          "openLow": 1.8,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.19,
-          "oddsLow": 1.6,
-          "openHigh": 2.19,
-          "openLow": 1.6,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.15,
-          "oddsLow": 1.3,
-          "openHigh": 3.15,
-          "openLow": 1.3,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.77,
-      "hadDraw": 3.0,
-      "hadAway": 2.28,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": {
-        "line": "2.5",
-        "over": 1.99,
-        "under": 1.9,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0008",
@@ -1469,7 +1313,66 @@
       "hadAway": 10.5,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0014",
+      "code": "FB0014",
+      "league": "English Championship",
+      "leagueCh": "英格蘭冠軍聯賽",
+      "leagueEn": "English Championship",
+      "home": "Sheff Utd",
+      "away": "West Ham",
+      "homeCh": "錫菲聯",
+      "awayCh": "韋斯咸",
+      "homeEn": "Sheff Utd",
+      "awayEn": "West Ham",
+      "kickoff": "2026-12-05T04:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.9,
+      "oddsLow": 1.8,
+      "openLine": "2.5",
+      "openHigh": 1.9,
+      "openLow": 1.8,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.9,
+          "oddsLow": 1.8,
+          "openHigh": 1.9,
+          "openLow": 1.8,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 2.19,
+          "oddsLow": 1.6,
+          "openHigh": 2.19,
+          "openLow": 1.6,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 3.15,
+          "oddsLow": 1.3,
+          "openHigh": 3.15,
+          "openLow": 1.3,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.77,
+      "hadDraw": 3.0,
+      "hadAway": 2.28,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.159,
+      "sharpQuotes": []
     },
     {
       "id": "FB0007",
@@ -1521,7 +1424,10 @@
       "hadAway": 16.0,
       "xgTotal": 3.159,
       "gamesPlayed": 5,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0020",
@@ -1573,7 +1479,10 @@
       "hadAway": 30.0,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0135",
@@ -1625,7 +1534,10 @@
       "hadAway": 5.4,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0023",
@@ -1677,7 +1589,11 @@
       "hadAway": 1.55,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.289,
+      "sharpQuotes": []
     },
     {
       "id": "FB0128",
@@ -1729,215 +1645,10 @@
       "hadAway": 1.43,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0034",
-      "code": "FB0034",
-      "league": "Japanese Division 1",
-      "leagueCh": "日本職業聯賽",
-      "leagueEn": "Japanese Division 1",
-      "home": "Urawa Reds",
-      "away": "Nagoya Grampus",
-      "homeCh": "浦和紅鑽",
-      "awayCh": "名古屋鯨魚",
-      "homeEn": "Urawa Reds",
-      "awayEn": "Nagoya Grampus",
-      "kickoff": "2026-12-05T13:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.7,
-      "oddsLow": 2.02,
-      "openLine": "2.5",
-      "openHigh": 1.7,
-      "openLow": 2.02,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.7,
-          "oddsLow": 2.02,
-          "openHigh": 1.7,
-          "openLow": 2.02,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.89,
-          "oddsLow": 1.81,
-          "openHigh": 1.89,
-          "openLow": 1.81,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.75,
-          "oddsLow": 1.38,
-          "openHigh": 2.75,
-          "openLow": 1.38,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.98,
-      "hadDraw": 3.45,
-      "hadAway": 2.96,
-      "xgTotal": 2.996,
-      "gamesPlayed": 17,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0032",
-      "code": "FB0032",
-      "league": "Japanese Division 1",
-      "leagueCh": "日本職業聯賽",
-      "leagueEn": "Japanese Division 1",
-      "home": "Tokyo Verdy",
-      "away": "Kyoto Sanga",
-      "homeCh": "東京綠茵",
-      "awayCh": "京都不死鳥",
-      "homeEn": "Tokyo Verdy",
-      "awayEn": "Kyoto Sanga",
-      "kickoff": "2026-12-05T13:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 2.15,
-      "oddsLow": 1.62,
-      "openLine": "2.5",
-      "openHigh": 2.15,
-      "openLow": 1.62,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 2.15,
-          "oddsLow": 1.62,
-          "openHigh": 2.15,
-          "openLow": 1.62,
-          "isMain": true
-        },
-        {
-          "line": "2.0/2.5",
-          "oddsHigh": 1.88,
-          "oddsLow": 1.82,
-          "openHigh": 1.88,
-          "openLow": 1.82,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.9,
-          "oddsLow": 1.2,
-          "openHigh": 3.9,
-          "openLow": 1.2,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.5,
-      "hadDraw": 3.0,
-      "hadAway": 2.5,
-      "xgTotal": 2.053,
-      "gamesPlayed": 6,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0027",
-      "code": "FB0027",
-      "league": "Korean Division 1",
-      "leagueCh": "南韓職業聯賽",
-      "leagueEn": "Korean Division 1",
-      "home": "Jeju SK",
-      "away": "Bucheon FC",
-      "homeCh": "濟州SK",
-      "awayCh": "FC富川",
-      "homeEn": "Jeju SK",
-      "awayEn": "Bucheon FC",
-      "kickoff": "2026-12-05T13:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.76,
-      "oddsLow": 1.94,
-      "openLine": "2.5",
-      "openHigh": 1.76,
-      "openLow": 1.94,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.76,
-          "oddsLow": 1.94,
-          "openHigh": 1.76,
-          "openLow": 1.94,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.98,
-          "oddsLow": 1.73,
-          "openHigh": 1.98,
-          "openLow": 1.73,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.98,
-          "oddsLow": 1.33,
-          "openHigh": 2.98,
-          "openLow": 1.33,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.66,
-      "hadDraw": 3.5,
-      "hadAway": 4.1,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0025",
-      "code": "FB0025",
-      "league": "Korean Division 1",
-      "leagueCh": "南韓職業聯賽",
-      "leagueEn": "Korean Division 1",
-      "home": "FC Anyang",
-      "away": "Gwangju FC",
-      "homeCh": "FC安養",
-      "awayCh": "FC光州",
-      "homeEn": "FC Anyang",
-      "awayEn": "Gwangju FC",
-      "kickoff": "2026-12-05T13:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.61,
-      "oddsLow": 2.17,
-      "openLine": "2.5",
-      "openHigh": 1.61,
-      "openLow": 2.17,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.61,
-          "oddsLow": 2.17,
-          "openHigh": 1.61,
-          "openLow": 2.17,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.78,
-          "oddsLow": 1.92,
-          "openHigh": 1.78,
-          "openLow": 1.92,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.62,
-          "oddsLow": 1.42,
-          "openHigh": 2.62,
-          "openLow": 1.42,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.61,
-      "hadDraw": 3.7,
-      "hadAway": 4.1,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0024",
@@ -1989,215 +1700,65 @@
       "hadAway": 2.88,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
-      "id": "FB0031",
-      "code": "FB0031",
-      "league": "Japanese Division 2",
-      "leagueCh": "日本乙組聯賽",
-      "leagueEn": "Japanese Division 2",
-      "home": "FC Yokohama",
-      "away": "Vanraure Hachinohe",
-      "homeCh": "FC橫濱",
-      "awayCh": "八戶雲羅里",
-      "homeEn": "FC Yokohama",
-      "awayEn": "Vanraure Hachinohe",
+      "id": "FB0025",
+      "code": "FB0025",
+      "league": "Korean Division 1",
+      "leagueCh": "南韓職業聯賽",
+      "leagueEn": "Korean Division 1",
+      "home": "FC Anyang",
+      "away": "Gwangju FC",
+      "homeCh": "FC安養",
+      "awayCh": "FC光州",
+      "homeEn": "FC Anyang",
+      "awayEn": "Gwangju FC",
       "kickoff": "2026-12-05T13:00:00+08:00",
       "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.82,
+      "oddsHigh": 1.61,
+      "oddsLow": 2.17,
       "openLine": "2.5",
-      "openHigh": 1.88,
-      "openLow": 1.82,
+      "openHigh": 1.61,
+      "openLow": 2.17,
       "lines": [
         {
           "line": "2.5",
-          "oddsHigh": 1.88,
-          "oddsLow": 1.82,
-          "openHigh": 1.88,
-          "openLow": 1.82,
+          "oddsHigh": 1.61,
+          "oddsLow": 2.17,
+          "openHigh": 1.61,
+          "openLow": 2.17,
           "isMain": true
         },
         {
           "line": "2.5/3.0",
-          "oddsHigh": 2.17,
-          "oddsLow": 1.61,
-          "openHigh": 2.17,
-          "openLow": 1.61,
+          "oddsHigh": 1.78,
+          "oddsLow": 1.92,
+          "openHigh": 1.78,
+          "openLow": 1.92,
           "isMain": false
         },
         {
           "line": "3.5",
-          "oddsHigh": 3.35,
-          "oddsLow": 1.27,
-          "openHigh": 3.35,
-          "openLow": 1.27,
+          "oddsHigh": 2.62,
+          "oddsLow": 1.42,
+          "openHigh": 2.62,
+          "openLow": 1.42,
           "isMain": false
         }
       ],
-      "hadHome": 1.56,
-      "hadDraw": 3.65,
-      "hadAway": 4.6,
+      "hadHome": 1.61,
+      "hadDraw": 3.7,
+      "hadAway": 4.1,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0028",
-      "code": "FB0028",
-      "league": "Japanese Division 2",
-      "leagueCh": "日本乙組聯賽",
-      "leagueEn": "Japanese Division 2",
-      "home": "Fujieda MYFC",
-      "away": "Blaublitz Akita",
-      "homeCh": "藤枝MYFC",
-      "awayCh": "秋田藍閃電",
-      "homeEn": "Fujieda MYFC",
-      "awayEn": "Blaublitz Akita",
-      "kickoff": "2026-12-05T13:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 2.25,
-      "oddsLow": 1.57,
-      "openLine": "2.5",
-      "openHigh": 2.25,
-      "openLow": 1.57,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 2.25,
-          "oddsLow": 1.57,
-          "openHigh": 2.25,
-          "openLow": 1.57,
-          "isMain": true
-        },
-        {
-          "line": "2.0/2.5",
-          "oddsHigh": 1.95,
-          "oddsLow": 1.75,
-          "openHigh": 1.95,
-          "openLow": 1.75,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 4.05,
-          "oddsLow": 1.18,
-          "openHigh": 4.05,
-          "openLow": 1.18,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.62,
-      "hadDraw": 2.96,
-      "hadAway": 2.42,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0030",
-      "code": "FB0030",
-      "league": "Japanese Division 2",
-      "leagueCh": "日本乙組聯賽",
-      "leagueEn": "Japanese Division 2",
-      "home": "Hokkaido Consadole Sapporo",
-      "away": "Albirex Niigata",
-      "homeCh": "北海道札幌岡薩多",
-      "awayCh": "新潟天鵝",
-      "homeEn": "Hokkaido Consadole Sapporo",
-      "awayEn": "Albirex Niigata",
-      "kickoff": "2026-12-05T13:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.92,
-      "oddsLow": 1.78,
-      "openLine": "2.5",
-      "openHigh": 1.92,
-      "openLow": 1.78,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.92,
-          "oddsLow": 1.78,
-          "openHigh": 1.92,
-          "openLow": 1.78,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.2,
-          "oddsLow": 1.59,
-          "openHigh": 2.2,
-          "openLow": 1.59,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.35,
-          "oddsLow": 1.27,
-          "openHigh": 3.35,
-          "openLow": 1.27,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.18,
-      "hadDraw": 3.15,
-      "hadAway": 2.8,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
-    {
-      "id": "FB0033",
-      "code": "FB0033",
-      "league": "Japanese Division 2",
-      "leagueCh": "日本乙組聯賽",
-      "leagueEn": "Japanese Division 2",
-      "home": "Tochigi City",
-      "away": "Tegevajaro Miyazaki",
-      "homeCh": "櫪木城",
-      "awayCh": "宮崎棒牛鳥",
-      "homeEn": "Tochigi City",
-      "awayEn": "Tegevajaro Miyazaki",
-      "kickoff": "2026-12-05T13:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.63,
-      "oddsLow": 2.13,
-      "openLine": "2.5",
-      "openHigh": 1.63,
-      "openLow": 2.13,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.63,
-          "oddsLow": 2.13,
-          "openHigh": 1.63,
-          "openLow": 2.13,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.8,
-          "oddsLow": 1.9,
-          "openHigh": 1.8,
-          "openLow": 1.9,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.68,
-          "oddsLow": 1.4,
-          "openHigh": 2.68,
-          "openLow": 1.4,
-          "isMain": false
-        }
-      ],
-      "hadHome": 3.95,
-      "hadDraw": 3.8,
-      "hadAway": 1.62,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0026",
@@ -2249,7 +1810,120 @@
       "hadAway": 2.1,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0027",
+      "code": "FB0027",
+      "league": "Korean Division 1",
+      "leagueCh": "南韓職業聯賽",
+      "leagueEn": "Korean Division 1",
+      "home": "Jeju SK",
+      "away": "Bucheon FC",
+      "homeCh": "濟州SK",
+      "awayCh": "FC富川",
+      "homeEn": "Jeju SK",
+      "awayEn": "Bucheon FC",
+      "kickoff": "2026-12-05T13:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.76,
+      "oddsLow": 1.94,
+      "openLine": "2.5",
+      "openHigh": 1.76,
+      "openLow": 1.94,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.76,
+          "oddsLow": 1.94,
+          "openHigh": 1.76,
+          "openLow": 1.94,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 1.98,
+          "oddsLow": 1.73,
+          "openHigh": 1.98,
+          "openLow": 1.73,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.98,
+          "oddsLow": 1.33,
+          "openHigh": 2.98,
+          "openLow": 1.33,
+          "isMain": false
+        }
+      ],
+      "hadHome": 1.66,
+      "hadDraw": 3.5,
+      "hadAway": 4.1,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0028",
+      "code": "FB0028",
+      "league": "Japanese Division 2",
+      "leagueCh": "日本乙組聯賽",
+      "leagueEn": "Japanese Division 2",
+      "home": "Fujieda MYFC",
+      "away": "Blaublitz Akita",
+      "homeCh": "藤枝MYFC",
+      "awayCh": "秋田藍閃電",
+      "homeEn": "Fujieda MYFC",
+      "awayEn": "Blaublitz Akita",
+      "kickoff": "2026-12-05T13:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.57,
+      "openLine": "2.5",
+      "openHigh": 2.25,
+      "openLow": 1.57,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 2.25,
+          "oddsLow": 1.57,
+          "openHigh": 2.25,
+          "openLow": 1.57,
+          "isMain": true
+        },
+        {
+          "line": "2.0/2.5",
+          "oddsHigh": 1.95,
+          "oddsLow": 1.75,
+          "openHigh": 1.95,
+          "openLow": 1.75,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 4.05,
+          "oddsLow": 1.18,
+          "openHigh": 4.05,
+          "openLow": 1.18,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.62,
+      "hadDraw": 2.96,
+      "hadAway": 2.42,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0029",
@@ -2301,59 +1975,286 @@
       "hadAway": 1.32,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
-      "id": "FB0036",
-      "code": "FB0036",
-      "league": "Japanese Division 1",
-      "leagueCh": "日本職業聯賽",
-      "leagueEn": "Japanese Division 1",
-      "home": "Cerezo Osaka",
-      "away": "Mito Hollyhock",
-      "homeCh": "大阪櫻花",
-      "awayCh": "水戶蜀葵",
-      "homeEn": "Cerezo Osaka",
-      "awayEn": "Mito Hollyhock",
-      "kickoff": "2026-12-05T14:00:00+08:00",
+      "id": "FB0030",
+      "code": "FB0030",
+      "league": "Japanese Division 2",
+      "leagueCh": "日本乙組聯賽",
+      "leagueEn": "Japanese Division 2",
+      "home": "Hokkaido Consadole Sapporo",
+      "away": "Albirex Niigata",
+      "homeCh": "北海道札幌岡薩多",
+      "awayCh": "新潟天鵝",
+      "homeEn": "Hokkaido Consadole Sapporo",
+      "awayEn": "Albirex Niigata",
+      "kickoff": "2026-12-05T13:00:00+08:00",
       "line": "2.5",
-      "oddsHigh": 1.78,
-      "oddsLow": 1.92,
+      "oddsHigh": 1.92,
+      "oddsLow": 1.78,
       "openLine": "2.5",
-      "openHigh": 1.78,
-      "openLow": 1.92,
+      "openHigh": 1.92,
+      "openLow": 1.78,
       "lines": [
         {
           "line": "2.5",
-          "oddsHigh": 1.78,
-          "oddsLow": 1.92,
-          "openHigh": 1.78,
-          "openLow": 1.92,
+          "oddsHigh": 1.92,
+          "oddsLow": 1.78,
+          "openHigh": 1.92,
+          "openLow": 1.78,
           "isMain": true
         },
         {
           "line": "2.5/3.0",
-          "oddsHigh": 2.0,
-          "oddsLow": 1.72,
-          "openHigh": 2.0,
-          "openLow": 1.72,
+          "oddsHigh": 2.2,
+          "oddsLow": 1.59,
+          "openHigh": 2.2,
+          "openLow": 1.59,
           "isMain": false
         },
         {
           "line": "3.5",
-          "oddsHigh": 3.05,
-          "oddsLow": 1.32,
-          "openHigh": 3.05,
-          "openLow": 1.32,
+          "oddsHigh": 3.35,
+          "oddsLow": 1.27,
+          "openHigh": 3.35,
+          "openLow": 1.27,
           "isMain": false
         }
       ],
-      "hadHome": 1.81,
+      "hadHome": 2.18,
+      "hadDraw": 3.15,
+      "hadAway": 2.8,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0031",
+      "code": "FB0031",
+      "league": "Japanese Division 2",
+      "leagueCh": "日本乙組聯賽",
+      "leagueEn": "Japanese Division 2",
+      "home": "FC Yokohama",
+      "away": "Vanraure Hachinohe",
+      "homeCh": "FC橫濱",
+      "awayCh": "八戶雲羅里",
+      "homeEn": "FC Yokohama",
+      "awayEn": "Vanraure Hachinohe",
+      "kickoff": "2026-12-05T13:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.82,
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.82,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.88,
+          "oddsLow": 1.82,
+          "openHigh": 1.88,
+          "openLow": 1.82,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 2.17,
+          "oddsLow": 1.61,
+          "openHigh": 2.17,
+          "openLow": 1.61,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 3.35,
+          "oddsLow": 1.27,
+          "openHigh": 3.35,
+          "openLow": 1.27,
+          "isMain": false
+        }
+      ],
+      "hadHome": 1.56,
+      "hadDraw": 3.65,
+      "hadAway": 4.6,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0032",
+      "code": "FB0032",
+      "league": "Japanese Division 1",
+      "leagueCh": "日本職業聯賽",
+      "leagueEn": "Japanese Division 1",
+      "home": "Tokyo Verdy",
+      "away": "Kyoto Sanga",
+      "homeCh": "東京綠茵",
+      "awayCh": "京都不死鳥",
+      "homeEn": "Tokyo Verdy",
+      "awayEn": "Kyoto Sanga",
+      "kickoff": "2026-12-05T13:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 2.15,
+      "oddsLow": 1.62,
+      "openLine": "2.5",
+      "openHigh": 2.15,
+      "openLow": 1.62,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 2.15,
+          "oddsLow": 1.62,
+          "openHigh": 2.15,
+          "openLow": 1.62,
+          "isMain": true
+        },
+        {
+          "line": "2.0/2.5",
+          "oddsHigh": 1.88,
+          "oddsLow": 1.82,
+          "openHigh": 1.88,
+          "openLow": 1.82,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 3.9,
+          "oddsLow": 1.2,
+          "openHigh": 3.9,
+          "openLow": 1.2,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.5,
+      "hadDraw": 3.0,
+      "hadAway": 2.5,
+      "xgTotal": 2.053,
+      "gamesPlayed": 6,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 3.11,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0033",
+      "code": "FB0033",
+      "league": "Japanese Division 2",
+      "leagueCh": "日本乙組聯賽",
+      "leagueEn": "Japanese Division 2",
+      "home": "Tochigi City",
+      "away": "Tegevajaro Miyazaki",
+      "homeCh": "櫪木城",
+      "awayCh": "宮崎棒牛鳥",
+      "homeEn": "Tochigi City",
+      "awayEn": "Tegevajaro Miyazaki",
+      "kickoff": "2026-12-05T13:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.63,
+      "oddsLow": 2.13,
+      "openLine": "2.5",
+      "openHigh": 1.63,
+      "openLow": 2.13,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.63,
+          "oddsLow": 2.13,
+          "openHigh": 1.63,
+          "openLow": 2.13,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 1.8,
+          "oddsLow": 1.9,
+          "openHigh": 1.8,
+          "openLow": 1.9,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.68,
+          "oddsLow": 1.4,
+          "openHigh": 2.68,
+          "openLow": 1.4,
+          "isMain": false
+        }
+      ],
+      "hadHome": 3.95,
+      "hadDraw": 3.8,
+      "hadAway": 1.62,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0034",
+      "code": "FB0034",
+      "league": "Japanese Division 1",
+      "leagueCh": "日本職業聯賽",
+      "leagueEn": "Japanese Division 1",
+      "home": "Urawa Reds",
+      "away": "Nagoya Grampus",
+      "homeCh": "浦和紅鑽",
+      "awayCh": "名古屋鯨魚",
+      "homeEn": "Urawa Reds",
+      "awayEn": "Nagoya Grampus",
+      "kickoff": "2026-12-05T13:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.7,
+      "oddsLow": 2.02,
+      "openLine": "2.5",
+      "openHigh": 1.7,
+      "openLow": 2.02,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.7,
+          "oddsLow": 2.02,
+          "openHigh": 1.7,
+          "openLow": 2.02,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 1.89,
+          "oddsLow": 1.81,
+          "openHigh": 1.89,
+          "openLow": 1.81,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.75,
+          "oddsLow": 1.38,
+          "openHigh": 2.75,
+          "openLow": 1.38,
+          "isMain": false
+        }
+      ],
+      "hadHome": 1.98,
       "hadDraw": 3.45,
-      "hadAway": 3.45,
-      "xgTotal": 2.816,
+      "hadAway": 2.96,
+      "xgTotal": 2.996,
       "gamesPlayed": 17,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0035",
@@ -2405,7 +2306,67 @@
       "hadAway": 2.45,
       "xgTotal": 2.395,
       "gamesPlayed": 17,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.147,
+      "sharpQuotes": []
+    },
+    {
+      "id": "FB0036",
+      "code": "FB0036",
+      "league": "Japanese Division 1",
+      "leagueCh": "日本職業聯賽",
+      "leagueEn": "Japanese Division 1",
+      "home": "Cerezo Osaka",
+      "away": "Mito Hollyhock",
+      "homeCh": "大阪櫻花",
+      "awayCh": "水戶蜀葵",
+      "homeEn": "Cerezo Osaka",
+      "awayEn": "Mito Hollyhock",
+      "kickoff": "2026-12-05T14:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.78,
+      "oddsLow": 1.92,
+      "openLine": "2.5",
+      "openHigh": 1.78,
+      "openLow": 1.92,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.78,
+          "oddsLow": 1.92,
+          "openHigh": 1.78,
+          "openLow": 1.92,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 2.0,
+          "oddsLow": 1.72,
+          "openHigh": 2.0,
+          "openLow": 1.72,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 3.05,
+          "oddsLow": 1.32,
+          "openHigh": 3.05,
+          "openLow": 1.32,
+          "isMain": false
+        }
+      ],
+      "hadHome": 1.81,
+      "hadDraw": 3.45,
+      "hadAway": 3.45,
+      "xgTotal": 2.816,
+      "gamesPlayed": 17,
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.677,
+      "sharpQuotes": []
     },
     {
       "id": "FB0205",
@@ -2457,7 +2418,10 @@
       "hadAway": 2.48,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0138",
@@ -2509,7 +2473,10 @@
       "hadAway": 2.54,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0021",
@@ -2561,13 +2528,11 @@
       "hadAway": 5.8,
       "xgTotal": 2.906,
       "gamesPlayed": 5,
-      "pinnacle": {
-        "line": "3.25",
-        "over": 1.93,
-        "under": 1.93,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.85,
+      "sharpQuotes": []
     },
     {
       "id": "FB0185",
@@ -2619,7 +2584,11 @@
       "hadAway": 2.4,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.35,
+      "sharpQuotes": []
     },
     {
       "id": "FB0120",
@@ -2671,7 +2640,10 @@
       "hadAway": 8.5,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0118",
@@ -2723,7 +2695,10 @@
       "hadAway": 2.41,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     },
     {
       "id": "FB0098",
@@ -2775,7 +2750,11 @@
       "hadAway": 3.15,
       "xgTotal": null,
       "gamesPlayed": null,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "formGoals": 2.788,
+      "sharpQuotes": []
     },
     {
       "id": "FB0099",
@@ -2827,7 +2806,10 @@
       "hadAway": 3.6,
       "xgTotal": 2.285,
       "gamesPlayed": 13,
-      "pinnacle": null
+      "pinnacle": null,
+      "hasHilo": true,
+      "updatedAt": "2026-12-04T16:32:14.200034+00:00",
+      "sharpQuotes": []
     }
   ]
 }
