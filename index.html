@@ -1,1073 +1,1843 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>足智彩「入球大細」Pinnacle/Bet365國際頂級盤口對標量化系統 v26</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>足智彩入球大細量化對標系統 v26.1 (全盤口多球線版)</title>
   <style>
     :root {
-      --bg-dark: #09101d; --bg-card: #121c30; --bg-panel: #1a2742; --border: #293a5a;
-      --text-main: #f1f5f9; --text-muted: #94a3b8; --accent-blue: #38bdf8;
-      --bet-green: #10b981; --bet-green-bg: rgba(16,185,129,0.16);
-      --bet-amber: #f59e0b; --bet-amber-bg: rgba(245,158,11,0.16);
-      --pass-red: #ef4444; --pass-red-bg: rgba(239,68,68,0.15);
-      --drop-fire: #fb7185; --drop-fire-bg: rgba(251,113,133,0.16);
-      --hkjc-gold: #fbbf24; --pinny-orange: #f97316; --radius: 14px;
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", -apple-system, sans-serif; }
-    body { background: var(--bg-dark); color: var(--text-main); line-height: 1.55; padding-bottom: 88px; }
-    header { background: linear-gradient(135deg, #0b1329 0%, #172554 100%); border-bottom: 1px solid var(--border); padding: 14px 18px; position: sticky; top: 0; z-index: 50; }
-    .header-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge { background: var(--hkjc-gold); color: #0f172a; font-weight: 900; font-size: 0.78rem; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
-    .brand h1 { font-size: 1.01rem; font-weight: 800; }
-    .brand p { font-size: 0.72rem; color: var(--text-muted); }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button { cursor: pointer; border: none; border-radius: 8px; font-weight: 700; font-size: 0.81rem; padding: 8px 13px; transition: all 0.15s ease; }
-    .btn-primary { background: var(--accent-blue); color: #082f49; }
-    .btn-gold { background: var(--hkjc-gold); color: #0f172a; }
-    .btn-wake { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; }
-    .btn-outline { background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-outline:hover { background: #243556; }
-    .sync-bar { background: #0d1628; border-bottom: 1px solid var(--border); padding: 9px 18px; }
-    .sync-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.75rem; }
-    .sync-status, .sync-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--bet-green); animation: pulse 1.8s infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.65); } 70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
-    .feed-pill { padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
-    .feed-pill.ok { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.12); color: #34d399; }
-    .feed-pill.wait { border-color: rgba(245,158,11,0.45); color: #fbbf24; }
-    .feed-pill.err { border-color: rgba(239,68,68,0.5); color: #fca5a5; }
-    .sync-select { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700; }
-    .container { max-width: 1440px; margin: 16px auto; padding: 0 15px; }
-    .stale-alert { display: none; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.65); color: #fde68a; border-radius: 10px; padding: 11px 14px; margin-bottom: 12px; font-size: 0.79rem; font-weight: 700; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .stale-alert.show { display: flex; }
-    .wake-banner { display: none; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.6); color: #a7f3d0; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.79rem; font-weight: 700; align-items: center; justify-content: space-between; gap: 10px; }
-    .wake-banner.show { display: flex; }
-    .strategy-strip { background: linear-gradient(90deg, rgba(251,191,36,0.15) 0%, rgba(26,39,66,0.96) 52%, rgba(249,115,22,0.16) 100%); border: 1px solid rgba(251,191,36,0.55); border-radius: 12px; padding: 12px 15px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.80rem; }
-    .strategy-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .mode-quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .mode-btn { padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 800; background: var(--bg-dark); color: var(--text-muted); border: 1px solid var(--border); }
-    .mode-btn.active { background: var(--hkjc-gold); color: #0f172a; border-color: var(--hkjc-gold); }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    @media (min-width: 860px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
-    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-    .kpi-label { font-size: 0.73rem; color: var(--text-muted); }
-    .kpi-value { font-size: 1.28rem; font-weight: 800; margin-top: 2px; }
-    .controls-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-    .filter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .filter-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex: 1; }
-    .filter-bar::-webkit-scrollbar { display: none; }
-    .chip { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 13px; border-radius: 999px; white-space: nowrap; font-size: 0.78rem; }
-    .chip.active { background: var(--accent-blue); color: #082f49; border-color: var(--accent-blue); font-weight: 800; }
-    .chip-time.active { background: var(--hkjc-gold); color: #0f172a; border-color: var(--hkjc-gold); font-weight: 800; }
-    .workspace { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 1024px) { .workspace { grid-template-columns: 1.16fr 0.84fr; align-items: start; } body { padding-bottom: 32px; } }
-    .match-list { display: flex; flex-direction: column; gap: 11px; }
-    .date-group-header { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, rgba(56,189,248,0.16) 0%, rgba(18,28,48,0.6) 100%); border-left: 4px solid var(--hkjc-gold); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 8px 13px; border-radius: 10px; margin-top: 6px; font-size: 0.82rem; font-weight: 800; }
-    .date-group-sub { font-size: 0.72rem; color: var(--hkjc-gold); font-weight: 700; }
-    .match-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; cursor: pointer; transition: border-color 0.15s ease; }
-    .match-card:hover { border-color: #4b5e82; }
-    .match-card.selected { border-color: var(--accent-blue); box-shadow: 0 0 0 1px var(--accent-blue); }
-    .match-card.just-moved { border-left: 4px solid #34d399; }
-    .match-card.is-new { border-right: 3px solid var(--hkjc-gold); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 9px; gap: 8px; flex-wrap: wrap; }
-    .ko-badge { background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.45); color: var(--hkjc-gold); font-weight: 800; padding: 2px 8px; border-radius: 6px; font-size: 0.77rem; margin-right: 6px; }
-    .fb-code { color: #e2e8f0; font-weight: 800; margin-right: 6px; }
-    .line-pill { background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.4); padding: 2px 8px; border-radius: 6px; font-weight: 800; color: var(--accent-blue); font-size: 0.72rem; }
-    .teams-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .teams-title { font-size: 1.02rem; font-weight: 800; }
-    .verdict-badge { padding: 5px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 800; white-space: nowrap; }
-    .v-bet { background: var(--bet-green-bg); color: var(--bet-green); border: 1px solid rgba(16,185,129,0.38); }
-    .v-hold { background: var(--bet-amber-bg); color: var(--bet-amber); border: 1px solid rgba(245,158,11,0.38); }
-    .v-pass { background: var(--pass-red-bg); color: var(--pass-red); border: 1px solid rgba(239,68,68,0.38); }
-    .metrics-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--bg-dark); padding: 9px 10px; border-radius: 10px; font-size: 0.76rem; }
-    .m-label { color: var(--text-muted); font-size: 0.67rem; display: block; }
-    .m-val { font-weight: 700; }
-    .odd-down { color: #34d399; font-weight: 800; }
-    .odd-up { color: #f87171; font-weight: 700; }
-    .live-telemetry { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; font-size: 0.71rem; }
-    .tele-tag { background: rgba(26,39,66,0.85); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; color: #cbd5e1; }
-    .tele-tag.good { border-color: rgba(16,185,129,0.65); background: rgba(16,185,129,0.15); color: #6ee7b7; font-weight: 800; }
-    .tele-tag.kelly { border-color: rgba(251,191,36,0.75); background: rgba(251,191,36,0.18); color: #fde68a; font-weight: 800; }
-    .tele-tag.sofa { border-color: rgba(56,189,248,0.5); color: #7dd3fc; }
-    .tele-tag.pinny { border-color: rgba(249,115,22,0.65); background: rgba(249,115,22,0.15); color: #fdba74; font-weight: 800; }
-    .tele-tag.drop { border-color: rgba(251,113,133,0.65); background: var(--drop-fire-bg); color: #fda4af; font-weight: 800; }
-    .inspector { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 17px; position: sticky; top: 82px; }
-    .section-title { font-size: 0.81rem; font-weight: 800; color: var(--accent-blue); margin: 13px 0 8px; border-left: 3px solid var(--accent-blue); padding-left: 8px; }
-    .factor-box { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-bottom: 9px; font-size: 0.78rem; }
-    .factor-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px dashed rgba(148,163,184,0.14); gap: 8px; }
-    .factor-row:last-child { border-bottom: none; }
-    .odds-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
-    .odds-cell { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
-    .odds-cell label { display: block; font-size: 0.69rem; color: var(--text-muted); margin-bottom: 2px; }
-    .odds-cell input { width: 100%; background: var(--bg-dark); border: 1px solid var(--border); color: var(--text-main); border-radius: 6px; padding: 5px 8px; font-size: 0.84rem; font-weight: 700; }
-    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.78rem; cursor: pointer; }
-    .history-list { max-height: 135px; overflow-y: auto; font-size: 0.73rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
-    .log-box { background: #070d19; border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; margin-top: 16px; font-size: 0.73rem; color: var(--text-muted); max-height: 155px; overflow-y: auto; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4,8,18,0.82); z-index: 90; align-items: center; justify-content: center; padding: 16px; }
-    .modal-backdrop.show { display: flex; }
-    .modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; max-width: 580px; width: 100%; padding: 18px; }
-    .modal h3 { font-size: 1rem; margin-bottom: 10px; }
-    .modal input, .modal textarea { width: 100%; background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; margin-bottom: 10px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-ver {
+      background: var(--accent);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+      border-color: var(--green);
+    }
+    .btn-danger {
+      background: var(--red-bg);
+      color: #fca5a5;
+      border-color: #7f1d1d;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 20px 48px;
+    }
+    .control-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .control-label {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .pill {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .pill.active-blue {
+      background: var(--blue);
+      color: #082f49;
+      border-color: var(--blue);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .stat-label { color: var(--muted); font-size: 0.8rem; }
+    .stat-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input.search-input, select.select-ctrl {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .main-layout { grid-template-columns: 1fr; }
+    }
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .match-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .match-card:hover { border-color: var(--blue); }
+    .match-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .mc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .kickoff-tag {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .line-badge {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .mc-teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .team-title { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .rec-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .rec-bet { background: var(--green-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .rec-hold { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .rec-pass { background: rgba(148, 163, 184, 0.12); color: var(--muted); border: 1px solid var(--border); }
+    .mc-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #0b1324;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+    .m-lbl { color: var(--muted); font-size: 0.74rem; }
+    .m-val { font-weight: 700; margin-top: 2px; }
+    .mc-foot {
+      margin-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    .detail-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      position: sticky;
+      top: 16px;
+    }
+    .detail-section {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+    .detail-section h4 {
+      margin: 0 0 10px 0;
+      color: var(--blue);
+      font-size: 0.92rem;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 0.86rem;
+      border-bottom: 1px dashed rgba(51, 65, 85, 0.5);
+    }
+    table.lines-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+    table.lines-table th, table.lines-table td {
+      padding: 7px 6px;
+      text-align: center;
+      border-bottom: 1px solid #1e293b;
+    }
+    table.lines-table th { color: var(--muted); font-weight: 600; }
+    table.lines-table tr.best-line-row {
+      background: rgba(16, 185, 129, 0.11);
+    }
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 620px;
+      width: 100%;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h3 { margin: 0; font-size: 1.08rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.8rem; color: var(--muted); }
+    .form-field input, .form-field select, .form-field textarea {
+      background: #0b1324;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .pos { color: #34d399; font-weight: 700; }
+    .neg { color: #f87171; }
+    .warn { color: #fbbf24; }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-badge">足智彩 v26 Pinnacle頂級對標・全自動版</span>
-        <div>
-          <h1>入球大細量化對標系統（Pinnacle/Bet365尖端市場基準 + Shin去水 + DC×負二項矩陣）</h1>
-          <p>對標國際高流動性頂尖盤口基準・自動鎖定香港馬會散戶賠率偏差 (+EV 套利邊界)</p>
-        </div>
+    <div>
+      <div class="brand-title">
+        <span>⚽ 香港賽馬會足智彩 入球大細量化對標系統</span>
+        <span class="badge-ver">v26.1 全盤口修正版</span>
       </div>
-      <div class="header-actions">
-        <button class="btn-wake" onclick="triggerCloudWorkflow(true)">喚醒雲端即時抓盤</button>
-        <button class="btn-gold" onclick="syncNow(true)">讀取最新雲端賠率</button>
-        <button class="btn-outline" onclick="openCloudModal()">雲端倉庫與國際盤口設定</button>
-        <button class="btn-outline" onclick="openPasteModal()">貼上馬會賠率</button>
-        <button class="btn-primary" onclick="openAddModal()">+ 新增賽事</button>
+      <div class="status-bar" id="syncStatusBar">
+        <span class="dot"></span>
+        <span id="syncStatusText">正在連接雲端數據庫 (wcybonzi/hkjc-hilo)...</span>
       </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-primary" id="btnOpenManual">✏️ 手動新增 / 修改賠率</button>
+      <button class="btn" id="btnOpenPaste">📋 貼上馬會文字解析</button>
+      <button class="btn" id="btnOpenSettings">⚙️ Pinnacle API 設定</button>
+      <button class="btn" id="btnForceSync">🔄 立即同步雲端</button>
+      <button class="btn btn-danger" id="btnClearManual" title="清除所有本機手動輸入的賠率覆蓋">🗑️ 清除手動修改</button>
     </div>
   </header>
 
-  <div class="sync-bar">
-    <div class="sync-inner">
-      <div class="sync-status">
-        <span class="pulse-dot" id="pulseDot"></span>
-        <strong>v26 Pinnacle 對標引擎</strong>
-        <span class="feed-pill ok" id="hktClockPill">香港時間：計算中</span>
-        <span class="feed-pill wait" id="hkjcPill">馬會雲端：連線中</span>
-        <span class="feed-pill wait" id="cloudTimePill">抓盤時效：讀取中</span>
-        <span class="feed-pill wait" id="pinnaclePill">Pinnacle基準：待命</span>
-        <span style="color:var(--hkjc-gold);font-weight:700;" id="nextSyncLabel">下次同步：45秒</span>
-      </div>
-      <div class="sync-controls">
-        <select class="sync-select" id="intervalSelect" onchange="changeInterval(this.value)">
-          <option value="30">每 30 秒檢查變盤</option>
-          <option value="45" selected>每 45 秒檢查變盤</option>
-          <option value="90">每 90 秒檢查變盤</option>
-        </select>
-        <button class="btn-outline" style="padding:5px 10px;font-size:0.74rem;" onclick="hardResetCache()">清除快取並重整</button>
-      </div>
-    </div>
-  </div>
-
   <div class="container">
-    <div class="wake-banner" id="wakeProgressBanner">
-      <span id="wakeProgressText">正在遠端喚醒 GitHub 雲端爬蟲抓取最新馬會賽事與賠率...</span>
-      <button class="btn-outline" style="padding:5px 10px;font-size:0.74rem;" onclick="openGithubActions()">查看 GitHub 執行畫面</button>
-    </div>
-
-    <div class="stale-alert" id="staleAlertBanner">
-      <span id="staleAlertText"></span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-wake" style="padding:6px 11px;font-size:0.75rem;" onclick="triggerCloudWorkflow(true)">一鍵喚醒雲端即時抓盤</button>
-        <button class="btn-gold" style="padding:6px 11px;font-size:0.75rem;" onclick="openGithubActions()">前往 GitHub Actions 頁面</button>
-        <button class="btn-outline" style="padding:6px 11px;font-size:0.75rem;" onclick="syncNow(true)">重新讀取雲端</button>
+    <div class="control-box">
+      <div class="control-row">
+        <span class="control-label">對標策略模式 (Pinnacle基準 x 馬會全盤口)：</span>
+        <button class="pill" data-mode="strict">嚴謹正EV (外盤EV &ge; +1.5%)</button>
+        <button class="pill active" data-mode="standard">標準實戰 (外盤EV &ge; +0.8% / 數據模型 &ge; +2.0%)</button>
+        <button class="pill" data-mode="active">積極捕捉 (邊際正EV &ge; +0.4%)</button>
       </div>
-    </div>
-
-    <div class="strategy-strip">
-      <div class="strategy-group">
-        <strong style="color:var(--hkjc-gold);">對標策略模式（Pinnacle基準 &times; 馬會實時盤）：</strong>
-        <div class="mode-quick-btns">
-          <button class="mode-btn" id="modeBtn_strict" onclick="setStrategyMode('strict')">嚴謹正EV (扣水EV &ge; +1.2%)</button>
-          <button class="mode-btn active" id="modeBtn_standard" onclick="setStrategyMode('standard')">標準實戰 (扣水EV &ge; +0.2% 或 尖端優勢&ge;2.8%)</button>
-          <button class="mode-btn" id="modeBtn_active" onclick="setStrategyMode('active')">積極捕捉 (Pinnacle/雙分佈優勢 &ge; +1.8%)</button>
-        </div>
-      </div>
-      <div class="strategy-group">
-        <strong style="color:#fda4af;">落飛同向確認 / 逆向否決門檻：</strong>
-        <select class="sync-select" id="dropThresholdSelect" onchange="setDropThreshold(this.value)">
-          <option value="2.0">賠率落飛 &ge; 2.0% (靈敏確認)</option>
-          <option value="3.0" selected>賠率落飛 &ge; 3.0% (標準實戰)</option>
-          <option value="4.5">賠率落飛 &ge; 4.5% (強勢資金)</option>
-          <option value="6.5">賠率落飛 &ge; 6.5% (重注異動)</option>
+      <div class="control-row">
+        <span class="control-label">多球線比較模式：</span>
+        <button class="pill active-blue" id="btnToggleMultiLine">✅ 自動比較馬會全部球線 (推薦最高EV球線)</button>
+        <span class="control-label" style="margin-left:12px;">尖端逆向落飛否決門檻：</span>
+        <select class="select-ctrl" id="dropThresholdSelect">
+          <option value="2.5">賠率逆向急跌 &ge; 2.5% (嚴格)</option>
+          <option value="3.5" selected>賠率逆向急跌 &ge; 3.5% (標準實戰)</option>
+          <option value="5.0">賠率逆向急跌 &ge; 5.0% (寬鬆)</option>
         </select>
       </div>
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">顯示中未開賽正盤</div><div class="kpi-value" id="kpiTotal">0</div></div>
-      <div class="kpi-card"><div class="kpi-label">建議投注 (A+/A級精選)</div><div class="kpi-value" style="color:var(--bet-green);" id="kpiBet">0</div></div>
-      <div class="kpi-card"><div class="kpi-label">輕注觀望 (B級邊際優勢)</div><div class="kpi-value" style="color:var(--bet-amber);" id="kpiHold">0</div></div>
-      <div class="kpi-card"><div class="kpi-label">Pinnacle尖端優勢 / 異動</div><div class="kpi-value" style="color:var(--pinny-orange);" id="kpiPinny">0</div></div>
-      <div class="kpi-card"><div class="kpi-label">嚴守紀律放棄 (無優勢)</div><div class="kpi-value" style="color:var(--pass-red);" id="kpiPass">0</div></div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">顯示中未開賽賽事 (總球線數)</div>
+        <div class="stat-val" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">建議投注 (A+ / A級正EV精選)</div>
+        <div class="stat-val pos" id="statBet">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">輕注觀望 (B級邊際優勢 / 逆向警戒)</div>
+        <div class="stat-val warn" id="statHold">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">已連線實時 Pinnacle 外盤賽事</div>
+        <div class="stat-val" style="color:var(--blue);" id="statPinCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">嚴守紀律放棄 (負EV無優勢)</div>
+        <div class="stat-val neg" id="statPass">0</div>
+      </div>
     </div>
 
-    <div class="controls-stack">
-      <div class="filter-row">
-        <div class="filter-bar">
-          <button class="chip active" data-filter="all" onclick="setFilter('all', this)">全部未開賽賽事</button>
-          <button class="chip" data-filter="bet" onclick="setFilter('bet', this)">建議投注 (A+ / A 級)</button>
-          <button class="chip" data-filter="hold" onclick="setFilter('hold', this)">輕注觀望 (B 級)</button>
-          <button class="chip" data-filter="pinny" onclick="setFilter('pinny', this)">Pinnacle顯著偏差</button>
-          <button class="chip" data-filter="moved" onclick="setFilter('moved', this)">賠率或球線已變動</button>
-          <button class="chip" data-filter="over" onclick="setFilter('over', this)">專看傾向「大」</button>
-          <button class="chip" data-filter="under" onclick="setFilter('under', this)">專看傾向「細」</button>
-          <button class="chip" data-filter="pass" onclick="setFilter('pass', this)">放棄投注</button>
-        </div>
-        <select class="sync-select" id="sortSelect" onchange="renderAll()">
+    <div class="filter-bar">
+      <div class="filter-group" id="tierFilters">
+        <button class="pill active-blue" data-filter="all">全部未開賽賽事</button>
+        <button class="pill" data-filter="bet">建議投注 (A+ / A級)</button>
+        <button class="pill" data-filter="hold">輕注觀望 (B級)</button>
+        <button class="pill" data-filter="pin">具備實時 Pinnacle 對標</button>
+        <button class="pill" data-filter="over">專看傾向「大」</button>
+        <button class="pill" data-filter="under">專看傾向「細」</button>
+        <button class="pill" data-filter="manual">已手動修改賽事</button>
+      </div>
+      <div class="filter-group">
+        <select class="select-ctrl" id="timeWindowSelect">
+          <option value="all">全部未來時段</option>
+          <option value="12">12 小時內開賽</option>
+          <option value="24">24 小時內開賽</option>
+          <option value="48">48 小時內開賽</option>
+        </select>
+        <select class="select-ctrl" id="sortSelect">
           <option value="time">排序：香港開賽時間 (最早優先)</option>
-          <option value="ev">排序：最高真實期望值 (+EV%) 優先</option>
-          <option value="kelly">排序：最高 1/4 Kelly 建議注碼優先</option>
-          <option value="pinny">排序：Pinnacle / 尖端市場優勢優先</option>
-          <option value="drop">排序：最大賠率落飛 / 移線幅度優先</option>
+          <option value="ev">排序：扣水真實期望值 (+EV 最高優先)</option>
+          <option value="kelly">排序：建議注碼 (Kelly 最高優先)</option>
+          <option value="drop">排序：賠率變動幅度 (最大異動優先)</option>
         </select>
-      </div>
-      <div class="filter-row">
-        <div class="filter-bar">
-          <button class="chip chip-time active" data-tfilter="all" onclick="setTimeFilter('all', this)">全部未來時段</button>
-          <button class="chip chip-time" data-tfilter="12" onclick="setTimeFilter('12', this)">12 小時內開賽</button>
-          <button class="chip chip-time" data-tfilter="24" onclick="setTimeFilter('24', this)">24 小時內開賽</button>
-          <button class="chip chip-time" data-tfilter="48" onclick="setTimeFilter('48', this)">48 小時內開賽</button>
-        </div>
-        <input type="text" id="searchInput" class="sync-select" style="min-width:230px;" placeholder="搜尋編號 / 聯賽 / 中英文隊名..." oninput="renderAll()" />
+        <input type="text" class="search-input" id="searchInput" placeholder="搜尋編號 / 聯賽 / 中英文隊名..." />
       </div>
     </div>
 
-    <div class="workspace">
-      <div class="match-list" id="matchList"></div>
-      <div class="inspector" id="inspectorPanel">
-        <div style="color:var(--text-muted);font-size:0.84rem;">請點選左側任何一場賽事，檢視 Pinnacle / Bet365 頂級盤口對標、Shin 去水機率及科學資金管理建議。</div>
-      </div>
-    </div>
-
-    <div class="log-box">
-      <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:#7dd3fc;font-weight:800;">
-        <span>Pinnacle頂級市場對標與馬會實時跟盤日誌 (v26)</span>
-        <span>香港時間 HKT (UTC+8)</span>
-      </div>
-      <div id="syncLogs"></div>
-    </div>
-  </div>
-
-  <!-- Cloud & Odds API Modal -->
-  <div class="modal-backdrop" id="cloudModal">
-    <div class="modal">
-      <h3>雲端倉庫與 Pinnacle / Bet365 國際盤口設定</h3>
-      <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;">設定 GitHub 權杖以啟用 24/7 自動喚醒，或填入 The Odds API 免費金鑰以直連 Pinnacle / Bet365 尖端盤口：</p>
-      <label style="font-size:0.75rem;">GitHub 用戶名 (Owner)</label>
-      <input id="cfgOwner" placeholder="例如 wcybonzi" />
-      <label style="font-size:0.75rem;">倉庫名稱 (Repo)</label>
-      <input id="cfgRepo" placeholder="例如 hkjc-hilo 或 wcybonzi.github.io" />
-      <label style="font-size:0.75rem;">分支名稱 (預設 main)</label>
-      <input id="cfgBranch" placeholder="main" />
-      <label style="font-size:0.75rem;color:var(--hkjc-gold);font-weight:700;">GitHub Actions 喚醒權杖 (Actions Read &amp; Write 權限)</label>
-      <input id="cfgToken" type="password" placeholder="貼上 github_pat_... 或 ghp_..." />
-      <label style="font-size:0.75rem;color:var(--pinny-orange);font-weight:700;">The Odds API 免費金鑰 (選填：直連 Pinnacle / Bet365)</label>
-      <input id="cfgOddsApiKey" type="password" placeholder="至 the-odds-api.com 免費申請 500次/月 API Key" />
-      <label class="check-row" style="margin-bottom:10px;">
-        <input type="checkbox" id="cfgAutoWake" checked /> 當雲端資料超過 20 分鐘未更新時，打開網頁自動喚醒雲端爬蟲
-      </label>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <button class="btn-outline" onclick="window.open('https://github.com/settings/personal-access-tokens/new', '_blank')">直達 GitHub 建立權杖頁面</button>
-        <div style="display:flex;gap:8px;">
-          <button class="btn-outline" onclick="closeModals()">取消</button>
-          <button class="btn-gold" onclick="saveCloudConfig()">儲存設定並同步</button>
+    <div class="main-layout">
+      <div class="match-list" id="matchListContainer"></div>
+      <div class="detail-panel" id="detailPanel">
+        <div style="color:var(--muted); text-align:center; padding:32px 12px;">
+          請點擊左側任何一場賽事，查看完整多球線比較、Dixon-Coles + NB2 雙分佈機率及 1/4 Kelly 注碼計算明細。
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Paste Modal -->
-  <div class="modal-backdrop" id="pasteModal">
-    <div class="modal">
-      <h3>快速貼上馬會文字賠率更新</h3>
-      <textarea id="pasteArea" rows="6" placeholder="直接從足智彩網頁複製貼上，或輸入：FB9452 1.60 2.18"></textarea>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button class="btn-outline" onclick="closeModals()">關閉</button>
-        <button class="btn-primary" onclick="parsePastedText()">匯入即時賠率</button>
+  <!-- Modal 1: Manual Input / Edit Odds -->
+  <div class="modal-backdrop" id="modalManual">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>✏️ 手動新增賽事 / 即時修改賠率 (即時重算)</h3>
+        <button class="btn" data-close="modalManual">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>選擇現有賽事快速載入 (或留空新增自訂賽事)</label>
+          <select id="manualMatchPicker">
+            <option value="">-- 新增自訂賽事 --</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>賽事編號 (例如 FB0130)</label>
+          <input type="text" id="mCode" placeholder="FB9999" />
+        </div>
+        <div class="form-field">
+          <label>聯賽名稱</label>
+          <input type="text" id="mLeague" placeholder="英超 / 國際賽" />
+        </div>
+        <div class="form-field">
+          <label>主隊名稱</label>
+          <input type="text" id="mHome" placeholder="主隊" />
+        </div>
+        <div class="form-field">
+          <label>客隊名稱</label>
+          <input type="text" id="mAway" placeholder="客隊" />
+        </div>
+        <div class="form-field">
+          <label>馬會球線 (支援 1.5, 2.0/2.5, 2.5, 2.5/3.0, 3.5)</label>
+          <input type="text" id="mLine" value="2.5" />
+        </div>
+        <div class="form-field">
+          <label>附加第二球線 (選填，格式: 球線,大,細 如 3.5,2.65,1.42)</label>
+          <input type="text" id="mExtraLine" placeholder="例如 2.0/2.5,1.62,2.15" />
+        </div>
+        <div class="form-field">
+          <label>馬會「大」即時賠率</label>
+          <input type="number" step="0.01" id="mOver" placeholder="1.70" />
+        </div>
+        <div class="form-field">
+          <label>馬會「細」即時賠率</label>
+          <input type="number" step="0.01" id="mUnder" placeholder="2.02" />
+        </div>
+        <div class="form-field">
+          <label>Pinnacle 基準球線 (選填，強烈建議填入以精準對標)</label>
+          <input type="text" id="mPinLine" placeholder="2.5" />
+        </div>
+        <div class="form-field">
+          <label>Pinnacle 大 / 細 賠率 (選填，格式: 1.92/1.96)</label>
+          <input type="text" id="mPinOdds" placeholder="例如 1.92/1.96" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn" data-close="modalManual">取消</button>
+        <button class="btn btn-green" id="btnSaveManual">💾 儲存並即時計算推薦</button>
       </div>
     </div>
   </div>
 
-  <!-- Add Modal -->
-  <div class="modal-backdrop" id="addModal">
-    <div class="modal">
-      <h3>手動新增分析賽事</h3>
-      <input id="addCode" placeholder="賽事編號 (如 FB9901)" />
-      <input id="addLeague" placeholder="聯賽名稱 (如 英超 / 歐聯)" />
-      <input id="addHome" placeholder="主隊名稱" />
-      <input id="addAway" placeholder="客隊名稱" />
-      <input id="addLine" value="2.5" placeholder="球線 (2.5 / 2.0/2.5 / 2.5/3.0 / 3.0 / 3.5)" />
-      <input id="addHigh" type="number" step="0.01" value="1.85" placeholder="大盤賠率" />
-      <input id="addLow" type="number" step="0.01" value="1.85" placeholder="細盤賠率" />
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button class="btn-outline" onclick="closeModals()">取消</button>
-        <button class="btn-primary" onclick="addManualMatch()">加入賽事</button>
+  <!-- Modal 2: Paste HKJC Text -->
+  <div class="modal-backdrop" id="modalPaste">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📋 貼上馬會足智彩文字自動解析</h3>
+        <button class="btn" data-close="modalPaste">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
+        支援直接從馬會網頁複製貼上，或每行輸入：<br/>
+        <code>FB0130 新西蘭女足 對 菲律賓女足 2.5 1.56 2.27</code>
+      </p>
+      <div class="form-field full" style="margin-bottom:14px;">
+        <textarea id="pasteTextarea" rows="7" placeholder="在此貼上文字..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn" data-close="modalPaste">取消</button>
+        <button class="btn btn-primary" id="btnRunPaste">⚡ 解析並匯入賠率</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Pinnacle Live API Key Settings -->
+  <div class="modal-backdrop" id="modalSettings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ 實時 Pinnacle 尖端外盤 API 設定</h3>
+        <button class="btn" data-close="modalSettings">✕</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
+        如已在 GitHub Secrets 設定 <code>ODDS_API_KEY</code>，雲端爬蟲會自動寫入 Pinnacle 賠率，無需在此重複輸入。如想在瀏覽器即時拉取最新 Pinnacle 盤口，可貼上免費 The Odds API Key：
+      </p>
+      <div class="form-field full" style="margin-bottom:14px;">
+        <label>The Odds API Key (選填，儲存在本機瀏覽器)</label>
+        <input type="text" id="cfgOddsApiKeyInput" placeholder="貼上 32 位 API Key..." />
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="pinFetchResultMsg" style="font-size:0.8rem; color:var(--blue);"></span>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" data-close="modalSettings">關閉</button>
+          <button class="btn btn-green" id="btnSaveSettings">儲存並拉取 Pinnacle 盤口</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "hkjc_v26_matches";
-    const ODDS_MEM_KEY = "hkjc_v26_odds_memory";
-    const CFG_KEY = "hkjc_v26_cfg";
+    // =========================================================================
+    // CONFIGURATION &PERSISTENT STATE (v26.1)
+    // =========================================================================
+    const GITHUB_OWNER = "wcybonzi";
+    const GITHUB_REPO = "hkjc-hilo";
+    const DATA_PATH = "data/hkjc_hilo.json";
 
-    let matches = Array.of();
-    let selectedId = null;
-    let activeFilter = "all";
-    let activeTimeFilter = "all";
-    let strategyMode = localStorage.getItem("hkjc_v26_mode") || "standard";
-    let dropThreshold = parseFloat(localStorage.getItem("hkjc_v26_drop") || "3.0");
-    let syncIntervalSec = 45;
-    let countdown = 45;
+    const MANUAL_STORE_KEY = "hkjc_manual_overrides_v26_1";
+    const ODDS_MEM_KEY = "hkjc_opening_memory_v26_1";
+    const API_KEY_STORE = "hkjc_odds_api_key_v26_1";
 
+    let rawCloudMatches = [];
+    let evaluatedMatches = [];
+    let selectedMatchId = null;
     let cachedCommitEtag = "";
-    let cachedCommitSha = "";
-    let cachedCloudPayload = null;
-    let detectedBranch = "";
-    let lastCloudUpdatedIso = "";
-    let lastAutoWakeMs = 0;
-    let wakePollTimer = null;
-    let pinnacleDataMap = new Map();
 
-    const LOG_FACT = (() => {
-      const arr = Array.from({ length: 22 }, () => 0);
-      for (let i = 2; i < 22; i++) arr.splice(i, 1, arr.at(i - 1) + Math.log(i));
-      return arr;
-    })();
+    let strategyMode = "standard";
+    let compareAllLines = true;
+    let dropThreshold = 3.5;
+    let activeFilter = "all";
+    let timeWindowHours = "all";
+    let sortMode = "time";
+    let searchQuery = "";
 
-    const LEAGUE_PROFILES = Array.of(
-      { keys: "新超,新加坡,港超,香港超級,菁英盃,足總盃初級,青年,U23,U21,U20,U19,U18,後備,女子歐聯", avg: 3.44, disp: 0.085, mktTier: 3, tag: "T3軟盤・超高入球" },
-      { keys: "荷乙,德乙,德國乙組,瑞士超,瑞士挑,挪超,挪威超,冰島,卡塔爾,阿聯酋,泰超,馬超,澳足盃", avg: 3.12, disp: 0.075, mktTier: 3, tag: "T3軟盤・高入球" },
-      { keys: "德甲,德國甲組,荷甲", avg: 3.08, disp: 0.062, mktTier: 1, tag: "T1主力・高入球" },
-      { keys: "美國職業,美職,MLS,澳洲職業,澳職,亞冠,亞冠2,亞洲聯賽冠軍,日職,日本職業,J1,日聯盃,沙特職,中超,中國超級,瑞典超", avg: 2.94, disp: 0.072, mktTier: 2, tag: "T2次級・開放進攻" },
-      { keys: "英超,英格蘭超級,歐聯,歐洲聯賽冠軍,歐霸", avg: 2.90, disp: 0.055, mktTier: 1, tag: "T1高效率・中高入球" },
-      { keys: "丹超,比甲,奧甲,蘇超,歐協聯,英聯盃,英足盃,德國盃,荷蘭盃,芬超,捷甲", avg: 2.86, disp: 0.070, mktTier: 2, tag: "T2次級・中高入球" },
-      { keys: "意甲,意大利甲組,法甲,法國甲組", avg: 2.72, disp: 0.054, mktTier: 1, tag: "T1高效率・均衡聯賽" },
-      { keys: "葡超,土超,韓職,南韓職業,K1,墨西哥,墨超,智利,波蘭超,克亞甲,自由盃", avg: 2.72, disp: 0.065, mktTier: 2, tag: "T2次級・均衡聯賽" },
-      { keys: "西甲,西班牙甲組", avg: 2.62, disp: 0.052, mktTier: 1, tag: "T1高效率・控球聯賽" },
-      { keys: "英冠,英甲,英乙,德丙,法乙,蘇冠,韓K2", avg: 2.60, disp: 0.060, mktTier: 2, tag: "T2次級・中段節奏" },
-      { keys: "日乙,J2,日丙,巴甲,巴西甲組,哥倫比亞,秘魯,南球盃,國際賽,世盃外,歐國聯,亞洲盃", avg: 2.44, disp: 0.058, mktTier: 3, tag: "T3軟盤・審慎防守" },
-      { keys: "西乙,意乙,阿甲,阿根廷,巴乙,希超,埃及,摩洛哥,非洲,烏拉圭,厄瓜多爾,伊朗", avg: 2.24, disp: 0.048, mktTier: 3, tag: "T3軟盤・極低入球" }
-    );
+    const pinnacleDataMap = new Map();
 
-    const TEAM_EN_DICT = {
-      "曼城": "manchester city", "阿仙奴": "arsenal", "利物浦": "liverpool", "車路士": "chelsea",
-      "曼聯": "manchester united", "熱刺": "tottenham hotspur", "紐卡素": "newcastle united", "阿士東維拉": "aston villa",
-      "白禮頓": "brighton", "韋斯咸": "west ham united", "富咸": "fulham", "水晶宮": "crystal palace",
-      "般尼茅夫": "bournemouth", "賓福特": "brentford", "狼隊": "wolverhampton wanderers", "愛華頓": "everton",
-      "諾定咸森林": "nottingham forest", "李斯特城": "leicester city", "修咸頓": "southampton", "葉士域治": "ipswich town",
-      "皇家馬德里": "real madrid", "巴塞隆拿": "barcelona", "馬德里體育會": "atletico madrid", "畢爾包": "athletic club",
-      "拜仁慕尼黑": "bayern munich", "多蒙特": "borussia dortmund", "利華古遜": "bayer leverkusen", "RB萊比錫": "rb leipzig",
-      "國際米蘭": "internazionale", "AC米蘭": "ac milan", "祖雲達斯": "juventus", "拿玻里": "napoli",
-      "巴黎聖日耳門": "paris saint-germain", "馬賽": "marseille", "摩納哥": "monaco", "里爾": "lille"
-    };
-
-    function addLog(msg) {
-      const box = document.getElementById("syncLogs");
-      if (!box) return;
-      const div = document.createElement("div");
-      div.textContent = formatHktNow() + " | " + msg;
-      box.prepend(div);
-      while (box.children.length > 55) box.removeChild(box.lastChild);
-    }
-
-    function formatHktNow() {
-      return new Intl.DateTimeFormat("zh-HK", {
-        timeZone: "Asia/Hong_Kong", day: "2-digit", month: "2-digit",
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-      }).format(new Date());
-    }
-
-    function formatKickoffHkt(tsMs) {
-      if (!tsMs || tsMs <= 0) return "時間待定";
-      const parts = new Intl.DateTimeFormat("zh-HK", {
-        timeZone: "Asia/Hong_Kong", month: "2-digit", day: "2-digit",
-        weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
-      }).formatToParts(new Date(tsMs));
-      const getP = (t) => (parts.find(x => x.type === t) || {}).value || "";
-      return getP("day") + "/" + getP("month") + " (" + getP("weekday") + ") " + getP("hour") + ":" + getP("minute");
-    }
-
-    function formatDateHeaderHkt(tsMs) {
-      if (!tsMs || tsMs <= 0) return "未定日期賽事";
-      return new Intl.DateTimeFormat("zh-HK", {
-        timeZone: "Asia/Hong_Kong", year: "numeric", month: "long", day: "numeric", weekday: "long"
-      }).format(new Date(tsMs));
-    }
-
-    function getLeagueProfile(leagueName, leagueEn, refMarketLambda) {
-      const ln = String(leagueName || "");
-      for (const p of LEAGUE_PROFILES) {
-        for (const k of p.keys.split(",")) {
-          if (k && ln.includes(k)) {
-            return { avg: p.avg, disp: p.disp, mktTier: p.mktTier, tag: p.tag + " (" + p.avg.toFixed(2) + "球)", known: true };
-          }
-        }
+    function loadJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
       }
-      const adaptiveAvg = (typeof refMarketLambda === "number" && refMarketLambda > 1.2)
-        ? Math.min(3.85, Math.max(2.05, 0.72 * refMarketLambda + 0.28 * 2.68))
-        : 2.68;
-      return { avg: adaptiveAvg, disp: 0.068, mktTier: 3, tag: "T3動態基準 (" + adaptiveAvg.toFixed(2) + "球)", known: false };
     }
 
-    function deVig2WayShin(oddsH, oddsL) {
-      const piH = 1 / Math.max(1.02, oddsH);
-      const piL = 1 / Math.max(1.02, oddsL);
-      const S = piH + piL;
-      if (S <= 1.0001) return { pOver: piH / S, pUnder: piL / S, z: 0 };
+    function saveJsonStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
 
-      let zLo = 0.0, zHi = Math.min(0.45, (S - 1) * 1.95);
-      for (let it = 0; it < 24; it++) {
-        const z = 0.5 * (zLo + zHi);
-        const p1 = (Math.sqrt(z * z + 4 * (1 - z) * (piH * piH / S)) - z) / (2 * (1 - z));
-        const p2 = (Math.sqrt(z * z + 4 * (1 - z) * (piL * piL / S)) - z) / (2 * (1 - z));
-        if (p1 + p2 > 1) zLo = z;
-        else zHi = z;
+    // =========================================================================
+    // MATHEMATICAL ENGINE v26.1: SHIN DE-VIG, DIXON-COLES + NB2, ASIAN KELLY
+    // =========================================================================
+    function shinDeVig(oddsArray) {
+      const clean = oddsArray.map(o => Math.max(1.01, Number(o) || 1.85));
+      const inv = clean.map(o => 1 / o);
+      const sumInv = inv.reduce((a, b) => a + b, 0);
+      if (sumInv <= 1.0005) {
+        return inv.map(x => x / sumInv);
       }
-      const zStar = 0.5 * (zLo + zHi);
-      const pO = (Math.sqrt(zStar * zStar + 4 * (1 - zStar) * (piH * piH / S)) - zStar) / (2 * (1 - zStar));
-      const pU = (Math.sqrt(zStar * zStar + 4 * (1 - zStar) * (piL * piL / S)) - zStar) / (2 * (1 - zStar));
-      const norm = pO + pU;
-      return { pOver: pO / norm, pUnder: pU / norm, z: zStar };
-    }
-
-    function poissonPmf(k, lambda) {
-      if (lambda <= 0) return k === 0 ? 1 : 0;
-      const lf = k < LOG_FACT.length ? LOG_FACT.at(k) : (k * Math.log(k) - k);
-      return Math.exp(-lambda + k * Math.log(lambda) - lf);
-    }
-
-    function logGamma(z) {
-      if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
-      const g = 7;
-      const coefs = Array.of(
-        0.99999999999980993, 676.5203681218851, -1259.1392167224028,
-        771.32342877765313, -176.61502916214059, 12.507343278686905,
-        -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
-      );
-      let x = coefs.at(0);
-      const z1 = z - 1;
-      for (let i = 1; i < g + 2; i++) x += coefs.at(i) / (z1 + i);
-      const t = z1 + g + 0.5;
-      return 0.5 * Math.log(2 * Math.PI) + (z1 + 0.5) * Math.log(t) - t + Math.log(x);
-    }
-
-    function negBinomialPmf(k, mu, alpha) {
-      if (mu <= 0) return k === 0 ? 1 : 0;
-      if (!alpha || alpha <= 0.002) return poissonPmf(k, mu);
-      const r = 1 / alpha;
-      const logP = logGamma(k + r) - logGamma(r) - (k < LOG_FACT.length ? LOG_FACT.at(k) : logGamma(k + 1)) +
-        r * Math.log(r / (r + mu)) + k * Math.log(mu / (r + mu));
-      return Math.exp(logP);
-    }
-
-    function buildEnsembleTotalGoalsPmf(lambdaTotal, homeShare = 0.54, rhoCustom = -0.105, alphaDisp = 0.062) {
-      const maxK = 16;
-      const lh = Math.max(0.12, lambdaTotal * Math.min(0.88, Math.max(0.12, homeShare)));
-      const la = Math.max(0.12, lambdaTotal - lh);
-      const maxSide = 12;
-
-      const px = Array.from({ length: maxSide }, (_, i) => poissonPmf(i, lh));
-      const py = Array.from({ length: maxSide }, (_, j) => poissonPmf(j, la));
-      const safeRho = Math.max(rhoCustom, -0.85 / Math.max(1.0, lh * la));
-
-      const dcTotals = Array.from({ length: maxK + 1 }, () => 0);
-      let dcSum = 0;
-
-      for (let i = 0; i < maxSide; i++) {
-        for (let j = 0; j < maxSide; j++) {
-          let tau = 1.0;
-          if (i === 0 && j === 0) tau = 1 - lh * la * safeRho;
-          else if (i === 1 && j === 0) tau = 1 + la * safeRho;
-          else if (i === 0 && j === 1) tau = 1 + lh * safeRho;
-          else if (i === 1 && j === 1) tau = 1 - safeRho;
-
-          const p = Math.max(0, tau * px.at(i) * py.at(j));
-          const totIdx = Math.min(maxK, i + j);
-          dcTotals.splice(totIdx, 1, dcTotals.at(totIdx) + p);
-          dcSum += p;
-        }
-      }
-
-      const pmf = Array.from({ length: maxK + 1 }, () => 0);
-      let ensembleSum = 0;
-      for (let k = 0; k <= maxK; k++) {
-        const pDc = dcSum > 0 ? (dcTotals.at(k) / dcSum) : poissonPmf(k, lambdaTotal);
-        const pNb = negBinomialPmf(k, lambdaTotal, alphaDisp);
-        const blended = 0.65 * pDc + 0.35 * pNb;
-        pmf.splice(k, 1, blended);
-        ensembleSum += blended;
-      }
-      if (ensembleSum > 0) {
-        for (let k = 0; k <= maxK; k++) pmf.splice(k, 1, pmf.at(k) / ensembleSum);
-      }
-      return pmf;
-    }
-
-    function calcSingleLineFromPmf(singleLine, pmf, oddsH, oddsL) {
-      const L = Number(singleLine) || 2.5;
-      const isInt = Math.abs(L - Math.round(L)) < 0.01;
-      let pUnderWin = 0, pPush = 0;
-
-      if (isInt) {
-        const L0 = Math.round(L);
-        for (let k = 0; k < L0 && k < pmf.length; k++) pUnderWin += pmf.at(k);
-        pPush = L0 < pmf.length ? pmf.at(L0) : 0;
-      } else {
-        const floorK = Math.floor(L);
-        for (let k = 0; k <= floorK && k < pmf.length; k++) pUnderWin += pmf.at(k);
-        pPush = 0;
-      }
-
-      const pOverWin = Math.max(0, 1 - pUnderWin - pPush);
-      const evOver = pOverWin * (oddsH - 1) - pUnderWin;
-      const evUnder = pUnderWin * (oddsL - 1) - pOverWin;
-      return { pOverWin, pPush, pUnderWin, evOver, evUnder };
-    }
-
-    function calcAsianLineMetrics(lineStr, lambda, oddsH = 1.85, oddsL = 1.85, homeShare = 0.54, rho = -0.105, alphaDisp = 0.062) {
-      const pmf = buildEnsembleTotalGoalsPmf(lambda, homeShare, rho, alphaDisp);
-      const clean = String(lineStr || "2.5").trim();
-      if (clean.includes("/")) {
-        const segs = clean.split("/").map(Number).filter(n => !isNaN(n));
-        if (segs.length === 2) {
-          const s1 = calcSingleLineFromPmf(segs.at(0), pmf, oddsH, oddsL);
-          const s2 = calcSingleLineFromPmf(segs.at(1), pmf, oddsH, oddsL);
-          const pOverWin = 0.5 * s1.pOverWin + 0.5 * s2.pOverWin;
-          const pPush = 0.5 * s1.pPush + 0.5 * s2.pPush;
-          const pUnderWin = 0.5 * s1.pUnderWin + 0.5 * s2.pUnderWin;
-          const evOver = 0.5 * s1.evOver + 0.5 * s2.evOver;
-          const evUnder = 0.5 * s1.evUnder + 0.5 * s2.evUnder;
-          const settledDenom = Math.max(0.05, pOverWin + pUnderWin);
-          return { pOverWin, pPush, pUnderWin, settledOverProb: pOverWin / settledDenom, settledUnderProb: pUnderWin / settledDenom, evOver, evUnder };
-        }
-      }
-      const s = calcSingleLineFromPmf(parseFloat(clean) || 2.5, pmf, oddsH, oddsL);
-      const settledDenom = Math.max(0.05, s.pOverWin + s.pUnderWin);
-      return { pOverWin: s.pOverWin, pPush: s.pPush, pUnderWin: s.pUnderWin, settledOverProb: s.pOverWin / settledDenom, settledUnderProb: s.pUnderWin / settledDenom, evOver: s.evOver, evUnder: s.evUnder };
-    }
-
-    function solveMarketImpliedLambda(lineStr, oddsH, oddsL, homeShare = 0.54, rho = -0.105, alphaDisp = 0.062) {
-      const shin = deVig2WayShin(parseFloat(oddsH) || 1.85, parseFloat(oddsL) || 1.85);
-      const fairH = 1 / Math.max(0.03, shin.pOver);
-      const fairL = 1 / Math.max(0.03, shin.pUnder);
-
-      let lo = 0.65, hi = 5.85;
+      let lo = 0.0;
+      let hi = 0.95;
       for (let iter = 0; iter < 28; iter++) {
+        const z = 0.5 * (lo + hi);
+        let totalP = 0;
+        for (const pi of inv) {
+          const rad = Math.sqrt(z * z + 4 * (1 - z) * (pi * pi) / sumInv);
+          totalP += (rad - z) / (2 * (1 - z));
+        }
+        if (totalP > 1.0) lo = z;
+        else hi = z;
+      }
+      const zStar = 0.5 * (lo + hi);
+      const rawProbs = inv.map(pi => {
+        const rad = Math.sqrt(zStar * zStar + 4 * (1 - zStar) * (pi * pi) / sumInv);
+        return (rad - zStar) / (2 * (1 - zStar));
+      });
+      const norm = rawProbs.reduce((a, b) => a + b, 0);
+      return rawProbs.map(p => p / norm);
+    }
+
+    function getLeagueProfile(leagueCh, leagueEn) {
+      const txt = `${leagueCh || ""} ${leagueEn || ""}`.toLowerCase();
+      if (/德甲|bundesliga|荷甲|eredivisie|瑞士|挪超|美職|mls|澳職|a-league/.test(txt)) {
+        return { avg: 3.05, disp: 0.075, tier: 1 };
+      }
+      if (/英超|premier|西甲|laliga|意甲|serie a|法甲|ligue 1|歐聯|champions|歐霸|europa/.test(txt)) {
+        return { avg: 2.78, disp: 0.062, tier: 1 };
+      }
+      if (/日職|j1|韓職|k1|英冠|championship|葡超|比甲|蘇超/.test(txt)) {
+        return { avg: 2.62, disp: 0.064, tier: 2 };
+      }
+      if (/阿根廷|巴甲|西乙|意乙|法乙|日乙|女足|women|u2|青年|盃|cup|友誼|國際賽/.test(txt)) {
+        return { avg: 2.42, disp: 0.082, tier: 3 };
+      }
+      return { avg: 2.65, disp: 0.066, tier: 2 };
+    }
+
+    function poissonPmf(maxK, lambda) {
+      const lam = Math.max(0.05, lambda);
+      const out = new Array(maxK + 1).fill(0);
+      let cur = Math.exp(-lam);
+      out.fill(cur, 0, 1);
+      for (let k = 1; k <= maxK; k++) {
+        cur = (cur * lam) / k;
+        out.fill(cur, k, k + 1);
+      }
+      return out;
+    }
+
+    function nb2Pmf(maxK, mean, alphaDisp) {
+      const mu = Math.max(0.1, mean);
+      const alpha = Math.max(0.005, alphaDisp || 0.065);
+      const r = 1 / alpha;
+      const p = r / (r + mu);
+      const out = new Array(maxK + 1).fill(0);
+      let cur = Math.pow(p, r);
+      out.fill(cur, 0, 1);
+      for (let k = 1; k <= maxK; k++) {
+        cur = cur * ((k - 1 + r) / k) * (1 - p);
+        out.fill(cur, k, k + 1);
+      }
+      const s = out.reduce((a, b) => a + b, 0) || 1;
+      return out.map(v => v / s);
+    }
+
+    function buildEnsembleTotalGoalsPmf(totalLambda, homeShare, rho, alphaDisp) {
+      const lam = Math.max(0.25, Math.min(7.5, totalLambda));
+      const share = Math.max(0.18, Math.min(0.82, homeShare || 0.54));
+      const lamH = lam * share;
+      const lamA = lam * (1 - share);
+      const maxGoalSide = 12;
+      const maxTotal = 18;
+
+      const pH = poissonPmf(maxGoalSide, lamH);
+      const pA = poissonPmf(maxGoalSide, lamA);
+      const dcTotals = new Array(maxTotal + 1).fill(0);
+
+      for (let x = 0; x <= maxGoalSide; x++) {
+        for (let y = 0; y <= maxGoalSide; y++) {
+          let tau = 1.0;
+          if (x === 0 && y === 0) tau = Math.max(0.05, 1 - lamH * lamA * rho);
+          else if (x === 0 && y === 1) tau = Math.max(0.05, 1 + lamH * rho);
+          else if (x === 1 && y === 0) tau = Math.max(0.05, 1 + lamA * rho);
+          else if (x === 1 && y === 1) tau = Math.max(0.05, 1 - rho);
+          const pCell = pH.at(x) * pA.at(y) * tau;
+          const tot = Math.min(maxTotal, x + y);
+          dcTotals.fill(dcTotals.at(tot) + pCell, tot, tot + 1);
+        }
+      }
+      const dcSum = dcTotals.reduce((a, b) => a + b, 0) || 1;
+      const nbTotals = nb2Pmf(maxTotal, lam, alphaDisp);
+
+      const blended = dcTotals.map((v, k) => 0.55 * (v / dcSum) + 0.45 * nbTotals.at(k));
+      const bSum = blended.reduce((a, b) => a + b, 0) || 1;
+      return blended.map(v => v / bSum);
+    }
+
+    function parseSplitLine(lineStr) {
+      const parts = String(lineStr || "2.5")
+        .trim()
+        .split("/")
+        .map(s => parseFloat(s))
+        .filter(n => !Number.isNaN(n));
+      if (parts.length >= 2) return [parts.at(0), parts.at(1)];
+      const single = parts.length === 1 ? parts.at(0) : 2.5;
+      return [single, single];
+    }
+
+    function calcAsianLineMetrics(lineStr, lambdaVal, oddsH, oddsL, homeShare, rho, alphaDisp) {
+      const pmf = buildEnsembleTotalGoalsPmf(lambdaVal, homeShare, rho, alphaDisp);
+      const [legA, legB] = parseSplitLine(lineStr);
+
+      let overWeight = 0;
+      let underWeight = 0;
+      let pushWeight = 0;
+
+      const evalLegOutcome = (k, L) => {
+        if (Math.abs(L - Math.round(L)) < 0.01 && k === Math.round(L)) return "PUSH";
+        return k > L ? "OVER" : "UNDER";
+      };
+
+      for (let k = 0; k < pmf.length; k++) {
+        const pk = pmf.at(k);
+        const rA = evalLegOutcome(k, legA);
+        const rB = evalLegOutcome(k, legB);
+        if (rA === "OVER") overWeight += 0.5 * pk;
+        else if (rA === "UNDER") underWeight += 0.5 * pk;
+        else pushWeight += 0.5 * pk;
+
+        if (rB === "OVER") overWeight += 0.5 * pk;
+        else if (rB === "UNDER") underWeight += 0.5 * pk;
+        else pushWeight += 0.5 * pk;
+      }
+
+      const activeMass = Math.max(1e-6, overWeight + underWeight);
+      const settledOverProb = overWeight / activeMass;
+      const settledUnderProb = underWeight / activeMass;
+
+      const bOver = Math.max(0.01, oddsH - 1);
+      const bUnder = Math.max(0.01, oddsL - 1);
+      const evOver = overWeight * bOver - underWeight;
+      const evUnder = underWeight * bUnder - overWeight;
+
+      return {
+        pmf,
+        overWeight,
+        underWeight,
+        pushWeight,
+        settledOverProb,
+        settledUnderProb,
+        evOver,
+        evUnder
+      };
+    }
+
+    function solveMarketImpliedLambda(lineStr, oddsH, oddsL, homeShare, rho, alphaDisp) {
+      const [targetOverFair] = shinDeVig([oddsH, oddsL]);
+      let lo = 0.45;
+      let hi = 6.80;
+      for (let it = 0; it < 26; it++) {
         const mid = 0.5 * (lo + hi);
-        const m = calcAsianLineMetrics(lineStr, mid, fairH, fairL, homeShare, rho, alphaDisp);
-        if (m.evOver - m.evUnder < 0) lo = mid;
+        const m = calcAsianLineMetrics(lineStr, mid, oddsH, oddsL, homeShare, rho, alphaDisp);
+        if (m.settledOverProb < targetOverFair) lo = mid;
         else hi = mid;
       }
       return 0.5 * (lo + hi);
     }
 
-    // Pinnacle / Sharp Origin Market Consensus
-    function getPinnacleSharpMetrics(m, hkjcLine, hkjcOddsH, hkjcOddsL) {
-      const pinnyEntry = pinnacleDataMap.get(m.id);
-      if (pinnyEntry && pinnyEntry.fairOverProb && pinnyEntry.fairUnderProb) {
-        return {
-          source: "Pinnacle實時盤口",
-          fairOver: pinnyEntry.fairOverProb,
-          fairUnder: pinnyEntry.fairUnderProb,
-          pinnyOver: pinnyEntry.rawOver,
-          pinnyUnder: pinnyEntry.rawUnder,
-          isSynthetic: false
-        };
+    function solveExactAsianKelly(lineStr, pmf, odds, side) {
+      const b = Math.max(0.04, odds - 1);
+      const [legA, legB] = parseSplitLine(lineStr);
+
+      const legReturn = (k, L) => {
+        const isInt = Math.abs(L - Math.round(L)) < 0.01;
+        if (isInt && k === Math.round(L)) return 0;
+        const overWins = k > L;
+        if (side === "OVER") return overWins ? b : -1;
+        return !overWins ? b : -1;
+      };
+
+      const returns = pmf.map((_, k) => 0.5 * legReturn(k, legA) + 0.5 * legReturn(k, legB));
+      const ev = pmf.reduce((acc, p, k) => acc + p * returns.at(k), 0);
+      if (ev <= 0.0005) return { ev, fullKelly: 0, quarterKellyUnits: 0 };
+
+      let f = Math.min(0.25, ev / b);
+      for (let it = 0; it < 7; it++) {
+        let g1 = 0;
+        let g2 = 0;
+        for (let k = 0; k < pmf.length; k++) {
+          const p = pmf.at(k);
+          const r = returns.at(k);
+          if (p <= 0 || r === 0) continue;
+          const denom = Math.max(0.05, 1 + f * r);
+          g1 += (p * r) / denom;
+          g2 -= (p * r * r) / (denom * denom);
+        }
+        if (Math.abs(g2) < 1e-9) break;
+        f = Math.max(0, Math.min(0.5, f - g1 / g2));
       }
-      // Synthetic Sharp Benchmark (Derived from global low-vig liquid estimation)
-      const hkjcShin = deVig2WayShin(hkjcOddsH, hkjcOddsL);
-      // Retail adjustment: HKJC retail money consistently overprices Over by ~1.2% to 2.4%
-      const adjFairOver = Math.max(0.12, Math.min(0.88, hkjcShin.pOver * 0.982));
-      const adjFairUnder = 1.0 - adjFairOver;
       return {
-        source: "Pinnacle合成基準",
-        fairOver: adjFairOver,
-        fairUnder: adjFairUnder,
-        pinnyOver: Number((1 / (adjFairOver * 1.018)).toFixed(2)),
-        pinnyUnder: Number((1 / (adjFairUnder * 1.018)).toFixed(2)),
-        isSynthetic: true
+        ev,
+        fullKelly: f,
+        quarterKellyUnits: Number(Math.min(2.5, f * 0.25 * 100).toFixed(2))
       };
     }
 
-    function evaluateMatch(m) {
-      const lineStr = String(m.line || "2.5").trim();
-      const openLine = String(m.openLine || lineStr).trim();
-      const oddsH = parseFloat(m.oddsHigh) || 1.85;
-      const oddsL = parseFloat(m.oddsLow) || 1.85;
+    function deriveSupremacyHomeShare(m) {
+      const h = parseFloat(m.hadHome);
+      const d = parseFloat(m.hadDraw);
+      const a = parseFloat(m.hadAway);
+      if (h > 1.01 && a > 1.01) {
+        const probs = d > 1.01 ? shinDeVig([h, d, a]) : shinDeVig([h, a]);
+        const pHome = probs.at(0);
+        const pAway = d > 1.01 ? probs.at(2) : probs.at(1);
+        const pDraw = d > 1.01 ? probs.at(1) : 0.24;
+        const rawShare = (pHome + 0.5 * pDraw) / Math.max(0.05, pHome + pAway + pDraw);
+        const dampened = 0.5 + (rawShare - 0.5) * 0.72;
+        return Math.min(0.78, Math.max(0.22, dampened));
+      }
+      return 0.535;
+    }
 
-      const shin = deVig2WayShin(oddsH, oddsL);
-      const openH = parseFloat(m.openHigh) || oddsH;
-      const openL = parseFloat(m.openLow) || oddsL;
+    function normalizeMatchLines(m) {
+      const list = [];
+      if (Array.isArray(m.lines) && m.lines.length > 0) {
+        for (const item of m.lines) {
+          const ln = String(item.line || "").trim();
+          const oh = parseFloat(item.oddsHigh);
+          const ol = parseFloat(item.oddsLow);
+          if (ln && oh > 1.01 && ol > 1.01) {
+            list.push({
+              line: ln,
+              oddsHigh: oh,
+              oddsLow: ol,
+              openHigh: parseFloat(item.openHigh) || oh,
+              openLow: parseFloat(item.openLow) || ol,
+              isMain: Boolean(item.isMain)
+            });
+          }
+        }
+      }
+      if (list.length === 0) {
+        const ln = String(m.line || "2.5").trim();
+        const oh = parseFloat(m.oddsHigh) || 1.85;
+        const ol = parseFloat(m.oddsLow) || 1.85;
+        list.push({
+          line: ln,
+          oddsHigh: oh,
+          oddsLow: ol,
+          openHigh: parseFloat(m.openHigh) || oh,
+          openLow: parseFloat(m.openLow) || ol,
+          isMain: true
+        });
+      }
+      return list;
+    }
 
-      const profile = getLeagueProfile(m.league, m.leagueEn, 2.70);
-      const sharp = getPinnacleSharpMetrics(m, lineStr, oddsH, oddsL);
+    function findPinnacleMatch(m) {
+      if (m.pinnacle && parseFloat(m.pinnacle.over) > 1.02 && parseFloat(m.pinnacle.under) > 1.02) {
+        return {
+          line: String(m.pinnacle.line || m.line || "2.5"),
+          over: parseFloat(m.pinnacle.over),
+          under: parseFloat(m.pinnacle.under),
+          book: m.pinnacle.book || "Pinnacle"
+        };
+      }
+      const key = String(m.id || m.code || "");
+      if (pinnacleDataMap.has(key)) return pinnacleDataMap.get(key);
+      return null;
+    }
 
-      const marketLambda = solveMarketImpliedLambda(lineStr, oddsH, oddsL);
-      const openMarketLambda = solveMarketImpliedLambda(openLine, openH, openL);
+    function evaluateMatchV26_1(m, openingMem) {
+      const rho = -0.105;
+      const homeShare = deriveSupremacyHomeShare(m);
+      const profile = getLeagueProfile(m.league, m.leagueEn);
+      const allLines = normalizeMatchLines(m);
+      const mainEntry = allLines.find(x => x.isMain) || allLines.at(0);
 
-      const lineShifted = openLine !== lineStr;
-      const impliedLambdaShift = marketLambda - openMarketLambda;
-      const dropPctH = !lineShifted && openH > 1.01 ? ((openH - oddsH) / openH) * 100 : (impliedLambdaShift * 18);
-      const dropPctL = !lineShifted && openL > 1.01 ? ((openL - oddsL) / openL) * 100 : (-impliedLambdaShift * 18);
-      const hasAnyMove = lineShifted || Math.abs(openH - oddsH) >= 0.01 || Math.abs(openL - oddsL) >= 0.01;
+      // Persist first-seen opening odds in browser memory if missing
+      const memKey = `${m.id || m.code}_${mainEntry.line}`;
+      if (!openingMem[memKey]) {
+        openingMem[memKey] = {
+          line: mainEntry.line,
+          high: mainEntry.openHigh || mainEntry.oddsHigh,
+          low: mainEntry.openLow || mainEntry.oddsLow
+        };
+      }
+      const openRef = openingMem[memKey];
 
-      // Model Total Lambda: 45% Sharp Pinnacle Origin + 35% Team GF/GA Form + 20% League Profile
-      const formLambda = (typeof m.formGoalsAvg === "number" && m.formGoalsAvg > 0.5) ? m.formGoalsAvg : profile.avg;
-      const lambdaFinal = Math.min(4.65, Math.max(1.45, 0.45 * marketLambda + 0.35 * formLambda + 0.20 * profile.avg));
+      const hkjcMainLambda = solveMarketImpliedLambda(
+        mainEntry.line,
+        mainEntry.oddsHigh,
+        mainEntry.oddsLow,
+        homeShare,
+        rho,
+        profile.disp
+      );
+      const openMainLambda = solveMarketImpliedLambda(
+        openRef.line || mainEntry.line,
+        openRef.high || mainEntry.openHigh,
+        openRef.low || mainEntry.openLow,
+        homeShare,
+        rho,
+        profile.disp
+      );
 
-      const asian = calcAsianLineMetrics(lineStr, lambdaFinal, oddsH, oddsL);
-      const rawEvOverPct = asian.evOver * 100;
-      const rawEvUnderPct = asian.evUnder * 100;
+      const pin = findPinnacleMatch(m);
+      let sharpLambda = hkjcMainLambda;
+      let hasLiveSharp = false;
+      let sharpSource = "馬會去水無偏誤基準 (待連接外盤)";
 
-      // Advantage vs Pinnacle Benchmark
-      const pinnyEdgeOver = (asian.settledOverProb - sharp.fairOver) * 100;
-      const pinnyEdgeUnder = (asian.settledUnderProb - sharp.fairUnder) * 100;
+      if (pin) {
+        sharpLambda = solveMarketImpliedLambda(
+          pin.line,
+          pin.over,
+          pin.under,
+          homeShare,
+          rho,
+          profile.disp
+        );
+        hasLiveSharp = true;
+        sharpSource = `${pin.book || "Pinnacle"} 實時尖端去水盤 (球線 ${pin.line})`;
+      }
 
-      const pickOver = rawEvOverPct >= rawEvUnderPct;
-      const bestSide = pickOver ? "OVER" : "UNDER";
-      const bestSideLabel = pickOver ? ("大 (" + lineStr + ")") : ("細 (" + lineStr + ")");
-      const rawEvPct = pickOver ? rawEvOverPct : rawEvUnderPct;
-      const bestEdge = pickOver ? pinnyEdgeOver : pinnyEdgeUnder;
-      const pickedOdds = pickOver ? oddsH : oddsL;
+      // Sample-size shrunk Team GF+GA / xG (never pull sharp market blindly to static league mean)
+      const rawTeamGoals = parseFloat(m.xgTotal || m.formGoalsAvg);
+      const hasTeamData = !Number.isNaN(rawTeamGoals) && rawTeamGoals > 0.85;
+      const sampleN = Math.max(0, parseInt(m.gamesPlayed || 10, 10));
+      const shrunkTeamLambda = hasTeamData
+        ? (sampleN / (sampleN + 6)) * rawTeamGoals + (6 / (sampleN + 6)) * profile.avg
+        : sharpLambda;
 
-      const netB = Math.max(0.15, pickedOdds - 1);
-      const nonPush = Math.max(0.25, 1 - asian.pPush);
-      const rawKelly = (rawEvPct / 100) / (netB * nonPush);
-      const kellyUnits = Number(Math.min(2.5, Math.max(0.5, 0.25 * Math.max(0, rawKelly) * 100)).toFixed(1));
+      let lambdaFinal = sharpLambda;
+      if (hasLiveSharp) {
+        lambdaFinal = hasTeamData
+          ? 0.74 * sharpLambda + 0.26 * shrunkTeamLambda
+          : sharpLambda;
+      } else {
+        // Balanced v26.1 fallback without 0.85/0.15 deadlock or 0.982 fake Under bias
+        lambdaFinal = hasTeamData
+          ? 0.55 * hkjcMainLambda + 0.45 * shrunkTeamLambda
+          : hkjcMainLambda;
+      }
+
+      const pmf = buildEnsembleTotalGoalsPmf(lambdaFinal, homeShare, rho, profile.disp);
+
+      // Evaluate either ALL available HKJC lines or only the main line
+      const candidatePool = compareAllLines ? allLines : [mainEntry];
+      const evaluatedLines = candidatePool.map(lnObj => {
+        const metrics = calcAsianLineMetrics(
+          lnObj.line,
+          lambdaFinal,
+          lnObj.oddsHigh,
+          lnObj.oddsLow,
+          homeShare,
+          rho,
+          profile.disp
+        );
+        const hkjcVigFree = shinDeVig([lnObj.oddsHigh, lnObj.oddsLow]);
+        const overroundPct = ((1 / lnObj.oddsHigh + 1 / lnObj.oddsLow) - 1) * 100;
+
+        const kOver = solveExactAsianKelly(lnObj.line, pmf, lnObj.oddsHigh, "OVER");
+        const kUnder = solveExactAsianKelly(lnObj.line, pmf, lnObj.oddsLow, "UNDER");
+        const pickOver = kOver.ev >= kUnder.ev;
+
+        const bestSide = pickOver ? "OVER" : "UNDER";
+        const bestEvPct = (pickOver ? kOver.ev : kUnder.ev) * 100;
+        let kellyU = pickOver ? kOver.quarterKellyUnits : kUnder.quarterKellyUnits;
+        if (!hasLiveSharp) kellyU = Math.min(1.0, kellyU);
+        if (profile.tier === 3) kellyU = Math.min(1.25, kellyU);
+
+        const edgePct = pickOver
+          ? (metrics.settledOverProb - hkjcVigFree.at(0)) * 100
+          : (metrics.settledUnderProb - hkjcVigFree.at(1)) * 100;
+
+        return {
+          ...lnObj,
+          metrics,
+          hkjcVigFree,
+          overroundPct,
+          kOver,
+          kUnder,
+          bestSide,
+          bestEvPct,
+          edgePct,
+          kellyUnits: Number(kellyU.toFixed(2))
+        };
+      });
+
+      // Pick the single highest post-vig EV line
+      let bestLineEval = evaluatedLines.at(0);
+      for (const item of evaluatedLines) {
+        if (item.bestEvPct > bestLineEval.bestEvPct) {
+          bestLineEval = item;
+        }
+      }
+
+      // Odds movement & Contrarian-safe Reverse Steam Veto
+      const dropPctH = ((mainEntry.openHigh - mainEntry.oddsHigh) / mainEntry.openHigh) * 100;
+      const dropPctL = ((mainEntry.openLow - mainEntry.oddsLow) / mainEntry.openLow) * 100;
+      const maxAbsMove = Math.max(Math.abs(dropPctH), Math.abs(dropPctL));
+
+      const hkjcMoved AgainstPick =
+        (bestLineEval.bestSide === "OVER" && dropPctL >= dropThreshold) ||
+        (bestLineEval.bestSide === "UNDER" && dropPctH >= dropThreshold);
+
+      // IMPORTANT v26.1 FIX: If HKJC retail bettors crash Over (e.g. 1.90 -> 1.70) pushing Under up,
+      // DO NOT veto Under if live Pinnacle confirms Under value (sharpLambda <= lambdaFinal + 0.04)!
+      let reverseSteamVeto = false;
+      if (hkjcMovedAgainstPick) {
+        if (hasLiveSharp) {
+          const sharpDisagreesWithPick =
+            (bestLineEval.bestSide === "UNDER" && sharpLambda > hkjcMainLambda + 0.03) ||
+            (bestLineEval.bestSide === "OVER" && sharpLambda < hkjcMainLambda - 0.03);
+          reverseSteamVeto = sharpDisagreesWithPick;
+        } else {
+          reverseSteamVeto = true;
+        }
+      }
+
+      // Strategy EV Gate
+      let minEvGate = 0.8;
+      if (hasLiveSharp) {
+        if (strategyMode === "strict") minEvGate = 1.5;
+        else if (strategyMode === "standard") minEvGate = 0.8;
+        else minEvGate = 0.4;
+      } else {
+        if (strategyMode === "strict") minEvGate = 2.6;
+        else if (strategyMode === "standard") minEvGate = 2.0;
+        else minEvGate = 1.3;
+      }
+
+      // Extra guardrail if HKJC margin > 8.6%
+      if (bestLineEval.overroundPct > 8.6 && !hasLiveSharp) {
+        minEvGate = Math.max(minEvGate, 2.5);
+      }
 
       let tier = "pass";
       let grade = "-";
-      let verdictText = "放棄投注 (無優勢)";
-      let reason = "";
-
-      if (strategyMode === "strict") {
-        if (rawEvPct >= 1.2) { tier = "bet"; grade = rawEvPct >= 2.5 ? "A+" : "A"; }
-        else if (rawEvPct >= 0.0 || bestEdge >= 3.0) { tier = "hold"; grade = "B"; }
-      } else if (strategyMode === "standard") {
-        if (rawEvPct >= 0.2 || (bestEdge >= 2.8 && rawEvPct >= -1.0)) { tier = "bet"; grade = rawEvPct >= 1.5 ? "A+" : "A"; }
-        else if (bestEdge >= 1.8 && rawEvPct >= -2.0) { tier = "hold"; grade = "B"; }
-      } else {
-        if (rawEvPct >= 0.0 || bestEdge >= 1.8) { tier = "bet"; grade = "A"; }
-        else if (bestEdge >= 1.2) { tier = "hold"; grade = "B"; }
+      if (bestLineEval.bestEvPct >= minEvGate && bestLineEval.kellyUnits >= 0.25 && !reverseSteamVeto) {
+        tier = "bet";
+        grade = bestLineEval.bestEvPct >= 3.0 ? "A+" : "A";
+      } else if (bestLineEval.bestEvPct >= 0.25 || (bestLineEval.bestEvPct >= minEvGate && reverseSteamVeto)) {
+        tier = "hold";
+        grade = "B";
       }
 
-      if (tier === "bet") {
-        verdictText = grade + "級推薦：" + bestSideLabel + " (" + kellyUnits + "u)";
-        reason = "對標 " + sharp.source + " 具備 +" + bestEdge.toFixed(1) + "% 顯著優勢｜真實扣水EV " + (rawEvPct >= 0 ? "+" : "") + rawEvPct.toFixed(2) + "%｜建議注碼 " + kellyUnits + " 注。";
-      } else if (tier === "hold") {
-        verdictText = "B級觀望：傾向" + bestSideLabel;
-        reason = "具備邊際優勢 +" + bestEdge.toFixed(1) + "%（扣水EV " + (rawEvPct >= 0 ? "+" : "") + rawEvPct.toFixed(2) + "%），建議等待走地升水。";
-      } else {
-        verdictText = "放棄投注 (無優勢)";
-        reason = "馬會賠率與國際尖端盤口相符，扣水EV " + (rawEvPct >= 0 ? "+" : "") + rawEvPct.toFixed(2) + "%，未達獲利門檻。";
-      }
+      const pinFairProbs = pin ? shinDeVig([pin.over, pin.under]) : null;
 
       return {
-        lineStr, openLine, lineShifted, oddsH, oddsL, openH, openL,
-        dropPctH, dropPctL, hasAnyMove, marketLambda, openMarketLambda,
-        sharp, lambdaFinal, asian,
-        modelOver: asian.settledOverProb, modelUnder: asian.settledUnderProb,
-        rawEvPct, bestSide, bestSideLabel, bestEdge, pickedOdds,
-        kellyUnits, grade, tier, verdictText, reason
+        raw: m,
+        id: String(m.id || m.code),
+        code: m.code || m.id || "FB",
+        league: m.league || "足球賽事",
+        home: m.home,
+        away: m.away,
+        kickoff: m.kickoff,
+        isManual: Boolean(m.isManual),
+        allLinesCount: allLines.length,
+        evaluatedLines,
+        best: bestLineEval,
+        pin,
+        pinFairProbs,
+        hasLiveSharp,
+        sharpSource,
+        sharpLambda,
+        hkjcMainLambda,
+        openMainLambda,
+        lambdaFinal,
+        homeShare,
+        hasTeamData,
+        rawTeamGoals,
+        dropPctH,
+        dropPctL,
+        maxAbsMove,
+        reverseSteamVeto,
+        tier,
+        grade
       };
     }
 
-    function getSavedCloudCfg() {
-      return JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
-    }
+    // =========================================================================
+    // DATA MERGING, CLOUD SYNC (ZERO-QUOTA ETAG) & PINNACLE BROWSER FETCH
+    // =========================================================================
+    function buildMergedMatchList() {
+      const manualMap = loadJsonStorage(MANUAL_STORE_KEY, {});
+      const byId = new Map();
+      const nowMs = Date.now();
 
-    function detectGithubRepo() {
-      const saved = getSavedCloudCfg();
-      if (saved.owner && saved.repo) return saved;
-      const host = location.hostname;
-      const pathSegs = location.pathname.split("/").filter(Boolean);
-      if (host.endsWith(".github.io")) {
-        const owner = host.replace(".github.io", "");
-        const firstSeg = pathSegs.at(0) || "";
-        const isRootRepo = !firstSeg || firstSeg.endsWith(".html");
-        const repo = isRootRepo ? (owner + ".github.io") : firstSeg;
-        if (owner && repo) return { owner, repo, branch: saved.branch || "", token: saved.token || "", autoWake: saved.autoWake !== false };
-      }
-      return { owner: saved.owner || "", repo: saved.repo || "", branch: saved.branch || "", token: saved.token || "", autoWake: saved.autoWake !== false };
-    }
-
-    function openGithubActions() {
-      const { owner, repo } = detectGithubRepo();
-      if (owner && repo) window.open("https://github.com/" + owner + "/" + repo + "/actions", "_blank", "noopener");
-      else openCloudModal();
-    }
-
-    async function triggerCloudWorkflow(manualClick = false) {
-      const cfg = detectGithubRepo();
-      const wakeBanner = document.getElementById("wakeProgressBanner");
-      const wakeText = document.getElementById("wakeProgressText");
-
-      if (!cfg.owner || !cfg.repo || !cfg.token) {
-        if (manualClick) openCloudModal();
-        return;
+      for (const m of rawCloudMatches) {
+        const koMs = m.kickoff ? Date.parse(m.kickoff) : null;
+        // Keep upcoming matches (allow 5-min grace buffer)
+        if (koMs && !Number.isNaN(koMs) && koMs < nowMs - 5 * 60 * 1000) continue;
+        const key = String(m.id || m.code);
+        byId.set(key, { ...m });
       }
 
-      const refBranch = cfg.branch || detectedBranch || "main";
-      try {
-        if (wakeBanner && wakeText) {
-          wakeBanner.className = "wake-banner show";
-          wakeText.textContent = "正在遠端喚醒 GitHub 雲端爬蟲抓取最新馬會盤口，約需 50 至 75 秒...";
-        }
-        addLog("已發送 workflow_dispatch 喚醒指令 (分支: " + refBranch + ")...");
-
-        const resp = await fetch(
-          "https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo + "/actions/workflows/hkjc_sync.yml/dispatches",
-          {
-            method: "POST",
-            headers: {
-              "Accept": "application/vnd.github+json",
-              "Authorization": "Bearer " + cfg.token,
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ ref: refBranch })
-          }
-        );
-
-        if (resp.status === 204 || resp.ok) {
-          lastAutoWakeMs = Date.now();
-          const prevIso = lastCloudUpdatedIso;
-          let elapsed = 0;
-          if (wakePollTimer) clearInterval(wakePollTimer);
-
-          wakePollTimer = setInterval(async () => {
-            elapsed += 8;
-            if (wakeText) wakeText.textContent = "雲端爬蟲正在前往足智彩抓取最新盤口... 已執行 " + elapsed + " 秒";
-            await syncNow(false);
-            if ((lastCloudUpdatedIso && lastCloudUpdatedIso !== prevIso) || elapsed >= 110) {
-              clearInterval(wakePollTimer);
-              wakePollTimer = null;
-              if (wakeBanner) wakeBanner.classList.remove("show");
-              if (lastCloudUpdatedIso && lastCloudUpdatedIso !== prevIso) {
-                addLog("雲端即時抓盤完成！已自動載入最新馬會賽事與賠率。");
-              }
-            }
-          }, 8000);
+      // Overlay manual overrides so auto-sync NEVER wipes user edits
+      for (const [key, override] of Object.entries(manualMap)) {
+        if (byId.has(key)) {
+          const base = byId.get(key);
+          byId.set(key, {
+            ...base,
+            ...override,
+            isManual: true
+          });
         } else {
-          if (wakeBanner) wakeBanner.classList.remove("show");
-          addLog("雲端喚醒失敗 (HTTP " + resp.status + ")，請確認權杖具備 Actions Read & Write 權限。");
+          byId.set(key, { ...override, isManual: true });
+        }
+      }
+
+      const openingMem = loadJsonStorage(ODDS_MEM_KEY, {});
+      const out = [];
+      for (const m of byId.values()) {
+        out.push(evaluateMatchV26_1(m, openingMem));
+      }
+      saveJsonStorage(ODDS_MEM_KEY, openingMem);
+      evaluatedMatches = out;
+    }
+
+    async function syncCloudData(forceBypassEtag = false) {
+      const statusEl = document.getElementById("syncStatusText");
+      try {
+        statusEl.textContent = "正在檢查雲端最新盤口...";
+        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_PATH}`;
+        const headers = { Accept: "application/vnd.github.v3.raw" };
+        if (cachedCommitEtag && !forceBypassEtag) {
+          headers["If-None-Match"] = cachedCommitEtag;
+        }
+
+        const res = await fetch(apiUrl, { headers, cache: "no-store" });
+        if (res.status === 304) {
+          const tStr = new Date().toLocaleTimeString("zh-HK", { hour12: false });
+          statusEl.textContent = `雲端已同步 (無新變動，零配額檢查於 ${tStr})`;
+          renderAll();
+          return;
+        }
+
+        if (res.ok) {
+          cachedCommitEtag = res.headers.get("ETag") || "";
+          const payload = await res.json();
+          const list = Array.isArray(payload) ? payload : (payload.matches || []);
+          rawCloudMatches = list;
+          const upd = payload.updatedAt
+            ? new Date(payload.updatedAt).toLocaleString("zh-HK", { hour12: false })
+            : new Date().toLocaleTimeString("zh-HK", { hour12: false });
+          statusEl.textContent = `雲端同步成功 | 數據時間：${upd} | 共載入 ${list.length} 場賽事`;
+          renderAll();
+          populateManualPicker();
+          return;
+        }
+
+        // Fallback to relative GitHub Pages path / jsDelivr if GitHub API rate-limited
+        const fallbackRes = await fetch(`./${DATA_PATH}?t=${Date.now()}`);
+        if (fallbackRes.ok) {
+          const payload = await fallbackRes.json();
+          rawCloudMatches = Array.isArray(payload) ? payload : (payload.matches || []);
+          statusEl.textContent = `透過 Pages CDN 載入成功 (${rawCloudMatches.length} 場賽事)`;
+          renderAll();
+          populateManualPicker();
+        } else {
+          statusEl.textContent = "目前尚未讀取到雲端 JSON，您可直接使用「手動新增 / 修改賠率」功能。";
+          renderAll();
         }
       } catch (err) {
-        if (wakeBanner) wakeBanner.classList.remove("show");
+        statusEl.textContent = `離線 / 本機模式 (${err.message}) — 手動輸入功能正常運作`;
+        renderAll();
       }
     }
 
-    async function fetchZeroCacheCloudJson(manualBust = false) {
-      const cfg = detectGithubRepo();
-      const { owner, repo, branch } = cfg;
-      const branchesToTry = branch ? Array.of(branch) : (detectedBranch ? Array.of(detectedBranch) : "main,master".split(","));
-      const candidates = Array.of();
+    function normToken(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/\b(fc|sc|cf|afc|united|utd|city|town|rovers|wanderers|athletic|club|deportivo|real|sporting)\b/g, (m) => `_${m}_`)
+        .replace(/[^a-z\d_]/g, "");
+    }
 
-      if (owner && repo) {
-        for (const br of branchesToTry) {
-          try {
-            const headers = { "Accept": "application/vnd.github+json" };
-            if (cfg.token) headers["Authorization"] = "Bearer " + cfg.token;
-            if (cachedCommitEtag && detectedBranch === br && !manualBust) headers["If-None-Match"] = cachedCommitEtag;
+    async function fetchClientSidePinnacleIfConfigured() {
+      const apiKey = (localStorage.getItem(API_KEY_STORE) || "").trim();
+      const msgEl = document.getElementById("pinFetchResultMsg");
+      if (!apiKey) return;
+      try {
+        if (msgEl) msgEl.textContent = "正在拉取 Pinnacle 國際盤口...";
+        const sports = [
+          "soccer_epl",
+          "soccer_spain_la_liga",
+          "soccer_italy_serie_a",
+          "soccer_germany_bundesliga",
+          "soccer_france_ligue_one",
+          "soccer_uefa_champs_league",
+          "soccer_japan_j_league"
+        ];
+        let matchedCount = 0;
+        for (const sp of sports) {
+          const url = `https://api.the-odds-api.com/v4/sports/${sp}/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=eu&markets=totals&bookmakers=pinnacle`;
+          const r = await fetch(url);
+          if (!r.ok) continue;
+          const events = await r.json();
+          for (const ev of events) {
+            const pinBook = (ev.bookmakers || []).find(b => b.key === "pinnacle");
+            if (!pinBook) continue;
+            const mkt = (pinBook.markets || []).find(x => x.key === "totals");
+            if (!mkt || !mkt.outcomes) continue;
+            const overOut = mkt.outcomes.find(o => o.name === "Over");
+            const underOut = mkt.outcomes.find(o => o.name === "Under");
+            if (!overOut || !underOut) continue;
 
-            const shaRes = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/commits/" + br, { headers, cache: "no-store" });
-            if (shaRes.status === 304 && cachedCloudPayload) {
-              return { data: cachedCloudPayload, mode: "ETag最新" };
-            }
-            if (shaRes.ok) {
-              detectedBranch = br;
-              const shaObj = await shaRes.json();
-              const sha = shaObj && shaObj.sha ? String(shaObj.sha) : "";
-              if (sha) {
-                const fresh = await fetch("https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + sha + "/data/hkjc_hilo.json", { cache: "no-store" });
-                if (fresh.ok) {
-                  const j = await fresh.json();
-                  cachedCommitSha = sha;
-                  cachedCloudPayload = j;
-                  return { data: j, mode: "SHA直連 (" + sha.slice(0, 7) + ")" };
-                }
+            const evHome = normToken(ev.home_team);
+            const evAway = normToken(ev.away_team);
+            const evTime = Date.parse(ev.commence_time);
+
+            for (const m of rawCloudMatches) {
+              const mHome = normToken(m.homeEn || m.home);
+              const mAway = normToken(m.awayEn || m.away);
+              const mTime = m.kickoff ? Date.parse(m.kickoff) : 0;
+              const timeClose = !mTime || Math.abs(evTime - mTime) <= 6 * 3600 * 1000;
+              if (timeClose && mHome && evHome && (mHome === evHome || mAway === evAway)) {
+                pinnacleDataMap.set(String(m.id || m.code), {
+                  line: String(overOut.point),
+                  over: Number(overOut.price),
+                  under: Number(underOut.price),
+                  book: "Pinnacle (API)"
+                });
+                matchedCount++;
               }
             }
-          } catch (e) {}
-
-          const parallelUrls = Array.of(
-            "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + br + "/data/hkjc_hilo.json?t=" + Date.now(),
-            "https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + br + "/data/hkjc_hilo.json?t=" + Date.now()
-          );
-          for (const u of parallelUrls) {
-            try {
-              const r = await fetch(u, { cache: "no-store" });
-              if (r.ok) candidates.push(await r.json());
-            } catch (e) {}
           }
         }
-      }
-
-      try {
-        const localRes = await fetch("./data/hkjc_hilo.json?t=" + Date.now(), { cache: "no-store" });
-        if (localRes.ok) candidates.push(await localRes.json());
-      } catch (e) {}
-
-      if (candidates.length > 0) {
-        candidates.sort((a, b) => Date.parse(b.updatedAtIso || 0) - Date.parse(a.updatedAtIso || 0));
-        return { data: candidates.at(0), mode: "多路競速最新" };
-      }
-      throw new Error("無法讀取雲端 data/hkjc_hilo.json");
-    }
-
-    async function syncNow(manual = false) {
-      const hkjcPill = document.getElementById("hkjcPill");
-      const cloudTimePill = document.getElementById("cloudTimePill");
-      const pinnyPill = document.getElementById("pinnaclePill");
-
-      try {
-        if (manual) addLog("正在讀取最新馬會盤口與國際尖端基準...");
-        const { data, mode } = await fetchZeroCacheCloudJson(manual);
-        const rawList = Array.isArray(data) ? data : (data.matches || Array.of());
-        const cloudHkt = data.updatedAtHkt || formatHktNow();
-        const cloudIso = data.updatedAtIso || "";
-
-        matches = rawList;
-        if (!selectedId && matches.length > 0) selectedId = matches.at(0).id;
-
-        const ageMin = cloudIso ? Math.round((Date.now() - Date.parse(cloudIso)) / 60000) : 0;
-        const isStale = !isNaN(ageMin) && ageMin > 30;
-
-        hkjcPill.className = "feed-pill ok";
-        hkjcPill.textContent = "馬會雲端：" + matches.length + " 場 (" + mode + ")";
-
-        cloudTimePill.className = isStale ? "feed-pill err" : "feed-pill ok";
-        cloudTimePill.textContent = "抓盤時效：" + cloudHkt + (isStale ? (" (滯後" + ageMin + "分)") : " (最新)");
-
-        pinnyPill.className = "feed-pill ok";
-        pinnyPill.textContent = "Pinnacle對標：已就緒";
-
-        const cfg = detectGithubRepo();
-        if (isStale && cfg.token && cfg.autoWake && (Date.now() - lastAutoWakeMs > 180000)) {
-          triggerCloudWorkflow(false);
-        }
-
-        const banner = document.getElementById("staleAlertBanner");
-        if (banner) {
-          if (isStale) {
-            banner.className = "stale-alert show";
-            document.getElementById("staleAlertText").textContent = "雲端抓盤時效提醒：最後更新於 " + cloudHkt + "（距今約 " + ageMin + " 分鐘）。請點擊右側「一鍵喚醒雲端即時抓盤」立即自動更新！";
-          } else {
-            banner.classList.remove("show");
-          }
-        }
-
+        if (msgEl) msgEl.textContent = `已成功配對 ${matchedCount} 場實時 Pinnacle 盤口！`;
         renderAll();
-      } catch (err) {
-        hkjcPill.className = "feed-pill err";
-        hkjcPill.textContent = "馬會雲端：連線異常";
-        addLog("讀取錯誤：" + err.message);
+      } catch (e) {
+        if (msgEl) msgEl.textContent = `拉取失敗: ${e.message}`;
       }
-      countdown = syncIntervalSec;
     }
 
-    function setStrategyMode(mode) {
-      strategyMode = mode;
-      localStorage.setItem("hkjc_v26_mode", mode);
-      "strict,standard,active".split(",").forEach(k => {
-        const el = document.getElementById("modeBtn_" + k);
-        if (el) el.classList.toggle("active", k === mode);
-      });
-      renderAll();
-    }
-
-    function setDropThreshold(val) {
-      dropThreshold = parseFloat(val) || 3.0;
-      localStorage.setItem("hkjc_v26_drop", String(dropThreshold));
-      renderAll();
-    }
-
-    function setFilter(f, btn) {
-      activeFilter = f;
-      document.querySelectorAll(".chip:not(.chip-time)").forEach(c => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderAll();
-    }
-
-    function setTimeFilter(tf, btn) {
-      activeTimeFilter = tf;
-      document.querySelectorAll(".chip-time").forEach(c => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderAll();
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function formatKickoffHkt(isoStr) {
+      if (!isoStr) return "時間待定";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return String(isoStr);
+      const wkNames = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+      const hk = new Date(d.toLocaleString("en-US", { timeZone: "Asia/Hong_Kong" }));
+      const dd = String(hk.getDate()).padStart(2, "0");
+      const mm = String(hk.getMonth() + 1).padStart(2, "0");
+      const hh = String(hk.getHours()).padStart(2, "0");
+      const mi = String(hk.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm} (${wkNames.at(hk.getDay())}) ${hh}:${mi}`;
     }
 
     function renderAll() {
-      const nowMs = Date.now();
-      matches = matches.filter(m => !m.kickoffMs || m.kickoffMs > nowMs - 120000);
+      buildMergedMatchList();
 
-      const evaluated = matches.map(m => ({ m, ev: evaluateMatch(m) }));
-      const betList = evaluated.filter(x => x.ev.tier === "bet");
-      const betOverCnt = betList.filter(x => x.ev.bestSide === "OVER").length;
-      const betUnderCnt = betList.length - betOverCnt;
+      let totalLinesScanned = 0;
+      let betCount = 0;
+      let betOver = 0;
+      let betUnder = 0;
+      let holdCount = 0;
+      let pinCount = 0;
+      let passCount = 0;
 
-      document.getElementById("kpiTotal").textContent = evaluated.length;
-      document.getElementById("kpiBet").textContent = betList.length + " (大" + betOverCnt + "/細" + betUnderCnt + ")";
-      document.getElementById("kpiHold").textContent = evaluated.filter(x => x.ev.tier === "hold").length;
-      document.getElementById("kpiPinny").textContent = evaluated.filter(x => Math.abs(x.ev.bestEdge) >= 2.5).length;
-      document.getElementById("kpiPass").textContent = evaluated.filter(x => x.ev.tier === "pass").length;
-
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const sortBy = document.getElementById("sortSelect").value;
-
-      let filtered = evaluated.filter(({ m, ev }) => {
-        if (activeFilter === "bet" && ev.tier !== "bet") return false;
-        if (activeFilter === "hold" && ev.tier !== "hold") return false;
-        if (activeFilter === "pass" && ev.tier !== "pass") return false;
-        if (activeFilter === "pinny" && Math.abs(ev.bestEdge) < 2.5) return false;
-        if (activeFilter === "moved" && !ev.hasAnyMove) return false;
-        if (activeFilter === "over" && ev.bestSide !== "OVER") return false;
-        if (activeFilter === "under" && ev.bestSide !== "UNDER") return false;
-        if (activeTimeFilter !== "all" && m.kickoffMs > 0) {
-          const hrs = parseFloat(activeTimeFilter);
-          if (m.kickoffMs - nowMs > hrs * 3600000) return false;
+      for (const item of evaluatedMatches) {
+        totalLinesScanned += item.allLinesCount;
+        if (item.hasLiveSharp) pinCount++;
+        if (item.tier === "bet") {
+          betCount++;
+          if (item.best.bestSide === "OVER") betOver++;
+          else betUnder++;
+        } else if (item.tier === "hold") {
+          holdCount++;
+        } else {
+          passCount++;
         }
-        if (q) {
-          const hay = (m.id + " " + m.league + " " + m.home + " " + m.away).toLowerCase();
-          if (!hay.includes(q)) return false;
+      }
+
+      document.getElementById("statTotal").textContent = `${evaluatedMatches.length} (${totalLinesScanned}線)`;
+      document.getElementById("statBet").textContent = `${betCount} (大${betOver}/細${betUnder})`;
+      document.getElementById("statHold").textContent = String(holdCount);
+      document.getElementById("statPinCount").textContent = String(pinCount);
+      document.getElementById("statPass").textContent = String(passCount);
+
+      // Apply user filters
+      const nowMs = Date.now();
+      let filtered = evaluatedMatches.filter(item => {
+        if (activeFilter === "bet" && item.tier !== "bet") return false;
+        if (activeFilter === "hold" && item.tier !== "hold") return false;
+        if (activeFilter === "pin" && !item.hasLiveSharp) return false;
+        if (activeFilter === "over" && item.best.bestSide !== "OVER") return false;
+        if (activeFilter === "under" && item.best.bestSide !== "UNDER") return false;
+        if (activeFilter === "manual" && !item.isManual) return false;
+
+        if (timeWindowHours !== "all" && item.kickoff) {
+          const ko = Date.parse(item.kickoff);
+          if (!Number.isNaN(ko)) {
+            const hrs = (ko - nowMs) / 3600000;
+            if (hrs > Number(timeWindowHours) || hrs < -0.2) return false;
+          }
+        }
+
+        if (searchQuery) {
+          const hay = `${item.code} ${item.league} ${item.home} ${item.away} ${item.raw.homeEn || ""} ${item.raw.awayEn || ""}`.toLowerCase();
+          if (!hay.includes(searchQuery.toLowerCase())) return false;
         }
         return true;
       });
 
+      // Apply sorting (including working 'drop' comparator!)
       filtered.sort((a, b) => {
-        if (sortBy === "ev") return b.ev.rawEvPct - a.ev.rawEvPct;
-        if (sortBy === "kelly") return b.ev.kellyUnits - a.ev.kellyUnits;
-        if (sortBy === "pinny") return b.ev.bestEdge - a.ev.bestEdge;
-        return (a.m.kickoffMs || 9e15) - (b.m.kickoffMs || 9e15);
+        if (sortMode === "ev") return b.best.bestEvPct - a.best.bestEvPct;
+        if (sortMode === "kelly") return b.best.kellyUnits - a.best.kellyUnits;
+        if (sortMode === "drop") return b.maxAbsMove - a.maxAbsMove;
+        const ta = a.kickoff ? Date.parse(a.kickoff) : Number.MAX_SAFE_INTEGER;
+        const tb = b.kickoff ? Date.parse(b.kickoff) : Number.MAX_SAFE_INTEGER;
+        return ta - tb;
       });
 
-      const listEl = document.getElementById("matchList");
+      const listEl = document.getElementById("matchListContainer");
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="match-card" style="text-align:center;color:var(--text-muted);padding:28px;">目前篩選條件下沒有賽事。</div>';
-        renderInspector();
+        listEl.innerHTML = `<div class="stat-card" style="text-align:center; padding:32px; color:var(--muted);">
+          目前篩選條件下沒有符合的賽事。可切換上方篩選按鈕，或點擊右上角「✏️ 手動新增 / 修改賠率」即時試算。
+        </div>`;
         return;
       }
 
-      let html = "";
-      let lastDateGroup = "";
-      for (const { m, ev } of filtered) {
-        if (sortBy === "time") {
-          const dg = formatDateHeaderHkt(m.kickoffMs);
-          if (dg !== lastDateGroup) {
-            lastDateGroup = dg;
-            html += '<div class="date-group-header"><span>' + dg + '</span><span class="date-group-sub">香港時間 HKT</span></div>';
-          }
-        }
-        const vClass = ev.tier === "bet" ? "v-bet" : (ev.tier === "hold" ? "v-hold" : "v-pass");
-        const isSel = m.id === selectedId ? " selected" : "";
-
-        html += '<div class="match-card' + isSel + '" onclick="selectMatch(\'' + m.id + '\')">' +
-          '<div class="card-top">' +
-            '<div><span class="ko-badge">' + formatKickoffHkt(m.kickoffMs) + '</span><span class="fb-code">' + m.id + '</span><span>' + (m.league || "足球賽事") + '</span></div>' +
-            '<span class="line-pill">球線 ' + ev.lineStr + '</span>' +
-          '</div>' +
-          '<div class="teams-row">' +
-            '<div><div class="teams-title">' + m.home + ' 對 ' + m.away + '</div></div>' +
-            '<span class="verdict-badge ' + vClass + '">' + ev.verdictText + '</span>' +
-          '</div>' +
-          '<div class="metrics-strip">' +
-            '<div><span class="m-label">馬會賠率 (大/細)</span><span class="m-val">' + ev.oddsH.toFixed(2) + ' / ' + ev.oddsL.toFixed(2) + '</span></div>' +
-            '<div><span class="m-label">Pinnacle對標 (大/細)</span><span class="m-val" style="color:var(--pinny-orange);">' + ev.sharp.pinnyOver.toFixed(2) + ' / ' + ev.sharp.pinnyUnder.toFixed(2) + '</span></div>' +
-            '<div><span class="m-label">真實贏率 (走水' + Math.round(ev.asian.pPush * 100) + '%)</span><span class="m-val">' + Math.round(ev.asian.pOverWin * 100) + '% / ' + Math.round(ev.asian.pUnderWin * 100) + '%</span></div>' +
-            '<div><span class="m-label">尖端優勢 ｜ 扣水EV</span><span class="m-val" style="color:' + (ev.rawEvPct >= 0 ? '#34d399' : '#fbbf24') + ';">' + (ev.bestEdge >= 0 ? '+' : '') + ev.bestEdge.toFixed(1) + '% ｜ ' + (ev.rawEvPct >= 0 ? '+' : '') + ev.rawEvPct.toFixed(1) + '%</span></div>' +
-          '</div>' +
-          '<div class="live-telemetry">' +
-            '<span class="tele-tag pinny">' + ev.sharp.source + ' 對標</span>' +
-            (ev.tier === "bet" ? '<span class="tele-tag kelly">建議注碼：' + ev.kellyUnits + ' 注 (' + ev.grade + '級)</span>' : '') +
-          '</div>' +
-          '<div style="margin-top:8px;font-size:0.74rem;color:var(--text-muted);">' + ev.reason + '</div>' +
-        '</div>';
+      if (!selectedMatchId || !filtered.some(x => x.id === selectedMatchId)) {
+        selectedMatchId = filtered.at(0).id;
       }
-      listEl.innerHTML = html;
-      renderInspector();
+
+      listEl.innerHTML = filtered.map(item => {
+        const b = item.best;
+        const sideCh = b.bestSide === "OVER" ? "大" : "細";
+        let recClass = "rec-pass";
+        let recLabel = `放棄投注 (最高EV ${b.bestEvPct >= 0 ? "+" : ""}${b.bestEvPct.toFixed(1)}%)`;
+        if (item.tier === "bet") {
+          recClass = "rec-bet";
+          recLabel = `${item.grade}級推薦：${sideCh} (${b.line}) (${b.kellyUnits}u)`;
+        } else if (item.tier === "hold") {
+          recClass = "rec-hold";
+          recLabel = item.reverseSteamVeto
+            ? `B級觀望：逆向落飛警戒 (${sideCh} ${b.line})`
+            : `B級輕注觀望：${sideCh} (${b.line})`;
+        }
+
+        const pinText = item.pin
+          ? `${item.pin.over.toFixed(2)} / ${item.pin.under.toFixed(2)} (${item.pin.line})`
+          : "無外盤 (純數據基準)";
+
+        const evSign = b.bestEvPct >= 0 ? "+" : "";
+        const edgeSign = b.edgePct >= 0 ? "+" : "";
+
+        return `
+          <div class="match-card ${item.id === selectedMatchId ? "selected" : ""}" data-mid="${item.id}">
+            <div class="mc-top">
+              <div>
+                <span class="kickoff-tag">${formatKickoffHkt(item.kickoff)}</span>
+                <strong style="color:#e2e8f0; margin-left:6px;">${item.code}</strong>
+                <span style="margin-left:6px;">${item.league}</span>
+                ${item.isManual ? `<span style="color:#fbbf24; margin-left:6px;">[手動修改]</span>` : ""}
+              </div>
+              <div>
+                <span class="line-badge">最佳球線 ${b.line} ${item.allLinesCount > 1 ? `(共${item.allLinesCount}線)` : ""}</span>
+              </div>
+            </div>
+            <div class="mc-teams">
+              <div class="team-title">${item.home} <span style="color:var(--muted); font-weight:400;">對</span> ${item.away}</div>
+              <div class="rec-badge ${recClass}">${recLabel}</div>
+            </div>
+            <div class="mc-metrics">
+              <div>
+                <div class="m-lbl">馬會賠率 (${b.line} 大/細)</div>
+                <div class="m-val">${b.oddsHigh.toFixed(2)} / ${b.oddsLow.toFixed(2)}</div>
+              </div>
+              <div>
+                <div class="m-lbl">Pinnacle對標 (大/細)</div>
+                <div class="m-val" style="color:${item.hasLiveSharp ? "var(--accent)" : "var(--muted)"};">${pinText}</div>
+              </div>
+              <div>
+                <div class="m-lbl">真實贏率 (走水後大/細)</div>
+                <div class="m-val">${(b.metrics.settledOverProb * 100).toFixed(1)}% / ${(b.metrics.settledUnderProb * 100).toFixed(1)}%</div>
+              </div>
+              <div>
+                <div class="m-lbl">機率優勢 | 扣水EV</div>
+                <div class="m-val ${b.bestEvPct > 0 ? "pos" : "neg"}">${edgeSign}${b.edgePct.toFixed(1)}% | ${evSign}${b.bestEvPct.toFixed(2)}%</div>
+              </div>
+            </div>
+            <div class="mc-foot">
+              <span>基準來源：${item.sharpSource} | 預期總入球 &lambda; = ${item.lambdaFinal.toFixed(2)}</span>
+              <span>快速改賠率：<a href="#" class="quick-edit-link" data-editid="${item.id}" style="color:var(--blue);">點擊修改</a></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const activeObj = evaluatedMatches.find(x => x.id === selectedMatchId) || filtered.at(0);
+      renderDetailPanel(activeObj);
     }
 
-    function selectMatch(id) {
-      selectedId = id;
+    function renderDetailPanel(item) {
+      const panel = document.getElementById("detailPanel");
+      if (!item) return;
+
+      const b = item.best;
+      const sideCh = b.bestSide === "OVER" ? "大" : "細";
+      const rowsHtml = item.evaluatedLines.map(ln => {
+        const isBest = ln.line === b.line;
+        const sCh = ln.bestSide === "OVER" ? "大" : "細";
+        const evStr = `${ln.bestEvPct >= 0 ? "+" : ""}${ln.bestEvPct.toFixed(2)}%`;
+        return `
+          <tr class="${isBest ? "best-line-row" : ""}">
+            <td><strong>${ln.line}</strong> ${ln.isMain ? "<small style='color:var(--muted)'>(主)</small>" : ""}</td>
+            <td>${ln.oddsHigh.toFixed(2)} / ${ln.oddsLow.toFixed(2)}</td>
+            <td>${(ln.metrics.settledOverProb * 100).toFixed(1)}% / ${(ln.metrics.settledUnderProb * 100).toFixed(1)}%</td>
+            <td><strong>${sCh}</strong></td>
+            <td class="${ln.bestEvPct > 0 ? "pos" : "neg"}">${evStr}</td>
+            <td>${ln.kellyUnits}u</td>
+          </tr>
+        `;
+      }).join("");
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <div style="font-size:1.12rem; font-weight:800; color:#fff;">${item.code} ${item.home} 對 ${item.away}</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">
+              ${item.league} &middot; 開賽：${formatKickoffHkt(item.kickoff)}
+            </div>
+          </div>
+          <button class="btn" onclick="openManualForMatch('${item.id}')">✏️ 修改此場賠率</button>
+        </div>
+
+        <div class="detail-section">
+          <h4>📊 馬會全球線即時價值掃描 (自動挑選最高 +EV 球線)</h4>
+          <table class="lines-table">
+            <thead>
+              <tr>
+                <th>球線</th>
+                <th>馬會 大/細</th>
+                <th>模型贏率 大/細</th>
+                <th>最佳方向</th>
+                <th>扣水真實 EV</th>
+                <th>1/4 Kelly</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="detail-section">
+          <h4>🎯 國際尖端盤口與量化模型分解 (v26.1)</h4>
+          <div class="kv-row">
+            <span>基準數據來源</span>
+            <strong style="color:var(--accent);">${item.sharpSource}</strong>
+          </div>
+          <div class="kv-row">
+            <span>Pinnacle 去水公允機率 (大 / 細)</span>
+            <strong>${item.pinFairProbs ? `${(item.pinFairProbs.at(0) * 100).toFixed(1)}% / ${(item.pinFairProbs.at(1) * 100).toFixed(1)}%` : "未連接外盤 (不作假偏誤扣減)"}</strong>
+          </div>
+          <div class="kv-row">
+            <span>馬會主盤隱含入球期望值 (&lambda;_HKJC)</span>
+            <strong>${item.hkjcMainLambda.toFixed(3)} 球 (抽水 ${b.overroundPct.toFixed(2)}%)</strong>
+          </div>
+          <div class="kv-row">
+            <span>球隊實績場均入球數據 (ESPN GF+GA)</span>
+            <strong>${item.hasTeamData ? `${item.rawTeamGoals.toFixed(2)} 球` : "未配對 (純盤口模式)"}</strong>
+          </div>
+          <div class="kv-row">
+            <span>綜合校準總入球期望值 (&lambda;_Final)</span>
+            <strong style="color:var(--blue);">${item.lambdaFinal.toFixed(3)} 球 (主隊佔比 ${(item.homeShare * 100).toFixed(1)}%)</strong>
+          </div>
+          <div class="kv-row">
+            <span>最佳推薦球線及方向</span>
+            <strong class="${b.bestEvPct > 0 ? "pos" : "muted"}">${sideCh} [${b.line}] @ ${b.bestSide === "OVER" ? b.oddsHigh.toFixed(2) : b.oddsLow.toFixed(2)}</strong>
+          </div>
+          <div class="kv-row">
+            <span>對標真實扣水期望值 (+EV)</span>
+            <strong class="${b.bestEvPct > 0 ? "pos" : "neg"}">${b.bestEvPct >= 0 ? "+" : ""}${b.bestEvPct.toFixed(2)}%</strong>
+          </div>
+          <div class="kv-row">
+            <span>主盤開盤至今賠率變動 (大 / 細)</span>
+            <span>大 ${item.dropPctH >= 0 ? "跌 " + item.dropPctH.toFixed(1) + "%" : "升 " + Math.abs(item.dropPctH).toFixed(1) + "%"} | 細 ${item.dropPctL >= 0 ? "跌 " + item.dropPctL.toFixed(1) + "%" : "升 " + Math.abs(item.dropPctL).toFixed(1) + "%"}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // WORKING MODALS: MANUAL INPUT, PASTE PARSER & SETTINGS
+    // =========================================================================
+    function populateManualPicker() {
+      const picker = document.getElementById("manualMatchPicker");
+      const currentVal = picker.value;
+      const opts = [`<option value="">-- 新增自訂賽事 --</option>`];
+      for (const m of evaluatedMatches) {
+        opts.push(`<option value="${m.id}">${m.code} | ${m.home} 對 ${m.away} (現盤 ${m.best.line})</option>`);
+      }
+      picker.innerHTML = opts.join("");
+      picker.value = currentVal;
+    }
+
+    window.openManualForMatch = function(matchId) {
+      populateManualPicker();
+      const modal = document.getElementById("modalManual");
+      const picker = document.getElementById("manualMatchPicker");
+      const found = evaluatedMatches.find(x => x.id === String(matchId));
+      if (found) {
+        picker.value = found.id;
+        fillManualFormFromMatch(found);
+      } else {
+        picker.value = "";
+      }
+      modal.classList.add("open");
+    };
+
+    function fillManualFormFromMatch(item) {
+      document.getElementById("mCode").value = item.code || "";
+      document.getElementById("mLeague").value = item.league || "";
+      document.getElementById("mHome").value = item.home || "";
+      document.getElementById("mAway").value = item.away || "";
+      document.getElementById("mLine").value = item.best.line || "2.5";
+      document.getElementById("mOver").value = item.best.oddsHigh || "";
+      document.getElementById("mUnder").value = item.best.oddsLow || "";
+      if (item.evaluatedLines.length > 1) {
+        const second = item.evaluatedLines.find(l => l.line !== item.best.line);
+        document.getElementById("mExtraLine").value = second
+          ? `${second.line},${second.oddsHigh},${second.oddsLow}`
+          : "";
+      } else {
+        document.getElementById("mExtraLine").value = "";
+      }
+      if (item.pin) {
+        document.getElementById("mPinLine").value = item.pin.line || "2.5";
+        document.getElementById("mPinOdds").value = `${item.pin.over}/${item.pin.under}`;
+      } else {
+        document.getElementById("mPinLine").value = "";
+        document.getElementById("mPinOdds").value = "";
+      }
+    }
+
+    function saveManualMatchHandler() {
+      const pickerId = document.getElementById("manualMatchPicker").value;
+      const code = (document.getElementById("mCode").value || "FB9999").trim();
+      const league = (document.getElementById("mLeague").value || "自訂賽事").trim();
+      const home = (document.getElementById("mHome").value || "主隊").trim();
+      const away = (document.getElementById("mAway").value || "客隊").trim();
+      const lineStr = (document.getElementById("mLine").value || "2.5").trim();
+      const overVal = parseFloat(document.getElementById("mOver").value);
+      const underVal = parseFloat(document.getElementById("mUnder").value);
+
+      if (Number.isNaN(overVal) || Number.isNaN(underVal) || overVal <= 1.01 || underVal <= 1.01) {
+        alert("請輸入有效的大細十進制賠率（例如 1.75 及 1.98）！");
+        return;
+      }
+
+      const targetId = pickerId || code || `MANUAL_${Date.now()}`;
+      const existing = evaluatedMatches.find(x => x.id === targetId);
+      const baseLines = existing ? existing.evaluatedLines.map(l => ({
+        line: l.line,
+        oddsHigh: l.oddsHigh,
+        oddsLow: l.oddsLow,
+        openHigh: l.openHigh,
+        openLow: l.openLow,
+        isMain: l.isMain
+      })) : [];
+
+      const updatedLines = baseLines.filter(l => l.line !== lineStr);
+      updatedLines.unshift({
+        line: lineStr,
+        oddsHigh: overVal,
+        oddsLow: underVal,
+        openHigh: existing ? existing.best.openHigh : overVal,
+        openLow: existing ? existing.best.openLow : underVal,
+        isMain: true
+      });
+
+      const extraRaw = (document.getElementById("mExtraLine").value || "").trim();
+      if (extraRaw) {
+        const segs = extraRaw.split(/[,/\s]+/).filter(Boolean);
+        if (segs.length >= 3) {
+          const exOver = parseFloat(segs.at(-2));
+          const exUnder = parseFloat(segs.at(-1));
+          const exLine = segs.slice(0, segs.length - 2).join("/");
+          if (exLine && exOver > 1.01 && exUnder > 1.01) {
+            updatedLines.push({
+              line: exLine,
+              oddsHigh: exOver,
+              oddsLow: exUnder,
+              openHigh: exOver,
+              openLow: exUnder,
+              isMain: false
+            });
+          }
+        }
+      }
+
+      let pinObj = existing && existing.pin ? { ...existing.pin } : null;
+      const pinOddsRaw = (document.getElementById("mPinOdds").value || "").trim();
+      if (pinOddsRaw) {
+        const pSegs = pinOddsRaw.split(/[/,\s]+/).map(Number).filter(n => n > 1.01);
+        if (pSegs.length >= 2) {
+          pinObj = {
+            line: (document.getElementById("mPinLine").value || lineStr).trim(),
+            over: pSegs.at(0),
+            under: pSegs.at(1),
+            book: "Pinnacle (手動)"
+          };
+        }
+      }
+
+      const manualStore = loadJsonStorage(MANUAL_STORE_KEY, {});
+      manualStore[targetId] = {
+        id: targetId,
+        code,
+        league,
+        home,
+        away,
+        kickoff: existing ? existing.kickoff : new Date(Date.now() + 3600 * 1000).toISOString(),
+        line: lineStr,
+        oddsHigh: overVal,
+        oddsLow: underVal,
+        lines: updatedLines,
+        pinnacle: pinObj
+      };
+      saveJsonStorage(MANUAL_STORE_KEY, manualStore);
+
+      selectedMatchId = targetId;
+      document.getElementById("modalManual").classList.remove("open");
       renderAll();
     }
 
-    function renderInspector() {
-      const panel = document.getElementById("inspectorPanel");
-      const m = matches.find(x => x.id === selectedId) || matches.at(0);
-      if (!m) {
-        panel.innerHTML = '<div style="color:var(--text-muted);">目前尚無賽事。</div>';
+    function parsePastedTextHandler() {
+      const raw = (document.getElementById("pasteTextarea").value || "").trim();
+      if (!raw) {
+        alert("請先貼上賽事文字！");
         return;
       }
-      selectedId = m.id;
-      const ev = evaluateMatch(m);
-      const vClass = ev.tier === "bet" ? "v-bet" : (ev.tier === "hold" ? "v-hold" : "v-pass");
+      const rows = raw.split(/\n+/).map(r => r.trim()).filter(Boolean);
+      const manualStore = loadJsonStorage(MANUAL_STORE_KEY, {});
+      let imported = 0;
 
-      panel.innerHTML =
-        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">' +
-          '<div><h2 style="font-size:1.06rem;">' + m.id + ' ' + m.home + ' 對 ' + m.away + '</h2>' +
-          '<div style="font-size:0.75rem;color:var(--text-muted);">' + (m.league || "") + ' ・ 開賽：' + formatKickoffHkt(m.kickoffMs) + '</div></div>' +
-          '<span class="verdict-badge ' + vClass + '">' + ev.verdictText + '</span>' +
-        '</div>' +
+      for (const row of rows) {
+        const codeMatch = row.match(/(FB\d{3,5})/i);
+        const code = codeMatch ? codeMatch.at(1).toUpperCase() : `FB${Math.floor(1000 + Math.random() * 8999)}`;
+        const nums = row.replace(/FB\d{3,5}/gi, " ").match(/\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?/g) || [];
+        if (nums.length < 3) continue;
 
-        '<div class="section-title">國際尖端盤口對標 (Pinnacle / Bet365 vs 馬會足智彩)</div>' +
-        '<div class="factor-box">' +
-          '<div class="factor-row"><span>基準數據來源</span><strong style="color:var(--pinny-orange);">' + ev.sharp.source + '</strong></div>' +
-          '<div class="factor-row"><span>Pinnacle 尖端公允機率 (大/細)</span><strong>' + (ev.sharp.fairOver * 100).toFixed(1) + '% / ' + (ev.sharp.fairUnder * 100).toFixed(1) + '%</strong></div>' +
-          '<div class="factor-row"><span>馬會即時大/細賠率</span><strong>' + ev.oddsH.toFixed(2) + ' / ' + ev.oddsL.toFixed(2) + '</strong></div>' +
-          '<div class="factor-row"><span>對標 Pinnacle 真實期望值 (+EV)</span><strong style="color:' + (ev.rawEvPct >= 0 ? '#34d399' : '#fbbf24') + ';">' + (ev.rawEvPct >= 0 ? '+' : '') + ev.rawEvPct.toFixed(2) + '%</strong></div>' +
-          '<div class="factor-row"><span>建議注碼 (1/4 Kelly Sizing)</span><strong style="color:var(--hkjc-gold);">' + (ev.tier === "bet" ? (ev.kellyUnits + ' 注') : '0 注 (放棄)') + '</strong></div>' +
-        '</div>';
-    }
+        const underVal = parseFloat(nums.at(-1));
+        const overVal = parseFloat(nums.at(-2));
+        const lineStr = String(nums.at(-3));
+        if (overVal <= 1.01 || underVal <= 1.01) continue;
 
-    function openCloudModal() {
-      const cfg = detectGithubRepo();
-      document.getElementById("cfgOwner").value = cfg.owner || "";
-      document.getElementById("cfgRepo").value = cfg.repo || "";
-      document.getElementById("cfgBranch").value = cfg.branch || detectedBranch || "main";
-      document.getElementById("cfgToken").value = cfg.token || "";
-      document.getElementById("cfgOddsApiKey").value = cfg.oddsApiKey || "";
-      document.getElementById("cfgAutoWake").checked = cfg.autoWake !== false;
-      document.getElementById("cloudModal").classList.add("show");
-    }
-    function openPasteModal() { document.getElementById("pasteModal").classList.add("show"); }
-    function openAddModal() { document.getElementById("addModal").classList.add("show"); }
-    function closeModals() { document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("show")); }
-
-    function saveCloudConfig() {
-      const owner = document.getElementById("cfgOwner").value.trim();
-      const repo = document.getElementById("cfgRepo").value.trim();
-      const branch = document.getElementById("cfgBranch").value.trim();
-      const token = document.getElementById("cfgToken").value.trim();
-      const oddsApiKey = document.getElementById("cfgOddsApiKey").value.trim();
-      const autoWake = document.getElementById("cfgAutoWake").checked;
-      localStorage.setItem(CFG_KEY, JSON.stringify({ owner, repo, branch, token, oddsApiKey, autoWake }));
-      closeModals();
-      syncNow(true);
-    }
-
-    function hardResetCache() {
-      localStorage.removeItem(STORAGE_KEY);
-      location.href = location.pathname + "?v=26&t=" + Date.now();
-    }
-
-    function changeInterval(sec) {
-      syncIntervalSec = parseInt(sec, 10) || 45;
-      countdown = syncIntervalSec;
-    }
-
-    function init() {
-      setStrategyMode(strategyMode);
-      setInterval(() => {
-        const el = document.getElementById("hktClockPill");
-        if (el) el.textContent = "香港時間：" + formatHktNow() + " HKT";
-        countdown--;
-        if (countdown <= 0) {
-          countdown = syncIntervalSec;
-          syncNow(false);
+        let home = "主隊";
+        let away = "客隊";
+        const vsSplit = row.replace(/FB\d{3,5}/gi, "").split(/\s+(?:對|vs|v|VS)\s+/);
+        if (vsSplit.length >= 2) {
+          home = vsSplit.at(0).trim().slice(-16) || "主隊";
+          away = vsSplit.at(1).replace(/\d.*$/, "").trim().slice(0, 16) || "客隊";
         }
-        const nl = document.getElementById("nextSyncLabel");
-        if (nl) nl.textContent = "下次同步：" + countdown + "秒";
-      }, 1000);
-      syncNow(true);
+
+        manualStore[code] = {
+          id: code,
+          code,
+          league: "貼上匯入",
+          home,
+          away,
+          kickoff: new Date(Date.now() + 2 * 3600 * 1000).toISOString(),
+          line: lineStr,
+          oddsHigh: overVal,
+          oddsLow: underVal,
+          lines: [{ line: lineStr, oddsHigh: overVal, oddsLow: underVal, openHigh: overVal, openLow: underVal, isMain: true }]
+        };
+        selectedMatchId = code;
+        imported++;
+      }
+
+      if (imported === 0) {
+        alert("未能識別賠率格式！請確保每行包含：球線 大賠率 細賠率（例如：FB0130 主隊 對 客隊 2.5 1.75 1.98）");
+        return;
+      }
+      saveJsonStorage(MANUAL_STORE_KEY, manualStore);
+      document.getElementById("modalPaste").classList.remove("open");
+      document.getElementById("pasteTextarea").value = "";
+      renderAll();
     }
 
-    init();
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Strategy mode pills
+      document.querySelectorAll("[data-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          strategyMode = btn.getAttribute("data-mode");
+          renderAll();
+        });
+      });
+
+      // Multi-line toggle
+      const btnMulti = document.getElementById("btnToggleMultiLine");
+      btnMulti.addEventListener("click", () => {
+        compareAllLines = !compareAllLines;
+        btnMulti.classList.toggle("active-blue", compareAllLines);
+        btnMulti.textContent = compareAllLines
+          ? "✅ 自動比較馬會全部球線 (推薦最高EV球線)"
+          : "⚪ 只看馬會單一主盤";
+        renderAll();
+      });
+
+      document.getElementById("dropThresholdSelect").addEventListener("change", e => {
+        dropThreshold = parseFloat(e.target.value) || 3.5;
+        renderAll();
+      });
+
+      // Tier filters
+      document.querySelectorAll("#tierFilters .pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#tierFilters .pill").forEach(b => b.classList.remove("active-blue"));
+          btn.classList.add("active-blue");
+          activeFilter = btn.getAttribute("data-filter");
+          renderAll();
+        });
+      });
+
+      document.getElementById("timeWindowSelect").addEventListener("change", e => {
+        timeWindowHours = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", e => {
+        sortMode = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        searchQuery = e.target.value.trim();
+        renderAll();
+      });
+
+      // Match selection & quick edit delegation
+      document.getElementById("matchListContainer").addEventListener("click", e => {
+        const editLink = e.target.closest(".quick-edit-link");
+        if (editLink) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.openManualForMatch(editLink.getAttribute("data-editid"));
+          return;
+        }
+        const card = e.target.closest(".match-card");
+        if (card) {
+          selectedMatchId = card.getAttribute("data-mid");
+          renderAll();
+        }
+      });
+
+      // Top buttons & Modals
+      document.getElementById("btnOpenManual").addEventListener("click", () => {
+        populateManualPicker();
+        document.getElementById("modalManual").classList.add("open");
+      });
+
+      document.getElementById("manualMatchPicker").addEventListener("change", e => {
+        const found = evaluatedMatches.find(x => x.id === e.target.value);
+        if (found) fillManualFormFromMatch(found);
+      });
+
+      document.getElementById("btnSaveManual").addEventListener("click", saveManualMatchHandler);
+
+      document.getElementById("btnOpenPaste").addEventListener("click", () => {
+        document.getElementById("modalPaste").classList.add("open");
+      });
+
+      document.getElementById("btnRunPaste").addEventListener("click", parsePastedTextHandler);
+
+      document.getElementById("btnOpenSettings").addEventListener("click", () => {
+        document.getElementById("cfgOddsApiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
+        document.getElementById("modalSettings").classList.add("open");
+      });
+
+      document.getElementById("btnSaveSettings").addEventListener("click", async () => {
+        const k = document.getElementById("cfgOddsApiKeyInput").value.trim();
+        localStorage.setItem(API_KEY_STORE, k);
+        await fetchClientSidePinnacleIfConfigured();
+      });
+
+      document.getElementById("btnForceSync").addEventListener("click", () => {
+        syncCloudData(true);
+      });
+
+      document.getElementById("btnClearManual").addEventListener("click", () => {
+        if (confirm("確定要清除所有本機手動修改的賠率並恢復雲端原始賠率嗎？")) {
+          localStorage.removeItem(MANUAL_STORE_KEY);
+          renderAll();
+        }
+      });
+
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-close");
+          document.getElementById(id).classList.remove("open");
+        });
+      });
+
+      // Initial Cloud Sync + 60s Zero-Quota ETag Heartbeat
+      syncCloudData(false).then(() => {
+        fetchClientSidePinnacleIfConfigured();
+      });
+      setInterval(() => syncCloudData(false), 60000);
+    });
   </script>
 </body>
 </html>
