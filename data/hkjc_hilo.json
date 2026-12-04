@@ -1,8 +1,8 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T12:30:47.502805+08:00",
-  "updatedAtHkt": "04/12 12:30:47",
-  "count": 58,
+  "updatedAtIso": "2026-12-04T13:16:02.340086+08:00",
+  "updatedAtHkt": "04/12 13:16:02",
+  "count": 59,
   "matches": [
     {
       "id": "FB0131",
@@ -388,8 +388,8 @@
       "awayEn": "Jong AZ Alkmaar",
       "kickoffMs": 1796410800000,
       "line": "3.5",
-      "oddsHigh": 1.77,
-      "oddsLow": 1.93,
+      "oddsHigh": 1.81,
+      "oddsLow": 1.89,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -508,8 +508,8 @@
       "awayEn": "Roma",
       "kickoffMs": 1796413500000,
       "line": "2.5",
-      "oddsHigh": 1.64,
-      "oddsLow": 2.12,
+      "oddsHigh": 1.67,
+      "oddsLow": 2.07,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -688,8 +688,8 @@
       "awayEn": "Bucheon FC",
       "kickoffMs": 1796446800000,
       "line": "2.5",
-      "oddsHigh": 1.7,
-      "oddsLow": 2.02,
+      "oddsHigh": 1.76,
+      "oddsLow": 1.94,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -870,6 +870,21 @@
       "line": "3.0/3.5",
       "oddsHigh": 1.95,
       "oddsLow": 1.75,
+      "hadHome": 0.0,
+      "hadDraw": 0.0,
+      "hadAway": 0.0
+    },
+    {
+      "id": "FB0118",
+      "league": "泰國甲組聯賽",
+      "home": "四色菊聯",
+      "away": "南奔勇士",
+      "homeEn": "Sisaket Utd",
+      "awayEn": "Lamphun Warriors",
+      "kickoffMs": 1796470200000,
+      "line": "2.5",
+      "oddsHigh": 1.7,
+      "oddsLow": 2.02,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
