@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKJC HiLo Quant Engine v31.0</title>
+  <title>HKJC HiLo Quant Engine v32.0</title>
   <style>
     :root { --bg: #0b1120; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -40,7 +40,7 @@
 <div class="container">
   <header>
     <div>
-      <h1>HKJC HiLo Quant Engine v31.0</h1>
+      <h1>HKJC HiLo Quant Engine v32.0</h1>
       <div class="status" id="statusBar">Connecting to autonomous cloud feed...</div>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -106,9 +106,9 @@
 
 <script>
 const REPO = "wcybonzi/hkjc-hilo";
-const MANUAL_KEY = "hkjc_manual_v31";
+const MANUAL_KEY = "hkjc_manual_v32";
 const API_KEY_STORE = "hkjc_odds_api_key_v28";
-const SHARP_LS_CACHE = "hkjc_sharp_cache_v31";
+const SHARP_LS_CACHE = "hkjc_sharp_cache_v32";
 
 let cloudMatches = [];
 let clvLedger = [];
@@ -174,7 +174,6 @@ function poissonPmf(lambda, maxK = 16) {
   return pmf;
 }
 
-// Exact Analytical Dixon-Coles Bound + NB2 Overdispersion Ensemble (Preserves Marginal Means)
 function buildEnsemblePmf(lambdaTotal, homeShare, rhoRaw, alpha) {
   const lam = Math.max(0.35, lambdaTotal);
   const lh = lam * homeShare, la = lam * (1 - homeShare);
@@ -300,7 +299,6 @@ function evaluateMatch(m) {
     ? solveImpliedLambda(m.openLine || lines.at(0).line, m.openHigh, m.openLow, homeShare, rho, alpha)
     : hkjcLambda;
 
-  // Precision-Weighted Multi-Bookmaker Sharp Consensus
   const quotes = collectSharpQuotes(m);
   let qWeightSum = 0, qLamSum = 0, bestTier = 3;
   for (const q of quotes) {
@@ -314,7 +312,6 @@ function evaluateMatch(m) {
   const sharpLambda = qWeightSum > 0 ? (qLamSum / qWeightSum) : null;
   const formLambda = m.formGoals ? Number(m.formGoals) : null;
 
-  // Uncertainty Shrinkage toward HKJC market anchor to suppress noisy mirage bets
   let modelLambda = hkjcLambda;
   let sourceTag = "HKJC Curve Only";
   if (sharpLambda && bestTier === 1) {
@@ -442,9 +439,9 @@ async function syncAll(force = false) {
     cloudMatches = data.matches.filter(m => !m.kickoff || isNaN(Date.parse(m.kickoff)) || Date.parse(m.kickoff) > now - 120000);
     await syncBrowserSharpOdds(cloudMatches);
     const upd = data.updatedAt ? new Date(data.updatedAt).toLocaleString("en-GB", { timeZone: "Asia/Hong_Kong" }) : "Live";
-    statusEl.textContent = `v31.0 Auto-Sync (60s) | ${cloudMatches.length} Active Matches | Cloud Synced: ${upd} HKT`;
+    statusEl.textContent = `v32.0 Auto-Sync (60s) | ${cloudMatches.length} Active Matches | Cloud Synced: ${upd} HKT`;
   } else {
-    statusEl.textContent = "Waiting for GitHub Actions v31.0 sync...";
+    statusEl.textContent = "Waiting for GitHub Actions v32.0 sync...";
   }
   render();
 }
