@@ -1,10 +1,12 @@
 import asyncio
+import copy
 import json
 import os
 import re
 import unicodedata
 from datetime import datetime, timezone, timedelta
 from difflib import SequenceMatcher
+from itertools import islice
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -42,9 +44,9 @@ GLOBAL_PRIORITY_KEYS = (
 
 HKJC_GQL_URL = "https://info.cld.hkjc.com/graphql/base/"
 
-HKJC_MATCH_QUERY = """
-query matchList($startIndex: Int, $endIndex: Int, $oddsTypes: [FBOddsType]!) {
-  matches(startIndex: $startIndex, endIndex: $endIndex, fbOddsTypes: $oddsTypes) {
+HKJC_FALLBACK_QUERY = """
+query matchList($startIndex: Int, $endIndex: Int, $startDate: String, $endDate: String, $oddsTypes: [FBOddsType]!) {
+  matches(startIndex: $startIndex, endIndex: $endIndex, startDate: $startDate, endDate: $endDate, fbOddsTypes: $oddsTypes) {
     id
     frontEndId
     matchDate
@@ -81,12 +83,16 @@ def first_item(seq, default=None):
     return default
 
 
+def take_limit(seq, count: int) -> list:
+    return list(islice(seq, count))
+
+
 def line_midpoint(line_str: str) -> float:
     raw = str(line_str or "2.5").strip()
     if "/" in raw:
         parts = [float(x) for x in raw.split("/") if x.strip()]
         if len(parts) >= 2:
-            p_a, p_b = parts[0], parts[1]
+            p_a, p_b, *_ = parts
             return 0.5 * (p_a + p_b)
     try:
         return float(raw)
@@ -105,7 +111,8 @@ def parse_fractional_odd(choice: dict):
         parts = fv.split("/")
         if len(parts) == 2:
             try:
-                num, den = float(parts[0]), float(parts[1])
+                num_s, den_s = parts
+                num, den = float(num_s), float(den_s)
                 if num > 0 and den > 0:
                     return 1.0 + (num / den)
             except ValueError:
@@ -358,13 +365,13 @@ def fetch_dynamic_sharp_lines(active_league_en_hints: set) -> list:
             chosen.append(k)
 
     for pk in GLOBAL_PRIORITY_KEYS:
-        if len(chosen) >= 18:
+        if len(chosen) >= 20:
             break
         if pk in active_map and pk not in chosen:
             chosen.append(pk)
 
     sharp_events = []
-    for sp_key in chosen[:18]:
+    for sp_key in take_limit(chosen, 20):
         sp_meta = active_map.get(sp_key) or {}
         ctx = f"{sp_key} {sp_meta.get('title', '')}"
         url = (
@@ -402,14 +409,14 @@ def parse_iso_ts(ts_str: str):
 
 
 async def scrape_sofascore_global_for_unmatched(pw, matches: list):
-    """Uses Playwright Chromium to fetch SofaScore Global Over/Under odds for niche & U23 matches."""
+    """Fetches SofaScore Global Over/Under odds across up to 8 full days for niche/youth matches."""
     unmatched = [m for m in matches if not m.get("pinnacle")]
     if not unmatched:
         return
 
     date_strs = set()
     now_utc = datetime.now(timezone.utc)
-    for offset in range(0, 3):
+    for offset in range(0, 6):
         date_strs.add((now_utc + timedelta(days=offset)).strftime("%Y-%m-%d"))
     for m in unmatched:
         dt = parse_iso_ts(m.get("kickoff"))
@@ -428,7 +435,7 @@ async def scrape_sofascore_global_for_unmatched(pw, matches: list):
         await page.wait_for_timeout(1500)
 
         scheduled_pool = []
-        for d_str in sorted(date_strs)[:4]:
+        for d_str in take_limit(sorted(date_strs), 8):
             sched_json = await page.evaluate(
                 """async (d) => {
                     try {
@@ -492,7 +499,7 @@ async def scrape_sofascore_global_for_unmatched(pw, matches: list):
                 paired_targets.append((m, best_ev))
 
         filled_count = 0
-        for m, sev in paired_targets:
+        for m, sev in take_limit(paired_targets, 120):
             odds_json = await page.evaluate(
                 """async (evId) => {
                     try {
@@ -779,8 +786,39 @@ def extract_matches_recursive(obj, bucket: list):
             extract_matches_recursive(elem, bucket)
 
 
+async def deep_scroll_all_containers(page, rounds: int = 15):
+    """Scrolls both outer window and HKJC's inner virtualized scroll containers."""
+    for _ in range(rounds):
+        try:
+            await page.evaluate(
+                """() => {
+                    window.scrollBy(0, 950);
+                    const allEls = document.querySelectorAll('div, main, section');
+                    for (const el of allEls) {
+                        if (el.scrollHeight > el.clientHeight + 120) {
+                            const st = window.getComputedStyle(el);
+                            if (st.overflowY === 'auto' || st.overflowY === 'scroll' || st.overflow === 'auto') {
+                                el.scrollTop = el.scrollTop + 950;
+                            }
+                        }
+                    }
+                    const moreBtns = Array.from(document.querySelectorAll('button, div[role="button"], span'));
+                    for (const b of moreBtns) {
+                        const txt = (b.textContent || '').trim().toLowerCase();
+                        if (txt === 'more' || txt === 'show more' || txt === 'load more' || txt === '顯示更多') {
+                            b.click();
+                        }
+                    }
+                }"""
+            )
+            await page.wait_for_timeout(750)
+        except Exception:
+            break
+
+
 async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
     captured_nodes = []
+    captured_gql_templates = []
     engine_label = "firefox" if use_firefox else "chromium"
     browser_type = pw.firefox if use_firefox else pw.chromium
     launch_args = [] if use_firefox else ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
@@ -789,7 +827,7 @@ async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
     context = await browser.new_context(
         locale="en-US",
         timezone_id="Asia/Hong_Kong",
-        viewport={"width": 1366, "height": 900},
+        viewport={"width": 1440, "height": 1080},
     )
     page = await context.new_page()
 
@@ -800,6 +838,32 @@ async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
         except Exception:
             pass
 
+    def handle_request(request):
+        if "graphql" in request.url.lower() and request.method.upper() == "POST":
+            try:
+                raw_post = request.post_data
+                if not raw_post:
+                    return
+                parsed = json.loads(raw_post)
+                candidates = parsed if isinstance(parsed, list) else [parsed]
+                clean_hdrs = {
+                    k: v for k, v in request.headers.items()
+                    if not k.startswith(":") and k.lower() not in ("content-length", "host")
+                }
+                for item in candidates:
+                    if not isinstance(item, dict):
+                        continue
+                    q_str = str(item.get("query") or "")
+                    v_obj = item.get("variables")
+                    if "foPools" in q_str and isinstance(v_obj, dict):
+                        captured_gql_templates.append({
+                            "url": request.url,
+                            "headers": clean_hdrs,
+                            "body": item,
+                        })
+            except Exception:
+                pass
+
     async def handle_response(response):
         if "graphql" in response.url.lower() and response.status == 200:
             try:
@@ -808,6 +872,7 @@ async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
             except Exception:
                 pass
 
+    page.on("request", handle_request)
     page.on("response", handle_response)
 
     target_urls = (
@@ -820,20 +885,71 @@ async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
         for t_url in target_urls:
             try:
                 await page.goto(t_url, wait_until="domcontentloaded", timeout=40000)
-                await page.wait_for_timeout(4200)
-                await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                await page.wait_for_timeout(1800)
+                await page.wait_for_timeout(3500)
+                await deep_scroll_all_containers(page, rounds=15 if "en/football/hil" in t_url else 8)
             except Exception as nav_err:
                 print(f"Navigation notice on {t_url}: {nav_err}")
 
-        for start_idx in (1, 101):
-            end_idx = start_idx + 99
+        today_str = datetime.now(HKT).strftime("%Y-%m-%d")
+        future_str = (datetime.now(HKT) + timedelta(days=10)).strftime("%Y-%m-%d")
+
+        # Stage A: Replay HKJC's exact live captured GraphQL queries across indices 1..600 (+10 days)
+        seen_ops = set()
+        for tmpl in captured_gql_templates:
+            op_sig = str(tmpl["body"].get("operationName") or "") + "_" + str(len(str(tmpl["body"].get("query") or "")))
+            if op_sig in seen_ops:
+                continue
+            seen_ops.add(op_sig)
+
+            for page_idx in range(0, 6):
+                s_idx = page_idx * 100 + 1
+                e_idx = (page_idx + 1) * 100
+                cloned = copy.deepcopy(tmpl["body"])
+                vars_dict = cloned.get("variables") or {}
+
+                if "startIndex" in vars_dict:
+                    vars_dict["startIndex"] = s_idx
+                if "endIndex" in vars_dict:
+                    vars_dict["endIndex"] = e_idx
+                if "startDate" in vars_dict and vars_dict["startDate"] is not None:
+                    vars_dict["startDate"] = today_str
+                if "endDate" in vars_dict and vars_dict["endDate"] is not None:
+                    vars_dict["endDate"] = future_str
+                cloned["variables"] = vars_dict
+
+                batch_nodes = []
+                res_json = await page.evaluate(
+                    """async ({ url, headers, payload }) => {
+                        try {
+                            const r = await fetch(url, {
+                                method: "POST",
+                                headers: headers,
+                                body: JSON.stringify(payload)
+                            });
+                            if (!r.ok) return null;
+                            return await r.json();
+                        } catch (e) { return null; }
+                    }""",
+                    {"url": tmpl["url"], "headers": tmpl["headers"], "payload": cloned},
+                )
+                if res_json:
+                    extract_matches_recursive(res_json, batch_nodes)
+                    captured_nodes.extend(batch_nodes)
+                if not batch_nodes and page_idx >= 1:
+                    break
+
+        # Stage B: Fallback paginated GraphQL query across 1..500 (+10 days)
+        for page_idx in range(0, 5):
+            s_idx = page_idx * 100 + 1
+            e_idx = (page_idx + 1) * 100
             gql_payload = {
                 "operationName": "matchList",
-                "query": HKJC_MATCH_QUERY,
+                "query": HKJC_FALLBACK_QUERY,
                 "variables": {
-                    "startIndex": start_idx,
-                    "endIndex": end_idx,
+                    "startIndex": s_idx,
+                    "endIndex": e_idx,
+                    "startDate": today_str,
+                    "endDate": future_str,
                     "oddsTypes": ["HIL", "HAD"],
                 },
             }
@@ -847,14 +963,13 @@ async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
                         });
                         if (!r.ok) return null;
                         return await r.json();
-                    } catch (e) {
-                        return null;
-                    }
+                    } catch (e) { return null; }
                 }""",
                 {"url": HKJC_GQL_URL, "payload": gql_payload},
             )
             if res_json:
                 extract_matches_recursive(res_json, captured_nodes)
+
     except Exception as exc:
         print(f"Browser scrape warning ({engine_label}): {exc}")
     finally:
@@ -874,6 +989,8 @@ async def main():
             raw_nodes = await scrape_with_browser(pw, use_firefox=True)
 
         merged_nodes = merge_raw_hkjc_nodes(raw_nodes)
+        print(f"Total unique HKJC GraphQL match nodes merged: {len(merged_nodes)}")
+
         league_hints = {
             str((n.get("tournament") or {}).get("name_en") or "")
             for n in merged_nodes
@@ -899,7 +1016,7 @@ async def main():
                 if not dt or dt.astimezone(timezone.utc) > now_utc:
                     kept.append(m)
             payload = {
-                "version": "27.1",
+                "version": "27.2",
                 "updatedAt": datetime.now(HKT).isoformat(),
                 "maintenanceHold": True,
                 "matches": kept,
@@ -911,13 +1028,13 @@ async def main():
             pass
 
     payload = {
-        "version": "27.1",
+        "version": "27.2",
         "updatedAt": datetime.now(HKT).isoformat(),
         "matchCount": len(matches),
         "matches": matches,
     }
     DATA_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("Successfully wrote v27.1 global-enriched data/hkjc_hilo.json")
+    print("Successfully wrote v27.2 full-schedule data/hkjc_hilo.json")
 
 
 if __name__ == "__main__":
