@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T16:01:20.825070+08:00",
-  "updatedAtHkt": "04/12 16:01:20",
+  "updatedAtIso": "2026-12-04T16:15:51.986365+08:00",
+  "updatedAtHkt": "04/12 16:15:51",
   "count": 60,
   "matches": [
     {
@@ -148,8 +148,8 @@
       "awayEn": "Al Faisaly FC",
       "kickoffMs": 1796397300000,
       "line": "3.5",
-      "oddsHigh": 1.95,
-      "oddsLow": 1.75,
+      "oddsHigh": 1.86,
+      "oddsLow": 1.84,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -493,8 +493,8 @@
       "awayEn": "Roma",
       "kickoffMs": 1796413500000,
       "line": "2.5",
-      "oddsHigh": 1.7,
-      "oddsLow": 2.02,
+      "oddsHigh": 1.74,
+      "oddsLow": 1.97,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
