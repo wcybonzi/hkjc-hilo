@@ -1,7 +1,7 @@
 {
   "version": "26.3",
-  "updatedAt": "2026-12-04T19:16:04.472350+08:00",
-  "matchCount": 59,
+  "updatedAt": "2026-12-04T19:31:18.608306+08:00",
+  "matchCount": 60,
   "matches": [
     {
       "id": "FB0147",
@@ -45,9 +45,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.51,
-      "hadDraw": 4.45,
-      "hadAway": 4.0,
+      "hadHome": 1.5,
+      "hadDraw": 4.5,
+      "hadAway": 4.05,
       "xgTotal": null,
       "gamesPlayed": null,
       "pinnacle": null
@@ -94,9 +94,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.93,
+      "hadHome": 1.98,
       "hadDraw": 3.45,
-      "hadAway": 3.05,
+      "hadAway": 2.96,
       "xgTotal": 2.647,
       "gamesPlayed": 30,
       "pinnacle": null
@@ -254,7 +254,7 @@
       "gamesPlayed": 12,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.91,
+        "over": 1.9,
         "under": 1.93,
         "book": "Pinnacle",
         "tier": 1
@@ -369,16 +369,16 @@
       "awayEn": "Al Faisaly FC",
       "kickoff": "2026-12-04T23:15:00+08:00",
       "line": "3.5",
-      "oddsHigh": 1.86,
-      "oddsLow": 1.84,
+      "oddsHigh": 1.85,
+      "oddsLow": 1.85,
       "openLine": "3.5",
       "openHigh": 1.86,
       "openLow": 1.84,
       "lines": [
         {
           "line": "3.5",
-          "oddsHigh": 1.86,
-          "oddsLow": 1.84,
+          "oddsHigh": 1.85,
+          "oddsLow": 1.85,
           "openHigh": 1.86,
           "openLow": 1.84,
           "isMain": true
@@ -400,15 +400,15 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.1,
-      "hadDraw": 6.9,
-      "hadAway": 12.0,
+      "hadHome": 1.12,
+      "hadDraw": 6.7,
+      "hadAway": 11.0,
       "xgTotal": null,
       "gamesPlayed": null,
       "pinnacle": {
         "line": "3.5",
-        "over": 1.94,
-        "under": 1.91,
+        "over": 1.97,
+        "under": 1.88,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -829,8 +829,8 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "3.25",
-        "over": 2.04,
-        "under": 1.85,
+        "over": 2.01,
+        "under": 1.88,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -884,8 +884,8 @@
       "gamesPlayed": 14,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.94,
-        "under": 1.94,
+        "over": 1.93,
+        "under": 1.95,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1484,8 +1484,8 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "3.25",
-        "over": 1.84,
-        "under": 2.08,
+        "over": 1.83,
+        "under": 2.09,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1540,7 +1540,7 @@
       "pinnacle": {
         "line": "2.5",
         "over": 1.88,
-        "under": 2.03,
+        "under": 2.04,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1802,7 +1802,7 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.83,
+        "over": 1.82,
         "under": 2.06,
         "book": "Pinnacle",
         "tier": 1
@@ -2690,6 +2690,55 @@
       }
     },
     {
+      "id": "FB0205",
+      "code": "FB0205",
+      "league": "國際賽",
+      "leagueEn": "International Matches",
+      "home": "日本女足",
+      "away": "巴西女足",
+      "homeEn": "Japan Women",
+      "awayEn": "Brazil Women",
+      "kickoff": "2026-12-05T14:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.57,
+      "oddsLow": 2.25,
+      "openLine": "2.5",
+      "openHigh": 1.57,
+      "openLow": 2.25,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.57,
+          "oddsLow": 2.25,
+          "openHigh": 1.57,
+          "openLow": 2.25,
+          "isMain": true
+        },
+        {
+          "line": "3.0/3.5",
+          "oddsHigh": 2.25,
+          "oddsLow": 1.57,
+          "openHigh": 2.25,
+          "openLow": 1.57,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 2.5,
+          "oddsLow": 1.46,
+          "openHigh": 2.5,
+          "openLow": 1.46,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.24,
+      "hadDraw": 3.5,
+      "hadAway": 2.48,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": null
+    },
+    {
       "id": "FB0138",
       "code": "FB0138",
       "league": "南韓乙組聯賽",
@@ -2789,6 +2838,61 @@
         "line": "3.25",
         "over": 1.93,
         "under": 1.93,
+        "book": "Pinnacle",
+        "tier": 1
+      }
+    },
+    {
+      "id": "FB0185",
+      "code": "FB0185",
+      "league": "俄羅斯超級聯賽",
+      "leagueEn": "Russian Premier",
+      "home": "阿克隆陶爾亞蒂",
+      "away": "FC奧倫堡",
+      "homeEn": "Akron Tolyatti",
+      "awayEn": "FC Orenburg",
+      "kickoff": "2026-12-05T18:00:00+08:00",
+      "line": "2.5",
+      "oddsHigh": 1.87,
+      "oddsLow": 1.83,
+      "openLine": "2.5",
+      "openHigh": 1.87,
+      "openLow": 1.83,
+      "lines": [
+        {
+          "line": "2.5",
+          "oddsHigh": 1.87,
+          "oddsLow": 1.83,
+          "openHigh": 1.87,
+          "openLow": 1.83,
+          "isMain": true
+        },
+        {
+          "line": "2.5/3.0",
+          "oddsHigh": 2.13,
+          "oddsLow": 1.63,
+          "openHigh": 2.13,
+          "openLow": 1.63,
+          "isMain": false
+        },
+        {
+          "line": "3.5",
+          "oddsHigh": 3.05,
+          "oddsLow": 1.32,
+          "openHigh": 3.05,
+          "openLow": 1.32,
+          "isMain": false
+        }
+      ],
+      "hadHome": 2.54,
+      "hadDraw": 3.1,
+      "hadAway": 2.4,
+      "xgTotal": null,
+      "gamesPlayed": null,
+      "pinnacle": {
+        "line": "2.5",
+        "over": 1.91,
+        "under": 1.96,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -2997,61 +3101,6 @@
         "line": "2.75",
         "over": 1.9,
         "under": 1.95,
-        "book": "Pinnacle",
-        "tier": 1
-      }
-    },
-    {
-      "id": "FB0096",
-      "code": "FB0096",
-      "league": "德國乙組聯賽",
-      "leagueEn": "German Division 2",
-      "home": "卡爾斯魯厄",
-      "away": "基爾",
-      "homeEn": "Karlsruher",
-      "awayEn": "Holstein Kiel",
-      "kickoff": "2026-12-05T20:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.64,
-      "oddsLow": 2.12,
-      "openLine": "2.5",
-      "openHigh": 1.64,
-      "openLow": 2.12,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.64,
-          "oddsLow": 2.12,
-          "openHigh": 1.64,
-          "openLow": 2.12,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.82,
-          "oddsLow": 1.88,
-          "openHigh": 1.82,
-          "openLow": 1.88,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.68,
-          "oddsLow": 1.4,
-          "openHigh": 2.68,
-          "openLow": 1.4,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.46,
-      "hadDraw": 3.3,
-      "hadAway": 2.36,
-      "xgTotal": 2.823,
-      "gamesPlayed": 13,
-      "pinnacle": {
-        "line": "3.0",
-        "over": 2.02,
-        "under": 1.84,
         "book": "Pinnacle",
         "tier": 1
       }
