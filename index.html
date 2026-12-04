@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>足智彩入球大細量化對標系統 v26.1 (全盤口多球線版)</title>
+  <title>足智彩入球大細量化對標系統 v26.2 (全盤口多球線版)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -191,7 +191,7 @@
       border-radius: 12px;
       padding: 14px 16px;
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.1s ease;
+      transition: border-color 0.15s ease;
     }
     .match-card:hover { border-color: var(--blue); }
     .match-card.selected {
@@ -309,6 +309,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-top: 4px;
     }
     .dot {
       width: 8px;
@@ -317,7 +318,6 @@
       background: var(--green);
       display: inline-block;
     }
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -372,11 +372,11 @@
     <div>
       <div class="brand-title">
         <span>⚽ 香港賽馬會足智彩 入球大細量化對標系統</span>
-        <span class="badge-ver">v26.1 全盤口修正版</span>
+        <span class="badge-ver">v26.2 穩定全盤口版</span>
       </div>
       <div class="status-bar" id="syncStatusBar">
-        <span class="dot"></span>
-        <span id="syncStatusText">正在連接雲端數據庫 (wcybonzi/hkjc-hilo)...</span>
+        <span class="dot" id="syncDot"></span>
+        <span id="syncStatusText">正在初始化量化引擎並連接雲端數據庫...</span>
       </div>
     </div>
     <div class="top-actions">
@@ -393,8 +393,8 @@
       <div class="control-row">
         <span class="control-label">對標策略模式 (Pinnacle基準 x 馬會全盤口)：</span>
         <button class="pill" data-mode="strict">嚴謹正EV (外盤EV &ge; +1.5%)</button>
-        <button class="pill active" data-mode="standard">標準實戰 (外盤EV &ge; +0.8% / 數據模型 &ge; +2.0%)</button>
-        <button class="pill" data-mode="active">積極捕捉 (邊際正EV &ge; +0.4%)</button>
+        <button class="pill active" data-mode="standard">標準實戰 (外盤EV &ge; +0.8% / 數據模型 &ge; +1.8%)</button>
+        <button class="pill" data-mode="active">積極捕捉 (邊際正EV &ge; +0.3%)</button>
       </div>
       <div class="control-row">
         <span class="control-label">多球線比較模式：</span>
@@ -410,7 +410,7 @@
 
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">顯示中未開賽賽事 (總球線數)</div>
+        <div class="stat-label">顯示中賽事 (掃描總球線數)</div>
         <div class="stat-val" id="statTotal">0</div>
       </div>
       <div class="stat-card">
@@ -447,6 +447,7 @@
           <option value="12">12 小時內開賽</option>
           <option value="24">24 小時內開賽</option>
           <option value="48">48 小時內開賽</option>
+          <option value="includePast">包含已開賽 / 歷史最後同步賽事</option>
         </select>
         <select class="select-ctrl" id="sortSelect">
           <option value="time">排序：香港開賽時間 (最早優先)</option>
@@ -559,7 +560,7 @@
         <button class="btn" data-close="modalSettings">✕</button>
       </div>
       <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
-        如已在 GitHub Secrets 設定 <code>ODDS_API_KEY</code>，雲端爬蟲會自動寫入 Pinnacle 賠率，無需在此重複輸入。如想在瀏覽器即時拉取最新 Pinnacle 盤口，可貼上免費 The Odds API Key：
+        如已在 GitHub Secrets 設定 <code>ODDS_API_KEY</code>，雲端爬蟲會自動寫入 Pinnacle 賠率。如想在瀏覽器即時拉取最新 Pinnacle 盤口，可貼上免費 The Odds API Key：
       </p>
       <div class="form-field full" style="margin-bottom:14px;">
         <label>The Odds API Key (選填，儲存在本機瀏覽器)</label>
@@ -576,21 +577,23 @@
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIGURATION &PERSISTENT STATE (v26.1)
-    // =========================================================================
+    // Global safety reporter so errors are never hidden
+    window.addEventListener("error", function(ev) {
+      const el = document.getElementById("syncStatusText");
+      if (el) el.textContent = "執行提示: " + (ev.message || "未知錯誤");
+    });
+
     const GITHUB_OWNER = "wcybonzi";
     const GITHUB_REPO = "hkjc-hilo";
     const DATA_PATH = "data/hkjc_hilo.json";
 
-    const MANUAL_STORE_KEY = "hkjc_manual_overrides_v26_1";
-    const ODDS_MEM_KEY = "hkjc_opening_memory_v26_1";
+    const MANUAL_STORE_KEY = "hkjc_manual_overrides_v26_2";
+    const ODDS_MEM_KEY = "hkjc_opening_memory_v26_2";
     const API_KEY_STORE = "hkjc_odds_api_key_v26_1";
 
     let rawCloudMatches = [];
     let evaluatedMatches = [];
     let selectedMatchId = null;
-    let cachedCommitEtag = "";
 
     let strategyMode = "standard";
     let compareAllLines = true;
@@ -618,7 +621,136 @@
     }
 
     // =========================================================================
-    // MATHEMATICAL ENGINE v26.1: SHIN DE-VIG, DIXON-COLES + NB2, ASIAN KELLY
+    // ROBUST TIMESTAMP & LEGACY JSON ADAPTER (v16-v26 + v26.2)
+    // =========================================================================
+    function parseKickoffMs(m) {
+      if (!m || typeof m !== "object") return null;
+      const numericCand = m.kickoffTs || m.ts || m.timestamp || m.startTimeMs;
+      if (typeof numericCand === "number" && numericCand > 1e9) {
+        return numericCand < 1e12 ? numericCand * 1000 : numericCand;
+      }
+      const strCand = String(
+        m.kickoff || m.kickOffTime || m.startTime || m.matchTime || m.date || ""
+      ).trim();
+      if (!strCand) return null;
+
+      // Match DD/MM ... HH:mm (common HKJC format without year, e.g. "04/12 (週五) 12:00")
+      const hkMatch = strCand.match(/^(\d{1,2})[\/\-](\d{1,2})(?!\d).*?(\d{1,2}):(\d{2})/);
+      if (hkMatch) {
+        const dd = hkMatch.at(1).padStart(2, "0");
+        const mm = hkMatch.at(2).padStart(2, "0");
+        const hh = hkMatch.at(3).padStart(2, "0");
+        const mi = hkMatch.at(4).padStart(2, "0");
+        const now = new Date();
+        let yr = now.getFullYear();
+        const curMonth = now.getMonth() + 1;
+        if (curMonth === 12 && Number(mm) === 1) yr += 1;
+        const iso = `${yr}-${mm}-${dd}T${hh}:${mi}:00+08:00`;
+        const parsedHk = Date.parse(iso);
+        if (!Number.isNaN(parsedHk)) return parsedHk;
+      }
+
+      const directMs = Date.parse(strCand);
+      if (!Number.isNaN(directMs)) return directMs;
+      return null;
+    }
+
+    function normalizeCloudRecord(m, idx) {
+      if (!m || typeof m !== "object") return null;
+      const code = String(
+        m.code || m.frontEndId || m.matchCode || m.num || m.id || `FB${1000 + idx}`
+      ).trim();
+      const id = String(m.id || code);
+
+      const home = String(
+        m.home || m.homeCh || m.home_ch || (m.homeTeam && m.homeTeam.name_ch) || m.homeTeam || "主隊"
+      ).trim();
+      const away = String(
+        m.away || m.awayCh || m.away_ch || (m.awayTeam && m.awayTeam.name_ch) || m.awayTeam || "客隊"
+      ).trim();
+      const homeEn = String(
+        m.homeEn || m.home_en || (m.homeTeam && m.homeTeam.name_en) || ""
+      ).trim();
+      const awayEn = String(
+        m.awayEn || m.away_en || (m.awayTeam && m.awayTeam.name_en) || ""
+      ).trim();
+      const league = String(
+        m.league || m.leagueCh || (m.tournament && m.tournament.name_ch) || m.tournament || "足球賽事"
+      ).trim();
+      const leagueEn = String(
+        m.leagueEn || (m.tournament && m.tournament.name_en) || ""
+      ).trim();
+
+      const koMs = parseKickoffMs(m);
+      const kickoffIso = koMs
+        ? new Date(koMs).toISOString()
+        : String(m.kickoff || m.kickOffTime || m.time || "");
+
+      const topLine = String(
+        m.line || m.cond || m.condition || m.goalLine || (m.hilo && m.hilo.line) || "2.5"
+      ).trim();
+      const topOver = parseFloat(
+        m.oddsHigh ?? m.over ?? m.overOdds ?? m.high ?? m.hi ?? (m.hilo && m.hilo.over)
+      );
+      const topUnder = parseFloat(
+        m.oddsLow ?? m.under ?? m.underOdds ?? m.low ?? m.lo ?? (m.hilo && m.hilo.under)
+      );
+
+      const normLines = [];
+      const rawLinesArr = Array.isArray(m.lines)
+        ? m.lines
+        : Array.isArray(m.allLines)
+          ? m.allLines
+          : [];
+
+      for (const ln of rawLinesArr) {
+        if (!ln || typeof ln !== "object") continue;
+        const lStr = String(ln.line || ln.cond || ln.condition || "").trim();
+        const oh = parseFloat(ln.oddsHigh ?? ln.over ?? ln.high);
+        const ol = parseFloat(ln.oddsLow ?? ln.under ?? ln.low);
+        if (lStr && oh > 1.01 && ol > 1.01) {
+          normLines.push({
+            line: lStr,
+            oddsHigh: oh,
+            oddsLow: ol,
+            openHigh: parseFloat(ln.openHigh ?? ln.openOver) || oh,
+            openLow: parseFloat(ln.openLow ?? ln.openUnder) || ol,
+            isMain: Boolean(ln.isMain || ln.main)
+          });
+        }
+      }
+
+      if (normLines.length === 0) {
+        const validOver = !Number.isNaN(topOver) && topOver > 1.01 ? topOver : 1.85;
+        const validUnder = !Number.isNaN(topUnder) && topUnder > 1.01 ? topUnder : 1.85;
+        normLines.push({
+          line: topLine || "2.5",
+          oddsHigh: validOver,
+          oddsLow: validUnder,
+          openHigh: parseFloat(m.openHigh ?? m.openOver ?? m.initHigh) || validOver,
+          openLow: parseFloat(m.openLow ?? m.openUnder ?? m.initLow) || validUnder,
+          isMain: true
+        });
+      }
+
+      return {
+        ...m,
+        id,
+        code,
+        league,
+        leagueEn,
+        home,
+        away,
+        homeEn,
+        awayEn,
+        kickoff: kickoffIso,
+        kickoffMs: koMs,
+        lines: normLines
+      };
+    }
+
+    // =========================================================================
+    // MATHEMATICAL ENGINE v26.2: SHIN DE-VIG, DIXON-COLES + NB2, ASIAN KELLY
     // =========================================================================
     function shinDeVig(oddsArray) {
       const clean = oddsArray.map(o => Math.max(1.01, Number(o) || 1.85));
@@ -850,48 +982,14 @@
       return 0.535;
     }
 
-    function normalizeMatchLines(m) {
-      const list = [];
-      if (Array.isArray(m.lines) && m.lines.length > 0) {
-        for (const item of m.lines) {
-          const ln = String(item.line || "").trim();
-          const oh = parseFloat(item.oddsHigh);
-          const ol = parseFloat(item.oddsLow);
-          if (ln && oh > 1.01 && ol > 1.01) {
-            list.push({
-              line: ln,
-              oddsHigh: oh,
-              oddsLow: ol,
-              openHigh: parseFloat(item.openHigh) || oh,
-              openLow: parseFloat(item.openLow) || ol,
-              isMain: Boolean(item.isMain)
-            });
-          }
-        }
-      }
-      if (list.length === 0) {
-        const ln = String(m.line || "2.5").trim();
-        const oh = parseFloat(m.oddsHigh) || 1.85;
-        const ol = parseFloat(m.oddsLow) || 1.85;
-        list.push({
-          line: ln,
-          oddsHigh: oh,
-          oddsLow: ol,
-          openHigh: parseFloat(m.openHigh) || oh,
-          openLow: parseFloat(m.openLow) || ol,
-          isMain: true
-        });
-      }
-      return list;
-    }
-
     function findPinnacleMatch(m) {
-      if (m.pinnacle && parseFloat(m.pinnacle.over) > 1.02 && parseFloat(m.pinnacle.under) > 1.02) {
+      const pObj = m.pinnacle || m.sharp;
+      if (pObj && parseFloat(pObj.over) > 1.02 && parseFloat(pObj.under) > 1.02) {
         return {
-          line: String(m.pinnacle.line || m.line || "2.5"),
-          over: parseFloat(m.pinnacle.over),
-          under: parseFloat(m.pinnacle.under),
-          book: m.pinnacle.book || "Pinnacle"
+          line: String(pObj.line || m.line || "2.5"),
+          over: parseFloat(pObj.over),
+          under: parseFloat(pObj.under),
+          book: pObj.book || "Pinnacle"
         };
       }
       const key = String(m.id || m.code || "");
@@ -899,14 +997,20 @@
       return null;
     }
 
-    function evaluateMatchV26_1(m, openingMem) {
+    function evaluateMatchV26_2(m, openingMem) {
       const rho = -0.105;
       const homeShare = deriveSupremacyHomeShare(m);
       const profile = getLeagueProfile(m.league, m.leagueEn);
-      const allLines = normalizeMatchLines(m);
+      const allLines = Array.isArray(m.lines) && m.lines.length > 0 ? m.lines : [{
+        line: String(m.line || "2.5"),
+        oddsHigh: parseFloat(m.oddsHigh) || 1.85,
+        oddsLow: parseFloat(m.oddsLow) || 1.85,
+        openHigh: parseFloat(m.openHigh) || parseFloat(m.oddsHigh) || 1.85,
+        openLow: parseFloat(m.openLow) || parseFloat(m.oddsLow) || 1.85,
+        isMain: true
+      }];
       const mainEntry = allLines.find(x => x.isMain) || allLines.at(0);
 
-      // Persist first-seen opening odds in browser memory if missing
       const memKey = `${m.id || m.code}_${mainEntry.line}`;
       if (!openingMem[memKey]) {
         openingMem[memKey] = {
@@ -952,8 +1056,7 @@
         sharpSource = `${pin.book || "Pinnacle"} 實時尖端去水盤 (球線 ${pin.line})`;
       }
 
-      // Sample-size shrunk Team GF+GA / xG (never pull sharp market blindly to static league mean)
-      const rawTeamGoals = parseFloat(m.xgTotal || m.formGoalsAvg);
+      const rawTeamGoals = parseFloat(m.xgTotal ?? m.formGoalsAvg ?? m.teamGoalsAvg);
       const hasTeamData = !Number.isNaN(rawTeamGoals) && rawTeamGoals > 0.85;
       const sampleN = Math.max(0, parseInt(m.gamesPlayed || 10, 10));
       const shrunkTeamLambda = hasTeamData
@@ -966,7 +1069,6 @@
           ? 0.74 * sharpLambda + 0.26 * shrunkTeamLambda
           : sharpLambda;
       } else {
-        // Balanced v26.1 fallback without 0.85/0.15 deadlock or 0.982 fake Under bias
         lambdaFinal = hasTeamData
           ? 0.55 * hkjcMainLambda + 0.45 * shrunkTeamLambda
           : hkjcMainLambda;
@@ -974,7 +1076,6 @@
 
       const pmf = buildEnsembleTotalGoalsPmf(lambdaFinal, homeShare, rho, profile.disp);
 
-      // Evaluate either ALL available HKJC lines or only the main line
       const candidatePool = compareAllLines ? allLines : [mainEntry];
       const evaluatedLines = candidatePool.map(lnObj => {
         const metrics = calcAsianLineMetrics(
@@ -1017,7 +1118,6 @@
         };
       });
 
-      // Pick the single highest post-vig EV line
       let bestLineEval = evaluatedLines.at(0);
       for (const item of evaluatedLines) {
         if (item.bestEvPct > bestLineEval.bestEvPct) {
@@ -1025,17 +1125,16 @@
         }
       }
 
-      // Odds movement & Contrarian-safe Reverse Steam Veto
-      const dropPctH = ((mainEntry.openHigh - mainEntry.oddsHigh) / mainEntry.openHigh) * 100;
-      const dropPctL = ((mainEntry.openLow - mainEntry.oddsLow) / mainEntry.openLow) * 100;
+      const refOpenH = openRef.high || mainEntry.openHigh || mainEntry.oddsHigh;
+      const refOpenL = openRef.low || mainEntry.openLow || mainEntry.oddsLow;
+      const dropPctH = ((refOpenH - mainEntry.oddsHigh) / Math.max(1.01, refOpenH)) * 100;
+      const dropPctL = ((refOpenL - mainEntry.oddsLow) / Math.max(1.01, refOpenL)) * 100;
       const maxAbsMove = Math.max(Math.abs(dropPctH), Math.abs(dropPctL));
 
-      const hkjcMoved AgainstPick =
+      const hkjcMovedAgainstPick =
         (bestLineEval.bestSide === "OVER" && dropPctL >= dropThreshold) ||
         (bestLineEval.bestSide === "UNDER" && dropPctH >= dropThreshold);
 
-      // IMPORTANT v26.1 FIX: If HKJC retail bettors crash Over (e.g. 1.90 -> 1.70) pushing Under up,
-      // DO NOT veto Under if live Pinnacle confirms Under value (sharpLambda <= lambdaFinal + 0.04)!
       let reverseSteamVeto = false;
       if (hkjcMovedAgainstPick) {
         if (hasLiveSharp) {
@@ -1048,21 +1147,19 @@
         }
       }
 
-      // Strategy EV Gate
       let minEvGate = 0.8;
       if (hasLiveSharp) {
         if (strategyMode === "strict") minEvGate = 1.5;
         else if (strategyMode === "standard") minEvGate = 0.8;
-        else minEvGate = 0.4;
+        else minEvGate = 0.3;
       } else {
-        if (strategyMode === "strict") minEvGate = 2.6;
-        else if (strategyMode === "standard") minEvGate = 2.0;
-        else minEvGate = 1.3;
+        if (strategyMode === "strict") minEvGate = 2.5;
+        else if (strategyMode === "standard") minEvGate = 1.8;
+        else minEvGate = 1.1;
       }
 
-      // Extra guardrail if HKJC margin > 8.6%
       if (bestLineEval.overroundPct > 8.6 && !hasLiveSharp) {
-        minEvGate = Math.max(minEvGate, 2.5);
+        minEvGate = Math.max(minEvGate, 2.4);
       }
 
       let tier = "pass";
@@ -1070,7 +1167,7 @@
       if (bestLineEval.bestEvPct >= minEvGate && bestLineEval.kellyUnits >= 0.25 && !reverseSteamVeto) {
         tier = "bet";
         grade = bestLineEval.bestEvPct >= 3.0 ? "A+" : "A";
-      } else if (bestLineEval.bestEvPct >= 0.25 || (bestLineEval.bestEvPct >= minEvGate && reverseSteamVeto)) {
+      } else if (bestLineEval.bestEvPct >= 0.2 || (bestLineEval.bestEvPct >= minEvGate && reverseSteamVeto)) {
         tier = "hold";
         grade = "B";
       }
@@ -1085,6 +1182,7 @@
         home: m.home,
         away: m.away,
         kickoff: m.kickoff,
+        kickoffMs: m.kickoffMs || parseKickoffMs(m),
         isManual: Boolean(m.isManual),
         allLinesCount: allLines.length,
         evaluatedLines,
@@ -1110,92 +1208,129 @@
     }
 
     // =========================================================================
-    // DATA MERGING, CLOUD SYNC (ZERO-QUOTA ETAG) & PINNACLE BROWSER FETCH
+    // 4-STAGE WATERFALL CLOUD LOADER (PAGES + API + JSDELIVR + RAW)
     // =========================================================================
+    function extractMatchesArray(payload) {
+      if (!payload) return [];
+      if (Array.isArray(payload)) return payload;
+      if (Array.isArray(payload.matches)) return payload.matches;
+      if (Array.isArray(payload.data)) return payload.data;
+      if (Array.isArray(payload.games)) return payload.games;
+      return [];
+    }
+
+    async function tryFetchJsonEndpoint(url) {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const json = await r.json();
+      // Handle GitHub Contents API base64 wrapper if returned
+      if (json && json.content && json.encoding === "base64") {
+        const binStr = atob(String(json.content).replace(/\s/g, ""));
+        const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
+        const decoded = new TextDecoder("utf-8").decode(bytes);
+        return JSON.parse(decoded);
+      }
+      return json;
+    }
+
+    async function syncCloudData() {
+      const statusEl = document.getElementById("syncStatusText");
+      const dotEl = document.getElementById("syncDot");
+      statusEl.textContent = "正在同步雲端賽事數據...";
+
+      const cacheBust = Date.now();
+      const endpoints = [
+        { name: "GitHub Pages 直連", url: `./${DATA_PATH}?t=${cacheBust}` },
+        { name: "GitHub API 實時庫", url: `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_PATH}?t=${cacheBust}` },
+        { name: "jsDelivr CDN", url: `https://cdn.jsdelivr.net/gh/${GITHUB_OWNER}/${GITHUB_REPO}@main/${DATA_PATH}?t=${cacheBust}` },
+        { name: "GitHub Raw", url: `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${DATA_PATH}?t=${cacheBust}` }
+      ];
+
+      let bestPayload = null;
+      let bestSource = "";
+      let bestCount = -1;
+
+      for (const ep of endpoints) {
+        try {
+          const data = await tryFetchJsonEndpoint(ep.url);
+          const arr = extractMatchesArray(data);
+          if (arr.length > bestCount) {
+            bestCount = arr.length;
+            bestPayload = data;
+            bestSource = ep.name;
+            if (arr.length > 0) break;
+          }
+        } catch (_) {
+          // Proceed cleanly to next mirror
+        }
+      }
+
+      if (bestPayload) {
+        const rawArr = extractMatchesArray(bestPayload);
+        rawCloudMatches = rawArr
+          .map((item, idx) => normalizeCloudRecord(item, idx))
+          .filter(Boolean);
+
+        const updRaw = bestPayload.updatedAt || bestPayload.lastUpdated || bestPayload.timestamp;
+        const updStr = updRaw
+          ? new Date(updRaw).toLocaleString("zh-HK", { hour12: false })
+          : new Date().toLocaleTimeString("zh-HK", { hour12: false });
+
+        dotEl.style.background = rawCloudMatches.length > 0 ? "var(--green)" : "var(--accent)";
+        statusEl.textContent = `已連線 (${bestSource}) | 雲端更新：${updStr} | 讀取共 ${rawCloudMatches.length} 場賽事`;
+        renderAll();
+        populateManualPicker();
+      } else {
+        dotEl.style.background = "var(--red)";
+        statusEl.textContent = "目前尚未讀取到 data/hkjc_hilo.json — 請到 GitHub Actions 按一次 Run workflow，或直接使用右上角「手動新增 / 修改賠率」。";
+        renderAll();
+      }
+    }
+
     function buildMergedMatchList() {
       const manualMap = loadJsonStorage(MANUAL_STORE_KEY, {});
       const byId = new Map();
       const nowMs = Date.now();
+      const includePast = timeWindowHours === "includePast";
 
+      let skippedPastCount = 0;
       for (const m of rawCloudMatches) {
-        const koMs = m.kickoff ? Date.parse(m.kickoff) : null;
-        // Keep upcoming matches (allow 5-min grace buffer)
-        if (koMs && !Number.isNaN(koMs) && koMs < nowMs - 5 * 60 * 1000) continue;
-        const key = String(m.id || m.code);
-        byId.set(key, { ...m });
+        const koMs = m.kickoffMs;
+        if (!includePast && koMs && koMs < nowMs - 10 * 60 * 1000) {
+          skippedPastCount++;
+          continue;
+        }
+        byId.set(String(m.id || m.code), { ...m });
       }
 
-      // Overlay manual overrides so auto-sync NEVER wipes user edits
+      // If every single cloud match was in the past (scraper hasn't run yet today), keep them visible with a clear tag!
+      if (byId.size === 0 && skippedPastCount > 0) {
+        for (const m of rawCloudMatches) {
+          byId.set(String(m.id || m.code), { ...m, isStaleCloud: true });
+        }
+      }
+
+      // Overlay user manual edits (never overwritten by cloud sync)
       for (const [key, override] of Object.entries(manualMap)) {
+        const normOverride = normalizeCloudRecord(override, 999);
         if (byId.has(key)) {
-          const base = byId.get(key);
-          byId.set(key, {
-            ...base,
-            ...override,
-            isManual: true
-          });
-        } else {
-          byId.set(key, { ...override, isManual: true });
+          byId.set(key, { ...byId.get(key), ...normOverride, isManual: true });
+        } else if (normOverride) {
+          byId.set(key, { ...normOverride, isManual: true });
         }
       }
 
       const openingMem = loadJsonStorage(ODDS_MEM_KEY, {});
       const out = [];
       for (const m of byId.values()) {
-        out.push(evaluateMatchV26_1(m, openingMem));
+        try {
+          out.push(evaluateMatchV26_2(m, openingMem));
+        } catch (e) {
+          console.warn("Skipped malformed match:", m, e);
+        }
       }
       saveJsonStorage(ODDS_MEM_KEY, openingMem);
       evaluatedMatches = out;
-    }
-
-    async function syncCloudData(forceBypassEtag = false) {
-      const statusEl = document.getElementById("syncStatusText");
-      try {
-        statusEl.textContent = "正在檢查雲端最新盤口...";
-        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_PATH}`;
-        const headers = { Accept: "application/vnd.github.v3.raw" };
-        if (cachedCommitEtag && !forceBypassEtag) {
-          headers["If-None-Match"] = cachedCommitEtag;
-        }
-
-        const res = await fetch(apiUrl, { headers, cache: "no-store" });
-        if (res.status === 304) {
-          const tStr = new Date().toLocaleTimeString("zh-HK", { hour12: false });
-          statusEl.textContent = `雲端已同步 (無新變動，零配額檢查於 ${tStr})`;
-          renderAll();
-          return;
-        }
-
-        if (res.ok) {
-          cachedCommitEtag = res.headers.get("ETag") || "";
-          const payload = await res.json();
-          const list = Array.isArray(payload) ? payload : (payload.matches || []);
-          rawCloudMatches = list;
-          const upd = payload.updatedAt
-            ? new Date(payload.updatedAt).toLocaleString("zh-HK", { hour12: false })
-            : new Date().toLocaleTimeString("zh-HK", { hour12: false });
-          statusEl.textContent = `雲端同步成功 | 數據時間：${upd} | 共載入 ${list.length} 場賽事`;
-          renderAll();
-          populateManualPicker();
-          return;
-        }
-
-        // Fallback to relative GitHub Pages path / jsDelivr if GitHub API rate-limited
-        const fallbackRes = await fetch(`./${DATA_PATH}?t=${Date.now()}`);
-        if (fallbackRes.ok) {
-          const payload = await fallbackRes.json();
-          rawCloudMatches = Array.isArray(payload) ? payload : (payload.matches || []);
-          statusEl.textContent = `透過 Pages CDN 載入成功 (${rawCloudMatches.length} 場賽事)`;
-          renderAll();
-          populateManualPicker();
-        } else {
-          statusEl.textContent = "目前尚未讀取到雲端 JSON，您可直接使用「手動新增 / 修改賠率」功能。";
-          renderAll();
-        }
-      } catch (err) {
-        statusEl.textContent = `離線 / 本機模式 (${err.message}) — 手動輸入功能正常運作`;
-        renderAll();
-      }
     }
 
     function normToken(str) {
@@ -1242,8 +1377,8 @@
             for (const m of rawCloudMatches) {
               const mHome = normToken(m.homeEn || m.home);
               const mAway = normToken(m.awayEn || m.away);
-              const mTime = m.kickoff ? Date.parse(m.kickoff) : 0;
-              const timeClose = !mTime || Math.abs(evTime - mTime) <= 6 * 3600 * 1000;
+              const mTime = m.kickoffMs || 0;
+              const timeClose = !mTime || Math.abs(evTime - mTime) <= 8 * 3600 * 1000;
               if (timeClose && mHome && evHome && (mHome === evHome || mAway === evAway)) {
                 pinnacleDataMap.set(String(m.id || m.code), {
                   line: String(overOut.point),
@@ -1266,17 +1401,18 @@
     // =========================================================================
     // UI RENDERING
     // =========================================================================
-    function formatKickoffHkt(isoStr) {
-      if (!isoStr) return "時間待定";
-      const d = new Date(isoStr);
-      if (Number.isNaN(d.getTime())) return String(isoStr);
-      const wkNames = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
-      const hk = new Date(d.toLocaleString("en-US", { timeZone: "Asia/Hong_Kong" }));
-      const dd = String(hk.getDate()).padStart(2, "0");
-      const mm = String(hk.getMonth() + 1).padStart(2, "0");
-      const hh = String(hk.getHours()).padStart(2, "0");
-      const mi = String(hk.getMinutes()).padStart(2, "0");
-      return `${dd}/${mm} (${wkNames.at(hk.getDay())}) ${hh}:${mi}`;
+    function formatKickoffHkt(item) {
+      if (item.kickoffMs) {
+        const d = new Date(item.kickoffMs);
+        const wkNames = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+        const hk = new Date(d.toLocaleString("en-US", { timeZone: "Asia/Hong_Kong" }));
+        const dd = String(hk.getDate()).padStart(2, "0");
+        const mm = String(hk.getMonth() + 1).padStart(2, "0");
+        const hh = String(hk.getHours()).padStart(2, "0");
+        const mi = String(hk.getMinutes()).padStart(2, "0");
+        return `${dd}/${mm} (${wkNames.at(hk.getDay())}) ${hh}:${mi}`;
+      }
+      return item.kickoff || "時間待定";
     }
 
     function renderAll() {
@@ -1310,9 +1446,8 @@
       document.getElementById("statPinCount").textContent = String(pinCount);
       document.getElementById("statPass").textContent = String(passCount);
 
-      // Apply user filters
       const nowMs = Date.now();
-      let filtered = evaluatedMatches.filter(item => {
+      const filtered = evaluatedMatches.filter(item => {
         if (activeFilter === "bet" && item.tier !== "bet") return false;
         if (activeFilter === "hold" && item.tier !== "hold") return false;
         if (activeFilter === "pin" && !item.hasLiveSharp) return false;
@@ -1320,12 +1455,9 @@
         if (activeFilter === "under" && item.best.bestSide !== "UNDER") return false;
         if (activeFilter === "manual" && !item.isManual) return false;
 
-        if (timeWindowHours !== "all" && item.kickoff) {
-          const ko = Date.parse(item.kickoff);
-          if (!Number.isNaN(ko)) {
-            const hrs = (ko - nowMs) / 3600000;
-            if (hrs > Number(timeWindowHours) || hrs < -0.2) return false;
-          }
+        if (timeWindowHours !== "all" && timeWindowHours !== "includePast" && item.kickoffMs && !item.raw.isStaleCloud) {
+          const hrs = (item.kickoffMs - nowMs) / 3600000;
+          if (hrs > Number(timeWindowHours) || hrs < -0.25) return false;
         }
 
         if (searchQuery) {
@@ -1335,20 +1467,21 @@
         return true;
       });
 
-      // Apply sorting (including working 'drop' comparator!)
       filtered.sort((a, b) => {
         if (sortMode === "ev") return b.best.bestEvPct - a.best.bestEvPct;
         if (sortMode === "kelly") return b.best.kellyUnits - a.best.kellyUnits;
         if (sortMode === "drop") return b.maxAbsMove - a.maxAbsMove;
-        const ta = a.kickoff ? Date.parse(a.kickoff) : Number.MAX_SAFE_INTEGER;
-        const tb = b.kickoff ? Date.parse(b.kickoff) : Number.MAX_SAFE_INTEGER;
+        const ta = a.kickoffMs || Number.MAX_SAFE_INTEGER;
+        const tb = b.kickoffMs || Number.MAX_SAFE_INTEGER;
         return ta - tb;
       });
 
       const listEl = document.getElementById("matchListContainer");
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="stat-card" style="text-align:center; padding:32px; color:var(--muted);">
-          目前篩選條件下沒有符合的賽事。可切換上方篩選按鈕，或點擊右上角「✏️ 手動新增 / 修改賠率」即時試算。
+          目前篩選條件下沒有顯示賽事。<br/>
+          1. 如剛完成更新，請到 GitHub 點擊 <strong>Actions &rarr; Run workflow</strong> 抓取最新足智彩盤口；或<br/>
+          2. 直接點擊右上角「<strong>✏️ 手動新增 / 修改賠率</strong>」或「<strong>📋 貼上馬會文字解析</strong>」即時計算。
         </div>`;
         return;
       }
@@ -1383,10 +1516,11 @@
           <div class="match-card ${item.id === selectedMatchId ? "selected" : ""}" data-mid="${item.id}">
             <div class="mc-top">
               <div>
-                <span class="kickoff-tag">${formatKickoffHkt(item.kickoff)}</span>
+                <span class="kickoff-tag">${formatKickoffHkt(item)}</span>
                 <strong style="color:#e2e8f0; margin-left:6px;">${item.code}</strong>
                 <span style="margin-left:6px;">${item.league}</span>
-                ${item.isManual ? `<span style="color:#fbbf24; margin-left:6px;">[手動修改]</span>` : ""}
+                ${item.isManual ? `<span style="color:#fbbf24; margin-left:6px;">(手動修改)</span>` : ""}
+                ${item.raw.isStaleCloud ? `<span style="color:#f87171; margin-left:6px;">(舊同步盤口-請跑Actions更新)</span>` : ""}
               </div>
               <div>
                 <span class="line-badge">最佳球線 ${b.line} ${item.allLinesCount > 1 ? `(共${item.allLinesCount}線)` : ""}</span>
@@ -1453,7 +1587,7 @@
           <div>
             <div style="font-size:1.12rem; font-weight:800; color:#fff;">${item.code} ${item.home} 對 ${item.away}</div>
             <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">
-              ${item.league} &middot; 開賽：${formatKickoffHkt(item.kickoff)}
+              ${item.league} &middot; 開賽：${formatKickoffHkt(item)}
             </div>
           </div>
           <button class="btn" onclick="openManualForMatch('${item.id}')">✏️ 修改此場賠率</button>
@@ -1477,7 +1611,7 @@
         </div>
 
         <div class="detail-section">
-          <h4>🎯 國際尖端盤口與量化模型分解 (v26.1)</h4>
+          <h4>🎯 國際尖端盤口與量化模型分解 (v26.2)</h4>
           <div class="kv-row">
             <span>基準數據來源</span>
             <strong style="color:var(--accent);">${item.sharpSource}</strong>
@@ -1500,7 +1634,7 @@
           </div>
           <div class="kv-row">
             <span>最佳推薦球線及方向</span>
-            <strong class="${b.bestEvPct > 0 ? "pos" : "muted"}">${sideCh} [${b.line}] @ ${b.bestSide === "OVER" ? b.oddsHigh.toFixed(2) : b.oddsLow.toFixed(2)}</strong>
+            <strong class="${b.bestEvPct > 0 ? "pos" : "muted"}">${sideCh} (${b.line}) @ ${b.bestSide === "OVER" ? b.oddsHigh.toFixed(2) : b.oddsLow.toFixed(2)}</strong>
           </div>
           <div class="kv-row">
             <span>對標真實扣水期望值 (+EV)</span>
@@ -1605,7 +1739,7 @@
 
       const extraRaw = (document.getElementById("mExtraLine").value || "").trim();
       if (extraRaw) {
-        const segs = extraRaw.split(/[,/\s]+/).filter(Boolean);
+        const segs = extraRaw.split(/[,\s]+/).filter(Boolean);
         if (segs.length >= 3) {
           const exOver = parseFloat(segs.at(-2));
           const exUnder = parseFloat(segs.at(-1));
@@ -1717,7 +1851,6 @@
     // EVENT LISTENERS & INITIALIZATION
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
-      // Strategy mode pills
       document.querySelectorAll("[data-mode]").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
@@ -1727,7 +1860,6 @@
         });
       });
 
-      // Multi-line toggle
       const btnMulti = document.getElementById("btnToggleMultiLine");
       btnMulti.addEventListener("click", () => {
         compareAllLines = !compareAllLines;
@@ -1743,7 +1875,6 @@
         renderAll();
       });
 
-      // Tier filters
       document.querySelectorAll("#tierFilters .pill").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#tierFilters .pill").forEach(b => b.classList.remove("active-blue"));
@@ -1768,7 +1899,6 @@
         renderAll();
       });
 
-      // Match selection & quick edit delegation
       document.getElementById("matchListContainer").addEventListener("click", e => {
         const editLink = e.target.closest(".quick-edit-link");
         if (editLink) {
@@ -1784,7 +1914,6 @@
         }
       });
 
-      // Top buttons & Modals
       document.getElementById("btnOpenManual").addEventListener("click", () => {
         populateManualPicker();
         document.getElementById("modalManual").classList.add("open");
@@ -1815,7 +1944,7 @@
       });
 
       document.getElementById("btnForceSync").addEventListener("click", () => {
-        syncCloudData(true);
+        syncCloudData();
       });
 
       document.getElementById("btnClearManual").addEventListener("click", () => {
@@ -1832,11 +1961,12 @@
         });
       });
 
-      // Initial Cloud Sync + 60s Zero-Quota ETag Heartbeat
-      syncCloudData(false).then(() => {
+      // Render immediately so UI is responsive even before network finishes
+      renderAll();
+      syncCloudData().then(() => {
         fetchClientSidePinnacleIfConfigured();
       });
-      setInterval(() => syncCloudData(false), 60000);
+      setInterval(() => syncCloudData(), 60000);
     });
   </script>
 </body>
