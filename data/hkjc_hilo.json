@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T17:15:43.235759+08:00",
-  "updatedAtHkt": "04/12 17:15:43",
+  "updatedAtIso": "2026-12-04T17:30:51.759070+08:00",
+  "updatedAtHkt": "04/12 17:30:51",
   "count": 59,
   "matches": [
     {
@@ -13,8 +13,8 @@
       "awayEn": "Kawasaki Frontale",
       "kickoffMs": 1796376600000,
       "line": "3.0/3.5",
-      "oddsHigh": 2.0,
-      "oddsLow": 1.72,
+      "oddsHigh": 1.94,
+      "oddsLow": 1.76,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -538,8 +538,8 @@
       "awayEn": "Maritimo",
       "kickoffMs": 1796415300000,
       "line": "3.0/3.5",
-      "oddsHigh": 1.86,
-      "oddsLow": 1.84,
+      "oddsHigh": 1.91,
+      "oddsLow": 1.79,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
