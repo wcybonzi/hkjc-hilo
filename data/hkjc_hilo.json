@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T12:15:48.271316+08:00",
-  "updatedAtHkt": "04/12 12:15:48",
+  "updatedAtIso": "2026-12-04T12:30:47.502805+08:00",
+  "updatedAtHkt": "04/12 12:30:47",
   "count": 58,
   "matches": [
     {
@@ -388,8 +388,8 @@
       "awayEn": "Jong AZ Alkmaar",
       "kickoffMs": 1796410800000,
       "line": "3.5",
-      "oddsHigh": 1.74,
-      "oddsLow": 1.97,
+      "oddsHigh": 1.77,
+      "oddsLow": 1.93,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -478,8 +478,8 @@
       "awayEn": "Paris Saint Germain",
       "kickoffMs": 1796413500000,
       "line": "3.5",
-      "oddsHigh": 2.01,
-      "oddsLow": 1.71,
+      "oddsHigh": 2.02,
+      "oddsLow": 1.7,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -508,8 +508,8 @@
       "awayEn": "Roma",
       "kickoffMs": 1796413500000,
       "line": "2.5",
-      "oddsHigh": 1.6,
-      "oddsLow": 2.19,
+      "oddsHigh": 1.64,
+      "oddsLow": 2.12,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
