@@ -1,9 +1,9 @@
 {
   "version": "34.0-math",
   "scrapeStatus": "FALLBACK_REFRESH",
-  "updatedAt": "2026-12-04T18:32:20.820667+00:00",
-  "count": 45,
-  "hiloOpenCount": 45,
+  "updatedAt": "2026-12-04T18:47:10.884570+00:00",
+  "count": 44,
+  "hiloOpenCount": 44,
   "latestKickoff": "2026-12-05T20:00:00+08:00",
   "clvLedger": [
     {
@@ -64,66 +64,10 @@
     }
   ],
   "_sharpCache": {
-    "ts": 1796409137.869851,
+    "ts": 1796410029.326784,
     "games": []
   },
   "matches": [
-    {
-      "id": "FB0022",
-      "code": "FB0022",
-      "league": "Austrian Bundesliga",
-      "leagueCh": "奧地利甲組聯賽",
-      "leagueEn": "Austrian Bundesliga",
-      "home": "Rheindorf Altach",
-      "away": "Salzburg",
-      "homeCh": "艾達治",
-      "awayCh": "薩爾斯堡",
-      "homeEn": "Rheindorf Altach",
-      "awayEn": "Salzburg",
-      "kickoff": "2026-12-05T02:30:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 2.33,
-      "oddsLow": 1.53,
-      "openLine": "3.0/3.5",
-      "openHigh": 2.07,
-      "openLow": 1.67,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 2.33,
-          "oddsLow": 1.53,
-          "openHigh": 2.33,
-          "openLow": 1.53,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 2.07,
-          "oddsLow": 1.67,
-          "openHigh": 2.07,
-          "openLow": 1.67,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.95,
-          "oddsLow": 1.19,
-          "openHigh": 3.95,
-          "openLow": 1.19,
-          "isMain": false
-        }
-      ],
-      "hadHome": 3.9,
-      "hadDraw": 3.8,
-      "hadAway": 1.63,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
-      "formGoals": 2.519,
-      "sharpQuotes": []
-    },
     {
       "id": "FB0003",
       "code": "FB0003",
@@ -176,7 +120,7 @@
       "gamesPlayed": 13,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 2.292,
       "sharpQuotes": []
     },
@@ -232,7 +176,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.025,
       "sharpQuotes": []
     },
@@ -288,7 +232,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 2.87,
       "sharpQuotes": []
     },
@@ -344,7 +288,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 1.838,
       "sharpQuotes": []
     },
@@ -400,7 +344,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.027,
       "sharpQuotes": []
     },
@@ -456,7 +400,7 @@
       "gamesPlayed": 14,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.948,
       "sharpQuotes": []
     },
@@ -512,7 +456,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.887,
       "sharpQuotes": []
     },
@@ -568,7 +512,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.094,
       "sharpQuotes": []
     },
@@ -624,7 +568,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 4.382,
       "sharpQuotes": []
     },
@@ -680,7 +624,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.563,
       "sharpQuotes": []
     },
@@ -736,7 +680,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.198,
       "sharpQuotes": []
     },
@@ -792,7 +736,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -847,7 +791,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 2.827,
       "sharpQuotes": []
     },
@@ -903,7 +847,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.716,
       "sharpQuotes": []
     },
@@ -959,7 +903,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 2.764,
       "sharpQuotes": []
     },
@@ -1015,7 +959,7 @@
       "gamesPlayed": 14,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1070,7 +1014,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1125,7 +1069,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.159,
       "sharpQuotes": []
     },
@@ -1181,7 +1125,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1236,7 +1180,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1291,7 +1235,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1346,7 +1290,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.289,
       "sharpQuotes": []
     },
@@ -1402,7 +1346,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1457,7 +1401,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1512,7 +1456,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1567,7 +1511,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1622,7 +1566,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1677,7 +1621,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1732,7 +1676,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1787,7 +1731,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1842,7 +1786,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -1897,7 +1841,7 @@
       "gamesPlayed": 6,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 3.11,
       "sharpQuotes": []
     },
@@ -1953,7 +1897,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -2008,7 +1952,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -2063,7 +2007,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 2.147,
       "sharpQuotes": []
     },
@@ -2119,7 +2063,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 2.677,
       "sharpQuotes": []
     },
@@ -2175,7 +2119,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -2230,7 +2174,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -2285,7 +2229,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 2.85,
       "sharpQuotes": []
     },
@@ -2341,8 +2285,8 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
-      "formGoals": 2.35,
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
+      "formGoals": 2.349,
       "sharpQuotes": []
     },
     {
@@ -2397,7 +2341,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -2452,7 +2396,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     },
     {
@@ -2507,7 +2451,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "formGoals": 2.788,
       "sharpQuotes": []
     },
@@ -2563,7 +2507,7 @@
       "gamesPlayed": 13,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-04T18:32:20.820667+00:00",
+      "updatedAt": "2026-12-04T18:47:10.884570+00:00",
       "sharpQuotes": []
     }
   ]
