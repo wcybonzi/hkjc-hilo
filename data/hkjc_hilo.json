@@ -1,6 +1,6 @@
 {
-  "version": "27.0",
-  "updatedAt": "2026-12-04T20:16:05.935505+08:00",
+  "version": "27.1",
+  "updatedAt": "2026-12-04T20:31:11.098404+08:00",
   "matchCount": 58,
   "matches": [
     {
@@ -55,8 +55,8 @@
       "gamesPlayed": 12,
       "pinnacle": {
         "line": "2.75",
-        "over": 1.94,
-        "under": 1.89,
+        "over": 1.9,
+        "under": 1.93,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -106,9 +106,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.87,
-      "hadDraw": 3.5,
-      "hadAway": 3.2,
+      "hadHome": 1.84,
+      "hadDraw": 3.55,
+      "hadAway": 3.25,
       "xgTotal": null,
       "gamesPlayed": null,
       "pinnacle": null
@@ -161,12 +161,12 @@
       "hadHome": 3.55,
       "hadDraw": 3.85,
       "hadAway": 1.69,
-      "xgTotal": 2.718,
-      "gamesPlayed": 12,
+      "xgTotal": 2.877,
+      "gamesPlayed": 5,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.91,
-        "under": 1.93,
+        "over": 1.93,
+        "under": 1.91,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -490,7 +490,7 @@
       "pinnacle": {
         "line": "2.25",
         "over": 1.93,
-        "under": 1.96,
+        "under": 1.95,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -543,8 +543,8 @@
       "hadHome": 2.17,
       "hadDraw": 3.75,
       "hadAway": 2.47,
-      "xgTotal": 3.448,
-      "gamesPlayed": 13,
+      "xgTotal": 4.137,
+      "gamesPlayed": 4,
       "pinnacle": {
         "line": "3.25",
         "over": 1.85,
@@ -605,7 +605,7 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "2.75",
-        "over": 1.95,
+        "over": 1.96,
         "under": 1.93,
         "book": "Pinnacle",
         "tier": 1
@@ -663,8 +663,8 @@
       "gamesPlayed": 13,
       "pinnacle": {
         "line": "3.0",
-        "over": 2.01,
-        "under": 1.88,
+        "over": 2.02,
+        "under": 1.87,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -714,9 +714,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 3.1,
-      "hadDraw": 4.5,
-      "hadAway": 1.69,
+      "hadHome": 3.25,
+      "hadDraw": 4.55,
+      "hadAway": 1.65,
       "xgTotal": 4.226,
       "gamesPlayed": 5,
       "pinnacle": null
@@ -773,8 +773,8 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "3.0",
-        "over": 2.0,
-        "under": 1.89,
+        "over": 1.96,
+        "under": 1.93,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -831,8 +831,8 @@
       "gamesPlayed": 14,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.95,
-        "under": 1.93,
+        "over": 1.94,
+        "under": 1.94,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1353,12 +1353,12 @@
       "hadHome": 1.07,
       "hadDraw": 8.25,
       "hadAway": 14.0,
-      "xgTotal": 3.491,
+      "xgTotal": 3.303,
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "4.25",
         "over": 1.88,
-        "under": 2.01,
+        "under": 2.0,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1463,15 +1463,9 @@
       "hadHome": 6.8,
       "hadDraw": 5.1,
       "hadAway": 1.26,
-      "xgTotal": 4.315,
+      "xgTotal": 2.787,
       "gamesPlayed": 5,
-      "pinnacle": {
-        "line": "3.25",
-        "over": 1.83,
-        "under": 2.09,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB9997",
@@ -1521,15 +1515,9 @@
       "hadHome": 4.45,
       "hadDraw": 3.75,
       "hadAway": 1.56,
-      "xgTotal": 3.423,
+      "xgTotal": 2.871,
       "gamesPlayed": 5,
-      "pinnacle": {
-        "line": "2.5",
-        "over": 1.88,
-        "under": 2.03,
-        "book": "Pinnacle",
-        "tier": 1
-      }
+      "pinnacle": null
     },
     {
       "id": "FB9986",
@@ -1628,9 +1616,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.69,
+      "hadHome": 1.71,
       "hadDraw": 3.25,
-      "hadAway": 4.25,
+      "hadAway": 4.15,
       "xgTotal": 2.395,
       "gamesPlayed": 14,
       "pinnacle": {
@@ -1803,8 +1791,8 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "3.0",
-        "over": 1.84,
-        "under": 2.04,
+        "over": 1.82,
+        "under": 2.07,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -2129,8 +2117,8 @@
       "hadHome": 2.5,
       "hadDraw": 3.0,
       "hadAway": 2.5,
-      "xgTotal": 2.714,
-      "gamesPlayed": 16,
+      "xgTotal": 2.053,
+      "gamesPlayed": 6,
       "pinnacle": {
         "line": "2.25",
         "over": 2.03,
