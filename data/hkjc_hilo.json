@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T10:25:07.440247+08:00",
-  "updatedAtHkt": "04/12 10:25:07",
+  "updatedAtIso": "2026-12-04T10:48:32.747908+08:00",
+  "updatedAtHkt": "04/12 10:48:32",
   "count": 60,
   "matches": [
     {
@@ -223,8 +223,8 @@
       "awayEn": "Osnabruck",
       "kickoffMs": 1796405400000,
       "line": "2.5",
-      "oddsHigh": 1.72,
-      "oddsLow": 2.0,
+      "oddsHigh": 1.67,
+      "oddsLow": 2.07,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
