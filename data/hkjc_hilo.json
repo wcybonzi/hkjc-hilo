@@ -1,7 +1,7 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T09:50:04.770702+08:00",
-  "updatedAtHkt": "04/12 09:50:04",
+  "updatedAtIso": "2026-12-04T10:24:26.283705+08:00",
+  "updatedAtHkt": "04/12 10:24:26",
   "count": 60,
   "matches": [
     {
@@ -13,8 +13,8 @@
       "awayEn": "Guadalajara",
       "kickoffMs": 1796353200000,
       "line": "2.5",
-      "oddsHigh": 2.02,
-      "oddsLow": 1.7,
+      "oddsHigh": 1.95,
+      "oddsLow": 1.75,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -43,8 +43,8 @@
       "awayEn": "Thailand Women",
       "kickoffMs": 1796367600000,
       "line": "3.0/3.5",
-      "oddsHigh": 1.95,
-      "oddsLow": 1.75,
+      "oddsHigh": 1.9,
+      "oddsLow": 1.8,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
