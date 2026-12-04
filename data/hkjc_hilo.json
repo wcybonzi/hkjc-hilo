@@ -1,24 +1,9 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T11:00:52.827371+08:00",
-  "updatedAtHkt": "04/12 11:00:52",
-  "count": 60,
+  "updatedAtIso": "2026-12-04T11:16:18.037502+08:00",
+  "updatedAtHkt": "04/12 11:16:18",
+  "count": 59,
   "matches": [
-    {
-      "id": "FB9968",
-      "league": "墨西哥超級聯賽",
-      "home": "蒙特雷",
-      "away": "瓜達拉哈拉",
-      "homeEn": "Monterrey",
-      "awayEn": "Guadalajara",
-      "kickoffMs": 1796353200000,
-      "line": "2.5",
-      "oddsHigh": 1.95,
-      "oddsLow": 1.75,
-      "hadHome": 0.0,
-      "hadDraw": 0.0,
-      "hadAway": 0.0
-    },
     {
       "id": "FB0130",
       "league": "國際賽",
@@ -890,16 +875,16 @@
       "hadAway": 0.0
     },
     {
-      "id": "FB0099",
+      "id": "FB0098",
       "league": "德國乙組聯賽",
-      "home": "凱沙羅頓",
-      "away": "格雷特霍夫",
-      "homeEn": "Kaiserslautern",
-      "awayEn": "Greuther Furth",
+      "home": "紐倫堡",
+      "away": "波琴",
+      "homeEn": "Nurnberg",
+      "awayEn": "Bochum",
       "kickoffMs": 1796472000000,
       "line": "2.5",
-      "oddsHigh": 1.67,
-      "oddsLow": 2.07,
+      "oddsHigh": 1.63,
+      "oddsLow": 2.13,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
