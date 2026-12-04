@@ -1,24 +1,9 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T14:45:44.693448+08:00",
-  "updatedAtHkt": "04/12 14:45:44",
+  "updatedAtIso": "2026-12-04T15:01:05.588435+08:00",
+  "updatedAtHkt": "04/12 15:01:05",
   "count": 60,
   "matches": [
-    {
-      "id": "FB0131",
-      "league": "國際賽",
-      "home": "阿爾巴尼亞女足",
-      "away": "泰國女足",
-      "homeEn": "Albania Women",
-      "awayEn": "Thailand Women",
-      "kickoffMs": 1796367600000,
-      "line": "3.0/3.5",
-      "oddsHigh": 1.78,
-      "oddsLow": 1.92,
-      "hadHome": 0.0,
-      "hadDraw": 0.0,
-      "hadAway": 0.0
-    },
     {
       "id": "FB9998",
       "league": "澳洲冠軍聯賽盃",
@@ -43,8 +28,8 @@
       "awayEn": "Kawasaki Frontale",
       "kickoffMs": 1796376600000,
       "line": "3.0/3.5",
-      "oddsHigh": 2.07,
-      "oddsLow": 1.67,
+      "oddsHigh": 1.97,
+      "oddsLow": 1.74,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -478,8 +463,8 @@
       "awayEn": "Paris Saint Germain",
       "kickoffMs": 1796413500000,
       "line": "3.5",
-      "oddsHigh": 2.02,
-      "oddsLow": 1.7,
+      "oddsHigh": 1.97,
+      "oddsLow": 1.74,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
@@ -900,6 +885,21 @@
       "line": "2.5",
       "oddsHigh": 1.63,
       "oddsLow": 2.13,
+      "hadHome": 0.0,
+      "hadDraw": 0.0,
+      "hadAway": 0.0
+    },
+    {
+      "id": "FB0099",
+      "league": "德國乙組聯賽",
+      "home": "凱沙羅頓",
+      "away": "格雷特霍夫",
+      "homeEn": "Kaiserslautern",
+      "awayEn": "Greuther Furth",
+      "kickoffMs": 1796472000000,
+      "line": "2.5",
+      "oddsHigh": 1.67,
+      "oddsLow": 2.07,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
