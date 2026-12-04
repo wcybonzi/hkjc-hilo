@@ -1,118 +1,8 @@
 {
   "version": "27.1",
-  "updatedAt": "2026-12-04T20:31:11.098404+08:00",
-  "matchCount": 58,
+  "updatedAt": "2026-12-04T20:46:00.845960+08:00",
+  "matchCount": 56,
   "matches": [
-    {
-      "id": "FB0102",
-      "code": "FB0102",
-      "league": "Saudi Pro League",
-      "leagueCh": "沙特職業聯賽",
-      "leagueEn": "Saudi Pro League",
-      "home": "NEOM SC",
-      "away": "Al Kholood",
-      "homeCh": "尼奧姆SC",
-      "awayCh": "艾科魯特",
-      "homeEn": "NEOM SC",
-      "awayEn": "Al Kholood",
-      "kickoff": "2026-12-04T20:40:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.6,
-      "oddsLow": 2.19,
-      "openLine": "2.5",
-      "openHigh": 1.6,
-      "openLow": 2.19,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.6,
-          "oddsLow": 2.19,
-          "openHigh": 1.6,
-          "openLow": 2.19,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.76,
-          "oddsLow": 1.94,
-          "openHigh": 1.76,
-          "openLow": 1.94,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.6,
-          "oddsLow": 1.43,
-          "openHigh": 2.6,
-          "openLow": 1.43,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.68,
-      "hadDraw": 3.7,
-      "hadAway": 3.75,
-      "xgTotal": 3.068,
-      "gamesPlayed": 12,
-      "pinnacle": {
-        "line": "2.75",
-        "over": 1.9,
-        "under": 1.93,
-        "book": "Pinnacle",
-        "tier": 1
-      }
-    },
-    {
-      "id": "FB0011",
-      "code": "FB0011",
-      "league": "UAE Pro League",
-      "leagueCh": "阿聯酋職業聯賽",
-      "leagueEn": "UAE Pro League",
-      "home": "Ajman Club",
-      "away": "Dubai United FC",
-      "homeCh": "阿吉曼會",
-      "awayCh": "杜拜聯FC",
-      "homeEn": "Ajman Club",
-      "awayEn": "Dubai United FC",
-      "kickoff": "2026-12-04T20:45:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.63,
-      "oddsLow": 2.13,
-      "openLine": "2.5",
-      "openHigh": 1.63,
-      "openLow": 2.13,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.63,
-          "oddsLow": 2.13,
-          "openHigh": 1.63,
-          "openLow": 2.13,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.8,
-          "oddsLow": 1.9,
-          "openHigh": 1.8,
-          "openLow": 1.9,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.55,
-          "oddsLow": 1.45,
-          "openHigh": 2.55,
-          "openLow": 1.45,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.84,
-      "hadDraw": 3.55,
-      "hadAway": 3.25,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
     {
       "id": "FB0103",
       "code": "FB0103",
@@ -166,7 +56,7 @@
       "pinnacle": {
         "line": "3.0",
         "over": 1.93,
-        "under": 1.91,
+        "under": 1.9,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -261,16 +151,16 @@
         },
         {
           "line": "4.5",
-          "oddsHigh": 3.7,
-          "oddsLow": 1.22,
+          "oddsHigh": 3.8,
+          "oddsLow": 1.21,
           "openHigh": 3.7,
           "openLow": 1.22,
           "isMain": false
         }
       ],
-      "hadHome": 4.75,
-      "hadDraw": 4.3,
-      "hadAway": 1.43,
+      "hadHome": 5.2,
+      "hadDraw": 4.4,
+      "hadAway": 1.39,
       "xgTotal": null,
       "gamesPlayed": null,
       "pinnacle": null
@@ -327,8 +217,8 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "3.5",
-        "over": 1.98,
-        "under": 1.88,
+        "over": 1.93,
+        "under": 1.93,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1357,8 +1247,8 @@
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "4.25",
-        "over": 1.88,
-        "under": 2.0,
+        "over": 1.9,
+        "under": 1.99,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1681,7 +1571,7 @@
       "gamesPlayed": null,
       "pinnacle": {
         "line": "2.5",
-        "over": 1.98,
+        "over": 1.99,
         "under": 1.9,
         "book": "Pinnacle",
         "tier": 1
