@@ -223,7 +223,7 @@ def parse_iso_ts(ts_str: str):
     if not ts_str:
         return None
     try:
-        cleaned = ts_str.replace("Z", "+00:00")
+        cleaned = str(ts_str).replace("Z", "+00:00")
         dt = datetime.fromisoformat(cleaned)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=HKT)
@@ -263,10 +263,11 @@ def parse_hkjc_matches(raw_nodes: list, opening_map: dict, espn_form: dict, pin_
         league_ch = tourn_obj.get("name_ch") or tourn_obj.get("code") or "足球賽事"
         league_en = tourn_obj.get("name_en") or ""
 
-        hil_lines = []
-        had_home = None
-        had_draw = None
-        had_away = None
+        prev_entry = parsed_by_id.get(code, {})
+        hil_lines = list(prev_entry.get("lines") or [])
+        had_home = prev_entry.get("hadHome")
+        had_draw = prev_entry.get("hadDraw")
+        had_away = prev_entry.get("hadAway")
 
         prev_open = opening_map.get(code, {})
         prev_line_map = prev_open.get("lines", {})
@@ -302,8 +303,13 @@ def parse_hkjc_matches(raw_nodes: list, opening_map: dict, espn_form: dict, pin_
                             under_odd = fval
                     if over_odd and under_odd:
                         old_pair = prev_line_map.get(cond)
-                        o_high = float(old_pair[0]) if old_pair and old_pair[0] else over_odd
-                        o_low = float(old_pair[1]) if old_pair and old_pair[1] else under_odd
+                        if old_pair:
+                            old_h, old_l = old_pair
+                            o_high = float(old_h) if old_h else over_odd
+                            o_low = float(old_l) if old_l else under_odd
+                        else:
+                            o_high = over_odd
+                            o_low = under_odd
                         hil_lines.append({
                             "line": cond,
                             "oddsHigh": over_odd,
@@ -333,7 +339,6 @@ def parse_hkjc_matches(raw_nodes: list, opening_map: dict, espn_form: dict, pin_
         if not hil_lines:
             continue
 
-        # Deduplicate lines by condition and pick main line
         dedup = {}
         for item in hil_lines:
             dedup[item["line"]] = item
@@ -341,7 +346,6 @@ def parse_hkjc_matches(raw_nodes: list, opening_map: dict, espn_form: dict, pin_
         main_ln = first_item([x for x in clean_lines if x.get("isMain")], first_item(clean_lines))
         main_ln["isMain"] = True
 
-        # Match ESPN real team GF + GA
         xg_total = None
         games_played = None
         h_tok = clean_team_token(home_en)
@@ -354,7 +358,6 @@ def parse_hkjc_matches(raw_nodes: list, opening_map: dict, espn_form: dict, pin_
             xg_total = round(est_home_goals + est_away_goals, 3)
             games_played = min(hf["gp"], af["gp"])
 
-        # Match live Pinnacle benchmark if available
         pin_match = None
         if pin_events and h_tok and a_tok:
             for pev in pin_events:
@@ -404,7 +407,7 @@ def parse_hkjc_matches(raw_nodes: list, opening_map: dict, espn_form: dict, pin_
 
 def extract_matches_recursive(obj, bucket: list):
     if isinstance(obj, dict):
-        if "frontEndId" in obj and "foPools" in obj:
+        if ("frontEndId" in obj or "homeTeam" in obj) and "foPools" in obj:
             bucket.append(obj)
             return
         for val in obj.values():
@@ -416,6 +419,7 @@ def extract_matches_recursive(obj, bucket: list):
 
 async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
     captured_nodes = []
+    engine_label = "firefox" if use_firefox else "chromium"
     browser_type = pw.firefox if use_firefox else pw.chromium
     launch_args = [] if use_firefox else ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
 
@@ -444,11 +448,21 @@ async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
 
     page.on("response", handle_response)
 
-    try:
-        await page.goto("https://bet.hkjc.com/ch/football/hl", wait_until="domcontentloaded", timeout=45000)
-        await page.wait_for_timeout(5000)
+    target_urls = (
+        "https://bet.hkjc.com/ch/football/hil",
+        "https://bet.hkjc.com/ch/football/home",
+    )
 
-        # Active in-page GraphQL pagination for all HiLo + HAD pools
+    try:
+        for t_url in target_urls:
+            try:
+                await page.goto(t_url, wait_until="domcontentloaded", timeout=40000)
+                await page.wait_for_timeout(4500)
+                await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                await page.wait_for_timeout(2000)
+            except Exception as nav_err:
+                print(f"Navigation notice on {t_url}: {nav_err}")
+
         for start_idx in (1, 101):
             end_idx = start_idx + 99
             gql_payload = {
@@ -479,7 +493,7 @@ async def scrape_with_browser(pw, use_firefox: bool = False) -> list:
             if res_json:
                 extract_matches_recursive(res_json, captured_nodes)
     except Exception as exc:
-        print(f"Browser scrape warning ({' firefox' if use_firefox else 'chromium'}): {exc}")
+        print(f"Browser scrape warning ({engine_label}): {exc}")
     finally:
         await browser.close()
 
@@ -504,7 +518,6 @@ async def main():
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     if not matches and DATA_FILE.exists():
-        # Protect existing file during brief HKJC early-morning maintenance
         try:
             existing = json.loads(DATA_FILE.read_text(encoding="utf-8"))
             old_list = existing.get("matches", []) if isinstance(existing, dict) else existing
@@ -515,7 +528,7 @@ async def main():
                 if not dt or dt.astimezone(timezone.utc) > now_utc:
                     kept.append(m)
             payload = {
-                "version": "26.1",
+                "version": "26.2",
                 "updatedAt": datetime.now(HKT).isoformat(),
                 "maintenanceHold": True,
                 "matches": kept,
@@ -527,7 +540,7 @@ async def main():
             pass
 
     payload = {
-        "version": "26.1",
+        "version": "26.2",
         "updatedAt": datetime.now(HKT).isoformat(),
         "matchCount": len(matches),
         "matches": matches,
