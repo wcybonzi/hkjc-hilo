@@ -1,8 +1,8 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T13:46:14.510569+08:00",
-  "updatedAtHkt": "04/12 13:46:14",
-  "count": 59,
+  "updatedAtIso": "2026-12-04T14:00:52.012555+08:00",
+  "updatedAtHkt": "04/12 14:00:52",
+  "count": 60,
   "matches": [
     {
       "id": "FB0131",
@@ -885,6 +885,21 @@
       "line": "2.5",
       "oddsHigh": 1.7,
       "oddsLow": 2.02,
+      "hadHome": 0.0,
+      "hadDraw": 0.0,
+      "hadAway": 0.0
+    },
+    {
+      "id": "FB0098",
+      "league": "德國乙組聯賽",
+      "home": "紐倫堡",
+      "away": "波琴",
+      "homeEn": "Nurnberg",
+      "awayEn": "Bochum",
+      "kickoffMs": 1796472000000,
+      "line": "2.5",
+      "oddsHigh": 1.63,
+      "oddsLow": 2.13,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
