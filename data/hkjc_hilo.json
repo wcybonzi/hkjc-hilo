@@ -1,57 +1,8 @@
 {
   "version": "26.3",
-  "updatedAt": "2026-12-04T19:31:18.608306+08:00",
-  "matchCount": 60,
+  "updatedAt": "2026-12-04T19:46:02.227634+08:00",
+  "matchCount": 59,
   "matches": [
-    {
-      "id": "FB0147",
-      "code": "FB0147",
-      "league": "國際賽",
-      "leagueEn": "International Matches",
-      "home": "中國女足",
-      "away": "馬拉維女足",
-      "homeEn": "China Women",
-      "awayEn": "Malawi Women",
-      "kickoff": "2026-12-04T19:35:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 1.75,
-      "oddsLow": 1.95,
-      "openLine": "3.5",
-      "openHigh": 1.79,
-      "openLow": 1.91,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 1.75,
-          "oddsLow": 1.95,
-          "openHigh": 1.75,
-          "openLow": 1.95,
-          "isMain": true
-        },
-        {
-          "line": "3.5/4.0",
-          "oddsHigh": 1.94,
-          "oddsLow": 1.76,
-          "openHigh": 1.94,
-          "openLow": 1.76,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 2.7,
-          "oddsLow": 1.39,
-          "openHigh": 2.7,
-          "openLow": 1.39,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.5,
-      "hadDraw": 4.5,
-      "hadAway": 4.05,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null
-    },
     {
       "id": "FB9999",
       "code": "FB9999",
@@ -94,9 +45,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.98,
-      "hadDraw": 3.45,
-      "hadAway": 2.96,
+      "hadHome": 2.08,
+      "hadDraw": 3.4,
+      "hadAway": 2.8,
       "xgTotal": 2.647,
       "gamesPlayed": 30,
       "pinnacle": null
@@ -143,15 +94,15 @@
           "isMain": false
         }
       ],
-      "hadHome": 1.57,
-      "hadDraw": 3.8,
-      "hadAway": 4.25,
+      "hadHome": 1.68,
+      "hadDraw": 3.7,
+      "hadAway": 3.75,
       "xgTotal": 3.068,
       "gamesPlayed": 12,
       "pinnacle": {
         "line": "2.75",
-        "over": 1.92,
-        "under": 1.92,
+        "over": 1.93,
+        "under": 1.91,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -828,9 +779,9 @@
       "xgTotal": null,
       "gamesPlayed": null,
       "pinnacle": {
-        "line": "3.25",
-        "over": 2.01,
-        "under": 1.88,
+        "line": "3.0",
+        "over": 1.83,
+        "under": 2.07,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1381,7 +1332,7 @@
       "pinnacle": {
         "line": "4.25",
         "over": 1.88,
-        "under": 2.0,
+        "under": 2.01,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1477,15 +1428,15 @@
           "isMain": false
         }
       ],
-      "hadHome": 6.6,
-      "hadDraw": 5.0,
-      "hadAway": 1.28,
+      "hadHome": 6.8,
+      "hadDraw": 5.1,
+      "hadAway": 1.26,
       "xgTotal": 4.315,
       "gamesPlayed": 5,
       "pinnacle": {
         "line": "3.25",
         "over": 1.83,
-        "under": 2.09,
+        "under": 2.08,
         "book": "Pinnacle",
         "tier": 1
       }
@@ -1532,9 +1483,9 @@
           "isMain": false
         }
       ],
-      "hadHome": 4.25,
-      "hadDraw": 3.7,
-      "hadAway": 1.59,
+      "hadHome": 4.45,
+      "hadDraw": 3.75,
+      "hadAway": 1.56,
       "xgTotal": 3.423,
       "gamesPlayed": 5,
       "pinnacle": {
