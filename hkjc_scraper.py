@@ -24,7 +24,7 @@ ESPN_LEAGUES = [
 def clean_float(val):
     try:
         f = float(str(val).strip())
-        return f if 1.01 <= f <= 25.0 else None
+        return f if 1.01 <= f <= 30.0 else None
     except Exception:
         return None
 
@@ -57,7 +57,7 @@ def team_sim(a, b):
     if has_tag(a, r"\bu(19|20|21|23)\b") != has_tag(b, r"\bu(19|20|21|23)\b"):
         return 0.0
     na, nb = norm_team(a), norm_team(b)
-    if not na or !nb if False else (not na or not nb):
+    if not na or not nb:
         return 0.0
     if na == nb:
         return 1.0
@@ -149,7 +149,7 @@ def fetch_single_espn_league(args):
 def fetch_espn_parallel():
     now_utc = datetime.now(timezone.utc)
     d_start = now_utc.strftime("%Y%m%d")
-    d_end = (now_utc + timedelta(days=6)).strftime("%Y%m%d")
+    d_end = (now_utc + timedelta(days=7)).strftime("%Y%m%d")
     date_range = f"{d_start}-{d_end}"
 
     team_ratings, free_fixtures = {}, []
@@ -189,7 +189,7 @@ def fetch_sharp_consensus_pool(prev_cache, hkjc_matches):
             s["key"]
         ))
 
-        for sp in active[:16]:
+        for sp in active[:18]:
             try:
                 url = (
                     f"https://api.the-odds-api.com/v4/sports/{sp['key']}/odds/"
@@ -202,7 +202,6 @@ def fetch_sharp_consensus_pool(prev_cache, hkjc_matches):
                     for bk in (g.get("bookmakers") or []):
                         bkey = bk.get("key", "")
                         upd_ts = parse_iso_ts(bk.get("last_update"))
-                        # Drop stale pre-kickoff quotes (>4h old within 75m of kickoff)
                         if ko_ts and upd_ts and (ko_ts - now_ts < 4500) and (now_ts - upd_ts > 14400):
                             continue
                         mkt = next((m for m in (bk.get("markets") or []) if m.get("key") == "totals"), None)
@@ -373,40 +372,41 @@ async def run_browser_pass(pw, engine_name="chromium"):
             print(f"[{engine_name}] nav warning: {e}")
 
     now_hkt = datetime.now(timezone(timedelta(hours=8)))
-    end_hkt = now_hkt + timedelta(days=7)
-    for tmpl in gql_templates[:4]:
-        try:
-            body = json.loads(tmpl["post_data"])
-            vars_obj = body.get("variables")
-            if not isinstance(vars_obj, dict):
+    
+    # Query Day-by-Day through Day+7 to avoid the Saturday 20:00 single-tab bottleneck
+    for day_offset in range(0, 8):
+        day_str = (now_hkt + timedelta(days=day_offset)).strftime("%Y-%m-%d")
+        for tmpl in gql_templates[:4]:
+            try:
+                body = json.loads(tmpl["post_data"])
+                vars_obj = body.get("variables")
+                if not isinstance(vars_obj, dict):
+                    continue
+                vars_obj["startDate"] = day_str
+                vars_obj["endDate"] = day_str
+
+                for idx in (1, 101, 201, 301):
+                    if "startIndex" in vars_obj and "endIndex" in vars_obj:
+                        vars_obj["startIndex"] = idx
+                        vars_obj["endIndex"] = idx + 99
+                    elif "offset" in vars_obj and "limit" in vars_obj:
+                        vars_obj["offset"] = idx - 1
+                        vars_obj["limit"] = 100
+                    elif idx > 1:
+                        break
+
+                    resp = await page.evaluate("""async ({url, headers, payload}) => {
+                        const r = await fetch(url, {
+                            method: 'POST',
+                            headers: Object.assign({'content-type': 'application/json'}, headers),
+                            body: JSON.stringify(payload)
+                        });
+                        return await r.json();
+                    }""", {"url": tmpl["url"], "headers": tmpl["headers"], "payload": body})
+                    parse_hkjc_graphql(resp, store)
+                    await page.wait_for_timeout(180)
+            except Exception:
                 continue
-            if "startDate" in vars_obj:
-                vars_obj["startDate"] = now_hkt.strftime("%Y-%m-%d")
-            if "endDate" in vars_obj:
-                vars_obj["endDate"] = end_hkt.strftime("%Y-%m-%d")
-
-            for idx in (1, 101, 201, 301, 401):
-                if "startIndex" in vars_obj and "endIndex" in vars_obj:
-                    vars_obj["startIndex"] = idx
-                    vars_obj["endIndex"] = idx + 99
-                elif "offset" in vars_obj and "limit" in vars_obj:
-                    vars_obj["offset"] = idx - 1
-                    vars_obj["limit"] = 100
-                elif idx > 1:
-                    break
-
-                resp = await page.evaluate("""async ({url, headers, payload}) => {
-                    const r = await fetch(url, {
-                        method: 'POST',
-                        headers: Object.assign({'content-type': 'application/json'}, headers),
-                        body: JSON.stringify(payload)
-                    });
-                    return await r.json();
-                }""", {"url": tmpl["url"], "headers": tmpl["headers"], "payload": body})
-                parse_hkjc_graphql(resp, store)
-                await page.wait_for_timeout(200)
-        except Exception:
-            continue
 
     await browser.close()
     return store
@@ -451,7 +451,6 @@ def lookup_team_rating(name, ratings):
 
 
 def update_clv_ledger(old_matches, current_ids, prior_ledger):
-    """Archive Closing Line Value (CLV%) for matches that have kicked off."""
     ledger = list(prior_ledger or [])
     recorded_ids = {str(x.get("id")) for x in ledger}
     now_ts = datetime.now(timezone.utc).timestamp()
@@ -547,7 +546,7 @@ async def main():
     matches.sort(key=lambda x: str(x.get("kickoff") or "9999"))
 
     payload = {
-        "version": "31.0-en",
+        "version": "32.0-en",
         "updatedAt": now_iso,
         "count": len(matches),
         "clvLedger": clv_ledger,
@@ -556,7 +555,7 @@ async def main():
     }
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"v31.0 synced {len(matches)} matches | Standings clubs: {len(ratings)} | Sharp games: {len(sharp_games)}")
+    print(f"v32.0 synced {len(matches)} matches | Standings clubs: {len(ratings)} | Sharp games: {len(sharp_games)}")
 
 
 if __name__ == "__main__":
