@@ -1,62 +1,53 @@
-name: HKJC HiLo Live Odds & Pinnacle Benchmark Sync (v26)
+name: HKJC Live Odds 24/7 Auto-Sync (v26.1)
 
 on:
-  schedule:
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   repository_dispatch:
-    types: [external_heartbeat]
-  push:
-    paths:
-      - 'index.html'
-      - 'hkjc_scraper.py'
-      - '.github/workflows/hkjc_sync.yml'
+    types: [sync-hkjc, cron-ping]
+  schedule:
+    - cron: '5,25,45 * * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: hkjc-hilo-live-sync
+  group: hkjc-odds-sync
   cancel-in-progress: false
 
 jobs:
-  sync-hkjc-odds:
+  scrape-and-sync:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install Playwright & Chromium Engine
+      - name: Install Playwright and browsers
         run: |
-          pip install -q playwright
-          playwright install --with-deps chromium
+          pip install playwright
+          playwright install chromium firefox
 
-      - name: Scrape Live HKJC Odds & Pinnacle Benchmarks
+      - name: Run v26.1 Multi-Line HKJC + ESPN + Pinnacle Scraper
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python hkjc_scraper.py
 
-      - name: Force-Fresh Conflict-Proof Push & Purge
+      - name: Commit and Push Updated JSON + Purge CDN
         run: |
-          cp data/hkjc_hilo.json /tmp/hkjc_hilo_fresh.json
-          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
-          git config user.name "hkjc-sync-bot"
-          git config user.email "actions@github.com"
-          git fetch origin "$BRANCH_NAME"
-          git reset --hard "origin/$BRANCH_NAME"
-          mkdir -p data
-          cp /tmp/hkjc_hilo_fresh.json data/hkjc_hilo.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/hkjc_hilo.json
           if git diff --staged --quiet; then
-            echo "No changes detected."
-            exit 0
+            echo "No odds changes detected."
+          else
+            git commit -m "Auto-sync HKJC multi-line odds v26.1"
+            git pull --rebase origin main
+            git push origin main
+            curl -s "https://purge.jsdelivr.net/gh/wcybonzi/hkjc-hilo@main/data/hkjc_hilo.json" || true
           fi
-          git commit -m "Live HKJC & Pinnacle benchmark sync (v26)"
-          git push origin "HEAD:$BRANCH_NAME"
-          curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${BRANCH_NAME}/data/hkjc_hilo.json" || true
