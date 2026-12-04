@@ -1,24 +1,9 @@
 {
   "version": "v26",
-  "updatedAtIso": "2026-12-04T16:30:49.737791+08:00",
-  "updatedAtHkt": "04/12 16:30:49",
-  "count": 60,
+  "updatedAtIso": "2026-12-04T16:46:14.455696+08:00",
+  "updatedAtHkt": "04/12 16:46:14",
+  "count": 59,
   "matches": [
-    {
-      "id": "FB9998",
-      "league": "澳洲冠軍聯賽盃",
-      "home": "普雷斯頓雄獅",
-      "away": "悉尼聯",
-      "homeEn": "Preston Lions",
-      "awayEn": "Sydney Utd",
-      "kickoffMs": 1796373000000,
-      "line": "2.5",
-      "oddsHigh": 1.8,
-      "oddsLow": 1.9,
-      "hadHome": 0.0,
-      "hadDraw": 0.0,
-      "hadAway": 0.0
-    },
     {
       "id": "FB9987",
       "league": "日本職業聯賽",
@@ -28,8 +13,8 @@
       "awayEn": "Kawasaki Frontale",
       "kickoffMs": 1796376600000,
       "line": "3.0/3.5",
-      "oddsHigh": 1.97,
-      "oddsLow": 1.74,
+      "oddsHigh": 1.9,
+      "oddsLow": 1.8,
       "hadHome": 0.0,
       "hadDraw": 0.0,
       "hadAway": 0.0
