@@ -1,285 +1,5988 @@
 {
-  "version": "35.2-math",
-  "updatedAt": "2026-12-05T10:01:17.362855+00:00",
-  "count": 5,
-  "latestKickoff": "2026-12-05T20:00:00+08:00",
+  "version": "40.0-math",
+  "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+  "count": 125,
   "matches": [
     {
-      "id": "FB0185",
-      "code": "FB0185",
-      "league": "Russian Premier",
-      "leagueCh": "俄羅斯超級聯賽",
-      "leagueEn": "Russian Premier",
-      "home": "Akron Tolyatti",
-      "away": "FC Orenburg",
-      "homeCh": "阿克隆陶爾亞蒂",
-      "awayCh": "FC奧倫堡",
-      "homeEn": "Akron Tolyatti",
-      "awayEn": "FC Orenburg",
-      "kickoff": "2026-12-05T18:00:00+08:00",
+      "id": "GLB-401875527",
+      "code": "GLB-5527",
+      "isGlobalBackfill": true,
+      "league": "Dutch Eredivisie",
+      "leagueEn": "Dutch Eredivisie",
+      "home": "AZ Alkmaar",
+      "homeEn": "AZ Alkmaar",
+      "away": "PSV Eindhoven",
+      "awayEn": "PSV Eindhoven",
+      "kickoff": "2026-12-05T19:00Z",
+      "hadHome": 2.9,
+      "hadDraw": 4.0,
+      "hadAway": 2.15,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.91,
+          "under": 1.83,
+          "high": 1.91,
+          "low": 1.83,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.91,
+        "under": 1.83
+      },
+      "line": "3.5",
+      "oddsHigh": 1.91,
+      "oddsLow": 1.83,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.91,
+          "under": 1.83
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.91,
+      "openLow": 1.83,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.156,
+      "xgTotal": 3.156
+    },
+    {
+      "id": "GLB-401885036",
+      "code": "GLB-5036",
+      "isGlobalBackfill": true,
+      "league": "German 2. Bundesliga",
+      "leagueEn": "German 2. Bundesliga",
+      "home": "Hannover 96",
+      "homeEn": "Hannover 96",
+      "away": "Hertha Berlin",
+      "awayEn": "Hertha Berlin",
+      "kickoff": "2026-12-05T19:30Z",
+      "hadHome": 3.2,
+      "hadDraw": 3.65,
+      "hadAway": 2.1,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.56,
+          "under": 2.35,
+          "high": 1.56,
+          "low": 2.35,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.56,
+        "under": 2.35
+      },
+      "line": "2.5",
+      "oddsHigh": 1.56,
+      "oddsLow": 2.35,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.56,
+          "under": 2.35
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.56,
+      "openLow": 2.35,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.914,
+      "xgTotal": 2.914
+    },
+    {
+      "id": "GLB-401874788",
+      "code": "GLB-4788",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie A",
+      "leagueEn": "Italian Serie A",
+      "home": "Napoli",
+      "homeEn": "Napoli",
+      "away": "Lecce",
+      "awayEn": "Lecce",
+      "kickoff": "2026-12-05T19:45Z",
+      "hadHome": 1.33,
+      "hadDraw": 5.0,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.25,
+          "under": 1.65,
+          "high": 2.25,
+          "low": 1.65,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.25,
+        "under": 1.65
+      },
+      "line": "3.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.65,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.25,
+          "under": 1.65
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.25,
+      "openLow": 1.65,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.496,
+      "xgTotal": 3.496
+    },
+    {
+      "id": "GLB-401876379",
+      "code": "GLB-6379",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 1",
+      "leagueEn": "French Ligue 1",
+      "home": "Strasbourg",
+      "homeEn": "Strasbourg",
+      "away": "Lorient",
+      "awayEn": "Lorient",
+      "kickoff": "2026-12-05T19:45Z",
+      "hadHome": 2.2,
+      "hadDraw": 3.4,
+      "hadAway": 3.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.0,
+          "under": 1.77,
+          "high": 2.0,
+          "low": 1.77,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.77
+      },
+      "line": "2.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.77,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.77
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.0,
+      "openLow": 1.77,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.523,
+      "xgTotal": 2.523
+    },
+    {
+      "id": "GLB-401876381",
+      "code": "GLB-6381",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 1",
+      "leagueEn": "French Ligue 1",
+      "home": "Paris FC",
+      "homeEn": "Paris FC",
+      "away": "Le Mans",
+      "awayEn": "Le Mans",
+      "kickoff": "2026-12-05T19:45Z",
+      "hadHome": 1.47,
+      "hadDraw": 4.7,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.65,
+          "under": 2.25,
+          "high": 1.65,
+          "low": 2.25,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.65,
+        "under": 2.25
+      },
+      "line": "2.5",
+      "oddsHigh": 1.65,
+      "oddsLow": 2.25,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.65,
+          "under": 2.25
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.65,
+      "openLow": 2.25,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.037,
+      "xgTotal": 3.037
+    },
+    {
+      "id": "GLB-401876382",
+      "code": "GLB-6382",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 1",
+      "leagueEn": "French Ligue 1",
+      "home": "AS Monaco",
+      "homeEn": "AS Monaco",
+      "away": "Angers",
+      "awayEn": "Angers",
+      "kickoff": "2026-12-05T19:45Z",
+      "hadHome": 1.26,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.35,
+          "under": 1.57,
+          "high": 2.35,
+          "low": 1.57,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.35,
+        "under": 1.57
+      },
+      "line": "3.5",
+      "oddsHigh": 2.35,
+      "oddsLow": 1.57,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.35,
+          "under": 1.57
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.35,
+      "openLow": 1.57,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.59,
+      "xgTotal": 3.59
+    },
+    {
+      "id": "GLB-401876385",
+      "code": "GLB-6385",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 1",
+      "leagueEn": "French Ligue 1",
+      "home": "Lens",
+      "homeEn": "Lens",
+      "away": "Le Havre AC",
+      "awayEn": "Le Havre AC",
+      "kickoff": "2026-12-05T19:45Z",
+      "hadHome": 1.34,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.25,
+          "under": 1.62,
+          "high": 2.25,
+          "low": 1.62,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.25,
+        "under": 1.62
+      },
+      "line": "3.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.62,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.25,
+          "under": 1.62
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.25,
+      "openLow": 1.62,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.61,
+      "xgTotal": 3.61
+    },
+    {
+      "id": "GLB-401876674",
+      "code": "GLB-6674",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 2",
+      "leagueEn": "French Ligue 2",
+      "home": "Saint-Étienne",
+      "homeEn": "Saint-Étienne",
+      "away": "AS Nancy Lorraine",
+      "awayEn": "AS Nancy Lorraine",
+      "kickoff": "2026-12-05T19:45Z",
+      "hadHome": 1.77,
+      "hadDraw": 3.55,
+      "hadAway": 4.7,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.0,
+          "under": 1.77,
+          "high": 2.0,
+          "low": 1.77,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.77
+      },
+      "line": "2.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.77,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.77
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.0,
+      "openLow": 1.77,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.22,
+      "xgTotal": 2.22
+    },
+    {
+      "id": "GLB-401882783",
+      "code": "GLB-2783",
+      "isGlobalBackfill": true,
+      "league": "Spanish LALIGA",
+      "leagueEn": "Spanish LALIGA",
+      "home": "Barcelona",
+      "homeEn": "Barcelona",
+      "away": "Celta Vigo",
+      "awayEn": "Celta Vigo",
+      "kickoff": "2026-12-05T20:00Z",
+      "hadHome": 1.18,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.91,
+          "under": 1.87,
+          "high": 1.91,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.91,
+        "under": 1.87
+      },
+      "line": "3.5",
+      "oddsHigh": 1.91,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.91,
+          "under": 1.87
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.91,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.757,
+      "xgTotal": 3.757
+    },
+    {
+      "id": "GLB-401883095",
+      "code": "GLB-3095",
+      "isGlobalBackfill": true,
+      "league": "Spanish LALIGA 2",
+      "leagueEn": "Spanish LALIGA 2",
+      "home": "Tenerife",
+      "homeEn": "Tenerife",
+      "away": "Eldense",
+      "awayEn": "Eldense",
+      "kickoff": "2026-12-05T20:00Z",
+      "hadHome": 2.1,
+      "hadDraw": 3.1,
+      "hadAway": 3.9,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.35,
+          "under": 1.56,
+          "high": 2.35,
+          "low": 1.56,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.35,
+        "under": 1.56
+      },
+      "line": "2.5",
+      "oddsHigh": 2.35,
+      "oddsLow": 1.56,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.35,
+          "under": 1.56
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.35,
+      "openLow": 1.56,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.47,
+      "xgTotal": 2.47
+    },
+    {
+      "id": "GLB-401875526",
+      "code": "GLB-5526",
+      "isGlobalBackfill": true,
+      "league": "Dutch Eredivisie",
+      "leagueEn": "Dutch Eredivisie",
+      "home": "Fortuna Sittard",
+      "homeEn": "Fortuna Sittard",
+      "away": "PEC Zwolle",
+      "awayEn": "PEC Zwolle",
+      "kickoff": "2026-12-05T20:00Z",
+      "hadHome": 2.35,
+      "hadDraw": 3.5,
+      "hadAway": 2.9,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.69,
+          "under": 2.1,
+          "high": 1.69,
+          "low": 2.1,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.69,
+        "under": 2.1
+      },
+      "line": "2.5",
+      "oddsHigh": 1.69,
+      "oddsLow": 2.1,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.69,
+          "under": 2.1
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.69,
+      "openLow": 2.1,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.918,
+      "xgTotal": 2.918
+    },
+    {
+      "id": "GLB-401879214",
+      "code": "GLB-9214",
+      "isGlobalBackfill": true,
+      "league": "English Premier League",
+      "leagueEn": "English Premier League",
+      "home": "Brentford",
+      "homeEn": "Brentford",
+      "away": "Manchester City",
+      "awayEn": "Manchester City",
+      "kickoff": "2026-12-05T20:00Z",
+      "hadHome": 3.25,
+      "hadDraw": 3.8,
+      "hadAway": 2.1,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.25,
+          "under": 1.65,
+          "high": 2.25,
+          "low": 1.65,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.25,
+        "under": 1.65
+      },
+      "line": "3.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.65,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.25,
+          "under": 1.65
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.25,
+      "openLow": 1.65,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.511,
+      "xgTotal": 3.511
+    },
+    {
+      "id": "GLB-401885382",
+      "code": "GLB-5382",
+      "isGlobalBackfill": true,
+      "league": "Portuguese Primeira Liga",
+      "leagueEn": "Portuguese Primeira Liga",
+      "home": "Braga",
+      "homeEn": "Braga",
+      "away": "Arouca",
+      "awayEn": "Arouca",
+      "kickoff": "2026-12-05T20:30Z",
+      "hadHome": 1.51,
+      "hadDraw": 4.2,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.87,
+          "under": 1.87,
+          "high": 1.87,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.87,
+        "under": 1.87
+      },
       "line": "2.5",
       "oddsHigh": 1.87,
-      "oddsLow": 1.83,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.87,
+          "under": 1.87
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.87,
-      "openLow": 1.83,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 1.911,
+      "xgTotal": 1.911
+    },
+    {
+      "id": "GLB-401937601",
+      "code": "GLB-7601",
+      "isGlobalBackfill": true,
+      "league": "MLS",
+      "leagueEn": "MLS",
+      "home": "New England Revolution",
+      "homeEn": "New England Revolution",
+      "away": "Columbus Crew",
+      "awayEn": "Columbus Crew",
+      "kickoff": "2026-12-06T00:30Z",
+      "hadHome": 2.45,
+      "hadDraw": 3.2,
+      "hadAway": 2.75,
       "lines": [
         {
           "line": "2.5",
-          "oddsHigh": 1.87,
-          "oddsLow": 1.83,
-          "openHigh": 1.87,
-          "openLow": 1.83,
+          "over": 1.87,
+          "under": 1.91,
+          "high": 1.87,
+          "low": 1.91,
           "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.13,
-          "oddsLow": 1.63,
-          "openHigh": 2.13,
-          "openLow": 1.63,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.05,
-          "oddsLow": 1.32,
-          "openHigh": 3.05,
-          "openLow": 1.32,
-          "isMain": false
         }
       ],
-      "hadHome": 2.54,
-      "hadDraw": 3.1,
-      "hadAway": 2.4,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.87,
+        "under": 1.91
+      },
+      "line": "2.5",
+      "oddsHigh": 1.87,
+      "oddsLow": 1.91,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T10:01:17.362855+00:00",
-      "formGoals": 2.349,
-      "sharpQuotes": []
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.87,
+          "under": 1.91
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.87,
+      "openLow": 1.91,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.041,
+      "xgTotal": 3.041
     },
     {
-      "id": "FB0120",
-      "code": "FB0120",
-      "league": "Thai League 1",
-      "leagueCh": "泰國甲組聯賽",
-      "leagueEn": "Thai League 1",
-      "home": "Chonburi",
-      "away": "Rasisalai Utd",
-      "homeCh": "春武里",
-      "awayCh": "拉西薩萊聯",
-      "homeEn": "Chonburi",
-      "awayEn": "Rasisalai Utd",
-      "kickoff": "2026-12-05T19:00:00+08:00",
+      "id": "GLB-401892131",
+      "code": "GLB-2131",
+      "isGlobalBackfill": true,
+      "league": "Australian A-League Men",
+      "leagueEn": "Australian A-League Men",
+      "home": "Wellington Phoenix",
+      "homeEn": "Wellington Phoenix",
+      "away": "Adelaide United FC",
+      "awayEn": "Adelaide United FC",
+      "kickoff": "2026-12-06T02:00Z",
+      "hadHome": 1.91,
+      "hadDraw": 4.0,
+      "hadAway": 3.45,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.25,
+          "under": 1.59,
+          "high": 2.25,
+          "low": 1.59,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.25,
+        "under": 1.59
+      },
       "line": "3.5",
-      "oddsHigh": 2.2,
+      "oddsHigh": 2.25,
       "oddsLow": 1.59,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.95,
-      "openLow": 1.75,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.25,
+          "under": 1.59
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.25,
+      "openLow": 1.59,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.231,
+      "xgTotal": 3.231
+    },
+    {
+      "id": "GLB-401931985",
+      "code": "GLB-1985",
+      "isGlobalBackfill": true,
+      "league": "Mexican Liga BBVA MX",
+      "leagueEn": "Mexican Liga BBVA MX",
+      "home": "Cruz Azul",
+      "homeEn": "Cruz Azul",
+      "away": "Toluca",
+      "awayEn": "Toluca",
+      "kickoff": "2026-12-06T03:00Z",
+      "hadHome": 1.57,
+      "hadDraw": 4.4,
+      "hadAway": 5.0,
       "lines": [
         {
           "line": "3.5",
-          "oddsHigh": 2.2,
-          "oddsLow": 1.59,
-          "openHigh": 2.2,
-          "openLow": 1.59,
+          "over": 2.35,
+          "under": 1.56,
+          "high": 2.35,
+          "low": 1.56,
           "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 1.95,
-          "oddsLow": 1.75,
-          "openHigh": 1.95,
-          "openLow": 1.75,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.7,
-          "oddsLow": 1.22,
-          "openHigh": 3.7,
-          "openLow": 1.22,
-          "isMain": false
         }
       ],
-      "hadHome": 1.2,
-      "hadDraw": 5.4,
-      "hadAway": 8.5,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.35,
+        "under": 1.56
+      },
+      "line": "3.5",
+      "oddsHigh": 2.35,
+      "oddsLow": 1.56,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T10:01:17.362855+00:00",
-      "sharpQuotes": []
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.35,
+          "under": 1.56
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.35,
+      "openLow": 1.56,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.861,
+      "xgTotal": 3.861
     },
     {
-      "id": "FB0118",
-      "code": "FB0118",
-      "league": "Thai League 1",
-      "leagueCh": "泰國甲組聯賽",
-      "leagueEn": "Thai League 1",
-      "home": "Sisaket Utd",
-      "away": "Lamphun Warriors",
-      "homeCh": "四色菊聯",
-      "awayCh": "南奔勇士",
-      "homeEn": "Sisaket Utd",
-      "awayEn": "Lamphun Warriors",
-      "kickoff": "2026-12-05T19:30:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.7,
-      "oddsLow": 2.02,
-      "openLine": "2.5",
-      "openHigh": 1.7,
-      "openLow": 2.02,
+      "id": "GLB-401877510",
+      "code": "GLB-7510",
+      "isGlobalBackfill": true,
+      "league": "Japanese J.League",
+      "leagueEn": "Japanese J.League",
+      "home": "Sanfrecce Hiroshima",
+      "homeEn": "Sanfrecce Hiroshima",
+      "away": "Vissel Kobe",
+      "awayEn": "Vissel Kobe",
+      "kickoff": "2026-12-06T05:00Z",
+      "hadHome": 1.95,
+      "hadDraw": 3.9,
+      "hadAway": 3.5,
       "lines": [
         {
           "line": "2.5",
-          "oddsHigh": 1.7,
-          "oddsLow": 2.02,
-          "openHigh": 1.7,
-          "openLow": 2.02,
+          "over": 1.59,
+          "under": 2.3,
+          "high": 1.59,
+          "low": 2.3,
           "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.89,
-          "oddsLow": 1.81,
-          "openHigh": 1.89,
-          "openLow": 1.81,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.8,
-          "oddsLow": 1.37,
-          "openHigh": 2.8,
-          "openLow": 1.37,
-          "isMain": false
         }
       ],
-      "hadHome": 2.44,
-      "hadDraw": 3.25,
-      "hadAway": 2.41,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.59,
+        "under": 2.3
+      },
+      "line": "2.5",
+      "oddsHigh": 1.59,
+      "oddsLow": 2.3,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T10:01:17.362855+00:00",
-      "sharpQuotes": []
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.59,
+          "under": 2.3
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.59,
+      "openLow": 2.3,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.898,
+      "xgTotal": 2.898
     },
     {
-      "id": "FB0098",
-      "code": "FB0098",
-      "league": "German Division 2",
-      "leagueCh": "德國乙組聯賽",
-      "leagueEn": "German Division 2",
-      "home": "Nurnberg",
-      "away": "Bochum",
-      "homeCh": "紐倫堡",
-      "awayCh": "波琴",
-      "homeEn": "Nurnberg",
-      "awayEn": "Bochum",
-      "kickoff": "2026-12-05T20:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.63,
-      "oddsLow": 2.13,
-      "openLine": "2.5",
-      "openHigh": 1.63,
-      "openLow": 2.13,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.63,
-          "oddsLow": 2.13,
-          "openHigh": 1.63,
-          "openLow": 2.13,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.8,
-          "oddsLow": 1.9,
-          "openHigh": 1.8,
-          "openLow": 1.9,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.62,
-          "oddsLow": 1.42,
-          "openHigh": 2.62,
-          "openLow": 1.42,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.9,
+      "id": "GLB-401892129",
+      "code": "GLB-2129",
+      "isGlobalBackfill": true,
+      "league": "Australian A-League Men",
+      "leagueEn": "Australian A-League Men",
+      "home": "Sydney FC",
+      "homeEn": "Sydney FC",
+      "away": "Melbourne Victory",
+      "awayEn": "Melbourne Victory",
+      "kickoff": "2026-12-06T06:00Z",
+      "hadHome": 2.35,
       "hadDraw": 3.45,
-      "hadAway": 3.15,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
+      "hadAway": 2.9,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.74,
+          "under": 2.0,
+          "high": 1.74,
+          "low": 2.0,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.74,
+        "under": 2.0
+      },
+      "line": "2.5",
+      "oddsHigh": 1.74,
+      "oddsLow": 2.0,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T10:01:17.362855+00:00",
-      "formGoals": 2.796,
-      "sharpQuotes": []
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.74,
+          "under": 2.0
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.74,
+      "openLow": 2.0,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.463,
+      "xgTotal": 2.463
     },
     {
-      "id": "FB0099",
-      "code": "FB0099",
-      "league": "German Division 2",
-      "leagueCh": "德國乙組聯賽",
-      "leagueEn": "German Division 2",
-      "home": "Kaiserslautern",
-      "away": "Greuther Furth",
-      "homeCh": "凱沙羅頓",
-      "awayCh": "格雷特霍夫",
-      "homeEn": "Kaiserslautern",
-      "awayEn": "Greuther Furth",
-      "kickoff": "2026-12-05T20:00:00+08:00",
+      "id": "GLB-401877511",
+      "code": "GLB-7511",
+      "isGlobalBackfill": true,
+      "league": "Japanese J.League",
+      "leagueEn": "Japanese J.League",
+      "home": "Gamba Osaka",
+      "homeEn": "Gamba Osaka",
+      "away": "Yokohama F. Marinos",
+      "awayEn": "Yokohama F. Marinos",
+      "kickoff": "2026-12-06T06:00Z",
+      "hadHome": 2.3,
+      "hadDraw": 3.6,
+      "hadAway": 2.95,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.62,
+          "under": 2.2,
+          "high": 1.62,
+          "low": 2.2,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.62,
+        "under": 2.2
+      },
+      "line": "2.5",
+      "oddsHigh": 1.62,
+      "oddsLow": 2.2,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.62,
+          "under": 2.2
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.62,
+      "openLow": 2.2,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.634,
+      "xgTotal": 2.634
+    },
+    {
+      "id": "GLB-401877512",
+      "code": "GLB-7512",
+      "isGlobalBackfill": true,
+      "league": "Japanese J.League",
+      "leagueEn": "Japanese J.League",
+      "home": "Machida Zelvia",
+      "homeEn": "Machida Zelvia",
+      "away": "Fagiano Okayama",
+      "awayEn": "Fagiano Okayama",
+      "kickoff": "2026-12-06T07:00Z",
+      "hadHome": 1.83,
+      "hadDraw": 3.55,
+      "hadAway": 4.4,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.95,
+          "under": 1.8,
+          "high": 1.95,
+          "low": 1.8,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.95,
+        "under": 1.8
+      },
+      "line": "2.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.8,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.95,
+          "under": 1.8
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.95,
+      "openLow": 1.8,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.704,
+      "xgTotal": 2.704
+    },
+    {
+      "id": "GLB-401877521",
+      "code": "GLB-7521",
+      "isGlobalBackfill": true,
+      "league": "Japanese J.League",
+      "leagueEn": "Japanese J.League",
+      "home": "Kashiwa Reysol",
+      "homeEn": "Kashiwa Reysol",
+      "away": "Avispa Fukuoka",
+      "awayEn": "Avispa Fukuoka",
+      "kickoff": "2026-12-06T07:00Z",
+      "hadHome": 1.51,
+      "hadDraw": 4.2,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.87,
+          "under": 1.87,
+          "high": 1.87,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.87,
+        "under": 1.87
+      },
+      "line": "2.5",
+      "oddsHigh": 1.87,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.87,
+          "under": 1.87
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.87,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.29,
+      "xgTotal": 3.29
+    },
+    {
+      "id": "GLB-401888229",
+      "code": "GLB-8229",
+      "isGlobalBackfill": true,
+      "league": "Turkish Super Lig",
+      "leagueEn": "Turkish Super Lig",
+      "home": "Erzurum BB",
+      "homeEn": "Erzurum BB",
+      "away": "Kocaelispor",
+      "awayEn": "Kocaelispor",
+      "kickoff": "2026-12-06T10:30Z",
+      "hadHome": 2.7,
+      "hadDraw": 3.1,
+      "hadAway": 2.75,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.35,
+          "under": 1.57,
+          "high": 2.35,
+          "low": 1.57,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.35,
+        "under": 1.57
+      },
+      "line": "2.5",
+      "oddsHigh": 2.35,
+      "oddsLow": 1.57,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.35,
+          "under": 1.57
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.35,
+      "openLow": 1.57,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.042,
+      "xgTotal": 2.042
+    },
+    {
+      "id": "GLB-401875524",
+      "code": "GLB-5524",
+      "isGlobalBackfill": true,
+      "league": "Dutch Eredivisie",
+      "leagueEn": "Dutch Eredivisie",
+      "home": "Heerenveen",
+      "homeEn": "Heerenveen",
+      "away": "SC Cambuur",
+      "awayEn": "SC Cambuur",
+      "kickoff": "2026-12-06T11:15Z",
+      "hadHome": 1.57,
+      "hadDraw": 4.7,
+      "hadAway": 4.9,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.83,
+          "under": 1.87,
+          "high": 1.83,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.83,
+        "under": 1.87
+      },
+      "line": "3.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.83,
+          "under": 1.87
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.83,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.899,
+      "xgTotal": 3.899
+    },
+    {
+      "id": "GLB-401875017",
+      "code": "GLB-5017",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie A",
+      "leagueEn": "Italian Serie A",
+      "home": "Genoa",
+      "homeEn": "Genoa",
+      "away": "Torino",
+      "awayEn": "Torino",
+      "kickoff": "2026-12-06T11:30Z",
+      "hadHome": 2.2,
+      "hadDraw": 3.05,
+      "hadAway": 3.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.25,
+          "under": 1.65,
+          "high": 2.25,
+          "low": 1.65,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.25,
+        "under": 1.65
+      },
+      "line": "2.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.65,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.25,
+          "under": 1.65
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.25,
+      "openLow": 1.65,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.493,
+      "xgTotal": 2.493
+    },
+    {
+      "id": "GLB-401880122",
+      "code": "GLB-0122",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "Burnley",
+      "homeEn": "Burnley",
+      "away": "Preston North End",
+      "awayEn": "Preston North End",
+      "kickoff": "2026-12-06T12:00Z",
+      "hadHome": 1.71,
+      "hadDraw": 4.1,
+      "hadAway": 4.5,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.62,
+          "under": 2.25,
+          "high": 1.62,
+          "low": 2.25,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.62,
+        "under": 2.25
+      },
+      "line": "2.5",
+      "oddsHigh": 1.62,
+      "oddsLow": 2.25,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.62,
+          "under": 2.25
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.62,
+      "openLow": 2.25,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.131,
+      "xgTotal": 3.131
+    },
+    {
+      "id": "GLB-401885035",
+      "code": "GLB-5035",
+      "isGlobalBackfill": true,
+      "league": "German 2. Bundesliga",
+      "leagueEn": "German 2. Bundesliga",
+      "home": "SV Darmstadt 98",
+      "homeEn": "SV Darmstadt 98",
+      "away": "TSV Eintracht Braunschweig",
+      "awayEn": "TSV Eintracht Braunschweig",
+      "kickoff": "2026-12-06T12:30Z",
+      "hadHome": 2.45,
+      "hadDraw": 3.6,
+      "hadAway": 2.7,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.67,
+          "under": 2.1,
+          "high": 1.67,
+          "low": 2.1,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.67,
+        "under": 2.1
+      },
       "line": "2.5",
       "oddsHigh": 1.67,
-      "oddsLow": 2.07,
+      "oddsLow": 2.1,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.67,
+          "under": 2.1
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.67,
-      "openLow": 2.07,
+      "openLow": 2.1,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.821,
+      "xgTotal": 2.821
+    },
+    {
+      "id": "GLB-401885037",
+      "code": "GLB-5037",
+      "isGlobalBackfill": true,
+      "league": "German 2. Bundesliga",
+      "leagueEn": "German 2. Bundesliga",
+      "home": "St. Pauli",
+      "homeEn": "St. Pauli",
+      "away": "1. FC Heidenheim 1846",
+      "awayEn": "1. FC Heidenheim 1846",
+      "kickoff": "2026-12-06T12:30Z",
+      "hadHome": 2.1,
+      "hadDraw": 3.7,
+      "hadAway": 3.15,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.3,
+          "under": 1.57,
+          "high": 2.3,
+          "low": 1.57,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.3,
+        "under": 1.57
+      },
+      "line": "3.5",
+      "oddsHigh": 2.3,
+      "oddsLow": 1.57,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.3,
+          "under": 1.57
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.3,
+      "openLow": 1.57,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.145,
+      "xgTotal": 3.145
+    },
+    {
+      "id": "GLB-401885038",
+      "code": "GLB-5038",
+      "isGlobalBackfill": true,
+      "league": "German 2. Bundesliga",
+      "leagueEn": "German 2. Bundesliga",
+      "home": "VfL Wolfsburg",
+      "homeEn": "VfL Wolfsburg",
+      "away": "1. FC Magdeburg",
+      "awayEn": "1. FC Magdeburg",
+      "kickoff": "2026-12-06T12:30Z",
+      "hadHome": 1.77,
+      "hadDraw": 4.2,
+      "hadAway": 3.95,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.05,
+          "under": 1.71,
+          "high": 2.05,
+          "low": 1.71,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.05,
+        "under": 1.71
+      },
+      "line": "3.5",
+      "oddsHigh": 2.05,
+      "oddsLow": 1.71,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.05,
+          "under": 1.71
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.05,
+      "openLow": 1.71,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.662,
+      "xgTotal": 3.662
+    },
+    {
+      "id": "GLB-401882781",
+      "code": "GLB-2781",
+      "isGlobalBackfill": true,
+      "league": "Spanish LALIGA",
+      "leagueEn": "Spanish LALIGA",
+      "home": "Osasuna",
+      "homeEn": "Osasuna",
+      "away": "Elche",
+      "awayEn": "Elche",
+      "kickoff": "2026-12-06T13:00Z",
+      "hadHome": 2.0,
+      "hadDraw": 3.5,
+      "hadAway": 3.75,
       "lines": [
         {
           "line": "2.5",
-          "oddsHigh": 1.67,
-          "oddsLow": 2.07,
-          "openHigh": 1.67,
-          "openLow": 2.07,
+          "over": 2.1,
+          "under": 1.74,
+          "high": 2.1,
+          "low": 1.74,
           "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 1.85,
-          "oddsLow": 1.85,
-          "openHigh": 1.85,
-          "openLow": 1.85,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.7,
-          "oddsLow": 1.39,
-          "openHigh": 2.7,
-          "openLow": 1.39,
-          "isMain": false
         }
       ],
-      "hadHome": 1.77,
-      "hadDraw": 3.45,
-      "hadAway": 3.6,
-      "xgTotal": 2.285,
-      "gamesPlayed": 13,
-      "pinnacle": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.1,
+        "under": 1.74
+      },
+      "line": "2.5",
+      "oddsHigh": 2.1,
+      "oddsLow": 1.74,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T10:01:17.362855+00:00",
-      "sharpQuotes": []
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.1,
+          "under": 1.74
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.1,
+      "openLow": 1.74,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.701,
+      "xgTotal": 2.701
+    },
+    {
+      "id": "GLB-401881733",
+      "code": "GLB-1733",
+      "isGlobalBackfill": true,
+      "league": "Austrian Bundesliga",
+      "leagueEn": "Austrian Bundesliga",
+      "home": "Wolfsberger",
+      "homeEn": "Wolfsberger",
+      "away": "Austria Lustenau",
+      "awayEn": "Austria Lustenau",
+      "kickoff": "2026-12-06T13:30Z",
+      "hadHome": 2.1,
+      "hadDraw": 3.8,
+      "hadAway": 3.1,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.62,
+          "under": 2.2,
+          "high": 1.62,
+          "low": 2.2,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.62,
+        "under": 2.2
+      },
+      "line": "2.5",
+      "oddsHigh": 1.62,
+      "oddsLow": 2.2,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.62,
+          "under": 2.2
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.62,
+      "openLow": 2.2,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.054,
+      "xgTotal": 3.054
+    },
+    {
+      "id": "GLB-401881734",
+      "code": "GLB-1734",
+      "isGlobalBackfill": true,
+      "league": "Austrian Bundesliga",
+      "leagueEn": "Austrian Bundesliga",
+      "home": "SV Josko Ried",
+      "homeEn": "SV Josko Ried",
+      "away": "WSG Swarovski Tirol",
+      "awayEn": "WSG Swarovski Tirol",
+      "kickoff": "2026-12-06T13:30Z",
+      "hadHome": 2.15,
+      "hadDraw": 3.65,
+      "hadAway": 3.1,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.65,
+          "under": 2.15,
+          "high": 1.65,
+          "low": 2.15,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.65,
+        "under": 2.15
+      },
+      "line": "2.5",
+      "oddsHigh": 1.65,
+      "oddsLow": 2.15,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.65,
+          "under": 2.15
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.65,
+      "openLow": 2.15,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.858,
+      "xgTotal": 2.858
+    },
+    {
+      "id": "GLB-401843501",
+      "code": "GLB-3501",
+      "isGlobalBackfill": true,
+      "league": "Norwegian Eliteserien",
+      "leagueEn": "Norwegian Eliteserien",
+      "home": "Sarpsborg FK",
+      "homeEn": "Sarpsborg FK",
+      "away": "SK Brann",
+      "awayEn": "SK Brann",
+      "kickoff": "2026-12-06T13:30Z",
+      "hadHome": 2.15,
+      "hadDraw": 3.9,
+      "hadAway": 2.95,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.83,
+          "under": 1.87,
+          "high": 1.83,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.83,
+        "under": 1.87
+      },
+      "line": "3.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.83,
+          "under": 1.87
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.83,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.985,
+      "xgTotal": 2.985
+    },
+    {
+      "id": "GLB-401875525",
+      "code": "GLB-5525",
+      "isGlobalBackfill": true,
+      "league": "Dutch Eredivisie",
+      "leagueEn": "Dutch Eredivisie",
+      "home": "Go Ahead Eagles",
+      "homeEn": "Go Ahead Eagles",
+      "away": "FC Twente",
+      "awayEn": "FC Twente",
+      "kickoff": "2026-12-06T13:30Z",
+      "hadHome": 4.9,
+      "hadDraw": 4.4,
+      "hadAway": 1.59,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.95,
+          "under": 1.77,
+          "high": 1.95,
+          "low": 1.77,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.95,
+        "under": 1.77
+      },
+      "line": "3.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.77,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.95,
+          "under": 1.77
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.95,
+      "openLow": 1.77,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.57,
+      "xgTotal": 3.57
+    },
+    {
+      "id": "GLB-401875528",
+      "code": "GLB-5528",
+      "isGlobalBackfill": true,
+      "league": "Dutch Eredivisie",
+      "leagueEn": "Dutch Eredivisie",
+      "home": "Ajax Amsterdam",
+      "homeEn": "Ajax Amsterdam",
+      "away": "FC Utrecht",
+      "awayEn": "FC Utrecht",
+      "kickoff": "2026-12-06T13:30Z",
+      "hadHome": 1.33,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.77,
+          "under": 1.95,
+          "high": 1.77,
+          "low": 1.95,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.77,
+        "under": 1.95
+      },
+      "line": "3.5",
+      "oddsHigh": 1.77,
+      "oddsLow": 1.95,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.77,
+          "under": 1.95
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.77,
+      "openLow": 1.95,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.75,
+      "xgTotal": 4.75
+    },
+    {
+      "id": "GLB-401875823",
+      "code": "GLB-5823",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "FC Eindhoven",
+      "homeEn": "FC Eindhoven",
+      "away": "Roda JC Kerkrade",
+      "awayEn": "Roda JC Kerkrade",
+      "kickoff": "2026-12-06T13:30Z",
+      "hadHome": 3.3,
+      "hadDraw": 3.9,
+      "hadAway": 2.0,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.59,
+          "under": 2.25,
+          "high": 1.59,
+          "low": 2.25,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.59,
+        "under": 2.25
+      },
+      "line": "2.5",
+      "oddsHigh": 1.59,
+      "oddsLow": 2.25,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.59,
+          "under": 2.25
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.59,
+      "openLow": 2.25,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.775,
+      "xgTotal": 2.775
+    },
+    {
+      "id": "GLB-401875825",
+      "code": "GLB-5825",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "Heracles Almelo",
+      "homeEn": "Heracles Almelo",
+      "away": "FC Emmen",
+      "awayEn": "FC Emmen",
+      "kickoff": "2026-12-06T13:30Z",
+      "hadHome": 1.25,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.69,
+          "under": 2.1,
+          "high": 1.69,
+          "low": 2.1,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.69,
+        "under": 2.1
+      },
+      "line": "3.5",
+      "oddsHigh": 1.69,
+      "oddsLow": 2.1,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.69,
+          "under": 2.1
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.69,
+      "openLow": 2.1,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.345,
+      "xgTotal": 4.345
+    },
+    {
+      "id": "GLB-401875029",
+      "code": "GLB-5029",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie A",
+      "leagueEn": "Italian Serie A",
+      "home": "Lazio",
+      "homeEn": "Lazio",
+      "away": "Atalanta",
+      "awayEn": "Atalanta",
+      "kickoff": "2026-12-06T14:00Z",
+      "hadHome": 2.0,
+      "hadDraw": 3.8,
+      "hadAway": 3.15,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.2,
+          "under": 1.67,
+          "high": 2.2,
+          "low": 1.67,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.2,
+        "under": 1.67
+      },
+      "line": "3.5",
+      "oddsHigh": 2.2,
+      "oddsLow": 1.67,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.2,
+          "under": 1.67
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.2,
+      "openLow": 1.67,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.149,
+      "xgTotal": 3.149
+    },
+    {
+      "id": "GLB-401876377",
+      "code": "GLB-6377",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 1",
+      "leagueEn": "French Ligue 1",
+      "home": "Troyes",
+      "homeEn": "Troyes",
+      "away": "Lyon",
+      "awayEn": "Lyon",
+      "kickoff": "2026-12-06T14:00Z",
+      "hadHome": 3.75,
+      "hadDraw": 3.65,
+      "hadAway": 1.95,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.83,
+          "under": 1.95,
+          "high": 1.83,
+          "low": 1.95,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.83,
+        "under": 1.95
+      },
+      "line": "2.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.95,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.83,
+          "under": 1.95
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.83,
+      "openLow": 1.95,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.615,
+      "xgTotal": 2.615
+    },
+    {
+      "id": "GLB-401878748",
+      "code": "GLB-8748",
+      "isGlobalBackfill": true,
+      "league": "English Premier League",
+      "leagueEn": "English Premier League",
+      "home": "Newcastle United",
+      "homeEn": "Newcastle United",
+      "away": "Sunderland",
+      "awayEn": "Sunderland",
+      "kickoff": "2026-12-06T14:00Z",
+      "hadHome": 1.8,
+      "hadDraw": 3.75,
+      "hadAway": 4.5,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.91,
+          "under": 1.91,
+          "high": 1.91,
+          "low": 1.91,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.91,
+        "under": 1.91
+      },
+      "line": "2.5",
+      "oddsHigh": 1.91,
+      "oddsLow": 1.91,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.91,
+          "under": 1.91
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.91,
+      "openLow": 1.91,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.485,
+      "xgTotal": 2.485
+    },
+    {
+      "id": "GLB-401879212",
+      "code": "GLB-9212",
+      "isGlobalBackfill": true,
+      "league": "English Premier League",
+      "leagueEn": "English Premier League",
+      "home": "Everton",
+      "homeEn": "Everton",
+      "away": "Fulham",
+      "awayEn": "Fulham",
+      "kickoff": "2026-12-06T14:00Z",
+      "hadHome": 2.35,
+      "hadDraw": 3.4,
+      "hadAway": 3.05,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.95,
+          "under": 1.83,
+          "high": 1.95,
+          "low": 1.83,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.95,
+        "under": 1.83
+      },
+      "line": "2.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.83,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.95,
+          "under": 1.83
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.95,
+      "openLow": 1.83,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.161,
+      "xgTotal": 2.161
+    },
+    {
+      "id": "GLB-401899517",
+      "code": "GLB-9517",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "Cremonese",
+      "homeEn": "Cremonese",
+      "away": "Catanzaro",
+      "awayEn": "Catanzaro",
+      "kickoff": "2026-12-06T14:00Z",
+      "hadHome": 1.8,
+      "hadDraw": 3.7,
+      "hadAway": 4.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.8,
+          "under": 1.91,
+          "high": 1.8,
+          "low": 1.91,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.8,
+        "under": 1.91
+      },
+      "line": "2.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 1.91,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.8,
+          "under": 1.91
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.8,
+      "openLow": 1.91,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.718,
+      "xgTotal": 2.718
+    },
+    {
+      "id": "GLB-401899519",
+      "code": "GLB-9519",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "US Avellino",
+      "homeEn": "US Avellino",
+      "away": "Sudtirol",
+      "awayEn": "Sudtirol",
+      "kickoff": "2026-12-06T14:00Z",
+      "hadHome": 1.83,
+      "hadDraw": 3.6,
+      "hadAway": 4.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.87,
+          "under": 1.87,
+          "high": 1.87,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.87,
+        "under": 1.87
+      },
+      "line": "2.5",
+      "oddsHigh": 1.87,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.87,
+          "under": 1.87
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.87,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.444,
+      "xgTotal": 2.444
+    },
+    {
+      "id": "GLB-401884711",
+      "code": "GLB-4711",
+      "isGlobalBackfill": true,
+      "league": "German Bundesliga",
+      "leagueEn": "German Bundesliga",
+      "home": "Schalke 04",
+      "homeEn": "Schalke 04",
+      "away": "Borussia Dortmund",
+      "awayEn": "Borussia Dortmund",
+      "kickoff": "2026-12-06T14:30Z",
+      "hadHome": 4.7,
+      "hadDraw": 4.1,
+      "hadAway": 1.61,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.59,
+          "under": 2.35,
+          "high": 1.59,
+          "low": 2.35,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.59,
+        "under": 2.35
+      },
+      "line": "2.5",
+      "oddsHigh": 1.59,
+      "oddsLow": 2.35,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.59,
+          "under": 2.35
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.59,
+      "openLow": 2.35,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.467,
+      "xgTotal": 2.467
+    },
+    {
+      "id": "GLB-401882785",
+      "code": "GLB-2785",
+      "isGlobalBackfill": true,
+      "league": "Spanish LALIGA",
+      "leagueEn": "Spanish LALIGA",
+      "home": "Athletic Club",
+      "homeEn": "Athletic Club",
+      "away": "Real Madrid",
+      "awayEn": "Real Madrid",
+      "kickoff": "2026-12-06T15:15Z",
+      "hadHome": null,
+      "hadDraw": 4.8,
+      "hadAway": 1.53,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.15,
+          "under": 1.71,
+          "high": 2.15,
+          "low": 1.71,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.15,
+        "under": 1.71
+      },
+      "line": "3.5",
+      "oddsHigh": 2.15,
+      "oddsLow": 1.71,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.15,
+          "under": 1.71
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.15,
+      "openLow": 1.71,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.496,
+      "xgTotal": 3.496
+    },
+    {
+      "id": "GLB-401885378",
+      "code": "GLB-5378",
+      "isGlobalBackfill": true,
+      "league": "Portuguese Primeira Liga",
+      "leagueEn": "Portuguese Primeira Liga",
+      "home": "Rio Ave",
+      "homeEn": "Rio Ave",
+      "away": "Casa Pia",
+      "awayEn": "Casa Pia",
+      "kickoff": "2026-12-06T15:30Z",
+      "hadHome": 2.25,
+      "hadDraw": 3.3,
+      "hadAway": 3.25,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.0,
+          "under": 1.77,
+          "high": 2.0,
+          "low": 1.77,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.77
+      },
+      "line": "2.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.77,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.77
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.0,
+      "openLow": 1.77,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.255,
+      "xgTotal": 2.255
+    },
+    {
+      "id": "GLB-401885383",
+      "code": "GLB-5383",
+      "isGlobalBackfill": true,
+      "league": "Portuguese Primeira Liga",
+      "leagueEn": "Portuguese Primeira Liga",
+      "home": "Estrela",
+      "homeEn": "Estrela",
+      "away": "Gil Vicente",
+      "awayEn": "Gil Vicente",
+      "kickoff": "2026-12-06T15:30Z",
+      "hadHome": 2.85,
+      "hadDraw": 3.25,
+      "hadAway": 2.5,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.0,
+          "under": 1.74,
+          "high": 2.0,
+          "low": 1.74,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.74
+      },
+      "line": "2.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.74,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.74
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.0,
+      "openLow": 1.74,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.57,
+      "xgTotal": 2.57
+    },
+    {
+      "id": "GLB-401875529",
+      "code": "GLB-5529",
+      "isGlobalBackfill": true,
+      "league": "Dutch Eredivisie",
+      "leagueEn": "Dutch Eredivisie",
+      "home": "ADO Den Haag",
+      "homeEn": "ADO Den Haag",
+      "away": "Excelsior",
+      "awayEn": "Excelsior",
+      "kickoff": "2026-12-06T15:45Z",
+      "hadHome": 2.4,
+      "hadDraw": 3.55,
+      "hadAway": 2.8,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.65,
+          "under": 2.15,
+          "high": 1.65,
+          "low": 2.15,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.65,
+        "under": 2.15
+      },
+      "line": "2.5",
+      "oddsHigh": 1.65,
+      "oddsLow": 2.15,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.65,
+          "under": 2.15
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.65,
+      "openLow": 2.15,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.487,
+      "xgTotal": 3.487
+    },
+    {
+      "id": "GLB-401875827",
+      "code": "GLB-5827",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "FC Den Bosch",
+      "homeEn": "FC Den Bosch",
+      "away": "Jong Ajax",
+      "awayEn": "Jong Ajax",
+      "kickoff": "2026-12-06T15:45Z",
+      "hadHome": 1.91,
+      "hadDraw": 4.4,
+      "hadAway": 3.2,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.67,
+          "under": 2.15,
+          "high": 1.67,
+          "low": 2.15,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.67,
+        "under": 2.15
+      },
+      "line": "3.5",
+      "oddsHigh": 1.67,
+      "oddsLow": 2.15,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.67,
+          "under": 2.15
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.67,
+      "openLow": 2.15,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.706,
+      "xgTotal": 3.706
+    },
+    {
+      "id": "GLB-401876067",
+      "code": "GLB-6067",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "NAC Breda",
+      "homeEn": "NAC Breda",
+      "away": "FC Volendam",
+      "awayEn": "FC Volendam",
+      "kickoff": "2026-12-06T15:45Z",
+      "hadHome": 1.35,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.74,
+          "under": 2.0,
+          "high": 1.74,
+          "low": 2.0,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.74,
+        "under": 2.0
+      },
+      "line": "3.5",
+      "oddsHigh": 1.74,
+      "oddsLow": 2.0,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.74,
+          "under": 2.0
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.74,
+      "openLow": 2.0,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.013,
+      "xgTotal": 4.013
+    },
+    {
+      "id": "GLB-401881737",
+      "code": "GLB-1737",
+      "isGlobalBackfill": true,
+      "league": "Austrian Bundesliga",
+      "leagueEn": "Austrian Bundesliga",
+      "home": "SK Sturm Graz",
+      "homeEn": "SK Sturm Graz",
+      "away": "Austria Vienna",
+      "awayEn": "Austria Vienna",
+      "kickoff": "2026-12-06T16:00Z",
+      "hadHome": 1.83,
+      "hadDraw": 3.75,
+      "hadAway": 4.1,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.71,
+          "under": 2.05,
+          "high": 1.71,
+          "low": 2.05,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.71,
+        "under": 2.05
+      },
+      "line": "2.5",
+      "oddsHigh": 1.71,
+      "oddsLow": 2.05,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.71,
+          "under": 2.05
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.71,
+      "openLow": 2.05,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.621,
+      "xgTotal": 2.621
+    },
+    {
+      "id": "GLB-401843499",
+      "code": "GLB-3499",
+      "isGlobalBackfill": true,
+      "league": "Norwegian Eliteserien",
+      "leagueEn": "Norwegian Eliteserien",
+      "home": "Tromso",
+      "homeEn": "Tromso",
+      "away": "IK Start",
+      "awayEn": "IK Start",
+      "kickoff": "2026-12-06T16:00Z",
+      "hadHome": 1.56,
+      "hadDraw": 4.4,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.57,
+          "under": 2.3,
+          "high": 1.57,
+          "low": 2.3,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.57,
+        "under": 2.3
+      },
+      "line": "2.5",
+      "oddsHigh": 1.57,
+      "oddsLow": 2.3,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.57,
+          "under": 2.3
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.57,
+      "openLow": 2.3,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.304,
+      "xgTotal": 3.304
+    },
+    {
+      "id": "GLB-401843503",
+      "code": "GLB-3503",
+      "isGlobalBackfill": true,
+      "league": "Norwegian Eliteserien",
+      "leagueEn": "Norwegian Eliteserien",
+      "home": "Kristiansund BK",
+      "homeEn": "Kristiansund BK",
+      "away": "Lillestrom",
+      "awayEn": "Lillestrom",
+      "kickoff": "2026-12-06T16:00Z",
+      "hadHome": 2.55,
+      "hadDraw": 4.0,
+      "hadAway": 2.4,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.05,
+          "under": 1.71,
+          "high": 2.05,
+          "low": 1.71,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.05,
+        "under": 1.71
+      },
+      "line": "3.5",
+      "oddsHigh": 2.05,
+      "oddsLow": 1.71,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.05,
+          "under": 1.71
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.05,
+      "openLow": 1.71,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.547,
+      "xgTotal": 2.547
+    },
+    {
+      "id": "GLB-401843504",
+      "code": "GLB-3504",
+      "isGlobalBackfill": true,
+      "league": "Norwegian Eliteserien",
+      "leagueEn": "Norwegian Eliteserien",
+      "home": "KFUM Oslo",
+      "homeEn": "KFUM Oslo",
+      "away": "Fredrikstad",
+      "awayEn": "Fredrikstad",
+      "kickoff": "2026-12-06T16:00Z",
+      "hadHome": 2.5,
+      "hadDraw": 3.6,
+      "hadAway": 2.65,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.62,
+          "under": 2.2,
+          "high": 1.62,
+          "low": 2.2,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.62,
+        "under": 2.2
+      },
+      "line": "2.5",
+      "oddsHigh": 1.62,
+      "oddsLow": 2.2,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.62,
+          "under": 2.2
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.62,
+      "openLow": 2.2,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.908,
+      "xgTotal": 2.908
+    },
+    {
+      "id": "GLB-401876380",
+      "code": "GLB-6380",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 1",
+      "leagueEn": "French Ligue 1",
+      "home": "Stade Rennais",
+      "homeEn": "Stade Rennais",
+      "away": "Brest",
+      "awayEn": "Brest",
+      "kickoff": "2026-12-06T16:15Z",
+      "hadHome": 2.0,
+      "hadDraw": 3.75,
+      "hadAway": 3.5,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.62,
+          "under": 2.25,
+          "high": 1.62,
+          "low": 2.25,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.62,
+        "under": 2.25
+      },
+      "line": "2.5",
+      "oddsHigh": 1.62,
+      "oddsLow": 2.25,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.62,
+          "under": 2.25
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.62,
+      "openLow": 2.25,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.427,
+      "xgTotal": 2.427
+    },
+    {
+      "id": "GLB-401899516",
+      "code": "GLB-9516",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "Hellas Verona",
+      "homeEn": "Hellas Verona",
+      "away": "Palermo",
+      "awayEn": "Palermo",
+      "kickoff": "2026-12-06T16:15Z",
+      "hadHome": 2.25,
+      "hadDraw": 3.45,
+      "hadAway": 3.1,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.74,
+          "under": 2.05,
+          "high": 1.74,
+          "low": 2.05,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.74,
+        "under": 2.05
+      },
+      "line": "2.5",
+      "oddsHigh": 1.74,
+      "oddsLow": 2.05,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.74,
+          "under": 2.05
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.74,
+      "openLow": 2.05,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.445,
+      "xgTotal": 3.445
+    },
+    {
+      "id": "GLB-401884710",
+      "code": "GLB-4710",
+      "isGlobalBackfill": true,
+      "league": "German Bundesliga",
+      "leagueEn": "German Bundesliga",
+      "home": "SV Elversberg",
+      "homeEn": "SV Elversberg",
+      "away": "VfB Stuttgart",
+      "awayEn": "VfB Stuttgart",
+      "kickoff": "2026-12-06T16:30Z",
+      "hadHome": 3.4,
+      "hadDraw": 4.1,
+      "hadAway": 1.83,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.91,
+          "under": 1.87,
+          "high": 1.91,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.91,
+        "under": 1.87
+      },
+      "line": "3.5",
+      "oddsHigh": 1.91,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.91,
+          "under": 1.87
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.91,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.241,
+      "xgTotal": 3.241
+    },
+    {
+      "id": "GLB-401879209",
+      "code": "GLB-9209",
+      "isGlobalBackfill": true,
+      "league": "English Premier League",
+      "leagueEn": "English Premier League",
+      "home": "Tottenham Hotspur",
+      "homeEn": "Tottenham Hotspur",
+      "away": "Arsenal",
+      "awayEn": "Arsenal",
+      "kickoff": "2026-12-06T16:30Z",
+      "hadHome": 3.95,
+      "hadDraw": 3.55,
+      "hadAway": 1.95,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.91,
+          "under": 1.91,
+          "high": 1.91,
+          "low": 1.91,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.91,
+        "under": 1.91
+      },
+      "line": "2.5",
+      "oddsHigh": 1.91,
+      "oddsLow": 1.91,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.91,
+          "under": 1.91
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.91,
+      "openLow": 1.91,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.241,
+      "xgTotal": 2.241
+    },
+    {
+      "id": "GLB-401875006",
+      "code": "GLB-5006",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie A",
+      "leagueEn": "Italian Serie A",
+      "home": "Juventus",
+      "homeEn": "Juventus",
+      "away": "Udinese",
+      "awayEn": "Udinese",
+      "kickoff": "2026-12-06T17:00Z",
+      "hadHome": 1.42,
+      "hadDraw": 4.4,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.8,
+          "under": 2.0,
+          "high": 1.8,
+          "low": 2.0,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.8,
+        "under": 2.0
+      },
+      "line": "2.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 2.0,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.8,
+          "under": 2.0
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.8,
+      "openLow": 2.0,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.79,
+      "xgTotal": 3.79
+    },
+    {
+      "id": "GLB-401937455",
+      "code": "GLB-7455",
+      "isGlobalBackfill": true,
+      "league": "MLS",
+      "leagueEn": "MLS",
+      "home": "Charlotte FC",
+      "homeEn": "Charlotte FC",
+      "away": "FC Cincinnati",
+      "awayEn": "FC Cincinnati",
+      "kickoff": "2026-12-06T17:00Z",
+      "hadHome": 2.25,
+      "hadDraw": 3.65,
+      "hadAway": 2.8,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.15,
+          "under": 1.69,
+          "high": 2.15,
+          "low": 1.69,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.15,
+        "under": 1.69
+      },
+      "line": "3.5",
+      "oddsHigh": 2.15,
+      "oddsLow": 1.69,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.15,
+          "under": 1.69
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.15,
+      "openLow": 1.69,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.304,
+      "xgTotal": 4.304
+    },
+    {
+      "id": "GLB-401882782",
+      "code": "GLB-2782",
+      "isGlobalBackfill": true,
+      "league": "Spanish LALIGA",
+      "leagueEn": "Spanish LALIGA",
+      "home": "Getafe",
+      "homeEn": "Getafe",
+      "away": "Valencia",
+      "awayEn": "Valencia",
+      "kickoff": "2026-12-06T17:30Z",
+      "hadHome": 2.6,
+      "hadDraw": 2.9,
+      "hadAway": 3.1,
+      "lines": [
+        {
+          "line": "1.5",
+          "over": 1.59,
+          "under": 2.35,
+          "high": 1.59,
+          "low": 2.35,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 1.5,
+        "over": 1.59,
+        "under": 2.35
+      },
+      "line": "1.5",
+      "oddsHigh": 1.59,
+      "oddsLow": 2.35,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 1.5,
+          "over": 1.59,
+          "under": 2.35
+        }
+      ],
+      "openLine": "1.5",
+      "openHigh": 1.59,
+      "openLow": 2.35,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.269,
+      "xgTotal": 2.269
+    },
+    {
+      "id": "GLB-401885381",
+      "code": "GLB-5381",
+      "isGlobalBackfill": true,
+      "league": "Portuguese Primeira Liga",
+      "leagueEn": "Portuguese Primeira Liga",
+      "home": "Estoril",
+      "homeEn": "Estoril",
+      "away": "Vitória de Guimaraes",
+      "awayEn": "Vitória de Guimaraes",
+      "kickoff": "2026-12-06T18:00Z",
+      "hadHome": 3.2,
+      "hadDraw": 3.45,
+      "hadAway": 2.2,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.74,
+          "under": 2.05,
+          "high": 1.74,
+          "low": 2.05,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.74,
+        "under": 2.05
+      },
+      "line": "2.5",
+      "oddsHigh": 1.74,
+      "oddsLow": 2.05,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.74,
+          "under": 2.05
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.74,
+      "openLow": 2.05,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.193,
+      "xgTotal": 2.193
+    },
+    {
+      "id": "GLB-401843505",
+      "code": "GLB-3505",
+      "isGlobalBackfill": true,
+      "league": "Norwegian Eliteserien",
+      "leagueEn": "Norwegian Eliteserien",
+      "home": "Hamarkameratene",
+      "homeEn": "Hamarkameratene",
+      "away": "Sandefjord",
+      "awayEn": "Sandefjord",
+      "kickoff": "2026-12-06T18:15Z",
+      "hadHome": 2.55,
+      "hadDraw": 3.3,
+      "hadAway": 2.75,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.65,
+          "under": 2.15,
+          "high": 1.65,
+          "low": 2.15,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.65,
+        "under": 2.15
+      },
+      "line": "2.5",
+      "oddsHigh": 1.65,
+      "oddsLow": 2.15,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.65,
+          "under": 2.15
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.65,
+      "openLow": 2.15,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.794,
+      "xgTotal": 2.794
+    },
+    {
+      "id": "GLB-401899510",
+      "code": "GLB-9510",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "Virtus Entella",
+      "homeEn": "Virtus Entella",
+      "away": "Empoli",
+      "awayEn": "Empoli",
+      "kickoff": "2026-12-06T18:30Z",
+      "hadHome": 2.1,
+      "hadDraw": 3.4,
+      "hadAway": 3.5,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.0,
+          "under": 1.77,
+          "high": 2.0,
+          "low": 1.77,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.77
+      },
+      "line": "2.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.77,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.77
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.0,
+      "openLow": 1.77,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.471,
+      "xgTotal": 2.471
+    },
+    {
+      "id": "GLB-401874995",
+      "code": "GLB-4995",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie A",
+      "leagueEn": "Italian Serie A",
+      "home": "AC Milan",
+      "homeEn": "AC Milan",
+      "away": "Parma",
+      "awayEn": "Parma",
+      "kickoff": "2026-12-06T19:45Z",
+      "hadHome": 1.21,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.35,
+          "under": 1.57,
+          "high": 2.35,
+          "low": 1.57,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.35,
+        "under": 1.57
+      },
+      "line": "3.5",
+      "oddsHigh": 2.35,
+      "oddsLow": 1.57,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.35,
+          "under": 1.57
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.35,
+      "openLow": 1.57,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.97,
+      "xgTotal": 2.97
+    },
+    {
+      "id": "GLB-401876383",
+      "code": "GLB-6383",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 1",
+      "leagueEn": "French Ligue 1",
+      "home": "Marseille",
+      "homeEn": "Marseille",
+      "away": "Nice",
+      "awayEn": "Nice",
+      "kickoff": "2026-12-06T19:45Z",
+      "hadHome": 2.0,
+      "hadDraw": 3.9,
+      "hadAway": 3.45,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.3,
+          "under": 1.62,
+          "high": 2.3,
+          "low": 1.62,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.3,
+        "under": 1.62
+      },
+      "line": "3.5",
+      "oddsHigh": 2.3,
+      "oddsLow": 1.62,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.3,
+          "under": 1.62
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.3,
+      "openLow": 1.62,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.496,
+      "xgTotal": 2.496
+    },
+    {
+      "id": "GLB-401882784",
+      "code": "GLB-2784",
+      "isGlobalBackfill": true,
+      "league": "Spanish LALIGA",
+      "leagueEn": "Spanish LALIGA",
+      "home": "Atlético Madrid",
+      "homeEn": "Atlético Madrid",
+      "away": "Real Betis",
+      "awayEn": "Real Betis",
+      "kickoff": "2026-12-06T20:00Z",
+      "hadHome": 1.61,
+      "hadDraw": 4.5,
+      "hadAway": 4.9,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.25,
+          "under": 1.65,
+          "high": 2.25,
+          "low": 1.65,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.25,
+        "under": 1.65
+      },
+      "line": "3.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.65,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.25,
+          "under": 1.65
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.25,
+      "openLow": 1.65,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.822,
+      "xgTotal": 2.822
+    },
+    {
+      "id": "GLB-401885380",
+      "code": "GLB-5380",
+      "isGlobalBackfill": true,
+      "league": "Portuguese Primeira Liga",
+      "leagueEn": "Portuguese Primeira Liga",
+      "home": "FC Famalicao",
+      "homeEn": "FC Famalicao",
+      "away": "Académico de Viseu",
+      "awayEn": "Académico de Viseu",
+      "kickoff": "2026-12-06T20:30Z",
+      "hadHome": 1.95,
+      "hadDraw": 3.25,
+      "hadAway": 3.95,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.95,
+          "under": 1.77,
+          "high": 1.95,
+          "low": 1.77,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.95,
+        "under": 1.77
+      },
+      "line": "2.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.77,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.95,
+          "under": 1.77
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.95,
+      "openLow": 1.77,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.658,
+      "xgTotal": 2.658
+    },
+    {
+      "id": "GLB-401937600",
+      "code": "GLB-7600",
+      "isGlobalBackfill": true,
+      "league": "MLS",
+      "leagueEn": "MLS",
+      "home": "FC Dallas",
+      "homeEn": "FC Dallas",
+      "away": "St. Louis CITY SC",
+      "awayEn": "St. Louis CITY SC",
+      "kickoff": "2026-12-06T20:30Z",
+      "hadHome": 1.91,
+      "hadDraw": 3.55,
+      "hadAway": 3.6,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.69,
+          "under": 2.15,
+          "high": 1.69,
+          "low": 2.15,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.69,
+        "under": 2.15
+      },
+      "line": "2.5",
+      "oddsHigh": 1.69,
+      "oddsLow": 2.15,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.69,
+          "under": 2.15
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.69,
+      "openLow": 2.15,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.2,
+      "xgTotal": 3.2
+    },
+    {
+      "id": "GLB-401937453",
+      "code": "GLB-7453",
+      "isGlobalBackfill": true,
+      "league": "Argentine Liga Profesional de Fútbol",
+      "leagueEn": "Argentine Liga Profesional de Fútbol",
+      "home": "River Plate",
+      "homeEn": "River Plate",
+      "away": "Independiente",
+      "awayEn": "Independiente",
+      "kickoff": "2026-12-06T22:00Z",
+      "hadHome": 1.47,
+      "hadDraw": 4.1,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.91,
+          "under": 1.8,
+          "high": 1.91,
+          "low": 1.8,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.91,
+        "under": 1.8
+      },
+      "line": "2.5",
+      "oddsHigh": 1.91,
+      "oddsLow": 1.8,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.91,
+          "under": 1.8
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.91,
+      "openLow": 1.8,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 1.99,
+      "xgTotal": 1.99
+    },
+    {
+      "id": "GLB-401937447",
+      "code": "GLB-7447",
+      "isGlobalBackfill": true,
+      "league": "MLS",
+      "leagueEn": "MLS",
+      "home": "Vancouver Whitecaps",
+      "homeEn": "Vancouver Whitecaps",
+      "away": "San Jose Earthquakes",
+      "awayEn": "San Jose Earthquakes",
+      "kickoff": "2026-12-06T23:30Z",
+      "hadHome": 1.38,
+      "hadDraw": 5.0,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.25,
+          "under": 1.65,
+          "high": 2.25,
+          "low": 1.65,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.25,
+        "under": 1.65
+      },
+      "line": "3.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.65,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.25,
+          "under": 1.65
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.25,
+      "openLow": 1.65,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.131,
+      "xgTotal": 3.131
+    },
+    {
+      "id": "GLB-401937487",
+      "code": "GLB-7487",
+      "isGlobalBackfill": true,
+      "league": "Argentine Liga Profesional de Fútbol",
+      "leagueEn": "Argentine Liga Profesional de Fútbol",
+      "home": "Rosario Central",
+      "homeEn": "Rosario Central",
+      "away": "Boca Juniors",
+      "awayEn": "Boca Juniors",
+      "kickoff": "2026-12-07T01:00Z",
+      "hadHome": 2.95,
+      "hadDraw": 3.0,
+      "hadAway": 2.5,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.25,
+          "under": 1.57,
+          "high": 2.25,
+          "low": 1.57,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.25,
+        "under": 1.57
+      },
+      "line": "2.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.57,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.25,
+          "under": 1.57
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.25,
+      "openLow": 1.57,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.296,
+      "xgTotal": 2.296
+    },
+    {
+      "id": "GLB-401931987",
+      "code": "GLB-1987",
+      "isGlobalBackfill": true,
+      "league": "Mexican Liga BBVA MX",
+      "leagueEn": "Mexican Liga BBVA MX",
+      "home": "Guadalajara",
+      "homeEn": "Guadalajara",
+      "away": "Monterrey",
+      "awayEn": "Monterrey",
+      "kickoff": "2026-12-07T02:07Z",
+      "hadHome": 1.95,
+      "hadDraw": 3.45,
+      "hadAway": 3.8,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.83,
+          "under": 1.87,
+          "high": 1.83,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.83,
+        "under": 1.87
+      },
+      "line": "2.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.83,
+          "under": 1.87
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.83,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.726,
+      "xgTotal": 2.726
+    },
+    {
+      "id": "GLB-401900898",
+      "code": "GLB-0898",
+      "isGlobalBackfill": true,
+      "league": "Saudi Pro League",
+      "leagueEn": "Saudi Pro League",
+      "home": "Abha",
+      "homeEn": "Abha",
+      "away": "Al Kholood",
+      "awayEn": "Al Kholood",
+      "kickoff": "2026-12-07T13:40Z",
+      "hadHome": 2.9,
+      "hadDraw": 3.3,
+      "hadAway": 2.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.83,
+          "under": 1.83,
+          "high": 1.83,
+          "low": 1.83,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.83,
+        "under": 1.83
+      },
+      "line": "2.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.83,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.83,
+          "under": 1.83
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.83,
+      "openLow": 1.83,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.894,
+      "xgTotal": 2.894
+    },
+    {
+      "id": "GLB-401882293",
+      "code": "GLB-2293",
+      "isGlobalBackfill": true,
+      "league": "Spanish LALIGA 2",
+      "leagueEn": "Spanish LALIGA 2",
+      "home": "Burgos",
+      "homeEn": "Burgos",
+      "away": "Cádiz",
+      "awayEn": "Cádiz",
+      "kickoff": "2026-12-07T15:15Z",
+      "hadHome": 1.87,
+      "hadDraw": 3.45,
+      "hadAway": 4.0,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.05,
+          "under": 1.69,
+          "high": 2.05,
+          "low": 1.69,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.05,
+        "under": 1.69
+      },
+      "line": "2.5",
+      "oddsHigh": 2.05,
+      "oddsLow": 1.69,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.05,
+          "under": 1.69
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.05,
+      "openLow": 1.69,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.596,
+      "xgTotal": 2.596
+    },
+    {
+      "id": "GLB-401875011",
+      "code": "GLB-5011",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie A",
+      "leagueEn": "Italian Serie A",
+      "home": "Venezia",
+      "homeEn": "Venezia",
+      "away": "Sassuolo",
+      "awayEn": "Sassuolo",
+      "kickoff": "2026-12-07T17:30Z",
+      "hadHome": 2.15,
+      "hadDraw": 3.35,
+      "hadAway": 3.15,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.77,
+          "under": 2.05,
+          "high": 1.77,
+          "low": 2.05,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.77,
+        "under": 2.05
+      },
+      "line": "2.5",
+      "oddsHigh": 1.77,
+      "oddsLow": 2.05,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.77,
+          "under": 2.05
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.77,
+      "openLow": 2.05,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.789,
+      "xgTotal": 2.789
+    },
+    {
+      "id": "GLB-401875831",
+      "code": "GLB-5831",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "Jong FC Utrecht",
+      "homeEn": "Jong FC Utrecht",
+      "away": "Almere City",
+      "awayEn": "Almere City",
+      "kickoff": "2026-12-07T19:00Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.749,
+      "xgTotal": 3.749
+    },
+    {
+      "id": "GLB-401875832",
+      "code": "GLB-5832",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "Jong AZ",
+      "homeEn": "Jong AZ",
+      "away": "TOP Oss",
+      "awayEn": "TOP Oss",
+      "kickoff": "2026-12-07T19:00Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.55,
+      "xgTotal": 3.55
+    },
+    {
+      "id": "GLB-401875834",
+      "code": "GLB-5834",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "FC Dordrecht",
+      "homeEn": "FC Dordrecht",
+      "away": "Vitesse",
+      "awayEn": "Vitesse",
+      "kickoff": "2026-12-07T19:00Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.964,
+      "xgTotal": 2.964
+    },
+    {
+      "id": "GLB-401876068",
+      "code": "GLB-6068",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "Jong PSV",
+      "homeEn": "Jong PSV",
+      "away": "De Graafschap",
+      "awayEn": "De Graafschap",
+      "kickoff": "2026-12-07T19:00Z",
+      "hadHome": 3.25,
+      "hadDraw": 3.95,
+      "hadAway": 1.95,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.74,
+          "under": 1.95,
+          "high": 1.74,
+          "low": 1.95,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.74,
+        "under": 1.95
+      },
+      "line": "3.5",
+      "oddsHigh": 1.74,
+      "oddsLow": 1.95,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.74,
+          "under": 1.95
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.74,
+      "openLow": 1.95,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.957,
+      "xgTotal": 2.957
+    },
+    {
+      "id": "GLB-401875107",
+      "code": "GLB-5107",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie A",
+      "leagueEn": "Italian Serie A",
+      "home": "Fiorentina",
+      "homeEn": "Fiorentina",
+      "away": "Cagliari",
+      "awayEn": "Cagliari",
+      "kickoff": "2026-12-07T19:45Z",
+      "hadHome": 1.65,
+      "hadDraw": 3.85,
+      "hadAway": 4.8,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.71,
+          "under": 2.1,
+          "high": 1.71,
+          "low": 2.1,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.71,
+        "under": 2.1
+      },
+      "line": "2.5",
+      "oddsHigh": 1.71,
+      "oddsLow": 2.1,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.71,
+          "under": 2.1
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.71,
+      "openLow": 2.1,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.612,
+      "xgTotal": 2.612
+    },
+    {
+      "id": "GLB-401876675",
+      "code": "GLB-6675",
+      "isGlobalBackfill": true,
+      "league": "French Ligue 2",
+      "leagueEn": "French Ligue 2",
+      "home": "Rodez Aveyron",
+      "homeEn": "Rodez Aveyron",
+      "away": "Stade de Reims",
+      "awayEn": "Stade de Reims",
+      "kickoff": "2026-12-07T19:45Z",
+      "hadHome": 2.8,
+      "hadDraw": 3.45,
+      "hadAway": 2.4,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.57,
+          "under": 2.25,
+          "high": 1.57,
+          "low": 2.25,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.57,
+        "under": 2.25
+      },
+      "line": "2.5",
+      "oddsHigh": 1.57,
+      "oddsLow": 2.25,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.57,
+          "under": 2.25
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.57,
+      "openLow": 2.25,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.437,
+      "xgTotal": 3.437
+    },
+    {
+      "id": "GLB-401882778",
+      "code": "GLB-2778",
+      "isGlobalBackfill": true,
+      "league": "Spanish LALIGA",
+      "leagueEn": "Spanish LALIGA",
+      "home": "Sevilla",
+      "homeEn": "Sevilla",
+      "away": "Málaga",
+      "awayEn": "Málaga",
+      "kickoff": "2026-12-07T20:00Z",
+      "hadHome": 1.44,
+      "hadDraw": 4.6,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.77,
+          "under": 2.05,
+          "high": 1.77,
+          "low": 2.05,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.77,
+        "under": 2.05
+      },
+      "line": "2.5",
+      "oddsHigh": 1.77,
+      "oddsLow": 2.05,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.77,
+          "under": 2.05
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.77,
+      "openLow": 2.05,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.067,
+      "xgTotal": 3.067
+    },
+    {
+      "id": "GLB-401878317",
+      "code": "GLB-8317",
+      "isGlobalBackfill": true,
+      "league": "Scottish Premiership",
+      "leagueEn": "Scottish Premiership",
+      "home": "Hibernian",
+      "homeEn": "Hibernian",
+      "away": "Rangers",
+      "awayEn": "Rangers",
+      "kickoff": "2026-12-07T20:00Z",
+      "hadHome": 4.9,
+      "hadDraw": 4.2,
+      "hadAway": 1.61,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.56,
+          "under": 2.3,
+          "high": 1.56,
+          "low": 2.3,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.56,
+        "under": 2.3
+      },
+      "line": "2.5",
+      "oddsHigh": 1.56,
+      "oddsLow": 2.3,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.56,
+          "under": 2.3
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.56,
+      "openLow": 2.3,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.663,
+      "xgTotal": 2.663
+    },
+    {
+      "id": "GLB-401885384",
+      "code": "GLB-5384",
+      "isGlobalBackfill": true,
+      "league": "Portuguese Primeira Liga",
+      "leagueEn": "Portuguese Primeira Liga",
+      "home": "Alverca",
+      "homeEn": "Alverca",
+      "away": "Moreirense",
+      "awayEn": "Moreirense",
+      "kickoff": "2026-12-07T20:15Z",
+      "hadHome": 1.87,
+      "hadDraw": 3.4,
+      "hadAway": 4.1,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.0,
+          "under": 1.71,
+          "high": 2.0,
+          "low": 1.71,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.71
+      },
+      "line": "2.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.71,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.71
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.0,
+      "openLow": 1.71,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.748,
+      "xgTotal": 2.748
+    },
+    {
+      "id": "GLB-401915290",
+      "code": "GLB-5290",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "Viking FK",
+      "homeEn": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "awayEn": "Feyenoord Rotterdam",
+      "kickoff": "2026-12-08T17:45Z",
+      "hadHome": 2.6,
+      "hadDraw": 3.9,
+      "hadAway": 2.45,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.91,
+          "under": 1.87,
+          "high": 1.91,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.91,
+        "under": 1.87
+      },
+      "line": "3.5",
+      "oddsHigh": 1.91,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.91,
+          "under": 1.87
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.91,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.669,
+      "xgTotal": 3.669
+    },
+    {
+      "id": "GLB-401915372",
+      "code": "GLB-5372",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "Villarreal",
+      "homeEn": "Villarreal",
+      "away": "Sabah FK",
+      "awayEn": "Sabah FK",
+      "kickoff": "2026-12-08T17:45Z",
+      "hadHome": 1.19,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.62,
+          "under": 2.25,
+          "high": 1.62,
+          "low": 2.25,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.62,
+        "under": 2.25
+      },
+      "line": "3.5",
+      "oddsHigh": 1.62,
+      "oddsLow": 2.25,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.62,
+          "under": 2.25
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.62,
+      "openLow": 2.25,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.089,
+      "xgTotal": 4.089
+    },
+    {
+      "id": "GLB-401876061",
+      "code": "GLB-6061",
+      "isGlobalBackfill": true,
+      "league": "Dutch Keuken Kampioen Divisie",
+      "leagueEn": "Dutch Keuken Kampioen Divisie",
+      "home": "VVV-Venlo",
+      "homeEn": "VVV-Venlo",
+      "away": "RKC Waalwijk",
+      "awayEn": "RKC Waalwijk",
+      "kickoff": "2026-12-08T17:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.596,
+      "xgTotal": 3.596
+    },
+    {
+      "id": "GLB-401880105",
+      "code": "GLB-0105",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "Wrexham",
+      "homeEn": "Wrexham",
+      "away": "Charlton Athletic",
+      "awayEn": "Charlton Athletic",
+      "kickoff": "2026-12-08T19:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.213,
+      "xgTotal": 2.213
+    },
+    {
+      "id": "GLB-401880107",
+      "code": "GLB-0107",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "West Bromwich Albion",
+      "homeEn": "West Bromwich Albion",
+      "away": "Cardiff City",
+      "awayEn": "Cardiff City",
+      "kickoff": "2026-12-08T19:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.299,
+      "xgTotal": 3.299
+    },
+    {
+      "id": "GLB-401880108",
+      "code": "GLB-0108",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "Swansea City",
+      "homeEn": "Swansea City",
+      "away": "Bolton Wanderers",
+      "awayEn": "Bolton Wanderers",
+      "kickoff": "2026-12-08T19:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.44,
+      "xgTotal": 3.44
+    },
+    {
+      "id": "GLB-401880109",
+      "code": "GLB-0109",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "Queens Park Rangers",
+      "homeEn": "Queens Park Rangers",
+      "away": "Wolverhampton Wanderers",
+      "awayEn": "Wolverhampton Wanderers",
+      "kickoff": "2026-12-08T19:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.566,
+      "xgTotal": 2.566
+    },
+    {
+      "id": "GLB-401880110",
+      "code": "GLB-0110",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "Millwall",
+      "homeEn": "Millwall",
+      "away": "Sheffield United",
+      "awayEn": "Sheffield United",
+      "kickoff": "2026-12-08T19:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.82,
+      "xgTotal": 2.82
+    },
+    {
+      "id": "GLB-401880111",
+      "code": "GLB-0111",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "Blackburn Rovers",
+      "homeEn": "Blackburn Rovers",
+      "away": "Norwich City",
+      "awayEn": "Norwich City",
+      "kickoff": "2026-12-08T19:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.303,
+      "xgTotal": 3.303
+    },
+    {
+      "id": "GLB-401880106",
+      "code": "GLB-0106",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "West Ham United",
+      "homeEn": "West Ham United",
+      "away": "Middlesbrough",
+      "awayEn": "Middlesbrough",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.411,
+      "xgTotal": 3.411
+    },
+    {
+      "id": "GLB-401880112",
+      "code": "GLB-0112",
+      "isGlobalBackfill": true,
+      "league": "English League Championship",
+      "leagueEn": "English League Championship",
+      "home": "Birmingham City",
+      "homeEn": "Birmingham City",
+      "away": "Watford",
+      "awayEn": "Watford",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.88,
+          "under": 1.88,
+          "high": 1.88,
+          "low": 1.88,
+          "isMain": true
+        }
+      ],
+      "espnQuote": null,
+      "line": "2.5",
+      "oddsHigh": 1.88,
+      "oddsLow": 1.88,
+      "hasHilo": true,
+      "sharpQuotes": [],
+      "openLine": "2.5",
+      "openHigh": 1.88,
+      "openLow": 1.88,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.609,
+      "xgTotal": 2.609
+    },
+    {
+      "id": "GLB-401915284",
+      "code": "GLB-5284",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "Bayern Munich",
+      "homeEn": "Bayern Munich",
+      "away": "Slavia Prague",
+      "awayEn": "Slavia Prague",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.62,
+          "under": 2.25,
+          "high": 1.62,
+          "low": 2.25,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.62,
+        "under": 2.25
+      },
+      "line": "3.5",
+      "oddsHigh": 1.62,
+      "oddsLow": 2.25,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.62,
+          "under": 2.25
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.62,
+      "openLow": 2.25,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.637,
+      "xgTotal": 3.637
+    },
+    {
+      "id": "GLB-401915285",
+      "code": "GLB-5285",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "Barcelona",
+      "homeEn": "Barcelona",
+      "away": "Manchester City",
+      "awayEn": "Manchester City",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": 1.91,
+      "hadDraw": 4.4,
+      "hadAway": 3.25,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.59,
+          "under": 2.3,
+          "high": 1.59,
+          "low": 2.3,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.59,
+        "under": 2.3
+      },
+      "line": "3.5",
+      "oddsHigh": 1.59,
+      "oddsLow": 2.3,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.59,
+          "under": 2.3
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.59,
+      "openLow": 2.3,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.677,
+      "xgTotal": 4.677
+    },
+    {
+      "id": "GLB-401915286",
+      "code": "GLB-5286",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "Aston Villa",
+      "homeEn": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "awayEn": "Paris Saint-Germain",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": 3.7,
+      "hadDraw": 4.0,
+      "hadAway": 1.87,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.15,
+          "under": 1.67,
+          "high": 2.15,
+          "low": 1.67,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.15,
+        "under": 1.67
+      },
+      "line": "3.5",
+      "oddsHigh": 2.15,
+      "oddsLow": 1.67,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.15,
+          "under": 1.67
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.15,
+      "openLow": 1.67,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.497,
+      "xgTotal": 4.497
+    },
+    {
+      "id": "GLB-401915287",
+      "code": "GLB-5287",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "Napoli",
+      "homeEn": "Napoli",
+      "away": "Club Brugge",
+      "awayEn": "Club Brugge",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": 1.77,
+      "hadDraw": 4.3,
+      "hadAway": 3.9,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.0,
+          "under": 1.77,
+          "high": 2.0,
+          "low": 1.77,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.0,
+        "under": 1.77
+      },
+      "line": "3.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.77,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.0,
+          "under": 1.77
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.0,
+      "openLow": 1.77,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.147,
+      "xgTotal": 4.147
+    },
+    {
+      "id": "GLB-401915288",
+      "code": "GLB-5288",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "AS Roma",
+      "homeEn": "AS Roma",
+      "away": "Sporting CP",
+      "awayEn": "Sporting CP",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": 1.56,
+      "hadDraw": 4.5,
+      "hadAway": 5.0,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.1,
+          "under": 1.69,
+          "high": 2.1,
+          "low": 1.69,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.1,
+        "under": 1.69
+      },
+      "line": "3.5",
+      "oddsHigh": 2.1,
+      "oddsLow": 1.69,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.1,
+          "under": 1.69
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.1,
+      "openLow": 1.69,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.745,
+      "xgTotal": 3.745
+    },
+    {
+      "id": "GLB-401915289",
+      "code": "GLB-5289",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "AEK Athens",
+      "homeEn": "AEK Athens",
+      "away": "Galatasaray",
+      "awayEn": "Galatasaray",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": 2.55,
+      "hadDraw": 3.6,
+      "hadAway": 2.6,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.3,
+          "under": 1.61,
+          "high": 2.3,
+          "low": 1.61,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.3,
+        "under": 1.61
+      },
+      "line": "3.5",
+      "oddsHigh": 2.3,
+      "oddsLow": 1.61,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.3,
+          "under": 1.61
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.3,
+      "openLow": 1.61,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.489,
+      "xgTotal": 3.489
+    },
+    {
+      "id": "GLB-401915371",
+      "code": "GLB-5371",
+      "isGlobalBackfill": true,
+      "league": "UEFA Champions League",
+      "leagueEn": "UEFA Champions League",
+      "home": "Manchester United",
+      "homeEn": "Manchester United",
+      "away": "RB Leipzig",
+      "awayEn": "RB Leipzig",
+      "kickoff": "2026-12-08T20:00Z",
+      "hadHome": 2.0,
+      "hadDraw": 4.1,
+      "hadAway": 3.15,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.83,
+          "under": 1.91,
+          "high": 1.83,
+          "low": 1.91,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.83,
+        "under": 1.91
+      },
+      "line": "3.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.91,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.83,
+          "under": 1.91
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.83,
+      "openLow": 1.91,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.003,
+      "xgTotal": 4.003
+    },
+    {
+      "id": "GLB-401915737",
+      "code": "GLB-5737",
+      "isGlobalBackfill": true,
+      "league": "UEFA Conference League",
+      "leagueEn": "UEFA Conference League",
+      "home": "Kairat Almaty",
+      "homeEn": "Kairat Almaty",
+      "away": "Universitatea Craiova",
+      "awayEn": "Universitatea Craiova",
+      "kickoff": "2026-12-10T15:30Z",
+      "hadHome": 3.0,
+      "hadDraw": 3.2,
+      "hadAway": 2.45,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.05,
+          "under": 1.71,
+          "high": 2.05,
+          "low": 1.71,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.05,
+        "under": 1.71
+      },
+      "line": "2.5",
+      "oddsHigh": 2.05,
+      "oddsLow": 1.71,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.05,
+          "under": 1.71
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.05,
+      "openLow": 1.71,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.847,
+      "xgTotal": 2.847
+    },
+    {
+      "id": "GLB-401915487",
+      "code": "GLB-5487",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "NK Celje",
+      "homeEn": "NK Celje",
+      "away": "Olympiacos",
+      "awayEn": "Olympiacos",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": null,
+      "hadDraw": 4.2,
+      "hadAway": 1.56,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.67,
+          "under": 2.15,
+          "high": 1.67,
+          "low": 2.15,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.67,
+        "under": 2.15
+      },
+      "line": "2.5",
+      "oddsHigh": 1.67,
+      "oddsLow": 2.15,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.67,
+          "under": 2.15
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.67,
+      "openLow": 2.15,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.543,
+      "xgTotal": 2.543
+    },
+    {
+      "id": "GLB-401915494",
+      "code": "GLB-5494",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "AZ Alkmaar",
+      "homeEn": "AZ Alkmaar",
+      "away": "SK Sturm Graz",
+      "awayEn": "SK Sturm Graz",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 1.4,
+      "hadDraw": 5.0,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.2,
+          "under": 1.65,
+          "high": 2.2,
+          "low": 1.65,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.2,
+        "under": 1.65
+      },
+      "line": "3.5",
+      "oddsHigh": 2.2,
+      "oddsLow": 1.65,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.2,
+          "under": 1.65
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.2,
+      "openLow": 1.65,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.112,
+      "xgTotal": 3.112
+    },
+    {
+      "id": "GLB-401915495",
+      "code": "GLB-5495",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Marseille",
+      "homeEn": "Marseille",
+      "away": "Celta Vigo",
+      "awayEn": "Celta Vigo",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 2.45,
+      "hadDraw": 3.35,
+      "hadAway": 2.85,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.95,
+          "under": 1.8,
+          "high": 1.95,
+          "low": 1.8,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.95,
+        "under": 1.8
+      },
+      "line": "2.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.8,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.95,
+          "under": 1.8
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.95,
+      "openLow": 1.8,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.279,
+      "xgTotal": 2.279
+    },
+    {
+      "id": "GLB-401915496",
+      "code": "GLB-5496",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Jagiellonia Bialystok",
+      "homeEn": "Jagiellonia Bialystok",
+      "away": "Crystal Palace",
+      "awayEn": "Crystal Palace",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 4.5,
+      "hadDraw": 4.3,
+      "hadAway": 1.67,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.35,
+          "under": 1.56,
+          "high": 2.35,
+          "low": 1.56,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.35,
+        "under": 1.56
+      },
+      "line": "3.5",
+      "oddsHigh": 2.35,
+      "oddsLow": 1.56,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.35,
+          "under": 1.56
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.35,
+      "openLow": 1.56,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.069,
+      "xgTotal": 3.069
+    },
+    {
+      "id": "GLB-401915497",
+      "code": "GLB-5497",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Stade Rennais",
+      "homeEn": "Stade Rennais",
+      "away": "Dinamo Zagreb",
+      "awayEn": "Dinamo Zagreb",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 1.74,
+      "hadDraw": 4.0,
+      "hadAway": 4.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.65,
+          "under": 2.2,
+          "high": 1.65,
+          "low": 2.2,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.65,
+        "under": 2.2
+      },
+      "line": "2.5",
+      "oddsHigh": 1.65,
+      "oddsLow": 2.2,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.65,
+          "under": 2.2
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.65,
+      "openLow": 2.2,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.314,
+      "xgTotal": 2.314
+    },
+    {
+      "id": "GLB-401915498",
+      "code": "GLB-5498",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Omonia Nicosia",
+      "homeEn": "Omonia Nicosia",
+      "away": "Celtic",
+      "awayEn": "Celtic",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 3.05,
+      "hadDraw": 3.7,
+      "hadAway": 2.15,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.57,
+          "under": 2.35,
+          "high": 1.57,
+          "low": 2.35,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.57,
+        "under": 2.35
+      },
+      "line": "2.5",
+      "oddsHigh": 1.57,
+      "oddsLow": 2.35,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.57,
+          "under": 2.35
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.57,
+      "openLow": 2.35,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.723,
+      "xgTotal": 3.723
+    },
+    {
+      "id": "GLB-401915499",
+      "code": "GLB-5499",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Hapoel Be'er",
+      "homeEn": "Hapoel Be'er",
+      "away": "Juventus",
+      "awayEn": "Juventus",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": 1.29,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.05,
+          "under": 1.71,
+          "high": 2.05,
+          "low": 1.71,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.05,
+        "under": 1.71
+      },
+      "line": "3.5",
+      "oddsHigh": 2.05,
+      "oddsLow": 1.71,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.05,
+          "under": 1.71
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.05,
+      "openLow": 1.71,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.261,
+      "xgTotal": 3.261
+    },
+    {
+      "id": "GLB-401915500",
+      "code": "GLB-5500",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Ararat-Armenia",
+      "homeEn": "Ararat-Armenia",
+      "away": "NEC Nijmegen",
+      "awayEn": "NEC Nijmegen",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": 1.4,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.0,
+          "under": 1.77,
+          "high": 2.0,
+          "low": 1.77,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.0,
+        "under": 1.77
+      },
+      "line": "3.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.77,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.0,
+          "under": 1.77
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.0,
+      "openLow": 1.77,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 4.032,
+      "xgTotal": 4.032
+    },
+    {
+      "id": "GLB-401915511",
+      "code": "GLB-5511",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Anderlecht",
+      "homeEn": "Anderlecht",
+      "away": "TSG Hoffenheim",
+      "awayEn": "TSG Hoffenheim",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 2.6,
+      "hadDraw": 3.75,
+      "hadAway": 2.45,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.25,
+          "under": 1.61,
+          "high": 2.25,
+          "low": 1.61,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.25,
+        "under": 1.61
+      },
+      "line": "3.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.61,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.25,
+          "under": 1.61
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.25,
+      "openLow": 1.61,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.894,
+      "xgTotal": 2.894
+    },
+    {
+      "id": "GLB-401915735",
+      "code": "GLB-5735",
+      "isGlobalBackfill": true,
+      "league": "UEFA Conference League",
+      "leagueEn": "UEFA Conference League",
+      "home": "KuPS Kuopio",
+      "homeEn": "KuPS Kuopio",
+      "away": "CSKA Sofia",
+      "awayEn": "CSKA Sofia",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 4.0,
+      "hadDraw": 3.75,
+      "hadAway": 1.83,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.77,
+          "under": 2.0,
+          "high": 1.77,
+          "low": 2.0,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.77,
+        "under": 2.0
+      },
+      "line": "2.5",
+      "oddsHigh": 1.77,
+      "oddsLow": 2.0,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.77,
+          "under": 2.0
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.77,
+      "openLow": 2.0,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.953,
+      "xgTotal": 2.953
+    },
+    {
+      "id": "GLB-401915736",
+      "code": "GLB-5736",
+      "isGlobalBackfill": true,
+      "league": "UEFA Conference League",
+      "leagueEn": "UEFA Conference League",
+      "home": "Getafe",
+      "homeEn": "Getafe",
+      "away": "Inter D'Escaldes",
+      "awayEn": "Inter D'Escaldes",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 1.19,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.59,
+          "under": 2.3,
+          "high": 1.59,
+          "low": 2.3,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.59,
+        "under": 2.3
+      },
+      "line": "2.5",
+      "oddsHigh": 1.59,
+      "oddsLow": 2.3,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.59,
+          "under": 2.3
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.59,
+      "openLow": 2.3,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.702,
+      "xgTotal": 2.702
+    },
+    {
+      "id": "GLB-401915799",
+      "code": "GLB-5799",
+      "isGlobalBackfill": true,
+      "league": "UEFA Conference League",
+      "leagueEn": "UEFA Conference League",
+      "home": "Iberia 1999",
+      "homeEn": "Iberia 1999",
+      "away": "Red Star Belgrade",
+      "awayEn": "Red Star Belgrade",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": null,
+      "hadDraw": 4.3,
+      "hadAway": 1.59,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.61,
+          "under": 2.25,
+          "high": 1.61,
+          "low": 2.25,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.61,
+        "under": 2.25
+      },
+      "line": "2.5",
+      "oddsHigh": 1.61,
+      "oddsLow": 2.25,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.61,
+          "under": 2.25
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.61,
+      "openLow": 2.25,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.722,
+      "xgTotal": 2.722
+    },
+    {
+      "id": "GLB-401915800",
+      "code": "GLB-5800",
+      "isGlobalBackfill": true,
+      "league": "UEFA Conference League",
+      "leagueEn": "UEFA Conference League",
+      "home": "F.C. København",
+      "homeEn": "F.C. København",
+      "away": "FC Lugano",
+      "awayEn": "FC Lugano",
+      "kickoff": "2026-12-10T17:45Z",
+      "hadHome": 1.74,
+      "hadDraw": 3.85,
+      "hadAway": 4.4,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.69,
+          "under": 2.1,
+          "high": 1.69,
+          "low": 2.1,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.69,
+        "under": 2.1
+      },
+      "line": "2.5",
+      "oddsHigh": 1.69,
+      "oddsLow": 2.1,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.69,
+          "under": 2.1
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.69,
+      "openLow": 2.1,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.428,
+      "xgTotal": 3.428
+    },
+    {
+      "id": "GLB-401915485",
+      "code": "GLB-5485",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Lyon",
+      "homeEn": "Lyon",
+      "away": "Union St.-Gilloise",
+      "awayEn": "Union St.-Gilloise",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": 2.15,
+      "hadDraw": 3.5,
+      "hadAway": 3.2,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.8,
+          "under": 2.0,
+          "high": 1.8,
+          "low": 2.0,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.8,
+        "under": 2.0
+      },
+      "line": "2.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 2.0,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.8,
+          "under": 2.0
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.8,
+      "openLow": 2.0,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.879,
+      "xgTotal": 2.879
+    },
+    {
+      "id": "GLB-401915486",
+      "code": "GLB-5486",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Lech Poznan",
+      "homeEn": "Lech Poznan",
+      "away": "Ferencvaros",
+      "awayEn": "Ferencvaros",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": 2.7,
+      "hadDraw": 3.55,
+      "hadAway": 2.45,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.71,
+          "under": 2.1,
+          "high": 1.71,
+          "low": 2.1,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.71,
+        "under": 2.1
+      },
+      "line": "2.5",
+      "oddsHigh": 1.71,
+      "oddsLow": 2.1,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.71,
+          "under": 2.1
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.71,
+      "openLow": 2.1,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.293,
+      "xgTotal": 3.293
+    },
+    {
+      "id": "GLB-401915488",
+      "code": "GLB-5488",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "AFC Bournemouth",
+      "homeEn": "AFC Bournemouth",
+      "away": "Viktoria Plzen",
+      "awayEn": "Viktoria Plzen",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": 1.19,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.91,
+          "under": 1.87,
+          "high": 1.91,
+          "low": 1.87,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.91,
+        "under": 1.87
+      },
+      "line": "3.5",
+      "oddsHigh": 1.91,
+      "oddsLow": 1.87,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.91,
+          "under": 1.87
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.91,
+      "openLow": 1.87,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.05,
+      "xgTotal": 3.05
+    },
+    {
+      "id": "GLB-401915489",
+      "code": "GLB-5489",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "RB Salzburg",
+      "homeEn": "RB Salzburg",
+      "away": "Sparta Prague",
+      "awayEn": "Sparta Prague",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": 2.0,
+      "hadDraw": 3.85,
+      "hadAway": 3.3,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.3,
+          "under": 1.59,
+          "high": 2.3,
+          "low": 1.59,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.3,
+        "under": 1.59
+      },
+      "line": "3.5",
+      "oddsHigh": 2.3,
+      "oddsLow": 1.59,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.3,
+          "under": 1.59
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.3,
+      "openLow": 1.59,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.05,
+      "xgTotal": 3.05
+    },
+    {
+      "id": "GLB-401915490",
+      "code": "GLB-5490",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Real Sociedad",
+      "homeEn": "Real Sociedad",
+      "away": "Torreense",
+      "awayEn": "Torreense",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": 1.22,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.8,
+          "under": 1.95,
+          "high": 1.8,
+          "low": 1.95,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.8,
+        "under": 1.95
+      },
+      "line": "3.5",
+      "oddsHigh": 1.8,
+      "oddsLow": 1.95,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.8,
+          "under": 1.95
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.8,
+      "openLow": 1.95,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.54,
+      "xgTotal": 3.54
+    },
+    {
+      "id": "GLB-401915491",
+      "code": "GLB-5491",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Benfica",
+      "homeEn": "Benfica",
+      "away": "OFI Crete",
+      "awayEn": "OFI Crete",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": null,
+      "hadDraw": null,
+      "hadAway": null,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 1.65,
+          "under": 2.2,
+          "high": 1.65,
+          "low": 2.2,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.65,
+        "under": 2.2
+      },
+      "line": "3.5",
+      "oddsHigh": 1.65,
+      "oddsLow": 2.2,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.65,
+          "under": 2.2
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 1.65,
+      "openLow": 2.2,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.299,
+      "xgTotal": 3.299
+    },
+    {
+      "id": "GLB-401915492",
+      "code": "GLB-5492",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Bayer Leverkusen",
+      "homeEn": "Bayer Leverkusen",
+      "away": "Besiktas",
+      "awayEn": "Besiktas",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": 1.56,
+      "hadDraw": 4.6,
+      "hadAway": 5.0,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.05,
+          "under": 1.74,
+          "high": 2.05,
+          "low": 1.74,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.05,
+        "under": 1.74
+      },
+      "line": "3.5",
+      "oddsHigh": 2.05,
+      "oddsLow": 1.74,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.05,
+          "under": 1.74
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.05,
+      "openLow": 1.74,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 3.137,
+      "xgTotal": 3.137
+    },
+    {
+      "id": "GLB-401915493",
+      "code": "GLB-5493",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "AC Milan",
+      "homeEn": "AC Milan",
+      "away": "Sunderland",
+      "awayEn": "Sunderland",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": 1.8,
+      "hadDraw": 3.75,
+      "hadAway": 4.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.83,
+          "under": 1.91,
+          "high": 1.83,
+          "low": 1.91,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.83,
+        "under": 1.91
+      },
+      "line": "2.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.91,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.83,
+          "under": 1.91
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.83,
+      "openLow": 1.91,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.695,
+      "xgTotal": 2.695
+    },
+    {
+      "id": "GLB-401915510",
+      "code": "GLB-5510",
+      "isGlobalBackfill": true,
+      "league": "UEFA Europa League",
+      "leagueEn": "UEFA Europa League",
+      "home": "Levski Sofia",
+      "homeEn": "Levski Sofia",
+      "away": "Lillestrom",
+      "awayEn": "Lillestrom",
+      "kickoff": "2026-12-10T20:00Z",
+      "hadHome": 1.69,
+      "hadDraw": 3.9,
+      "hadAway": 4.7,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.83,
+          "under": 1.91,
+          "high": 1.83,
+          "low": 1.91,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.83,
+        "under": 1.91
+      },
+      "line": "2.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.91,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.83,
+          "under": 1.91
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.83,
+      "openLow": 1.91,
+      "updatedAt": "2026-12-05T18:53:41.072176+00:00",
+      "formGoals": 2.183,
+      "xgTotal": 2.183
     }
   ]
 }
