@@ -1,176 +1,9 @@
 {
   "version": "35.2-math",
-  "updatedAt": "2026-12-05T06:01:24.159264+00:00",
-  "count": 10,
+  "updatedAt": "2026-12-05T06:16:13.811864+00:00",
+  "count": 7,
   "latestKickoff": "2026-12-05T20:00:00+08:00",
   "matches": [
-    {
-      "id": "FB0035",
-      "code": "FB0035",
-      "league": "Japanese Division 1",
-      "leagueCh": "日本職業聯賽",
-      "leagueEn": "Japanese Division 1",
-      "home": "V-Varen Nagasaki",
-      "away": "Shimizu S-Pulse",
-      "homeCh": "長崎成功丸",
-      "awayCh": "清水心跳",
-      "homeEn": "V-Varen Nagasaki",
-      "awayEn": "Shimizu S-Pulse",
-      "kickoff": "2026-12-05T14:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 2.1,
-      "oddsLow": 1.65,
-      "openLine": "2.5",
-      "openHigh": 2.1,
-      "openLow": 1.65,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 2.1,
-          "oddsLow": 1.65,
-          "openHigh": 2.1,
-          "openLow": 1.65,
-          "isMain": true
-        },
-        {
-          "line": "2.0/2.5",
-          "oddsHigh": 1.84,
-          "oddsLow": 1.86,
-          "openHigh": 1.84,
-          "openLow": 1.86,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.8,
-          "oddsLow": 1.21,
-          "openHigh": 3.8,
-          "openLow": 1.21,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.52,
-      "hadDraw": 3.05,
-      "hadAway": 2.45,
-      "xgTotal": 2.395,
-      "gamesPlayed": 17,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
-      "formGoals": 2.147,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB0036",
-      "code": "FB0036",
-      "league": "Japanese Division 1",
-      "leagueCh": "日本職業聯賽",
-      "leagueEn": "Japanese Division 1",
-      "home": "Cerezo Osaka",
-      "away": "Mito Hollyhock",
-      "homeCh": "大阪櫻花",
-      "awayCh": "水戶蜀葵",
-      "homeEn": "Cerezo Osaka",
-      "awayEn": "Mito Hollyhock",
-      "kickoff": "2026-12-05T14:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.78,
-      "oddsLow": 1.92,
-      "openLine": "2.5",
-      "openHigh": 1.78,
-      "openLow": 1.92,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.78,
-          "oddsLow": 1.92,
-          "openHigh": 1.78,
-          "openLow": 1.92,
-          "isMain": true
-        },
-        {
-          "line": "2.5/3.0",
-          "oddsHigh": 2.0,
-          "oddsLow": 1.72,
-          "openHigh": 2.0,
-          "openLow": 1.72,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 3.05,
-          "oddsLow": 1.32,
-          "openHigh": 3.05,
-          "openLow": 1.32,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.81,
-      "hadDraw": 3.45,
-      "hadAway": 3.45,
-      "xgTotal": 2.816,
-      "gamesPlayed": 17,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
-      "formGoals": 2.677,
-      "sharpQuotes": []
-    },
-    {
-      "id": "FB0205",
-      "code": "FB0205",
-      "league": "International Matches",
-      "leagueCh": "國際賽",
-      "leagueEn": "International Matches",
-      "home": "Japan Women",
-      "away": "Brazil Women",
-      "homeCh": "日本女足",
-      "awayCh": "巴西女足",
-      "homeEn": "Japan Women",
-      "awayEn": "Brazil Women",
-      "kickoff": "2026-12-05T14:00:00+08:00",
-      "line": "2.5",
-      "oddsHigh": 1.57,
-      "oddsLow": 2.25,
-      "openLine": "2.5",
-      "openHigh": 1.57,
-      "openLow": 2.25,
-      "lines": [
-        {
-          "line": "2.5",
-          "oddsHigh": 1.57,
-          "oddsLow": 2.25,
-          "openHigh": 1.57,
-          "openLow": 2.25,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 2.25,
-          "oddsLow": 1.57,
-          "openHigh": 2.25,
-          "openLow": 1.57,
-          "isMain": false
-        },
-        {
-          "line": "3.5",
-          "oddsHigh": 2.5,
-          "oddsLow": 1.46,
-          "openHigh": 2.5,
-          "openLow": 1.46,
-          "isMain": false
-        }
-      ],
-      "hadHome": 2.24,
-      "hadDraw": 3.5,
-      "hadAway": 2.48,
-      "xgTotal": null,
-      "gamesPlayed": null,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
-      "sharpQuotes": []
-    },
     {
       "id": "FB0138",
       "code": "FB0138",
@@ -223,7 +56,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
+      "updatedAt": "2026-12-05T06:16:13.811864+00:00",
       "sharpQuotes": []
     },
     {
@@ -278,7 +111,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
+      "updatedAt": "2026-12-05T06:16:13.811864+00:00",
       "formGoals": 2.85,
       "sharpQuotes": []
     },
@@ -334,7 +167,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
+      "updatedAt": "2026-12-05T06:16:13.811864+00:00",
       "formGoals": 2.349,
       "sharpQuotes": []
     },
@@ -390,7 +223,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
+      "updatedAt": "2026-12-05T06:16:13.811864+00:00",
       "sharpQuotes": []
     },
     {
@@ -445,7 +278,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
+      "updatedAt": "2026-12-05T06:16:13.811864+00:00",
       "sharpQuotes": []
     },
     {
@@ -500,7 +333,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
+      "updatedAt": "2026-12-05T06:16:13.811864+00:00",
       "formGoals": 2.796,
       "sharpQuotes": []
     },
@@ -556,7 +389,7 @@
       "gamesPlayed": 13,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T06:01:24.159264+00:00",
+      "updatedAt": "2026-12-05T06:16:13.811864+00:00",
       "sharpQuotes": []
     }
   ]
