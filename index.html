@@ -3,136 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKJC Mathematical HiLo Quant Engine v35.2</title>
+  <title>HKJC HiLo Mathematical Quant Engine v40.0</title>
   <style>
     :root {
-      --bg: #0b1120; --card: #172033; --inner: #0f172a; --border: #2d3d59;
+      --bg: #09101d; --card: #131d31; --inner: #0c1424; --border: #263654;
       --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .container { max-width: 1240px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    h1 { font-size: 1.18rem; margin: 0; color: var(--accent); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ver { font-size: 0.72rem; background: rgba(34,197,94,0.16); color: var(--green); padding: 2px 9px; border-radius: 999px; }
-    .status { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    h1 { margin: 0; font-size: 1.18rem; color: var(--accent); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ver { background: rgba(34,197,94,0.18); color: var(--green); border: 1px solid rgba(34,197,94,0.4); font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 700; }
+    .subbar { font-size: 0.77rem; color: var(--muted); margin-top: 4px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    input, select, button { background: var(--inner); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 0.81rem; }
-    button { background: #2563eb; border: none; cursor: pointer; font-weight: 600; }
-    button.secondary { background: #334155; }
-    .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; font-size: 0.79rem; }
-    .pill { background: var(--card); padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(355px, 1fr)); gap: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
-    .card.bet { border-color: var(--green); box-shadow: 0 0 0 1px rgba(34,197,94,0.35); }
-    .card.hold { border-color: var(--amber); }
+    input, select, button { background: var(--inner); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 11px; font-size: 0.8rem; }
+    button { background: #2563eb; border: none; font-weight: 600; cursor: pointer; }
+    button.sec { background: #334155; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+    .kpi .lbl { font-size: 0.71rem; color: var(--muted); }
+    .kpi .val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+    .card.bet { border-color: var(--green); box-shadow: 0 0 0 1px rgba(34,197,94,0.32); }
+    .card.lean { border-color: var(--amber); }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .league { font-size: 0.74rem; color: var(--accent); font-weight: 600; }
-    .time { font-size: 0.73rem; color: #cbd5e1; background: var(--inner); padding: 2px 7px; border-radius: 4px; }
-    .teams { font-size: 0.98rem; font-weight: 700; }
-    .had-bar { font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
-    .lines-table { width: 100%; border-collapse: collapse; background: var(--inner); border-radius: 6px; overflow: hidden; font-size: 0.76rem; }
-    .lines-table th { text-align: left; color: var(--muted); padding: 5px 7px; border-bottom: 1px solid #1e293b; font-size: 0.7rem; }
-    .lines-table td { padding: 5px 7px; border-bottom: 1px solid rgba(51,65,85,0.4); }
-    .lines-table tr.best-row { background: rgba(34,197,94,0.10); font-weight: 600; }
-    .factors-box { background: var(--inner); border-radius: 6px; padding: 7px 9px; font-size: 0.73rem; color: #cbd5e1; }
-    .badge { padding: 4px 9px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; }
-    .badge.bet { background: rgba(34,197,94,0.22); color: var(--green); }
-    .badge.hold { background: rgba(245,158,11,0.20); color: var(--amber); }
-    .badge.pass { background: rgba(148,163,184,0.14); color: var(--muted); }
-    .sub { font-size: 0.71rem; color: var(--muted); }
-    dialog { background: var(--card); color: var(--text); border: 1px solid #475569; border-radius: 10px; max-width: 450px; width: 92%; padding: 16px; }
+    .tag { font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+    .tag.hkjc { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .tag.live { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    .ko { font-size: 0.73rem; color: #e2e8f0; background: var(--inner); padding: 2px 7px; border-radius: 4px; font-family: monospace; }
+    .teams { font-size: 0.99rem; font-weight: 700; }
+    .meta { font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+    table { width: 100%; border-collapse: collapse; background: var(--inner); border-radius: 7px; overflow: hidden; font-size: 0.75rem; }
+    th { text-align: left; color: var(--muted); padding: 5px 7px; border-bottom: 1px solid #1e293b; font-size: 0.69rem; }
+    td { padding: 5px 7px; border-bottom: 1px solid rgba(51,65,85,0.38); }
+    tr.best { background: rgba(34,197,94,0.11); font-weight: 600; }
+    .fbox { background: var(--inner); border-radius: 6px; padding: 6px 9px; font-size: 0.72rem; color: #cbd5e1; }
+    .rec { padding: 7px 10px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .rec.bet { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .rec.lean { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .rec.pass { background: rgba(148,163,184,0.10); color: var(--muted); font-weight: 500; }
+    dialog { background: var(--card); color: var(--text); border: 1px solid #475569; border-radius: 10px; max-width: 430px; width: 92%; padding: 16px; }
     dialog::backdrop { background: rgba(0,0,0,0.72); }
   </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
   <header>
     <div>
-      <h1>HKJC Mathematical HiLo Engine <span class="ver">v35.2 Full-Coupon Live</span></h1>
-      <div class="status" id="statusBar">Loading full multi-day HKJC coupon &amp; 4-factor mathematical engine...</div>
+      <h1>HKJC Mathematical HiLo Advisor <span class="ver">v40.0 FULL SCHEDULE</span></h1>
+      <div class="subbar" id="statusBar">Initializing multi-day HKJC coupon + live mathematical probability model...</div>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="secondary" onclick="document.getElementById('manualModal').showModal()">+ Manual Match</button>
-      <button onclick="syncAll(true)">Sync Now</button>
+    <div style="display:flex; gap:8px;">
+      <button class="sec" onclick="document.getElementById('manModal').showModal()">+ Manual Match</button>
+      <button onclick="syncBoard(true)">Refresh Live</button>
     </div>
   </header>
 
   <div class="controls">
-    <select id="filterTier" onchange="render()">
-      <option value="all">All Listed HKJC Matches (Full Coupon)</option>
-      <option value="actionable">Recommended + Model Leans (A+ / A / B)</option>
-      <option value="bet">Recommended +EV Bets Only (A+ / A)</option>
-      <option value="hilo">Open HiLo Odds Only</option>
+    <select id="daySelect" onchange="renderBoard()">
+      <option value="ALL">All Dates (Full 7-Day Schedule)</option>
+      <option value="AFTER20">After 20:00 Tonight &amp; Upcoming Days</option>
     </select>
-    <select id="timeWindow" onchange="render()">
-      <option value="all">All Kickoff Dates (Full 7-Day Schedule)</option>
-      <option value="12">Next 12 Hours</option>
-      <option value="24">Next 24 Hours</option>
-      <option value="future">After 20:00 / Future Days (&gt;12h)</option>
+    <select id="tierSelect" onchange="renderBoard()">
+      <option value="ALL">All Listed Matches</option>
+      <option value="HKJC">Official HKJC Coupon Only</option>
+      <option value="ACTION">Recommended + Value Leans (A+ / A / B)</option>
+      <option value="BET">Top +EV Bets Only (A+ / A)</option>
     </select>
-    <select id="sortBy" onchange="render()">
-      <option value="time">Sort: Kickoff Time (Chronological)</option>
-      <option value="ev">Sort: Highest Mathematical EV%</option>
-      <option value="edge">Sort: Highest Win% Edge</option>
+    <select id="sortSelect" onchange="renderBoard()">
+      <option value="TIME">Sort: Kickoff Time (Chronological)</option>
+      <option value="EV">Sort: Highest Mathematical EV%</option>
+      <option value="EDGE">Sort: Highest Win% Edge</option>
     </select>
-    <select id="strategyMode" onchange="render()">
-      <option value="math">Mathematical Quant Default (EV &ge; +0.4%)</option>
-      <option value="active">Active Model Edge (Win Edge &ge; +2.3%)</option>
-      <option value="strict">Strict High-Margin (EV &ge; +1.8%)</option>
+    <select id="modeSelect" onchange="renderBoard()">
+      <option value="STD">Long-Term Quant Gate (EV &ge; +1.0% &amp; Edge &ge; +2.0%)</option>
+      <option value="ACT">Active Math Edge (EV &ge; +0.3% or Edge &ge; +2.2%)</option>
+      <option value="STR">Strict High-Margin (EV &ge; +2.2%)</option>
     </select>
-    <input id="searchBox" placeholder="Search team, league, FB code..." oninput="render()" style="min-width:170px; flex:1;" />
+    <input id="searchInput" placeholder="Search team, league, FB code..." oninput="renderBoard()" style="flex:1; min-width:170px;" />
   </div>
 
-  <div class="stats" id="statsBar"></div>
-  <div class="grid" id="matchGrid"></div>
+  <div class="kpis" id="kpiBar"></div>
+  <div class="grid" id="boardGrid"></div>
 </div>
 
-<dialog id="manualModal">
+<dialog id="manModal">
   <h3 style="margin-top:0">Add / Override HKJC Match</h3>
   <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-    <input id="mLeague" placeholder="League (e.g. Eng Premier)" />
-    <input id="mHome" placeholder="Home Team (English)" />
-    <input id="mAway" placeholder="Away Team (English)" />
+    <input id="mLg" placeholder="League (e.g. Eng Premier)" />
+    <input id="mHm" placeholder="Home Team" />
+    <input id="mAw" placeholder="Away Team" />
     <div style="display:flex; gap:6px;">
-      <input id="mHadH" type="number" step="0.01" placeholder="1X2 Home" style="flex:1" />
-      <input id="mHadD" type="number" step="0.01" placeholder="1X2 Draw" style="flex:1" />
-      <input id="mHadA" type="number" step="0.01" placeholder="1X2 Away" style="flex:1" />
+      <input id="mH1" type="number" step="0.01" placeholder="1X2 Home" style="flex:1" />
+      <input id="mHd" type="number" step="0.01" placeholder="1X2 Draw" style="flex:1" />
+      <input id="mH2" type="number" step="0.01" placeholder="1X2 Away" style="flex:1" />
     </div>
-    <input id="mLine" placeholder="HKJC Line (e.g. 2.5 or 2.5/3.0)" value="2.5" />
-    <div style="display:flex; gap:8px;">
-      <input id="mOver" type="number" step="0.01" placeholder="HKJC Over" style="flex:1" />
-      <input id="mUnder" type="number" step="0.01" placeholder="HKJC Under" style="flex:1" />
+    <input id="mLn" value="2.5" placeholder="HKJC Line (e.g. 2.5 or 2.5/3.0)" />
+    <div style="display:flex; gap:6px;">
+      <input id="mOv" type="number" step="0.01" placeholder="HKJC Over" style="flex:1" />
+      <input id="mUn" type="number" step="0.01" placeholder="HKJC Under" style="flex:1" />
     </div>
   </div>
   <div style="display:flex; justify-content:flex-end; gap:8px;">
-    <button class="secondary" onclick="clearManual()">Clear</button>
-    <button class="secondary" onclick="document.getElementById('manualModal').close()">Cancel</button>
-    <button onclick="addManualMatch()">Save</button>
+    <button class="sec" onclick="clearManual()">Clear Saved</button>
+    <button class="sec" onclick="document.getElementById('manModal').close()">Cancel</button>
+    <button onclick="saveManual()">Save Match</button>
   </div>
 </dialog>
 
 <script>
-const REPO = "wcybonzi/hkjc-hilo";
-const MANUAL_KEY = "hkjc_manual_v35";
-const ESPN_CACHE = "hkjc_espn_v35";
-const HKJC_GQL = "https://info.cld.hkjc.com/graphql/base/";
-const BROWSER_LEAGUES = [
-  "eng.1","eng.2","eng.3","esp.1","esp.2","ger.1","ger.2","ita.1","ita.2","fra.1","fra.2",
-  "ned.1","ned.2","por.1","bel.1","sco.1","tur.1","rus.1","aut.1","sui.1","den.1","nor.1",
-  "jpn.1","kor.1","aus.1","ksa.1","qat.1","usa.1","mex.1","bra.1","arg.1","uefa.champions","uefa.europa"
-];
-const NOISE = new Set(["fc","sc","cf","afc","ac","as","fk","sk","bk","ik","cd","ud","sd","sv","vfb","vfl","sg","rkc","borussia","dynamo","real","club","sporting"]);
+const LEAGUES = Array.of(
+  "eng.1", "esp.1", "ger.1", "ita.1", "fra.1", "eng.2", "ger.2", "esp.2", "ita.2",
+  "ned.1", "por.1", "sco.1", "bel.1", "tur.1", "rus.1", "aut.1", "sui.1", "nor.1",
+  "jpn.1", "kor.1", "aus.1", "ksa.1", "usa.1", "mex.1", "bra.1", "arg.1",
+  "uefa.champions", "uefa.europa"
+);
+const NOISE = new Set(Array.of("fc","sc","cf","afc","ac","as","fk","sk","bk","ik","cd","ud","sd","sv","vfb","vfl","sg","rkc","borussia","dynamo","real","club","sporting","united","utd"));
+const MAN_KEY = "hkjc_man_v40";
 
-const DIRECT_GQL_QUERY = `query matchList($startIndex:Int,$endIndex:Int,$startDate:String,$endDate:String,$matchIds:[String],$tournIds:[String],$fbOddsTypes:[FBOddsType]!,$fbOddsTypesM:[FBOddsType]!,$inplayOnly:Boolean,$featuredMatchesOnly:Boolean,$frontEndIds:[String],$earlySettlementOnly:Boolean,$showAllMatch:Boolean){matches(startIndex:$startIndex,endIndex:$endIndex,startDate:$startDate,endDate:$endDate,matchIds:$matchIds,tournIds:$tournIds,fbOddsTypes:$fbOddsTypes,inplayOnly:$inplayOnly,featuredMatchesOnly:$featuredMatchesOnly,frontEndIds:$frontEndIds,earlySettlementOnly:$earlySettlementOnly,showAllMatch:$showAllMatch){id frontEndId matchDate kickOffTime status homeTeam{name_en}awayTeam{name_en}tournament{name_en}foPools(fbOddsTypes:$fbOddsTypesM){status oddsType lines{lineId status condition main combinations{str status currentOdds selections{str name_en}}}}}}`;
+let rawMergedMatches = Array.of();
+const clubRatings = new Map();
 
-let boardMatches = [];
-let browserRatings = {};
-let browserEspnFx = [];
-let ghEtag = "";
-let cachedCloudDoc = null;
+function detectRepo() {
+  const h = location.hostname;
+  if (!h.endsWith(".github.io")) return null;
+  const owner = h.replace(".github.io", "");
+  const segs = location.pathname.split("/").filter(Boolean);
+  const repo = segs.length > 0 ? segs.at(0) : `${owner}.github.io`;
+  return { owner, repo };
+}
 
-function parseKickoffMs(raw) {
+function parseKoMs(raw) {
   if (!raw) return NaN;
   let s = String(raw).trim();
   if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s)) s = s.replace(" ", "T");
@@ -140,15 +143,25 @@ function parseKickoffMs(raw) {
   return Date.parse(s);
 }
 
+function fmtHkt(ms) {
+  if (!Number.isFinite(ms)) return "TBD";
+  return new Date(ms).toLocaleString("en-GB", {
+    timeZone: "Asia/Hong_Kong", weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false
+  });
+}
+
+function hktDayKey(ms) {
+  if (!Number.isFinite(ms)) return "TBD";
+  return new Date(ms).toLocaleDateString("en-CA", { timeZone: "Asia/Hong_Kong" });
+}
+
 function normTokens(name) {
   const s = String(name || "").toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\b(qadisiyah|qadsiah|qadisiya)\b/g, "qadisiya")
-    .replace(/\b(krylya|krylia)\b/g, "krylia")
-    .replace(/\bman utd\b/g, "manchester united")
-    .replace(/\bman city\b/g, "manchester city")
+    .replace(/\W+/g, " ")
+    .replace(/\b(?:qadisiyah|qadsiah|qadisiya)\b/g, "qadisiya")
+    .replace(/\b(?:krylya|krylia)\b/g, "krylia")
     .trim();
-  const w = s.split(/\s+/).filter(x => x && !["women","w","u19","u20","u21","u23"].includes(x));
+  const w = s.split(/\s+/).filter(x => x && !Array.of("women","w","u19","u20","u21","u23").includes(x));
   const c = w.filter(x => !NOISE.has(x) && x.length >= 2);
   return c.length ? c : w;
 }
@@ -156,7 +169,7 @@ function normTokens(name) {
 function teamSim(a, b) {
   const la = String(a || "").toLowerCase(), lb = String(b || "").toLowerCase();
   if (/\bwomen\b|\(w\)/.test(la) !== /\bwomen\b|\(w\)/.test(lb)) return 0;
-  if (/\bu(19|20|21|23)\b/.test(la) !== /\bu(19|20|21|23)\b/.test(lb)) return 0;
+  if (/\bu(?:19|20|21|23)\b/.test(la) !== /\bu(?:19|20|21|23)\b/.test(lb)) return 0;
   const ta = normTokens(a), tb = normTokens(b);
   if (!ta.length || !tb.length) return 0;
   if (ta.join(" ") === tb.join(" ")) return 1;
@@ -165,599 +178,521 @@ function teamSim(a, b) {
   sa.forEach(x => { if (sb.has(x)) hit++; });
   if (!hit) return 0;
   const minCov = hit / Math.min(sa.size, sb.size);
-  if (minCov >= 1 && ((ta.length <= tb.length ? ta : tb).at(0) || "").length >= 4) return 0.90;
+  const shortTok = (ta.length <= tb.length ? ta : tb).at(0) || "";
+  if (minCov >= 1 && shortTok.length >= 4) return 0.90;
   return 0.55 * minCov + 0.45 * (hit / Math.max(sa.size, sb.size));
 }
 
 function amToDec(val) {
   if (val === null || val === undefined) return null;
   const am = parseFloat(String(val).replace("+", ""));
-  if (isNaN(am) || am === 0) return null;
-  const d = am > 0 ? (1 + am / 100) : (1 + 100 / Math.abs(am));
-  return (d >= 1.18 && d <= 5.5) ? Number(d.toFixed(3)) : null;
+  if (!Number.isFinite(am) || am === 0) return null;
+  const d = am > 0 ? 1 + am / 100 : 1 + 100 / Math.abs(am);
+  return d >= 1.18 && d <= 5.20 ? Number(d.toFixed(2)) : null;
 }
 
-function normalizeMatch(m) {
-  const cleanLines = [];
-  for (const l of (Array.isArray(m.lines) ? m.lines : [])) {
+function normalizeRecord(m) {
+  const cleanLines = Array.of();
+  const rawList = Array.isArray(m.lines) ? m.lines : Array.of();
+  for (const l of rawList) {
     if (!l) continue;
-    const over = Number(l.over ?? l.high ?? l.oddsHigh ?? 0);
-    const under = Number(l.under ?? l.low ?? l.oddsLow ?? 0);
-    const line = String(l.line ?? l.condition ?? "").trim();
-    if (over > 1.01 && under > 1.01 && line && line !== "Pending") {
-      cleanLines.push({ line, over, under, isMain: Boolean(l.isMain) });
+    const ov = parseFloat(l.over ?? l.high ?? l.oddsHigh);
+    const un = parseFloat(l.under ?? l.low ?? l.oddsLow);
+    const cond = String(l.line ?? l.condition ?? "").trim();
+    if (Number.isFinite(ov) && Number.isFinite(un) && ov > 1.01 && un > 1.01 && cond && cond !== "Pending") {
+      cleanLines.push({ line: cond, over: ov, under: un, isMain: Boolean(l.isMain) });
     }
   }
-  const topO = Number(m.oddsHigh ?? m.over ?? 0), topU = Number(m.oddsLow ?? m.under ?? 0);
-  if (!cleanLines.length && topO > 1.01 && topU > 1.01) {
+  const topO = parseFloat(m.oddsHigh ?? m.over), topU = parseFloat(m.oddsLow ?? m.under);
+  if (cleanLines.length === 0 && Number.isFinite(topO) && Number.isFinite(topU) && topO > 1.01 && topU > 1.01) {
     cleanLines.push({ line: String(m.line || "2.5"), over: topO, under: topU, isMain: true });
   }
+  const isBackfill = Boolean(m.isLiveBackfill || m.isGlobalBackfill);
   return {
     ...m,
     id: String(m.id || m.code || ""),
-    code: String(m.code || m.frontEndId || m.id || ""),
+    code: String(m.code || m.frontEndId || "HKJC"),
     home: String(m.homeEn || m.home || "").trim(),
     away: String(m.awayEn || m.away || "").trim(),
     league: String(m.leagueEn || m.league || "Football").trim(),
     lines: cleanLines,
-    hasHilo: cleanLines.length > 0
+    hasHilo: cleanLines.length > 0,
+    isBackfill
   };
 }
 
-// Live Browser Direct HKJC GraphQL Fetch (Unlocks post-20:00 matches immediately if browser can reach HKJC)
-async function fetchLiveBrowserHkjc() {
-  const out = [];
-  try {
-    const vars = {
-      fbOddsTypes: ["HAD", "HIL"], fbOddsTypesM: ["HAD", "HIL"],
-      featuredMatchesOnly: false, earlySettlementOnly: false, inplayOnly: false, showAllMatch: true,
-      startDate: null, endDate: null, tournIds: null, matchIds: null, frontEndIds: null, startIndex: null, endIndex: null
-    };
-    const r = await fetch(HKJC_GQL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ operationName: "matchList", query: DIRECT_GQL_QUERY, variables: vars })
-    });
-    if (!r.ok) return out;
-    const j = await r.json();
-    const list = (j && j.data && Array.isArray(j.data.matches)) ? j.data.matches : [];
-    for (const m of list) {
-      const st = String(m.status || "").toUpperCase();
-      if (["CLOSED","COMPLETED","CANCELLED","POSTPONED","INPLAY"].includes(st)) continue;
-      const lines = [];
-      let hadHome = null, hadDraw = null, hadAway = null;
-      for (const p of (m.foPools || [])) {
-        if (String(p.status || "").toUpperCase() === "SUSPENDED") continue;
-        const pt = String(p.oddsType || "").toUpperCase();
-        if (pt === "HIL") {
-          for (const ln of (p.lines || [])) {
-            if (String(ln.status || "").toUpperCase() === "SUSPENDED") continue;
-            const cs = ln.combinations || [];
-            let oHi = null, oLo = null;
-            for (const c of cs) {
-              const odd = parseFloat(c.currentOdds);
-              if (!(odd > 1.01)) continue;
-              const blob = `${c.str || ""} ${(c.selections || []).map(s => `${s.str} ${s.name_en}`).join(" ")}`.toUpperCase();
-              if (/\b(H|HIGH|OVER|00)\b/.test(blob)) oHi = odd;
-              else if (/\b(L|LOW|UNDER|01)\b/.test(blob)) oLo = odd;
-            }
-            if (!(oHi && oLo) && cs.length === 2) {
-              oHi = parseFloat(cs.at(0).currentOdds);
-              oLo = parseFloat(cs.at(1).currentOdds);
-            }
-            if (oHi > 1.01 && oLo > 1.01 && ln.condition) {
-              lines.push({ line: String(ln.condition).trim(), over: oHi, under: oLo, isMain: Boolean(ln.main) });
-            }
-          }
-        } else if (pt === "HAD") {
-          for (const ln of (p.lines || [])) {
-            for (const c of (ln.combinations || [])) {
-              const odd = parseFloat(c.currentOdds);
-              const s = String(c.str || "").toUpperCase();
-              if (odd > 1.01) {
-                if (s === "H" || s === "HOME") hadHome = odd;
-                else if (s === "D" || s === "DRAW") hadDraw = odd;
-                else if (s === "A" || s === "AWAY") hadAway = odd;
-              }
-            }
-          }
-        }
+async function fetchBestCloudJson() {
+  const urls = Array.of(`./data/hkjc_hilo.json?t=${Date.now()}`);
+  const gh = detectRepo();
+  if (gh) {
+    urls.unshift(`https://cdn.jsdelivr.net/gh/${gh.owner}/${gh.repo}@main/data/hkjc_hilo.json?t=${Date.now()}`);
+    urls.unshift(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/master/data/hkjc_hilo.json?t=${Date.now()}`);
+    urls.unshift(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/data/hkjc_hilo.json?t=${Date.now()}`);
+    urls.unshift(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/data/hkjc_hilo.json?t=${Date.now()}`);
+  }
+  let best = null, bestScore = -1;
+  await Promise.all(urls.map(async u => {
+    try {
+      const headers = u.includes("api.github.com") ? { "Accept": "application/vnd.github.raw+json" } : {};
+      const r = await fetch(u, { headers, cache: "no-store" });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (d && Array.isArray(d.matches)) {
+        const ts = d.updatedAt ? Date.parse(d.updatedAt) : 0;
+        const sc = d.matches.length * 1e10 + (Number.isFinite(ts) ? ts : 0);
+        if (sc > bestScore) { bestScore = sc; best = d; }
       }
-      if (!lines.length && !(hadHome && hadAway)) continue;
-      out.push(normalizeMatch({
-        id: m.id, code: m.frontEndId || m.id,
-        league: (m.tournament && m.tournament.name_en) || "Football",
-        home: m.homeTeam && m.homeTeam.name_en,
-        away: m.awayTeam && m.awayTeam.name_en,
-        kickoff: m.kickOffTime || m.matchDate,
-        lines, hadHome, hadDraw, hadAway
-      }));
-    }
-  } catch {}
-  return out;
+    } catch (_) {}
+  }));
+  return best || { updatedAt: null, matches: Array.of() };
 }
 
-async function fetchCloudJson() {
-  const docs = [];
-  try {
-    const h = { "Accept": "application/vnd.github.v3+json" };
-    if (ghEtag) h["If-None-Match"] = ghEtag;
-    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/data/hkjc_hilo.json`, { headers: h, cache: "no-store" });
-    if (r.status === 304 && cachedCloudDoc) docs.push(cachedCloudDoc);
-    else if (r.ok) {
-      ghEtag = r.headers.get("ETag") || ghEtag;
-      const meta = await r.json();
-      if (meta && meta.content) {
-        const bytes = Uint8Array.from(atob(meta.content.replace(/\s/g, "")), c => c.charCodeAt(0));
-        cachedCloudDoc = JSON.parse(new TextDecoder("utf-8").decode(bytes));
-        docs.push(cachedCloudDoc);
-      }
-    }
-  } catch {}
-
-  const mirrors = [
-    `https://cdn.jsdelivr.net/gh/${REPO}@main/data/hkjc_hilo.json?t=${Date.now()}`,
-    `https://raw.githubusercontent.com/${REPO}/main/data/hkjc_hilo.json?t=${Date.now()}`,
-    `./data/hkjc_hilo.json?t=${Date.now()}`
-  ];
-  const resList = await Promise.allSettled(mirrors.map(u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null)));
-  for (const x of resList) {
-    if (x.status === "fulfilled" && x.value && Array.isArray(x.value.matches)) docs.push(x.value);
-  }
-  let best = null, bestTs = -1;
-  for (const d of docs) {
-    const t = d.updatedAt ? Date.parse(d.updatedAt) : 0;
-    if (t > bestTs) { best = d; bestTs = t; }
-  }
-  return best;
+function fmtYmdUtc(ms) {
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
 }
 
-async function syncBrowserEspn(force = false) {
-  if (!force) {
-    try {
-      const c = JSON.parse(localStorage.getItem(ESPN_CACHE) || "{}");
-      if (Date.now() - (c.ts || 0) < 25 * 60000 && c.ratings && Object.keys(c.ratings).length > 25) {
-        browserRatings = c.ratings; browserEspnFx = c.fixtures || []; return;
-      }
-    } catch {}
-  }
-  const now = new Date();
-  const fmt = d => d.toISOString().slice(0, 10).replace(/-/g, "");
-  const dRange = `${fmt(now)}-${fmt(new Date(now.getTime() + 6 * 86400000))}`;
-  const ratings = {}, fixtures = [];
+async function fetchLiveFeedsAndMerge(cloudMatches) {
+  const now = Date.now();
+  const dateParams = Array.of("", fmtYmdUtc(now + 86400000), fmtYmdUtc(now + 2 * 86400000));
+  const liveFx = Array.of();
+  const seen = new Set();
 
-  await Promise.allSettled(BROWSER_LEAGUES.map(async lg => {
-    try {
-      const r = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${lg}/standings`);
-      if (r.ok) {
-        const d = await r.json();
-        const ents = [];
-        for (const ch of (d.children || [d])) { if (ch.standings && ch.standings.entries) ents.push(...ch.standings.entries); }
-        let gfSum = 0, gpSum = 0; const rows = [];
-        for (const e of ents) {
-          const nm = (e.team && e.team.displayName) || "";
-          const sm = {}; for (const s of (e.stats || [])) { if (s.name) sm[s.name] = Number(s.value || 0); }
-          if (nm && sm.gamesPlayed >= 3) { gfSum += sm.pointsFor || 0; gpSum += sm.gamesPlayed; rows.push({ nm, gp: sm.gamesPlayed, gf: sm.pointsFor || 0, ga: sm.pointsAgainst || 0 }); }
-        }
-        const avg = gpSum > 0 ? (gfSum / gpSum) : 1.35;
-        for (const x of rows) {
-          const k = normTokens(x.nm).join(" ");
-          if (k) ratings[k] = { raw: x.nm, gf: (x.gp * (x.gf / x.gp) + 6 * avg) / (x.gp + 6), ga: (x.gp * (x.ga / x.gp) + 6 * avg) / (x.gp + 6), lgAvg: avg };
-        }
-      }
-    } catch {}
-    try {
-      const r2 = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${dRange}`);
-      if (r2.ok) {
-        const sb = await r2.json();
-        for (const ev of (sb.events || [])) {
-          const comp = (ev.competitions || []).at(0) || {};
-          const cs = comp.competitors || [];
-          if (cs.length < 2) continue;
+  await Promise.all(LEAGUES.map(async lg => {
+    await Promise.all(dateParams.map(async ymd => {
+      try {
+        const q = ymd ? `?dates=${ymd}` : "";
+        const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard${q}`);
+        if (!r.ok) return;
+        const sb = await r.json();
+        const lgName = (sb.leagues && sb.leagues.at(0) && sb.leagues.at(0).name) || lg.toUpperCase();
+        for (const ev of (sb.events || Array.of())) {
+          const eid = String(ev.id || "");
+          if (!eid || seen.has(eid)) continue;
+          const comp = (ev.competitions || Array.of()).at(0);
+          if (!comp) continue;
+          const st = (((comp.status || {}).type || {}).state || "").toLowerCase();
+          if (st === "post" || st === "in") continue;
+          const koMs = parseKoMs(ev.date);
+          if (!Number.isFinite(koMs) || koMs <= now) continue;
+          const cs = comp.competitors || Array.of();
           const hc = cs.find(c => c.homeAway === "home") || cs.at(0);
           const ac = cs.find(c => c.homeAway === "away") || cs.at(1);
-          const od = (comp.odds || []).at(0) || {};
+          if (!hc || !ac) continue;
+          seen.add(eid);
+          const od = (comp.odds || Array.of()).at(0) || {};
           const tot = od.total || {};
-          const oD = amToDec((tot.over && tot.over.close && tot.over.close.odds) ?? od.overOdds);
-          const uD = amToDec((tot.under && tot.under.close && tot.under.close.odds) ?? od.underOdds);
-          fixtures.push({
-            home: (hc.team && hc.team.displayName) || "", away: (ac.team && ac.team.displayName) || "", kickoff: ev.date || "",
-            espnQuote: (od.overUnder && oD && uD) ? { book: "ESPN Global Mkt", line: Number(od.overUnder), over: oD, under: uD } : null
-          });
+          const lnNum = Number(od.overUnder || 2.5);
+          const oD = amToDec(((tot.over || {}).close || {}).odds || od.overOdds);
+          const uD = amToDec(((tot.under || {}).close || {}).odds || od.underOdds);
+          const ml = od.moneyline || {};
+          const h1 = amToDec(((ml.home || {}).close || {}).odds || (od.homeTeamOdds || {}).moneyLine);
+          const h2 = amToDec(((ml.away || {}).close || {}).odds || (od.awayTeamOdds || {}).moneyLine);
+          const hd = amToDec(((ml.draw || {}).close || {}).odds || od.drawOdds);
+          const oUse = oD || 1.88, uUse = uD || 1.88;
+          const lnStr = lnNum % 1 === 0 ? `${lnNum}.0` : String(lnNum);
+          liveFx.push(normalizeRecord({
+            id: `GLB-${eid}`, code: `MKT-${eid.slice(-4)}`, isLiveBackfill: true,
+            league: lgName, home: hc.team.displayName, away: ac.team.displayName, kickoff: ev.date,
+            hadHome: h1, hadDraw: hd, hadAway: h2,
+            lines: Array.of({ line: lnStr, over: oUse, under: uUse, isMain: true }),
+            sharpQuotes: (oD && uD) ? Array.of({ book: "Global Market", line: lnNum, over: oD, under: uD }) : Array.of()
+          }));
+        }
+      } catch (_) {}
+    }));
+
+    try {
+      const sr = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${lg}/standings`);
+      if (!sr.ok) return;
+      const st = await sr.json();
+      let gfS = 0, gpS = 0;
+      const rows = Array.of();
+      for (const ch of (st.children || Array.of(st))) {
+        for (const ent of ((ch.standings && ch.standings.entries) || Array.of())) {
+          const nm = ent.team && ent.team.displayName;
+          const sm = new Map();
+          for (const s of (ent.stats || Array.of())) sm.set(s.name, Number(s.value || 0));
+          const gp = sm.get("gamesPlayed") || 0, gf = sm.get("pointsFor") || 0, ga = sm.get("pointsAgainst") || 0;
+          if (nm && gp >= 3) { gfS += gf; gpS += gp; rows.push({ nm, gp, gf, ga }); }
         }
       }
-    } catch {}
+      const avg = gpS > 0 ? gfS / gpS : 1.35;
+      for (const x of rows) {
+        const k = normTokens(x.nm).join(" ");
+        if (k) clubRatings.set(k, { raw: x.nm, gf: (x.gp * (x.gf / x.gp) + 6 * avg) / (x.gp + 6), ga: (x.gp * (x.ga / x.gp) + 6 * avg) / (x.gp + 6), lgAvg: avg });
+      }
+    } catch (_) {}
   }));
-  if (Object.keys(ratings).length) {
-    browserRatings = ratings; browserEspnFx = fixtures;
-    try { localStorage.setItem(ESPN_CACHE, JSON.stringify({ ts: Date.now(), ratings, fixtures })); } catch {}
+
+  const merged = cloudMatches.map(normalizeRecord).filter(m => {
+    const ms = parseKoMs(m.kickoff);
+    return !Number.isFinite(ms) || ms > now - 120000;
+  });
+
+  for (const lf of liveFx) {
+    const lfMs = parseKoMs(lf.kickoff);
+    const hit = merged.find(hm => {
+      const hmMs = parseKoMs(hm.kickoff);
+      return Number.isFinite(hmMs) && Math.abs(hmMs - lfMs) <= 43200000 &&
+             teamSim(hm.home, lf.home) >= 0.68 && teamSim(hm.away, lf.away) >= 0.68;
+    });
+    if (hit) {
+      if ((!hit.sharpQuotes || hit.sharpQuotes.length === 0) && lf.sharpQuotes && lf.sharpQuotes.length > 0) {
+        hit.sharpQuotes = lf.sharpQuotes;
+      }
+      if (!hit.hadHome && lf.hadHome) {
+        hit.hadHome = lf.hadHome; hit.hadDraw = lf.hadDraw; hit.hadAway = lf.hadAway;
+      }
+    } else {
+      merged.push(lf);
+    }
   }
+  merged.sort((a, b) => (parseKoMs(a.kickoff) || 9e15) - (parseKoMs(b.kickoff) || 9e15));
+  return merged;
 }
 
-function getLeagueProfile(lg) {
+function leagueProfile(lg) {
   const s = String(lg || "").toLowerCase();
-  if (/dutch division 2|eerste/.test(s)) return { prior: 3.12, rho: -0.070, alpha: 0.088 };
-  if (/german division 1|bundesliga|dutch division 1|eredivisie|swiss/.test(s)) return { prior: 3.04, rho: -0.075, alpha: 0.084 };
-  if (/german division 2|norwegian|australian|saudi|qatar|us major|mls/.test(s)) return { prior: 2.95, rho: -0.082, alpha: 0.080 };
-  if (/eng premier|champions league|europa|japanese|belgian|austrian/.test(s)) return { prior: 2.86, rho: -0.095, alpha: 0.070 };
-  if (/french division 2|italian division 2|spanish division 2|russian|argentine|greek/.test(s)) return { prior: 2.38, rho: -0.128, alpha: 0.048 };
+  if (/bundesliga|german|eredivisie|dutch|swiss|norwegian|saudi|mls|australian/.test(s)) return { prior: 3.00, rho: -0.080, alpha: 0.082 };
+  if (/premier league|eng premier|champions|europa|belgian|austrian|japanese|scottish/.test(s)) return { prior: 2.86, rho: -0.095, alpha: 0.072 };
+  if (/serie b|spanish division 2|segunda|ligue 2|russian|argentin|greek/.test(s)) return { prior: 2.36, rho: -0.125, alpha: 0.050 };
   return { prior: 2.65, rho: -0.105, alpha: 0.065 };
 }
 
-function poissonPmf(lam, maxK = 15) {
-  const out = []; let p = Math.exp(-lam);
+function poissonPmf(lam, maxK = 14) {
+  const out = Array.of(); let p = Math.exp(-lam);
   for (let k = 0; k <= maxK; k++) { out.push(p); p = p * lam / (k + 1); }
   return out;
 }
 
-function buildEnsemblePmf(lamTotal, share, rhoRaw, alpha) {
-  const lam = Math.max(0.35, lamTotal);
+function ensembleGoalPmf(lamTot, share, rho, alpha) {
+  const lam = Math.max(0.45, lamTot);
   const lh = lam * share, la = lam * (1 - share);
-  const rho = Math.max(-0.15, Math.min(0.15, rhoRaw));
-  const ph = poissonPmf(lh, 13), pa = poissonPmf(la, 13);
-  const dc = new Array(27).fill(0);
-  for (let h = 0; h < ph.length; h++) {
-    for (let a = 0; a < pa.length; a++) {
+  const ph = poissonPmf(lh, 12), pa = poissonPmf(la, 12);
+  const dc = new Float64Array(25);
+  let dcSum = 0;
+  for (let h = 0; h <= 12; h++) {
+    for (let a = 0; a <= 12; a++) {
       let p = ph.at(h) * pa.at(a);
       if (h === 0 && a === 0) p *= Math.max(0.2, 1 - lh * la * rho);
       else if (h === 1 && a === 0) p *= Math.max(0.2, 1 + la * rho);
       else if (h === 0 && a === 1) p *= Math.max(0.2, 1 + lh * rho);
       else if (h === 1 && a === 1) p *= Math.max(0.2, 1 - rho);
-      dc.splice(h + a, 1, dc.at(h + a) + p);
+      dc.set(Array.of(dc.at(h + a) + p), h + a);
+      dcSum += p;
     }
   }
-  const dcS = dc.reduce((a, b) => a + b, 0) || 1;
-  const r = 1 / Math.max(0.01, alpha), pNb = r / (r + lam);
-  const nb = [Math.exp(r * Math.log(pNb))];
-  for (let k = 1; k < 27; k++) nb.push(nb.at(k - 1) * ((k - 1 + r) / k) * (1 - pNb));
-  const nbS = nb.reduce((a, b) => a + b, 0) || 1;
-  const mix = dc.map((v, k) => 0.55 * (v / dcS) + 0.45 * (nb.at(k) / nbS));
-  const mS = mix.reduce((a, b) => a + b, 0) || 1;
-  return mix.map(v => v / mS);
+  const r = 1 / alpha, pNb = r / (r + lam);
+  const nb = new Float64Array(25);
+  nb.set(Array.of(Math.pow(pNb, r)), 0);
+  let nbSum = nb.at(0);
+  for (let k = 1; k < 25; k++) {
+    const nv = nb.at(k - 1) * ((k - 1 + r) / k) * (1 - pNb);
+    nb.set(Array.of(nv), k); nbSum += nv;
+  }
+  const mix = new Float64Array(25);
+  for (let k = 0; k < 25; k++) mix.set(Array.of(0.55 * (dc.at(k) / dcSum) + 0.45 * (nb.at(k) / nbSum)), k);
+  return mix;
 }
 
-function parseLegs(lineVal) {
-  const s = String(lineVal ?? "2.5").trim();
+function parseLegs(cond) {
+  const s = String(cond || "2.5").trim();
   if (s.includes("/")) {
-    const p = s.split("/").map(Number).filter(n => !isNaN(n));
+    const p = s.split("/").map(Number).filter(Number.isFinite);
     if (p.length === 2) return p;
   }
-  const n = parseFloat(s);
-  if (isNaN(n)) return [2.5, 2.5];
-  const rem = Math.round((n - Math.floor(n)) * 100);
-  return (rem === 25 || rem === 75) ? [n - 0.25, n + 0.25] : [n, n];
+  const v = parseFloat(s);
+  if (!Number.isFinite(v)) return Array.of(2.5, 2.5);
+  const rem = Math.round((v % 1) * 100);
+  return (rem === 25 || rem === 75) ? Array.of(v - 0.25, v + 0.25) : Array.of(v, v);
 }
 
-function shinDeVig(o1, o2) {
-  const i1 = 1 / o1, i2 = 1 / o2, sum = i1 + i2;
-  if (sum <= 1.0001) return { p1: i1 / sum, p2: i2 / sum };
-  const z = (sum - 1) / (sum + 1);
-  const p1 = (Math.sqrt(z * z + 4 * (1 - z) * (i1 * i1 / sum)) - z) / (2 * (1 - z));
+function shinDevig(o1, o2) {
+  const q1 = 1 / o1, q2 = 1 / o2, s = q1 + q2;
+  if (s <= 1.0001) return { p1: q1 / s, p2: q2 / s };
+  const z = (s - 1) / (s + 1);
+  const p1 = (Math.sqrt(z * z + 4 * (1 - z) * (q1 * q1 / s)) - z) / (2 * (1 - z));
   return { p1, p2: 1 - p1 };
 }
 
-function evalLineProbs(lineVal, pmf) {
-  const legs = parseLegs(lineVal);
-  const oneLeg = L => {
-    let o = 0, u = 0; const isInt = Math.abs(L - Math.round(L)) < 0.01;
-    for (let k = 0; k < pmf.length; k++) {
-      if (isInt && k === Math.round(L)) continue;
-      if (k > L) o += pmf.at(k); else u += pmf.at(k);
+function evalLineMetrics(cond, pmf, oddsOver, oddsUnder) {
+  const legs = parseLegs(cond);
+  const scoreSide = (side, odds) => {
+    const b = odds - 1;
+    let ev = 0, w = 0, l = 0;
+    for (let g = 0; g < pmf.length; g++) {
+      const pr = pmf.at(g);
+      let rSum = 0;
+      for (const L of legs) {
+        if (Math.abs(g - L) < 1e-6) continue;
+        const win = side === "OVER" ? g > L : g < L;
+        rSum += win ? b : -1;
+        if (win) w += 0.5 * pr; else l += 0.5 * pr;
+      }
+      ev += pr * 0.5 * rSum;
     }
-    return { o, u };
+    const winEff = w / Math.max(0.02, w + l);
+    const kelly = ev > 0 ? Math.min(2.5, Math.max(0.5, Number(((ev / Math.max(0.1, b)) * 25).toFixed(1)))) : 0;
+    return { ev, winEff, kelly, fair: winEff > 0.02 ? 1 / winEff : 99 };
   };
-  const r1 = oneLeg(legs.at(0)), r2 = oneLeg(legs.at(1));
-  const over = 0.5 * (r1.o + r2.o), under = 0.5 * (r1.u + r2.u);
-  const sOver = over / Math.max(1e-6, over + under);
-  return { settledOver: sOver, settledUnder: 1 - sOver };
+  return { ov: scoreSide("OVER", oddsOver), un: scoreSide("UNDER", oddsUnder) };
 }
 
-function solveImpliedLam(lineVal, oO, oU, share, rho, alpha) {
-  const sh = shinDeVig(oO, oU);
-  let lo = 0.5, hi = 6.8;
-  for (let i = 0; i < 22; i++) {
+function invertLineLam(cond, oO, oU, share, rho, alpha) {
+  const dv = shinDevig(oO, oU);
+  let lo = 0.9, hi = 5.4;
+  for (let i = 0; i < 18; i++) {
     const mid = 0.5 * (lo + hi);
-    if (evalLineProbs(lineVal, buildEnsemblePmf(mid, share, rho, alpha)).settledOver < sh.p1) lo = mid; else hi = mid;
+    const m = evalLineMetrics(cond, ensembleGoalPmf(mid, share, rho, alpha), 2.0, 2.0);
+    if (m.ov.winEff < dv.p1) lo = mid; else hi = mid;
   }
   return 0.5 * (lo + hi);
 }
 
-function solveHadLambda(hO, dO, aO, rho) {
+function invertHadLam(hO, dO, aO, rho) {
   const oH = Number(hO), oD = Number(dO), oA = Number(aO);
-  if (!(oH > 1.02 && oD > 1.5 && oA > 1.02)) return null;
-  const rH = 1 / oH, rD = 1 / oD, rA = 1 / oA;
-  let kLo = 1.0, kHi = 1.6;
-  for (let i = 0; i < 14; i++) {
-    const kM = 0.5 * (kLo + kHi);
-    if (Math.pow(rH, kM) + Math.pow(rD, kM) + Math.pow(rA, kM) > 1) kLo = kM; else kHi = kM;
-  }
-  const k = 0.5 * (kLo + kHi);
-  const pH = Math.pow(rH, k), pD = Math.pow(rD, k), pA = Math.pow(rA, k);
-  const grid = (lam, sh) => {
-    const lh = lam * sh, la = lam * (1 - sh);
-    const ph = poissonPmf(lh, 9), pa = poissonPmf(la, 9);
-    let wH = 0, wD = 0, wA = 0;
-    for (let h = 0; h <= 9; h++) {
-      for (let a = 0; a <= 9; a++) {
+  if (!(oH > 1.03 && oD > 1.6 && oA > 1.03)) return null;
+  const inv = 1 / oH + 1 / oD + 1 / oA;
+  const pH = (1 / oH) / inv, pD = (1 / oD) / inv, pA = (1 / oA) / inv;
+  const share = Math.max(0.20, Math.min(0.80, 0.5 + 0.42 * (pH - pA)));
+  let bestL = 2.65, bestErr = 99;
+  for (let lam = 1.45; lam <= 4.35; lam += 0.06) {
+    const lh = lam * share, la = lam * (1 - share);
+    const ph = poissonPmf(lh, 8), pa = poissonPmf(la, 8);
+    let simD = 0, tot = 0;
+    for (let h = 0; h <= 8; h++) {
+      for (let a = 0; a <= 8; a++) {
         let p = ph.at(h) * pa.at(a);
         if (h === 0 && a === 0) p *= Math.max(0.2, 1 - lh * la * rho);
         else if (h === 1 && a === 1) p *= Math.max(0.2, 1 - rho);
-        if (h > a) wH += p; else if (h === a) wD += p; else wA += p;
+        tot += p; if (h === a) simD += p;
       }
     }
-    const t = wH + wD + wA || 1;
-    return { d: wD / t, diff: (wH - wA) / t };
-  };
-  const shareAt = lam => {
-    let sL = 0.15, sH = 0.85;
-    for (let j = 0; j < 10; j++) {
-      const sM = 0.5 * (sL + sH);
-      if (grid(lam, sM).diff < (pH - pA)) sL = sM; else sH = sM;
-    }
-    const s = 0.5 * (sL + sH);
-    return { share: s, d: grid(lam, s).d };
-  };
-  let lL = 1.5, lH = 4.4;
-  for (let i = 0; i < 12; i++) {
-    const lM = 0.5 * (lL + lH);
-    if (shareAt(lM).d > pD) lL = lM; else lH = lM;
+    const err = Math.abs(simD / tot - pD);
+    if (err < bestErr) { bestErr = err; bestL = lam; }
   }
-  const lam = 0.5 * (lL + lH);
-  return { lambda: lam, share: shareAt(lam).share };
+  return { lambda: bestL, share };
 }
 
-function solveKelly(lineVal, pmf, odds, side) {
-  const b = Math.max(0.04, odds - 1), legs = parseLegs(lineVal);
-  const legR = (k, L) => (Math.abs(L - Math.round(L)) < 0.01 && k === Math.round(L)) ? 0 : ((side === "OVER" ? k > L : k < L) ? b : -1);
-  let wM = 0, lM = 0;
-  for (let k = 0; k < pmf.length; k++) {
-    const p = pmf.at(k);
-    for (const L of legs) {
-      if (Math.abs(L - Math.round(L)) < 0.01 && k === Math.round(L)) continue;
-      if (side === "OVER" ? k > L : k < L) wM += 0.5 * p; else lM += 0.5 * p;
-    }
+function findRating(nm) {
+  const k = normTokens(nm).join(" ");
+  if (clubRatings.has(k)) return clubRatings.get(k);
+  let best = null, bSc = 0;
+  for (const r of clubRatings.values()) {
+    const sc = teamSim(nm, r.raw);
+    if (sc >= 0.72 && sc > bSc) { best = r; bSc = sc; }
   }
-  const fairOdds = wM > 1e-5 ? (1 + lM / wM) : 99;
-  const rets = pmf.map((_, k) => 0.5 * (legR(k, legs.at(0)) + legR(k, legs.at(1))));
-  const ev = pmf.reduce((acc, p, k) => acc + p * rets.at(k), 0);
-  if (ev <= 0.0005) return { ev, units: 0, fairOdds };
-  let f = Math.min(0.2, ev / b);
-  for (let it = 0; it < 5; it++) {
-    let g1 = 0, g2 = 0;
-    for (let k = 0; k < pmf.length; k++) {
-      const p = pmf.at(k), r = rets.at(k);
-      if (p <= 0 || r === 0) continue;
-      const d = Math.max(0.05, 1 + f * r);
-      g1 += (p * r) / d; g2 -= (p * r * r) / (d * d);
-    }
-    if (Math.abs(g2) < 1e-9) break;
-    f = Math.max(0, Math.min(0.35, f - g1 / g2));
-  }
-  return { ev, units: Number(Math.min(2.5, f * 0.25 * 100).toFixed(2)), fairOdds };
+  return best;
 }
 
-function evaluateMatch(raw) {
-  const m = normalizeMatch(raw);
-  const { prior, rho, alpha } = getLeagueProfile(m.league);
-  const hadRes = solveHadLambda(m.hadHome, m.hadDraw, m.hadAway, rho);
-  const share = hadRes ? hadRes.share : 0.54;
+function evaluateMatch(m) {
+  const { prior, rho, alpha } = leagueProfile(m.league);
+  const hadInv = invertHadLam(m.hadHome, m.hadDraw, m.hadAway, rho);
+  const share = hadInv ? hadInv.share : 0.54;
 
-  let clubLam = m.formGoals ? Number(m.formGoals) : null;
-  if (!clubLam) {
-    const findR = nm => {
-      const k = normTokens(nm).join(" ");
-      if (browserRatings[k]) return browserRatings[k];
-      for (const r of Object.values(browserRatings)) { if (teamSim(nm, r.raw) >= 0.75) return r; }
-      return null;
-    };
-    const rh = findR(m.home), ra = findR(m.away);
+  let clubLam = parseFloat(m.formGoals ?? m.xgTotal);
+  if (!Number.isFinite(clubLam)) {
+    const rh = findRating(m.home), ra = findRating(m.away);
     if (rh && ra) {
       const avg = 0.5 * (rh.lgAvg + ra.lgAvg);
-      clubLam = Math.max(1.2, Math.min(4.8, 1.06 * (rh.gf * ra.ga) / avg + 0.94 * (ra.gf * rh.ga) / avg));
+      clubLam = Math.max(1.20, Math.min(4.70, 1.06 * (rh.gf * ra.ga) / avg + 0.94 * (ra.gf * rh.ga) / avg));
     }
   }
+  const sq = Array.isArray(m.sharpQuotes) && m.sharpQuotes.length > 0 ? m.sharpQuotes.at(0) : null;
+  const mktLam = (sq && sq.over > 1.02 && sq.under > 1.02) ? invertLineLam(String(sq.line || "2.5"), sq.over, sq.under, share, rho, alpha) : null;
 
-  let mktQuote = (m.sharpQuotes && m.sharpQuotes.at(0)) || m.pinnacle || null;
-  if (!mktQuote) {
-    const mTs = parseKickoffMs(m.kickoff);
-    for (const ef of browserEspnFx) {
-      if (!ef.espnQuote) continue;
-      const eTs = parseKickoffMs(ef.kickoff);
-      if (!isNaN(mTs) && !isNaN(eTs) && Math.abs(mTs - eTs) > 36000000) continue;
-      if (teamSim(m.home, ef.home) >= 0.72 && teamSim(m.away, ef.away) >= 0.72) { mktQuote = ef.espnQuote; break; }
-    }
-  }
-  const mktLam = (mktQuote && mktQuote.over > 1.02 && mktQuote.under > 1.02)
-    ? solveImpliedLam(mktQuote.line, mktQuote.over, mktQuote.under, share, rho, alpha)
-    : null;
-
-  if (!m.hasHilo) {
-    const est = mktLam ?? clubLam ?? (hadRes ? hadRes.lambda : prior);
-    return { ...m, modelLambda: est, hkjcLambda: est, clubLam, hadLam: hadRes ? hadRes.lambda : null, mktLam, sourceTag: "Scheduled (Awaiting HiLo)", lineMetrics: [], best: { line: "Pending", side: "-", evPct: -99, probEdgePct: 0, units: 0 }, tier: "pending", grade: "PENDING HILO" };
-  }
-
-  let wS = 0, lS = 0;
-  for (const l of m.lines) {
-    const vig = Math.max(0.03, (1 / l.over + 1 / l.under) - 1);
-    const w = 1 / (vig * vig);
-    lS += w * solveImpliedLam(l.line, l.over, l.under, share, rho, alpha); wS += w;
-  }
-  const hkjcLambda = wS > 0 ? (lS / wS) : prior;
-  const openLam = (m.openHigh > 1.01 && m.openLow > 1.01) ? solveImpliedLam(m.openLine || m.lines.at(0).line, m.openHigh, m.openLow, share, rho, alpha) : hkjcLambda;
-  const hadLam = hadRes ? hadRes.lambda : null;
-
-  let modelLambda = hkjcLambda, sourceTag = "4-Factor Math Model";
-  if (mktLam && clubLam && hadLam) { modelLambda = 0.44 * mktLam + 0.34 * clubLam + 0.22 * hadLam; sourceTag = "Global Mkt + Club GF/GA + 1X2"; }
-  else if (clubLam && hadLam) { modelLambda = 0.50 * clubLam + 0.30 * hadLam + 0.20 * openLam; sourceTag = "Club GF/GA + 1X2 Poisson Math"; }
-  else if (mktLam && hadLam) { modelLambda = 0.62 * mktLam + 0.26 * hadLam + 0.12 * openLam; sourceTag = "Global Mkt + 1X2 Poisson"; }
-  else if (clubLam) { modelLambda = 0.58 * clubLam + 0.18 * prior + 0.24 * openLam; sourceTag = "Club GF/GA + League Prior"; }
-  else if (hadLam) { modelLambda = 0.52 * hadLam + 0.22 * prior + 0.26 * openLam; sourceTag = "1X2 Bivariate Poisson + League Prior"; }
-  else { modelLambda = 0.42 * prior + 0.58 * openLam; sourceTag = "League Structural Prior"; }
-
-  const pmf = buildEnsemblePmf(modelLambda, share, rho, alpha);
-  const lineMetrics = []; let best = null;
+  let wSum = 0, lSum = 0;
   for (const ln of m.lines) {
-    const sh = shinDeVig(ln.over, ln.under);
-    const pr = evalLineProbs(ln.line, pmf);
-    const ko = solveKelly(ln.line, pmf, ln.over, "OVER");
-    const ku = solveKelly(ln.line, pmf, ln.under, "UNDER");
-    const pickO = ko.ev >= ku.ev;
-    const item = {
-      line: ln.line, over: ln.over, under: ln.under,
-      winOverPct: pr.settledOver * 100, winUnderPct: pr.settledUnder * 100,
-      side: pickO ? "OVER" : "UNDER", price: pickO ? ln.over : ln.under,
-      evPct: (pickO ? ko.ev : ku.ev) * 100,
-      probEdgePct: (pickO ? (pr.settledOver - sh.p1) : (pr.settledUnder - sh.p2)) * 100,
-      fairOdds: pickO ? ko.fairOdds : ku.fairOdds,
-      units: Math.max(0.5, (pickO ? ko.units : ku.units) || 0.5)
+    const vig = Math.max(0.03, (1 / ln.over + 1 / ln.under) - 1);
+    const w = 1 / (vig * vig);
+    lSum += w * invertLineLam(ln.line, ln.over, ln.under, share, rho, alpha); wSum += w;
+  }
+  const hkjcLam = wSum > 0 ? lSum / wSum : prior;
+  const openLam = (m.openHigh > 1.01 && m.openLow > 1.01) ? invertLineLam(m.openLine || (m.lines.at(0) && m.lines.at(0).line) || "2.5", m.openHigh, m.openLow, share, rho, alpha) : hkjcLam;
+  const steam = hkjcLam - openLam;
+
+  let mSum = 0, mW = 0;
+  const factors = Array.of();
+  if (Number.isFinite(clubLam)) { mSum += 0.42 * clubLam; mW += 0.42; factors.push(`GF×GA ${clubLam.toFixed(2)}g`); }
+  if (hadInv) { mSum += 0.28 * hadInv.lambda; mW += 0.28; factors.push(`1X2-Inv ${hadInv.lambda.toFixed(2)}g`); }
+  if (mktLam && !m.isBackfill) { mSum += 0.20 * mktLam; mW += 0.20; factors.push(`Global ${mktLam.toFixed(2)}g`); }
+  const indepCount = factors.length;
+  mSum += 0.12 * prior; mW += 0.12;
+  if (m.hasHilo) {
+    const anchorW = indepCount >= 2 ? 0.14 : 0.34;
+    mSum += anchorW * openLam; mW += anchorW;
+  }
+  const modelLam = mSum / Math.max(0.01, mW);
+  const pmf = ensembleGoalPmf(modelLam, share, rho, alpha);
+
+  let best = null;
+  const lineRows = m.lines.map(ln => {
+    const dv = shinDevig(ln.over, ln.under);
+    const res = evalLineMetrics(ln.line, pmf, ln.over, ln.under);
+    const pickOver = res.ov.ev >= res.un.ev;
+    const row = {
+      ...ln,
+      winOver: res.ov.winEff * 100, winUnder: res.un.winEff * 100,
+      side: pickOver ? "OVER" : "UNDER",
+      evPct: (pickOver ? res.ov.ev : res.un.ev) * 100
     };
-    lineMetrics.push(item);
-    if (!best || item.evPct > best.evPct) best = item;
-  }
-
-  const mode = document.getElementById("strategyMode").value;
-  let tier = "pass", grade = "PASS";
-  if (mode === "strict") {
-    if (best.evPct >= 1.8) { tier = "bet"; grade = best.evPct >= 3.0 ? "A+ BET" : "A BET"; }
-    else if (best.evPct >= 0.2) { tier = "hold"; grade = "B LEAN"; }
-  } else if (mode === "active") {
-    if (best.evPct >= 0.1 || best.probEdgePct >= 2.3) { tier = "bet"; grade = best.evPct >= 1.6 ? "A+ BET" : "A PICK"; }
-    else if (best.probEdgePct >= 1.4) { tier = "hold"; grade = "B LEAN"; }
-  } else {
-    if (best.evPct >= 0.4 && best.probEdgePct >= 1.8) { tier = "bet"; grade = best.evPct >= 2.0 ? "A+ BET" : "A BET"; }
-    else if (best.probEdgePct >= 1.8 && best.evPct >= -1.5) { tier = "hold"; grade = "B LEAN"; }
-  }
-  return { ...m, best, lineMetrics, modelLambda, hkjcLambda, clubLam, hadLam, mktLam, sourceTag, tier, grade };
-}
-
-async function syncAll(force = false) {
-  const statusEl = document.getElementById("statusBar");
-  statusEl.textContent = "Syncing full multi-day HKJC coupon (Direct + Cloud) & live 4-factor mathematical ratings...";
-
-  const [liveBrowserList, cloudDoc] = await Promise.all([
-    fetchLiveBrowserHkjc(),
-    fetchCloudJson(),
-    syncBrowserEspn(force)
-  ]);
-
-  const mergedMap = new Map();
-  if (cloudDoc && Array.isArray(cloudDoc.matches)) {
-    for (const cm of cloudDoc.matches) {
-      const nm = normalizeMatch(cm);
-      if (nm.id) mergedMap.set(nm.id, nm);
-    }
-  }
-  for (const lm of liveBrowserList) {
-    const prev = mergedMap.get(lm.id);
-    mergedMap.set(lm.id, prev ? { ...prev, ...lm, lines: lm.lines.length ? lm.lines : prev.lines, hasHilo: lm.hasHilo || prev.hasHilo } : lm);
-  }
-
-  const now = Date.now();
-  boardMatches = Array.from(mergedMap.values()).filter(m => {
-    const ts = parseKickoffMs(m.kickoff);
-    return isNaN(ts) || ts > now - 120000;
-  });
-
-  const kos = boardMatches.map(m => parseKickoffMs(m.kickoff)).filter(t => !isNaN(t));
-  const horizon = kos.length ? new Date(Math.max(...kos)).toLocaleString("en-GB", { timeZone: "Asia/Hong_Kong", weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "N/A";
-  const srcNote = liveBrowserList.length ? `Live HKJC Direct (${liveBrowserList.length}) + Cloud` : `Cloud Synced (${cloudDoc && cloudDoc.updatedAt ? new Date(cloudDoc.updatedAt).toLocaleString("en-GB", { timeZone: "Asia/Hong_Kong" }) : "Active"})`;
-  statusEl.textContent = `v35.2 Auto-Sync | ${srcNote} | Schedule Horizon: Through ${horizon} HKT | Rated Clubs: ${Object.keys(browserRatings).length}`;
-  render();
-}
-
-function getManual() { try { return JSON.parse(localStorage.getItem(MANUAL_KEY) || "[]"); } catch { return []; } }
-function clearManual() { localStorage.removeItem(MANUAL_KEY); document.getElementById("manualModal").close(); render(); }
-function addManualMatch() {
-  const over = parseFloat(document.getElementById("mOver").value), under = parseFloat(document.getElementById("mUnder").value);
-  const home = document.getElementById("mHome").value.trim(), away = document.getElementById("mAway").value.trim();
-  const line = document.getElementById("mLine").value.trim() || "2.5";
-  if (!home || !away || !(over > 1) || !(under > 1)) return alert("Enter teams and valid HKJC odds.");
-  const list = getManual();
-  list.unshift({
-    id: "man_" + Date.now(), code: "MANUAL", league: document.getElementById("mLeague").value.trim() || "Manual",
-    home, away, kickoff: new Date(Date.now() + 3600000).toISOString(),
-    hadHome: parseFloat(document.getElementById("mHadH").value) || null,
-    hadDraw: parseFloat(document.getElementById("mHadD").value) || null,
-    hadAway: parseFloat(document.getElementById("mHadA").value) || null,
-    lines: [{ line, over, under, isMain: true }]
-  });
-  localStorage.setItem(MANUAL_KEY, JSON.stringify(list));
-  document.getElementById("manualModal").close();
-  render();
-}
-
-function render() {
-  const evaluated = [...getManual(), ...boardMatches].map(evaluateMatch);
-  const filter = document.getElementById("filterTier").value;
-  const winVal = document.getElementById("timeWindow").value;
-  const sort = document.getElementById("sortBy").value;
-  const q = document.getElementById("searchBox").value.trim().toLowerCase();
-  const now = Date.now();
-
-  const list = evaluated.filter(x => {
-    if (filter === "hilo" && !x.hasHilo) return false;
-    if (filter === "actionable" && x.tier !== "bet" && x.tier !== "hold") return false;
-    if (filter === "bet" && x.tier !== "bet") return false;
-    if (winVal !== "all") {
-      const ts = parseKickoffMs(x.kickoff);
-      if (!isNaN(ts)) {
-        const hrs = (ts - now) / 3600000;
-        if (winVal === "future" && hrs <= 12) return false;
-        if (winVal !== "future" && hrs > Number(winVal)) return false;
+    for (const c of Array.of(
+      { side: "OVER", line: ln.line, price: ln.over, evPct: res.ov.ev * 100, edgePct: (res.ov.winEff - dv.p1) * 100, units: res.ov.kelly, fair: res.ov.fair },
+      { side: "UNDER", line: ln.line, price: ln.under, evPct: res.un.ev * 100, edgePct: (res.un.winEff - dv.p2) * 100, units: res.un.kelly, fair: res.un.fair }
+    )) {
+      if (c.price >= 1.54 && c.price <= 2.55) {
+        if (!best || c.evPct > best.evPct) best = c;
       }
     }
-    if (q && !`${x.code} ${x.league} ${x.home} ${x.away}`.toLowerCase().includes(q)) return false;
-    return true;
-  }).sort((a, b) => {
-    if (sort === "ev") return b.best.evPct - a.best.evPct;
-    if (sort === "edge") return (b.best.probEdgePct || -99) - (a.best.probEdgePct || -99);
-    return (parseKickoffMs(a.kickoff) || 9999999999999) - (parseKickoffMs(b.kickoff) || 9999999999999);
+    return row;
   });
 
-  const bets = evaluated.filter(x => x.tier === "bet");
-  const leans = evaluated.filter(x => x.tier === "hold").length;
-  const openCnt = evaluated.filter(x => x.hasHilo).length;
-  document.getElementById("statsBar").innerHTML = `
-    <span class="pill">HKJC Coupon Matches: <b>${evaluated.length}</b> (Open HiLo: <b>${openCnt}</b>)</span>
-    <span class="pill" style="color:var(--green)">Recommended +EV Bets: <b>${bets.length}</b> (O:${bets.filter(b => b.best.side === "OVER").length} / U:${bets.filter(b => b.best.side === "UNDER").length})</span>
-    <span class="pill" style="color:var(--amber)">Model Leans (B): <b>${leans}</b></span>
+  const mode = document.getElementById("modeSelect").value;
+  let tier = "pass", grade = "PASS";
+  const reverseSteam = best && ((best.side === "OVER" && steam < -0.18) || (best.side === "UNDER" && steam > 0.18));
+  if (best && indepCount >= 1 && !reverseSteam) {
+    if (mode === "STR") {
+      if (best.evPct >= 2.2 && best.edgePct >= 2.4) { tier = "bet"; grade = best.evPct >= 3.5 ? "A+ BET" : "A BET"; }
+      else if (best.evPct >= 0.8) { tier = "lean"; grade = "B LEAN"; }
+    } else if (mode === "ACT") {
+      if (best.evPct >= 0.3 || best.edgePct >= 2.2) { tier = "bet"; grade = best.evPct >= 1.8 ? "A+ BET" : "A PICK"; }
+      else if (best.edgePct >= 1.4) { tier = "lean"; grade = "B LEAN"; }
+    } else {
+      if (best.evPct >= 1.0 && best.edgePct >= 2.0) { tier = "bet"; grade = best.evPct >= 2.4 ? "A+ BET" : "A BET"; }
+      else if (best.evPct >= 0.1 && best.edgePct >= 1.5) { tier = "lean"; grade = "B LEAN"; }
+    }
+  }
+  return { ...m, modelLam, hkjcLam, factors, lineRows, best, tier, grade };
+}
+
+function getManual() { try { return JSON.parse(localStorage.getItem(MAN_KEY) || "null") || Array.of(); } catch (_) { return Array.of(); } }
+function clearManual() { localStorage.removeItem(MAN_KEY); document.getElementById("manModal").close(); renderBoard(); }
+function saveManual() {
+  const home = document.getElementById("mHm").value.trim(), away = document.getElementById("mAw").value.trim();
+  const ov = parseFloat(document.getElementById("mOv").value), un = parseFloat(document.getElementById("mUn").value);
+  const ln = document.getElementById("mLn").value.trim() || "2.5";
+  if (!home || !away || !(ov > 1.01) || !(un > 1.01)) return alert("Please enter both teams and valid HKJC Over/Under odds.");
+  const list = getManual();
+  list.unshift(normalizeRecord({
+    id: `MAN-${Date.now()}`, code: "MANUAL", league: document.getElementById("mLg").value.trim() || "HKJC Manual",
+    home, away, kickoff: new Date(Date.now() + 3600000).toISOString(),
+    hadHome: parseFloat(document.getElementById("mH1").value) || null,
+    hadDraw: parseFloat(document.getElementById("mHd").value) || null,
+    hadAway: parseFloat(document.getElementById("mH2").value) || null,
+    lines: Array.of({ line: ln, over: ov, under: un, isMain: true })
+  }));
+  localStorage.setItem(MAN_KEY, JSON.stringify(list));
+  document.getElementById("manModal").close();
+  renderBoard();
+}
+
+function updateDayDropdown(items) {
+  const sel = document.getElementById("daySelect");
+  const prev = sel.value;
+  const counts = new Map();
+  for (const m of items) {
+    const k = hktDayKey(parseKoMs(m.kickoff));
+    counts.set(k, (counts.get(k) || 0) + 1);
+  }
+  let html = `<option value="ALL">All Dates (${items.length} Matches)</option><option value="AFTER20">After 20:00 Tonight &amp; Upcoming Days</option>`;
+  for (const e of counts.entries()) html += `<option value="${e.at(0)}">${e.at(0)} HKT (${e.at(1)} matches)</option>`;
+  sel.innerHTML = html;
+  if (prev === "AFTER20" || Array.from(counts.keys()).includes(prev)) sel.value = prev;
+}
+
+function isAfter20Tonight(ms) {
+  if (!Number.isFinite(ms)) return false;
+  const todayKey = hktDayKey(Date.now());
+  const mKey = hktDayKey(ms);
+  const hr = Number(new Date(ms).toLocaleString("en-GB", { timeZone: "Asia/Hong_Kong", hour: "2-digit", hour12: false }));
+  return mKey > todayKey || (mKey === todayKey && hr >= 20);
+}
+
+function renderBoard() {
+  const evaluated = Array.of(...getManual(), ...rawMergedMatches).map(evaluateMatch);
+  updateDayDropdown(evaluated);
+
+  const dayF = document.getElementById("daySelect").value;
+  const tierF = document.getElementById("tierSelect").value;
+  const sortF = document.getElementById("sortSelect").value;
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+  const filtered = evaluated.filter(m => {
+    const ms = parseKoMs(m.kickoff);
+    if (dayF === "AFTER20" && !isAfter20Tonight(ms)) return false;
+    if (dayF !== "ALL" && dayF !== "AFTER20" && hktDayKey(ms) !== dayF) return false;
+    if (tierF === "HKJC" && m.isBackfill) return false;
+    if (tierF === "ACTION" && m.tier !== "bet" && m.tier !== "lean") return false;
+    if (tierF === "BET" && m.tier !== "bet") return false;
+    if (q && !`${m.code} ${m.league} ${m.home} ${m.away}`.toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => {
+    if (sortF === "EV") return (b.best ? b.best.evPct : -99) - (a.best ? a.best.evPct : -99);
+    if (sortF === "EDGE") return (b.best ? b.best.edgePct : -99) - (a.best ? a.best.edgePct : -99);
+    return (parseKoMs(a.kickoff) || 9e15) - (parseKoMs(b.kickoff) || 9e15);
+  });
+
+  const bets = evaluated.filter(m => m.tier === "bet");
+  const leans = evaluated.filter(m => m.tier === "lean");
+  const after20 = evaluated.filter(m => isAfter20Tonight(parseKoMs(m.kickoff))).length;
+  const lastKo = evaluated.length > 0 ? fmtHkt(parseKoMs(evaluated.at(-1).kickoff)) : "-";
+
+  document.getElementById("kpiBar").innerHTML = `
+    <div class="kpi"><div class="lbl">Upcoming Matches</div><div class="val">${evaluated.length}</div></div>
+    <div class="kpi"><div class="lbl">After 20:00 &amp; Next Days</div><div class="val" style="color:var(--accent)">${after20}</div></div>
+    <div class="kpi"><div class="lbl">Recommended +EV Bets</div><div class="val" style="color:var(--green)">${bets.length} <span style="font-size:0.75rem;color:var(--muted)">(+${leans.length} Leans)</span></div></div>
+    <div class="kpi"><div class="lbl">Latest Fixture HKT</div><div class="val" style="font-size:0.86rem;color:#fcd34d">${lastKo}</div></div>
   `;
 
-  document.getElementById("matchGrid").innerHTML = list.map(m => {
-    const ts = parseKickoffMs(m.kickoff);
-    const ko = !isNaN(ts) ? new Date(ts).toLocaleString("en-GB", { timeZone: "Asia/Hong_Kong", weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "TBD";
-    const hadTxt = (m.hadHome && m.hadDraw && m.hadAway) ? `1X2: H ${Number(m.hadHome).toFixed(2)} · D ${Number(m.hadDraw).toFixed(2)} · A ${Number(m.hadAway).toFixed(2)}` : m.code;
+  if (filtered.length === 0) {
+    document.getElementById("boardGrid").innerHTML = `<div class="card">No matches match the selected filter.</div>`;
+    return;
+  }
 
-    const tableHtml = !m.hasHilo
-      ? `<div class="factors-box">HKJC HiLo Pending Opening &middot; Math Est. &lambda; = <b>${m.modelLambda.toFixed(2)}g</b></div>`
-      : `<table class="lines-table"><thead><tr><th>Line</th><th>Over</th><th>Under</th><th>Math O/U%</th><th>Best (EV)</th></tr></thead><tbody>${
-          m.lineMetrics.map(lm => `<tr class="${lm.line === m.best.line ? 'best-row' : ''}"><td><b>${lm.line}</b></td><td>O <b>${lm.over.toFixed(2)}</b></td><td>U <b>${lm.under.toFixed(2)}</b></td><td>${lm.winOverPct.toFixed(1)}% / ${lm.winUnderPct.toFixed(1)}%</td><td style="color:${lm.evPct >= 0.4 ? 'var(--green)' : (lm.probEdgePct >= 1.8 ? 'var(--amber)' : 'var(--muted)')}">${lm.side} (${lm.evPct > 0 ? '+' : ''}${lm.evPct.toFixed(1)}%)</td></tr>`).join("")
-        }</tbody></table>`;
+  document.getElementById("boardGrid").innerHTML = filtered.map(m => {
+    const koStr = fmtHkt(parseKoMs(m.kickoff));
+    const hadTxt = (m.hadHome && m.hadDraw && m.hadAway)
+      ? `1X2: H ${Number(m.hadHome).toFixed(2)} · D ${Number(m.hadDraw).toFixed(2)} · A ${Number(m.hadAway).toFixed(2)}`
+      : "1X2: Pending";
+    const srcBadge = m.isBackfill
+      ? `<span class="tag live">GLOBAL ODDS · SYNCING HKJC</span>`
+      : `<span class="tag hkjc">${m.code}</span>`;
 
-    const p = [];
-    if (m.clubLam) p.push(`Club GF/GA: <b>${m.clubLam.toFixed(2)}g</b>`);
-    if (m.hadLam) p.push(`1X2 Poisson: <b>${m.hadLam.toFixed(2)}g</b>`);
-    if (m.mktLam) p.push(`Global Mkt: <b>${m.mktLam.toFixed(2)}g</b>`);
+    const tbl = m.lineRows.length > 0
+      ? `<table><thead><tr><th>Line</th><th>Over</th><th>Under</th><th>Math O/U%</th><th>Best (EV)</th></tr></thead><tbody>${
+          m.lineRows.map(r => `<tr class="${m.best && r.line === m.best.line ? 'best' : ''}"><td><b>${r.line}</b></td><td>O <b>${r.over.toFixed(2)}</b></td><td>U <b>${r.under.toFixed(2)}</b></td><td>${r.winOver.toFixed(1)}% / ${r.winUnder.toFixed(1)}%</td><td>${r.side} (${r.evPct >= 0 ? '+' : ''}${r.evPct.toFixed(1)}%)</td></tr>`).join("")
+        }</tbody></table>`
+      : `<div class="fbox">HiLo lines awaiting opening · 1X2 active</div>`;
 
-    const badgeTxt = m.tier === "bet" ? `${m.grade}: ${m.best.side} ${m.best.line} @ ${m.best.price.toFixed(2)} (${m.best.units}u)` : (m.tier === "hold" ? `${m.grade}: ${m.best.side} ${m.best.line} @ ${m.best.price.toFixed(2)}` : (m.tier === "pending" ? "AWAITING HILO" : "PASS"));
+    const recHtml = (m.tier === "bet" || m.tier === "lean") && m.best
+      ? `<div class="rec ${m.tier}"><span>${m.grade}: ${m.best.side} ${m.best.line} @ ${m.best.price.toFixed(2)} (${m.best.units}u)</span><span>EV +${m.best.evPct.toFixed(1)}% · Fair ${m.best.fair.toFixed(2)}</span></div>`
+      : `<div class="rec pass"><span>PASS (No Sufficient Edge)</span><span>Best EV: ${m.best ? `${m.best.evPct >= 0 ? '+' : ''}${m.best.evPct.toFixed(1)}%` : 'N/A'}</span></div>`;
+
     return `
       <div class="card ${m.tier}">
-        <div class="row"><span class="league">[${m.code}] ${m.league}</span><span class="time">${ko} HKT</span></div>
-        <div class="teams">${m.home} vs ${m.away}</div>
-        <div class="had-bar"><span>${hadTxt}</span><span><b>Math &lambda;: ${m.modelLambda.toFixed(2)}g</b> vs HKJC ${m.hkjcLambda.toFixed(2)}g</span></div>
-        ${tableHtml}
-        <div class="factors-box">${m.sourceTag}${p.length ? ` &mdash; ${p.join(" · ")}` : ""}</div>
-        <div class="row">
-          <span class="badge ${m.tier === 'pending' ? 'pass' : m.tier}">${badgeTxt}</span>
-          <span style="font-size:0.81rem; font-weight:700; color:${m.best.evPct >= 0.4 ? 'var(--green)' : 'var(--muted)'}">${m.hasHilo ? `EV: ${m.best.evPct > 0 ? '+' : ''}${m.best.evPct.toFixed(2)}%` : "Pending"}</span>
-        </div>
-        ${m.hasHilo && m.best.fairOdds ? `<div class="sub">Win Edge: ${m.best.probEdgePct > 0 ? '+' : ''}${m.best.probEdgePct.toFixed(1)}% · Fair Odds: ${m.best.fairOdds.toFixed(2)}</div>` : ""}
+        <div class="row"><div style="display:flex;align-items:center;gap:6px;overflow:hidden;">${srcBadge}<span style="font-size:0.75rem;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.league}</span></div><span class="ko">${koStr} HKT</span></div>
+        <div class="teams">${m.home} <span style="color:var(--muted);font-weight:400">vs</span> ${m.away}</div>
+        <div class="meta"><span>${hadTxt}</span><span>Math &lambda;: <b style="color:var(--green)">${m.modelLam.toFixed(2)}g</b> vs Line &lambda;: <b>${m.hkjcLam.toFixed(2)}g</b></span></div>
+        ${tbl}
+        <div class="fbox">Signals: ${m.factors.length ? m.factors.join(" · ") : "League Structural Prior"}</div>
+        ${recHtml}
       </div>`;
   }).join("");
 }
 
-syncAll(false);
-setInterval(() => syncAll(false), 60000);
+async function syncBoard() {
+  const st = document.getElementById("statusBar");
+  st.textContent = "Syncing cloud HKJC multi-day coupon + live matchweek schedules & club GF/GA ratings...";
+  const cloud = await fetchBestCloudJson();
+  rawMergedMatches = await fetchLiveFeedsAndMerge(cloud.matches || Array.of());
+  const syncTxt = cloud.updatedAt ? fmtHkt(Date.parse(cloud.updatedAt)) + " HKT" : "Live Browser Feed";
+  st.textContent = `v40.0 Active | Cloud Coupon: ${syncTxt} | Rated Clubs: ${clubRatings.size} | Auto-refresh every 60s`;
+  renderBoard();
+}
+
+syncBoard();
+setInterval(syncBoard, 60000);
 </script>
 </body>
 </html>
