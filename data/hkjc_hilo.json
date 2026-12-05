@@ -1,7 +1,7 @@
 {
   "version": "34.0-math",
   "scrapeStatus": "FALLBACK_REFRESH",
-  "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+  "updatedAt": "2026-12-05T03:02:22.702272+00:00",
   "count": 23,
   "hiloOpenCount": 23,
   "latestKickoff": "2026-12-05T20:00:00+08:00",
@@ -183,7 +183,7 @@
     }
   ],
   "_sharpCache": {
-    "ts": 1796438841.689428,
+    "ts": 1796439740.663001,
     "games": []
   },
   "matches": [
@@ -239,7 +239,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "formGoals": 3.289,
       "sharpQuotes": []
     },
@@ -295,7 +295,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -350,7 +350,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -405,7 +405,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -460,7 +460,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -515,7 +515,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -570,7 +570,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -625,7 +625,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -680,7 +680,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -735,7 +735,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -790,7 +790,7 @@
       "gamesPlayed": 6,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "formGoals": 3.11,
       "sharpQuotes": []
     },
@@ -846,7 +846,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -901,7 +901,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -956,7 +956,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "formGoals": 2.147,
       "sharpQuotes": []
     },
@@ -1012,7 +1012,7 @@
       "gamesPlayed": 17,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "formGoals": 2.677,
       "sharpQuotes": []
     },
@@ -1068,7 +1068,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -1123,7 +1123,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -1178,7 +1178,7 @@
       "gamesPlayed": 5,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "formGoals": 2.85,
       "sharpQuotes": []
     },
@@ -1234,7 +1234,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "formGoals": 2.349,
       "sharpQuotes": []
     },
@@ -1290,7 +1290,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -1345,7 +1345,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     },
     {
@@ -1400,7 +1400,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "formGoals": 2.796,
       "sharpQuotes": []
     },
@@ -1456,7 +1456,7 @@
       "gamesPlayed": 13,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T02:47:25.269154+00:00",
+      "updatedAt": "2026-12-05T03:02:22.702272+00:00",
       "sharpQuotes": []
     }
   ]
