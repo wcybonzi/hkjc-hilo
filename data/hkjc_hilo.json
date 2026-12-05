@@ -1,65 +1,9 @@
 {
   "version": "35.2-math",
-  "updatedAt": "2026-12-05T08:31:43.095536+00:00",
-  "count": 6,
+  "updatedAt": "2026-12-05T08:46:35.144602+00:00",
+  "count": 5,
   "latestKickoff": "2026-12-05T20:00:00+08:00",
   "matches": [
-    {
-      "id": "FB0021",
-      "code": "FB0021",
-      "league": "A-League Men",
-      "leagueCh": "澳洲職業聯賽",
-      "leagueEn": "A-League Men",
-      "home": "Western Sydney Wanderers",
-      "away": "Perth Glory",
-      "homeCh": "西悉尼流浪者",
-      "awayCh": "珀斯光輝",
-      "homeEn": "Western Sydney Wanderers",
-      "awayEn": "Perth Glory",
-      "kickoff": "2026-12-05T16:40:00+08:00",
-      "line": "3.5",
-      "oddsHigh": 2.15,
-      "oddsLow": 1.62,
-      "openLine": "3.0/3.5",
-      "openHigh": 1.92,
-      "openLow": 1.78,
-      "lines": [
-        {
-          "line": "3.5",
-          "oddsHigh": 2.15,
-          "oddsLow": 1.62,
-          "openHigh": 2.15,
-          "openLow": 1.62,
-          "isMain": true
-        },
-        {
-          "line": "3.0/3.5",
-          "oddsHigh": 1.92,
-          "oddsLow": 1.78,
-          "openHigh": 1.92,
-          "openLow": 1.78,
-          "isMain": false
-        },
-        {
-          "line": "4.5",
-          "oddsHigh": 3.45,
-          "oddsLow": 1.25,
-          "openHigh": 3.45,
-          "openLow": 1.25,
-          "isMain": false
-        }
-      ],
-      "hadHome": 1.35,
-      "hadDraw": 4.5,
-      "hadAway": 5.8,
-      "xgTotal": 2.906,
-      "gamesPlayed": 5,
-      "pinnacle": null,
-      "hasHilo": true,
-      "updatedAt": "2026-12-05T08:31:43.095536+00:00",
-      "formGoals": 2.85,
-      "sharpQuotes": []
-    },
     {
       "id": "FB0185",
       "code": "FB0185",
@@ -112,7 +56,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T08:31:43.095536+00:00",
+      "updatedAt": "2026-12-05T08:46:35.144602+00:00",
       "formGoals": 2.349,
       "sharpQuotes": []
     },
@@ -168,7 +112,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T08:31:43.095536+00:00",
+      "updatedAt": "2026-12-05T08:46:35.144602+00:00",
       "sharpQuotes": []
     },
     {
@@ -223,7 +167,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T08:31:43.095536+00:00",
+      "updatedAt": "2026-12-05T08:46:35.144602+00:00",
       "sharpQuotes": []
     },
     {
@@ -278,7 +222,7 @@
       "gamesPlayed": null,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T08:31:43.095536+00:00",
+      "updatedAt": "2026-12-05T08:46:35.144602+00:00",
       "formGoals": 2.796,
       "sharpQuotes": []
     },
@@ -334,7 +278,7 @@
       "gamesPlayed": 13,
       "pinnacle": null,
       "hasHilo": true,
-      "updatedAt": "2026-12-05T08:31:43.095536+00:00",
+      "updatedAt": "2026-12-05T08:46:35.144602+00:00",
       "sharpQuotes": []
     }
   ]
