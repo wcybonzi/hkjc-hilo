@@ -1,49 +1,119 @@
-name: HKJC Mathematical Auto-Sync v35
+name: HKJC Full Schedule Auto Sync
 
 on:
+  schedule:
+    - cron: '5,25,45 0-23 1-31 1-12 0-6'
   workflow_dispatch:
   repository_dispatch:
-  schedule:
-    - cron: '7,27,47 * * * *'
+    types:
+      - hkjc_sync
+
+permissions:
+  contents: write
 
 concurrency:
   group: hkjc-quant-sync
   cancel-in-progress: true
-
-permissions:
-  contents: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-      - uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install Playwright Browsers
+      - name: Query multi-day HKJC coupon via official hkjc-api SDK
+        run: |
+          rm -rf /tmp/hkjc_sdk /tmp/sdk_matches.json /tmp/query.graphql
+          git clone --depth 1 https://github.com/alextsang1991-debug/hkjc-api.git /tmp/hkjc_sdk || true
+          if test -d /tmp/hkjc_sdk; then
+            cd /tmp/hkjc_sdk
+            npm install --no-audit --no-fund >/dev/null 2>&1 || true
+            npm run build >/dev/null 2>&1 || true
+            node --input-type=module -e '
+              import fs from "fs";
+              try {
+                const sdk = await import("./dist/index.js");
+                if (sdk.footballMatchesQuery) {
+                  fs.writeFileSync("/tmp/query.graphql", String(sdk.footballMatchesQuery));
+                }
+                const api = new sdk.FootballAPI();
+                const map = new Map();
+                const ingest = (arr) => {
+                  if (!Array.isArray(arr)) return;
+                  for (const m of arr) {
+                    if (m && (m.id || m.frontEndId)) map.set(String(m.id || m.frontEndId), m);
+                  }
+                };
+                const types = Array.of("HAD", "HIL");
+                try { ingest(await api.getAllFootballMatches()); } catch (_) {}
+                for (const showAll of Array.of(false, true)) {
+                  for (const sIdx of Array.of(1, 51, 101, 151, 201, 251)) {
+                    try {
+                      ingest(await api.getAllFootballMatches({
+                        oddsTypes: types, featuredMatchesOnly: false,
+                        showAllMatch: showAll, startIndex: sIdx, endIndex: sIdx + 49
+                      }));
+                    } catch (_) {}
+                  }
+                }
+                const nowHkt = Date.now() + 8 * 3600 * 1000;
+                for (let d = 0; d < 7; d++) {
+                  const ymd = new Date(nowHkt + d * 86400000).toISOString().slice(0, 10);
+                  for (const sIdx of Array.of(null, 1, 51, 101)) {
+                    try {
+                      const opts = sIdx === null
+                        ? { startDate: ymd, endDate: ymd, oddsTypes: types, featuredMatchesOnly: false, showAllMatch: false }
+                        : { startDate: ymd, endDate: ymd, oddsTypes: types, featuredMatchesOnly: false, showAllMatch: false, startIndex: sIdx, endIndex: sIdx + 49 };
+                      ingest(await api.getAllFootballMatches(opts));
+                    } catch (_) {}
+                  }
+                }
+                fs.writeFileSync("/tmp/sdk_matches.json", JSON.stringify(Array.from(map.values())));
+                console.log("SDK captured matches:", map.size);
+              } catch (e) {
+                console.log("SDK step note:", e.message);
+              }
+            ' || true
+          fi
+
+      - name: Install Playwright browsers
         run: |
           pip install playwright
-          playwright install --with-deps chromium firefox
+          playwright install --with-deps firefox chromium
 
-      - name: Run HKJC Full-Coupon Mathematical Scraper (v35.2)
+      - name: Run full-coupon scraper and math engine
         env:
-          LANG: en_US.UTF-8
           TZ: Asia/Hong_Kong
         run: python hkjc_scraper.py
 
-      - name: Conflict-Proof Commit & Purge CDN
+      - name: Commit and purge CDN cache
         run: |
-          if [ -f data/hkjc_hilo.json ]; then
-            cp data/hkjc_hilo.json /tmp/hkjc_hilo.json
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git pull --rebase origin main || true
-            cp /tmp/hkjc_hilo.json data/hkjc_hilo.json
+          if test -f data/hkjc_hilo.json; then
+            cp data/hkjc_hilo.json /tmp/hkjc_hilo_saved.json
+            git config user.name "github-actions-bot"
+            git config user.email "github-actions-bot@users.noreply.github.com"
+            git pull --rebase origin HEAD || true
+            cp /tmp/hkjc_hilo_saved.json data/hkjc_hilo.json
             git add data/hkjc_hilo.json
-            git diff --staged --quiet || (git commit -m "chore: sync HKJC full coupon v35.2" && git push)
-            curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" || true
+            if git diff --cached --quiet; then
+              echo "No changes to commit"
+            else
+              git commit -m "chore: sync full multi-day HKJC coupon v40.0"
+              git push origin HEAD
+              curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" >/dev/null || true
+            fi
           fi
