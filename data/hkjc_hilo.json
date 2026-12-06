@@ -1,547 +1,8 @@
 {
   "version": "40.0-math",
-  "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-  "count": 89,
+  "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+  "count": 84,
   "matches": [
-    {
-      "id": "GLB-401885381",
-      "code": "GLB-5381",
-      "isGlobalBackfill": true,
-      "league": "Portuguese Primeira Liga",
-      "leagueEn": "Portuguese Primeira Liga",
-      "home": "Estoril",
-      "homeEn": "Estoril",
-      "away": "Vitória de Guimaraes",
-      "awayEn": "Vitória de Guimaraes",
-      "kickoff": "2026-12-06T18:00Z",
-      "hadHome": 2.75,
-      "hadDraw": 3.4,
-      "hadAway": 2.5,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 1.77,
-          "under": 1.95,
-          "high": 1.77,
-          "low": 1.95,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 1.77,
-        "under": 1.95
-      },
-      "line": "2.5",
-      "oddsHigh": 1.77,
-      "oddsLow": 1.95,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 1.77,
-          "under": 1.95
-        }
-      ],
-      "openLine": "2.5",
-      "openHigh": 1.74,
-      "openLow": 2.05,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.185,
-      "xgTotal": 2.185
-    },
-    {
-      "id": "GLB-401843505",
-      "code": "GLB-3505",
-      "isGlobalBackfill": true,
-      "league": "Norwegian Eliteserien",
-      "leagueEn": "Norwegian Eliteserien",
-      "home": "Hamarkameratene",
-      "homeEn": "Hamarkameratene",
-      "away": "Sandefjord",
-      "awayEn": "Sandefjord",
-      "kickoff": "2026-12-06T18:15Z",
-      "hadHome": 2.9,
-      "hadDraw": 3.35,
-      "hadAway": 2.4,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 1.62,
-          "under": 2.2,
-          "high": 1.62,
-          "low": 2.2,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 1.62,
-        "under": 2.2
-      },
-      "line": "2.5",
-      "oddsHigh": 1.62,
-      "oddsLow": 2.2,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 1.62,
-          "under": 2.2
-        }
-      ],
-      "openLine": "2.5",
-      "openHigh": 1.65,
-      "openLow": 2.15,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.785,
-      "xgTotal": 2.785
-    },
-    {
-      "id": "GLB-401899510",
-      "code": "GLB-9510",
-      "isGlobalBackfill": true,
-      "league": "Italian Serie B",
-      "leagueEn": "Italian Serie B",
-      "home": "Virtus Entella",
-      "homeEn": "Virtus Entella",
-      "away": "Empoli",
-      "awayEn": "Empoli",
-      "kickoff": "2026-12-06T18:30Z",
-      "hadHome": 2.1,
-      "hadDraw": 3.25,
-      "hadAway": 3.7,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 2.0,
-          "under": 1.74,
-          "high": 2.0,
-          "low": 1.74,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 2.0,
-        "under": 1.74
-      },
-      "line": "2.5",
-      "oddsHigh": 2.0,
-      "oddsLow": 1.74,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 2.0,
-          "under": 1.74
-        }
-      ],
-      "openLine": "2.5",
-      "openHigh": 2.0,
-      "openLow": 1.77,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.473,
-      "xgTotal": 2.473
-    },
-    {
-      "id": "GLB-401874995",
-      "code": "GLB-4995",
-      "isGlobalBackfill": true,
-      "league": "Italian Serie A",
-      "leagueEn": "Italian Serie A",
-      "home": "AC Milan",
-      "homeEn": "AC Milan",
-      "away": "Parma",
-      "awayEn": "Parma",
-      "kickoff": "2026-12-06T19:45Z",
-      "hadHome": 1.26,
-      "hadDraw": null,
-      "hadAway": null,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 1.62,
-          "under": 2.25,
-          "high": 1.62,
-          "low": 2.25,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 1.62,
-        "under": 2.25
-      },
-      "line": "2.5",
-      "oddsHigh": 1.62,
-      "oddsLow": 2.25,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 1.62,
-          "under": 2.25
-        }
-      ],
-      "openLine": "3.5",
-      "openHigh": 2.35,
-      "openLow": 1.57,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.965,
-      "xgTotal": 2.965
-    },
-    {
-      "id": "GLB-401876383",
-      "code": "GLB-6383",
-      "isGlobalBackfill": true,
-      "league": "French Ligue 1",
-      "leagueEn": "French Ligue 1",
-      "home": "Marseille",
-      "homeEn": "Marseille",
-      "away": "Nice",
-      "awayEn": "Nice",
-      "kickoff": "2026-12-06T19:45Z",
-      "hadHome": 2.05,
-      "hadDraw": 3.6,
-      "hadAway": 3.45,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 1.62,
-          "under": 2.25,
-          "high": 1.62,
-          "low": 2.25,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 1.62,
-        "under": 2.25
-      },
-      "line": "2.5",
-      "oddsHigh": 1.62,
-      "oddsLow": 2.25,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 1.62,
-          "under": 2.25
-        }
-      ],
-      "openLine": "3.5",
-      "openHigh": 2.3,
-      "openLow": 1.62,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.504,
-      "xgTotal": 2.504
-    },
-    {
-      "id": "GLB-401882784",
-      "code": "GLB-2784",
-      "isGlobalBackfill": true,
-      "league": "Spanish LALIGA",
-      "leagueEn": "Spanish LALIGA",
-      "home": "Atlético Madrid",
-      "homeEn": "Atlético Madrid",
-      "away": "Real Betis",
-      "awayEn": "Real Betis",
-      "kickoff": "2026-12-06T20:00Z",
-      "hadHome": 1.51,
-      "hadDraw": 4.5,
-      "hadAway": null,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 1.61,
-          "under": 2.3,
-          "high": 1.61,
-          "low": 2.3,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 1.61,
-        "under": 2.3
-      },
-      "line": "2.5",
-      "oddsHigh": 1.61,
-      "oddsLow": 2.3,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 1.61,
-          "under": 2.3
-        }
-      ],
-      "openLine": "3.5",
-      "openHigh": 2.25,
-      "openLow": 1.65,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.822,
-      "xgTotal": 2.822
-    },
-    {
-      "id": "GLB-401883097",
-      "code": "GLB-3097",
-      "isGlobalBackfill": true,
-      "league": "Spanish LALIGA 2",
-      "leagueEn": "Spanish LALIGA 2",
-      "home": "Girona",
-      "homeEn": "Girona",
-      "away": "Real Valladolid",
-      "awayEn": "Real Valladolid",
-      "kickoff": "2026-12-06T20:00Z",
-      "hadHome": 1.71,
-      "hadDraw": 3.9,
-      "hadAway": 4.7,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 1.77,
-          "under": 2.0,
-          "high": 1.77,
-          "low": 2.0,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 1.77,
-        "under": 2.0
-      },
-      "line": "2.5",
-      "oddsHigh": 1.77,
-      "oddsLow": 2.0,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 1.77,
-          "under": 2.0
-        }
-      ],
-      "openLine": "2.5",
-      "openHigh": 1.77,
-      "openLow": 2.0,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.066,
-      "xgTotal": 3.066
-    },
-    {
-      "id": "GLB-401885380",
-      "code": "GLB-5380",
-      "isGlobalBackfill": true,
-      "league": "Portuguese Primeira Liga",
-      "leagueEn": "Portuguese Primeira Liga",
-      "home": "FC Famalicao",
-      "homeEn": "FC Famalicao",
-      "away": "Académico de Viseu",
-      "awayEn": "Académico de Viseu",
-      "kickoff": "2026-12-06T20:30Z",
-      "hadHome": 2.15,
-      "hadDraw": 3.15,
-      "hadAway": 3.6,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 2.15,
-          "under": 1.67,
-          "high": 2.15,
-          "low": 1.67,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 2.15,
-        "under": 1.67
-      },
-      "line": "2.5",
-      "oddsHigh": 2.15,
-      "oddsLow": 1.67,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 2.15,
-          "under": 1.67
-        }
-      ],
-      "openLine": "2.5",
-      "openHigh": 1.95,
-      "openLow": 1.77,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.643,
-      "xgTotal": 2.643
-    },
-    {
-      "id": "GLB-401937600",
-      "code": "GLB-7600",
-      "isGlobalBackfill": true,
-      "league": "MLS",
-      "leagueEn": "MLS",
-      "home": "FC Dallas",
-      "homeEn": "FC Dallas",
-      "away": "St. Louis CITY SC",
-      "awayEn": "St. Louis CITY SC",
-      "kickoff": "2026-12-06T20:30Z",
-      "hadHome": 1.91,
-      "hadDraw": 3.45,
-      "hadAway": 3.65,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 1.8,
-          "under": 2.0,
-          "high": 1.8,
-          "low": 2.0,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 1.8,
-        "under": 2.0
-      },
-      "line": "2.5",
-      "oddsHigh": 1.8,
-      "oddsLow": 2.0,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 1.8,
-          "under": 2.0
-        }
-      ],
-      "openLine": "2.5",
-      "openHigh": 1.69,
-      "openLow": 2.15,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.2,
-      "xgTotal": 3.2
-    },
-    {
-      "id": "GLB-401937453",
-      "code": "GLB-7453",
-      "isGlobalBackfill": true,
-      "league": "Argentine Liga Profesional de Fútbol",
-      "leagueEn": "Argentine Liga Profesional de Fútbol",
-      "home": "River Plate",
-      "homeEn": "River Plate",
-      "away": "Independiente",
-      "awayEn": "Independiente",
-      "kickoff": "2026-12-06T22:00Z",
-      "hadHome": 1.44,
-      "hadDraw": 4.4,
-      "hadAway": null,
-      "lines": [
-        {
-          "line": "2.5",
-          "over": 1.91,
-          "under": 1.83,
-          "high": 1.91,
-          "low": 1.83,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 2.5,
-        "over": 1.91,
-        "under": 1.83
-      },
-      "line": "2.5",
-      "oddsHigh": 1.91,
-      "oddsLow": 1.83,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 2.5,
-          "over": 1.91,
-          "under": 1.83
-        }
-      ],
-      "openLine": "2.5",
-      "openHigh": 1.91,
-      "openLow": 1.8,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 1.99,
-      "xgTotal": 1.99
-    },
-    {
-      "id": "GLB-401937447",
-      "code": "GLB-7447",
-      "isGlobalBackfill": true,
-      "league": "MLS",
-      "leagueEn": "MLS",
-      "home": "Vancouver Whitecaps",
-      "homeEn": "Vancouver Whitecaps",
-      "away": "San Jose Earthquakes",
-      "awayEn": "San Jose Earthquakes",
-      "kickoff": "2026-12-06T23:30Z",
-      "hadHome": 1.37,
-      "hadDraw": 5.0,
-      "hadAway": null,
-      "lines": [
-        {
-          "line": "3.5",
-          "over": 2.25,
-          "under": 1.62,
-          "high": 2.25,
-          "low": 1.62,
-          "isMain": true
-        }
-      ],
-      "espnQuote": {
-        "book": "Global Market",
-        "line": 3.5,
-        "over": 2.25,
-        "under": 1.62
-      },
-      "line": "3.5",
-      "oddsHigh": 2.25,
-      "oddsLow": 1.62,
-      "hasHilo": true,
-      "sharpQuotes": [
-        {
-          "book": "Global Market",
-          "line": 3.5,
-          "over": 2.25,
-          "under": 1.62
-        }
-      ],
-      "openLine": "3.5",
-      "openHigh": 2.25,
-      "openLow": 1.65,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.131,
-      "xgTotal": 3.131
-    },
     {
       "id": "GLB-401937487",
       "code": "GLB-7487",
@@ -553,41 +14,41 @@
       "away": "Boca Juniors",
       "awayEn": "Boca Juniors",
       "kickoff": "2026-12-07T01:00Z",
-      "hadHome": 3.05,
+      "hadHome": 3.25,
       "hadDraw": 2.95,
-      "hadAway": 2.55,
+      "hadAway": 2.4,
       "lines": [
         {
-          "line": "1.5",
-          "over": 1.5,
-          "under": 2.5,
-          "high": 1.5,
-          "low": 2.5,
+          "line": "2.5",
+          "over": 2.4,
+          "under": 1.54,
+          "high": 2.4,
+          "low": 1.54,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
-        "line": 1.5,
-        "over": 1.5,
-        "under": 2.5
+        "line": 2.5,
+        "over": 2.4,
+        "under": 1.54
       },
-      "line": "1.5",
-      "oddsHigh": 1.5,
-      "oddsLow": 2.5,
+      "line": "2.5",
+      "oddsHigh": 2.4,
+      "oddsLow": 1.54,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
-          "line": 1.5,
-          "over": 1.5,
-          "under": 2.5
+          "line": 2.5,
+          "over": 2.4,
+          "under": 1.54
         }
       ],
       "openLine": "2.5",
       "openHigh": 2.25,
       "openLow": 1.57,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.296,
       "xgTotal": 2.296
     },
@@ -602,41 +63,41 @@
       "away": "Monterrey",
       "awayEn": "Monterrey",
       "kickoff": "2026-12-07T02:07Z",
-      "hadHome": 1.91,
-      "hadDraw": 3.5,
+      "hadHome": 1.8,
+      "hadDraw": 3.85,
       "hadAway": 4.1,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.91,
-          "under": 1.83,
-          "high": 1.91,
-          "low": 1.83,
+          "over": 1.87,
+          "under": 1.87,
+          "high": 1.87,
+          "low": 1.87,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 2.5,
-        "over": 1.91,
-        "under": 1.83
+        "over": 1.87,
+        "under": 1.87
       },
       "line": "2.5",
-      "oddsHigh": 1.91,
-      "oddsLow": 1.83,
+      "oddsHigh": 1.87,
+      "oddsLow": 1.87,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
-          "over": 1.91,
-          "under": 1.83
+          "over": 1.87,
+          "under": 1.87
         }
       ],
       "openLine": "2.5",
       "openHigh": 1.83,
       "openLow": 1.87,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.726,
       "xgTotal": 2.726
     },
@@ -685,7 +146,7 @@
       "openLine": "2.5",
       "openHigh": 1.83,
       "openLow": 1.83,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.894,
       "xgTotal": 2.894
     },
@@ -700,9 +161,9 @@
       "away": "Cádiz",
       "awayEn": "Cádiz",
       "kickoff": "2026-12-07T15:15Z",
-      "hadHome": 1.95,
-      "hadDraw": 3.45,
-      "hadAway": 4.0,
+      "hadHome": 2.0,
+      "hadDraw": 3.4,
+      "hadAway": 3.85,
       "lines": [
         {
           "line": "2.5",
@@ -734,9 +195,9 @@
       "openLine": "2.5",
       "openHigh": 2.05,
       "openLow": 1.69,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.608,
-      "xgTotal": 2.608
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.622,
+      "xgTotal": 2.622
     },
     {
       "id": "GLB-401883098",
@@ -783,9 +244,9 @@
       "openLine": "3.5",
       "openHigh": 2.15,
       "openLow": 1.62,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.614,
-      "xgTotal": 3.614
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 3.638,
+      "xgTotal": 3.638
     },
     {
       "id": "GLB-401875011",
@@ -798,43 +259,43 @@
       "away": "Sassuolo",
       "awayEn": "Sassuolo",
       "kickoff": "2026-12-07T17:30Z",
-      "hadHome": 2.15,
-      "hadDraw": 3.35,
-      "hadAway": 3.15,
+      "hadHome": 2.2,
+      "hadDraw": 3.3,
+      "hadAway": 3.05,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.8,
-          "under": 2.0,
-          "high": 1.8,
-          "low": 2.0,
+          "over": 1.83,
+          "under": 1.95,
+          "high": 1.83,
+          "low": 1.95,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 2.5,
-        "over": 1.8,
-        "under": 2.0
+        "over": 1.83,
+        "under": 1.95
       },
       "line": "2.5",
-      "oddsHigh": 1.8,
-      "oddsLow": 2.0,
+      "oddsHigh": 1.83,
+      "oddsLow": 1.95,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
-          "over": 1.8,
-          "under": 2.0
+          "over": 1.83,
+          "under": 1.95
         }
       ],
       "openLine": "2.5",
       "openHigh": 1.77,
       "openLow": 2.05,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.78,
-      "xgTotal": 2.78
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.782,
+      "xgTotal": 2.782
     },
     {
       "id": "GLB-401875831",
@@ -847,31 +308,43 @@
       "away": "Almere City",
       "awayEn": "Almere City",
       "kickoff": "2026-12-07T19:00Z",
-      "hadHome": null,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 3.7,
+      "hadDraw": 4.4,
+      "hadAway": 1.77,
       "lines": [
         {
-          "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "line": "3.5",
+          "over": 1.83,
+          "under": 1.91,
+          "high": 1.83,
+          "low": 1.91,
           "isMain": true
         }
       ],
-      "espnQuote": null,
-      "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.83,
+        "under": 1.91
+      },
+      "line": "3.5",
+      "oddsHigh": 1.83,
+      "oddsLow": 1.91,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.83,
+          "under": 1.91
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.746,
-      "xgTotal": 3.746
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 3.753,
+      "xgTotal": 3.753
     },
     {
       "id": "GLB-401875832",
@@ -884,31 +357,43 @@
       "away": "TOP Oss",
       "awayEn": "TOP Oss",
       "kickoff": "2026-12-07T19:00Z",
-      "hadHome": null,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 1.67,
+      "hadDraw": 4.5,
+      "hadAway": 4.3,
       "lines": [
         {
-          "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "line": "3.5",
+          "over": 1.87,
+          "under": 1.87,
+          "high": 1.87,
+          "low": 1.87,
           "isMain": true
         }
       ],
-      "espnQuote": null,
-      "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 1.87,
+        "under": 1.87
+      },
+      "line": "3.5",
+      "oddsHigh": 1.87,
+      "oddsLow": 1.87,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 1.87,
+          "under": 1.87
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.547,
-      "xgTotal": 3.547
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 3.553,
+      "xgTotal": 3.553
     },
     {
       "id": "GLB-401875834",
@@ -921,31 +406,43 @@
       "away": "Vitesse",
       "awayEn": "Vitesse",
       "kickoff": "2026-12-07T19:00Z",
-      "hadHome": null,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 2.7,
+      "hadDraw": 3.5,
+      "hadAway": 2.45,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "over": 1.69,
+          "under": 2.1,
+          "high": 1.69,
+          "low": 2.1,
           "isMain": true
         }
       ],
-      "espnQuote": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.69,
+        "under": 2.1
+      },
       "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "oddsHigh": 1.69,
+      "oddsLow": 2.1,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.69,
+          "under": 2.1
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.962,
-      "xgTotal": 2.962
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.967,
+      "xgTotal": 2.967
     },
     {
       "id": "GLB-401876068",
@@ -958,43 +455,43 @@
       "away": "De Graafschap",
       "awayEn": "De Graafschap",
       "kickoff": "2026-12-07T19:00Z",
-      "hadHome": 3.35,
-      "hadDraw": 4.0,
-      "hadAway": 1.87,
+      "hadHome": 3.45,
+      "hadDraw": 4.1,
+      "hadAway": 1.91,
       "lines": [
         {
           "line": "3.5",
-          "over": 1.74,
-          "under": 1.95,
-          "high": 1.74,
-          "low": 1.95,
+          "over": 1.83,
+          "under": 1.91,
+          "high": 1.83,
+          "low": 1.91,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 3.5,
-        "over": 1.74,
-        "under": 1.95
+        "over": 1.83,
+        "under": 1.91
       },
       "line": "3.5",
-      "oddsHigh": 1.74,
-      "oddsLow": 1.95,
+      "oddsHigh": 1.83,
+      "oddsLow": 1.91,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
-          "over": 1.74,
-          "under": 1.95
+          "over": 1.83,
+          "under": 1.91
         }
       ],
       "openLine": "3.5",
       "openHigh": 1.74,
       "openLow": 1.95,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.955,
-      "xgTotal": 2.955
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.96,
+      "xgTotal": 2.96
     },
     {
       "id": "GLB-401875107",
@@ -1041,9 +538,9 @@
       "openLine": "2.5",
       "openHigh": 1.71,
       "openLow": 2.1,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.603,
-      "xgTotal": 2.603
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.605,
+      "xgTotal": 2.605
     },
     {
       "id": "GLB-401876675",
@@ -1056,15 +553,15 @@
       "away": "Stade de Reims",
       "awayEn": "Stade de Reims",
       "kickoff": "2026-12-07T19:45Z",
-      "hadHome": 2.8,
-      "hadDraw": 3.45,
-      "hadAway": 2.4,
+      "hadHome": 2.85,
+      "hadDraw": 3.5,
+      "hadAway": 2.35,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.57,
+          "over": 1.59,
           "under": 2.25,
-          "high": 1.57,
+          "high": 1.59,
           "low": 2.25,
           "isMain": true
         }
@@ -1072,25 +569,25 @@
       "espnQuote": {
         "book": "Global Market",
         "line": 2.5,
-        "over": 1.57,
+        "over": 1.59,
         "under": 2.25
       },
       "line": "2.5",
-      "oddsHigh": 1.57,
+      "oddsHigh": 1.59,
       "oddsLow": 2.25,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
-          "over": 1.57,
+          "over": 1.59,
           "under": 2.25
         }
       ],
       "openLine": "2.5",
       "openHigh": 1.57,
       "openLow": 2.25,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.449,
       "xgTotal": 3.449
     },
@@ -1105,7 +602,7 @@
       "away": "Málaga",
       "awayEn": "Málaga",
       "kickoff": "2026-12-07T20:00Z",
-      "hadHome": 1.44,
+      "hadHome": 1.45,
       "hadDraw": 4.6,
       "hadAway": null,
       "lines": [
@@ -1139,9 +636,9 @@
       "openLine": "2.5",
       "openHigh": 1.77,
       "openLow": 2.05,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.063,
-      "xgTotal": 3.063
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 3.041,
+      "xgTotal": 3.041
     },
     {
       "id": "GLB-401878317",
@@ -1154,16 +651,16 @@
       "away": "Rangers",
       "awayEn": "Rangers",
       "kickoff": "2026-12-07T20:00Z",
-      "hadHome": 4.9,
-      "hadDraw": 4.2,
-      "hadAway": 1.61,
+      "hadHome": null,
+      "hadDraw": 4.3,
+      "hadAway": 1.57,
       "lines": [
         {
           "line": "2.5",
           "over": 1.61,
-          "under": 2.2,
+          "under": 2.25,
           "high": 1.61,
-          "low": 2.2,
+          "low": 2.25,
           "isMain": true
         }
       ],
@@ -1171,24 +668,24 @@
         "book": "Global Market",
         "line": 2.5,
         "over": 1.61,
-        "under": 2.2
+        "under": 2.25
       },
       "line": "2.5",
       "oddsHigh": 1.61,
-      "oddsLow": 2.2,
+      "oddsLow": 2.25,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
           "over": 1.61,
-          "under": 2.2
+          "under": 2.25
         }
       ],
       "openLine": "2.5",
       "openHigh": 1.56,
       "openLow": 2.3,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.656,
       "xgTotal": 2.656
     },
@@ -1203,15 +700,15 @@
       "away": "Moreirense",
       "awayEn": "Moreirense",
       "kickoff": "2026-12-07T20:15Z",
-      "hadHome": 1.83,
-      "hadDraw": 3.45,
-      "hadAway": 4.2,
+      "hadHome": 1.87,
+      "hadDraw": 3.5,
+      "hadAway": 4.3,
       "lines": [
         {
           "line": "2.5",
-          "over": 2.0,
+          "over": 2.05,
           "under": 1.71,
-          "high": 2.0,
+          "high": 2.05,
           "low": 1.71,
           "isMain": true
         }
@@ -1219,27 +716,27 @@
       "espnQuote": {
         "book": "Global Market",
         "line": 2.5,
-        "over": 2.0,
+        "over": 2.05,
         "under": 1.71
       },
       "line": "2.5",
-      "oddsHigh": 2.0,
+      "oddsHigh": 2.05,
       "oddsLow": 1.71,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
-          "over": 2.0,
+          "over": 2.05,
           "under": 1.71
         }
       ],
       "openLine": "2.5",
       "openHigh": 2.0,
       "openLow": 1.71,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.732,
-      "xgTotal": 2.732
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.742,
+      "xgTotal": 2.742
     },
     {
       "id": "GLB-401899507",
@@ -1286,9 +783,9 @@
       "openLine": "2.5",
       "openHigh": 1.69,
       "openLow": 2.05,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.511,
-      "xgTotal": 2.511
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.51,
+      "xgTotal": 2.51
     },
     {
       "id": "GLB-401899502",
@@ -1335,9 +832,9 @@
       "openLine": "2.5",
       "openHigh": 1.8,
       "openLow": 1.91,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.011,
-      "xgTotal": 3.011
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 3.009,
+      "xgTotal": 3.009
     },
     {
       "id": "GLB-401899506",
@@ -1384,9 +881,9 @@
       "openLine": "2.5",
       "openHigh": 1.91,
       "openLow": 1.8,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.349,
-      "xgTotal": 2.349
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.347,
+      "xgTotal": 2.347
     },
     {
       "id": "GLB-401899508",
@@ -1433,9 +930,9 @@
       "openLine": "2.5",
       "openHigh": 1.71,
       "openLow": 2.0,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.54,
-      "xgTotal": 2.54
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.539,
+      "xgTotal": 2.539
     },
     {
       "id": "GLB-401915290",
@@ -1482,7 +979,7 @@
       "openLine": "3.5",
       "openHigh": 1.91,
       "openLow": 1.87,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.669,
       "xgTotal": 3.669
     },
@@ -1531,7 +1028,7 @@
       "openLine": "3.5",
       "openHigh": 1.62,
       "openLow": 2.25,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 4.089,
       "xgTotal": 4.089
     },
@@ -1546,31 +1043,43 @@
       "away": "RKC Waalwijk",
       "awayEn": "RKC Waalwijk",
       "kickoff": "2026-12-08T17:45Z",
-      "hadHome": null,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 2.45,
+      "hadDraw": 3.9,
+      "hadAway": 2.4,
       "lines": [
         {
-          "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "line": "3.5",
+          "over": 2.05,
+          "under": 1.67,
+          "high": 2.05,
+          "low": 1.67,
           "isMain": true
         }
       ],
-      "espnQuote": null,
-      "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.05,
+        "under": 1.67
+      },
+      "line": "3.5",
+      "oddsHigh": 2.05,
+      "oddsLow": 1.67,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.05,
+          "under": 1.67
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 3.593,
-      "xgTotal": 3.593
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 3.599,
+      "xgTotal": 3.599
     },
     {
       "id": "GLB-401899500",
@@ -1617,9 +1126,9 @@
       "openLine": "2.5",
       "openHigh": 1.91,
       "openLow": 1.8,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.754,
-      "xgTotal": 2.754
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.752,
+      "xgTotal": 2.752
     },
     {
       "id": "GLB-401880105",
@@ -1666,7 +1175,7 @@
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.215,
       "xgTotal": 2.215
     },
@@ -1688,9 +1197,9 @@
         {
           "line": "3.5",
           "over": 2.25,
-          "under": 1.65,
+          "under": 1.62,
           "high": 2.25,
-          "low": 1.65,
+          "low": 1.62,
           "isMain": true
         }
       ],
@@ -1698,24 +1207,24 @@
         "book": "Global Market",
         "line": 3.5,
         "over": 2.25,
-        "under": 1.65
+        "under": 1.62
       },
       "line": "3.5",
       "oddsHigh": 2.25,
-      "oddsLow": 1.65,
+      "oddsLow": 1.62,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
           "over": 2.25,
-          "under": 1.65
+          "under": 1.62
         }
       ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.302,
       "xgTotal": 3.302
     },
@@ -1730,41 +1239,41 @@
       "away": "Bolton Wanderers",
       "awayEn": "Bolton Wanderers",
       "kickoff": "2026-12-08T19:45Z",
-      "hadHome": 1.71,
+      "hadHome": 1.69,
       "hadDraw": 4.2,
-      "hadAway": 4.4,
+      "hadAway": 4.5,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.62,
-          "under": 2.25,
-          "high": 1.62,
-          "low": 2.25,
+          "over": 1.61,
+          "under": 2.3,
+          "high": 1.61,
+          "low": 2.3,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 2.5,
-        "over": 1.62,
-        "under": 2.25
+        "over": 1.61,
+        "under": 2.3
       },
       "line": "2.5",
-      "oddsHigh": 1.62,
-      "oddsLow": 2.25,
+      "oddsHigh": 1.61,
+      "oddsLow": 2.3,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
-          "over": 1.62,
-          "under": 2.25
+          "over": 1.61,
+          "under": 2.3
         }
       ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.443,
       "xgTotal": 3.443
     },
@@ -1813,7 +1322,7 @@
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.568,
       "xgTotal": 2.568
     },
@@ -1862,7 +1371,7 @@
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.822,
       "xgTotal": 2.822
     },
@@ -1911,7 +1420,7 @@
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.306,
       "xgTotal": 3.306
     },
@@ -1960,7 +1469,7 @@
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.414,
       "xgTotal": 3.414
     },
@@ -1975,8 +1484,8 @@
       "away": "Watford",
       "awayEn": "Watford",
       "kickoff": "2026-12-08T20:00Z",
-      "hadHome": 1.54,
-      "hadDraw": 4.4,
+      "hadHome": 1.51,
+      "hadDraw": 4.5,
       "hadAway": null,
       "lines": [
         {
@@ -2009,7 +1518,7 @@
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.611,
       "xgTotal": 2.611
     },
@@ -2030,35 +1539,35 @@
       "lines": [
         {
           "line": "3.5",
-          "over": 1.65,
-          "under": 2.25,
-          "high": 1.65,
-          "low": 2.25,
+          "over": 1.62,
+          "under": 2.3,
+          "high": 1.62,
+          "low": 2.3,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 3.5,
-        "over": 1.65,
-        "under": 2.25
+        "over": 1.62,
+        "under": 2.3
       },
       "line": "3.5",
-      "oddsHigh": 1.65,
-      "oddsLow": 2.25,
+      "oddsHigh": 1.62,
+      "oddsLow": 2.3,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
-          "over": 1.65,
-          "under": 2.25
+          "over": 1.62,
+          "under": 2.3
         }
       ],
       "openLine": "3.5",
       "openHigh": 1.62,
       "openLow": 2.25,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.637,
       "xgTotal": 3.637
     },
@@ -2079,35 +1588,35 @@
       "lines": [
         {
           "line": "3.5",
-          "over": 1.65,
-          "under": 2.25,
-          "high": 1.65,
-          "low": 2.25,
+          "over": 1.67,
+          "under": 2.2,
+          "high": 1.67,
+          "low": 2.2,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 3.5,
-        "over": 1.65,
-        "under": 2.25
+        "over": 1.67,
+        "under": 2.2
       },
       "line": "3.5",
-      "oddsHigh": 1.65,
-      "oddsLow": 2.25,
+      "oddsHigh": 1.67,
+      "oddsLow": 2.2,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
-          "over": 1.65,
-          "under": 2.25
+          "over": 1.67,
+          "under": 2.2
         }
       ],
       "openLine": "3.5",
       "openHigh": 1.59,
       "openLow": 2.3,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 4.677,
       "xgTotal": 4.677
     },
@@ -2156,7 +1665,7 @@
       "openLine": "3.5",
       "openHigh": 2.15,
       "openLow": 1.67,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 4.497,
       "xgTotal": 4.497
     },
@@ -2205,7 +1714,7 @@
       "openLine": "3.5",
       "openHigh": 2.0,
       "openLow": 1.77,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 4.147,
       "xgTotal": 4.147
     },
@@ -2226,9 +1735,9 @@
       "lines": [
         {
           "line": "3.5",
-          "over": 2.1,
+          "over": 2.05,
           "under": 1.74,
-          "high": 2.1,
+          "high": 2.05,
           "low": 1.74,
           "isMain": true
         }
@@ -2236,25 +1745,25 @@
       "espnQuote": {
         "book": "Global Market",
         "line": 3.5,
-        "over": 2.1,
+        "over": 2.05,
         "under": 1.74
       },
       "line": "3.5",
-      "oddsHigh": 2.1,
+      "oddsHigh": 2.05,
       "oddsLow": 1.74,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
-          "over": 2.1,
+          "over": 2.05,
           "under": 1.74
         }
       ],
       "openLine": "3.5",
       "openHigh": 2.1,
       "openLow": 1.69,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.745,
       "xgTotal": 3.745
     },
@@ -2276,9 +1785,9 @@
         {
           "line": "3.5",
           "over": 2.3,
-          "under": 1.62,
+          "under": 1.61,
           "high": 2.3,
-          "low": 1.62,
+          "low": 1.61,
           "isMain": true
         }
       ],
@@ -2286,24 +1795,24 @@
         "book": "Global Market",
         "line": 3.5,
         "over": 2.3,
-        "under": 1.62
+        "under": 1.61
       },
       "line": "3.5",
       "oddsHigh": 2.3,
-      "oddsLow": 1.62,
+      "oddsLow": 1.61,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
           "over": 2.3,
-          "under": 1.62
+          "under": 1.61
         }
       ],
       "openLine": "3.5",
       "openHigh": 2.3,
       "openLow": 1.61,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.489,
       "xgTotal": 3.489
     },
@@ -2352,7 +1861,7 @@
       "openLine": "3.5",
       "openHigh": 1.83,
       "openLow": 1.91,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 4.003,
       "xgTotal": 4.003
     },
@@ -2367,9 +1876,9 @@
       "away": "Shakhtar Donetsk",
       "awayEn": "Shakhtar Donetsk",
       "kickoff": "2026-12-09T17:45Z",
-      "hadHome": 4.9,
+      "hadHome": 5.0,
       "hadDraw": 4.2,
-      "hadAway": 1.62,
+      "hadAway": 1.65,
       "lines": [
         {
           "line": "2.5",
@@ -2401,7 +1910,7 @@
       "openLine": "2.5",
       "openHigh": 1.61,
       "openLow": 2.3,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.843,
       "xgTotal": 2.843
     },
@@ -2416,16 +1925,16 @@
       "away": "Como",
       "awayEn": "Como",
       "kickoff": "2026-12-09T17:45Z",
-      "hadHome": 2.65,
-      "hadDraw": 3.75,
-      "hadAway": 2.4,
+      "hadHome": 2.7,
+      "hadDraw": 3.8,
+      "hadAway": 2.45,
       "lines": [
         {
           "line": "3.5",
           "over": 2.3,
-          "under": 1.59,
+          "under": 1.61,
           "high": 2.3,
-          "low": 1.59,
+          "low": 1.61,
           "isMain": true
         }
       ],
@@ -2433,26 +1942,75 @@
         "book": "Global Market",
         "line": 3.5,
         "over": 2.3,
-        "under": 1.59
+        "under": 1.61
       },
       "line": "3.5",
       "oddsHigh": 2.3,
-      "oddsLow": 1.59,
+      "oddsLow": 1.61,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
           "over": 2.3,
-          "under": 1.59
+          "under": 1.61
         }
       ],
       "openLine": "3.5",
       "openHigh": 2.3,
       "openLow": 1.59,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.947,
       "xgTotal": 3.947
+    },
+    {
+      "id": "GLB-401899503",
+      "code": "GLB-9503",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "Hellas Verona",
+      "homeEn": "Hellas Verona",
+      "away": "US Avellino",
+      "awayEn": "US Avellino",
+      "kickoff": "2026-12-09T18:00Z",
+      "hadHome": 1.74,
+      "hadDraw": 3.8,
+      "hadAway": 4.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.77,
+          "under": 1.95,
+          "high": 1.77,
+          "low": 1.95,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.77,
+        "under": 1.95
+      },
+      "line": "2.5",
+      "oddsHigh": 1.77,
+      "oddsLow": 1.95,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.77,
+          "under": 1.95
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.77,
+      "openLow": 1.95,
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.767,
+      "xgTotal": 2.767
     },
     {
       "id": "GLB-401882849",
@@ -2499,9 +2057,205 @@
       "openLine": "2.5",
       "openHigh": 2.1,
       "openLow": 1.74,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.66,
-      "xgTotal": 2.66
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.642,
+      "xgTotal": 2.642
+    },
+    {
+      "id": "GLB-401899501",
+      "code": "GLB-9501",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "Palermo",
+      "homeEn": "Palermo",
+      "away": "Cremonese",
+      "awayEn": "Cremonese",
+      "kickoff": "2026-12-09T19:00Z",
+      "hadHome": 1.87,
+      "hadDraw": 3.7,
+      "hadAway": 3.8,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.69,
+          "under": 2.05,
+          "high": 1.69,
+          "low": 2.05,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.69,
+        "under": 2.05
+      },
+      "line": "2.5",
+      "oddsHigh": 1.69,
+      "oddsLow": 2.05,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.69,
+          "under": 2.05
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.69,
+      "openLow": 2.05,
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.943,
+      "xgTotal": 2.943
+    },
+    {
+      "id": "GLB-401899504",
+      "code": "GLB-9504",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "Empoli",
+      "homeEn": "Empoli",
+      "away": "Sudtirol",
+      "awayEn": "Sudtirol",
+      "kickoff": "2026-12-09T19:00Z",
+      "hadHome": 2.45,
+      "hadDraw": 3.15,
+      "hadAway": 2.85,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.0,
+          "under": 1.74,
+          "high": 2.0,
+          "low": 1.74,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.74
+      },
+      "line": "2.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.74,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.74
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.0,
+      "openLow": 1.74,
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.503,
+      "xgTotal": 2.503
+    },
+    {
+      "id": "GLB-401899505",
+      "code": "GLB-9505",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "Catanzaro",
+      "homeEn": "Catanzaro",
+      "away": "Virtus Entella",
+      "awayEn": "Virtus Entella",
+      "kickoff": "2026-12-09T19:00Z",
+      "hadHome": 2.3,
+      "hadDraw": 3.0,
+      "hadAway": 3.3,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 1.95,
+          "under": 1.74,
+          "high": 1.95,
+          "low": 1.74,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.95,
+        "under": 1.74
+      },
+      "line": "2.5",
+      "oddsHigh": 1.95,
+      "oddsLow": 1.74,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.95,
+          "under": 1.74
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 1.95,
+      "openLow": 1.74,
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.597,
+      "xgTotal": 2.597
+    },
+    {
+      "id": "GLB-401899509",
+      "code": "GLB-9509",
+      "isGlobalBackfill": true,
+      "league": "Italian Serie B",
+      "leagueEn": "Italian Serie B",
+      "home": "Arezzo",
+      "homeEn": "Arezzo",
+      "away": "Cesena",
+      "awayEn": "Cesena",
+      "kickoff": "2026-12-09T19:00Z",
+      "hadHome": 2.95,
+      "hadDraw": 3.1,
+      "hadAway": 2.4,
+      "lines": [
+        {
+          "line": "2.5",
+          "over": 2.0,
+          "under": 1.71,
+          "high": 2.0,
+          "low": 1.71,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.71
+      },
+      "line": "2.5",
+      "oddsHigh": 2.0,
+      "oddsLow": 1.71,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.71
+        }
+      ],
+      "openLine": "2.5",
+      "openHigh": 2.0,
+      "openLow": 1.71,
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.46,
+      "xgTotal": 2.46
     },
     {
       "id": "GLB-401880102",
@@ -2514,29 +2268,41 @@
       "away": "Portsmouth",
       "awayEn": "Portsmouth",
       "kickoff": "2026-12-09T19:45Z",
-      "hadHome": null,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 3.1,
+      "hadDraw": 3.2,
+      "hadAway": 2.4,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "over": 2.1,
+          "under": 1.71,
+          "high": 2.1,
+          "low": 1.71,
           "isMain": true
         }
       ],
-      "espnQuote": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.1,
+        "under": 1.71
+      },
       "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "oddsHigh": 2.1,
+      "oddsLow": 1.71,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.1,
+          "under": 1.71
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.379,
       "xgTotal": 2.379
     },
@@ -2551,16 +2317,16 @@
       "away": "Stoke City",
       "awayEn": "Stoke City",
       "kickoff": "2026-12-09T19:45Z",
-      "hadHome": 3.05,
-      "hadDraw": 3.3,
+      "hadHome": 3.1,
+      "hadDraw": 3.35,
       "hadAway": 2.35,
       "lines": [
         {
           "line": "2.5",
           "over": 2.05,
-          "under": 1.71,
+          "under": 1.74,
           "high": 2.05,
-          "low": 1.71,
+          "low": 1.74,
           "isMain": true
         }
       ],
@@ -2568,24 +2334,24 @@
         "book": "Global Market",
         "line": 2.5,
         "over": 2.05,
-        "under": 1.71
+        "under": 1.74
       },
       "line": "2.5",
       "oddsHigh": 2.05,
-      "oddsLow": 1.71,
+      "oddsLow": 1.74,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
           "over": 2.05,
-          "under": 1.71
+          "under": 1.74
         }
       ],
       "openLine": "2.5",
       "openHigh": 2.05,
       "openLow": 1.71,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.511,
       "xgTotal": 2.511
     },
@@ -2600,16 +2366,16 @@
       "away": "Bristol City",
       "awayEn": "Bristol City",
       "kickoff": "2026-12-09T19:45Z",
-      "hadHome": 2.6,
-      "hadDraw": 3.4,
-      "hadAway": 2.6,
+      "hadHome": 2.65,
+      "hadDraw": 3.45,
+      "hadAway": 2.65,
       "lines": [
         {
           "line": "2.5",
           "over": 1.91,
-          "under": 1.83,
+          "under": 1.87,
           "high": 1.91,
-          "low": 1.83,
+          "low": 1.87,
           "isMain": true
         }
       ],
@@ -2617,24 +2383,24 @@
         "book": "Global Market",
         "line": 2.5,
         "over": 1.91,
-        "under": 1.83
+        "under": 1.87
       },
       "line": "2.5",
       "oddsHigh": 1.91,
-      "oddsLow": 1.83,
+      "oddsLow": 1.87,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
           "over": 1.91,
-          "under": 1.83
+          "under": 1.87
         }
       ],
       "openLine": "2.5",
       "openHigh": 1.91,
       "openLow": 1.83,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.434,
       "xgTotal": 2.434
     },
@@ -2649,29 +2415,41 @@
       "away": "Burnley",
       "awayEn": "Burnley",
       "kickoff": "2026-12-09T20:00Z",
-      "hadHome": null,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 1.67,
+      "hadDraw": 4.3,
+      "hadAway": 4.7,
       "lines": [
         {
-          "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "line": "3.5",
+          "over": 2.25,
+          "under": 1.62,
+          "high": 2.25,
+          "low": 1.62,
           "isMain": true
         }
       ],
-      "espnQuote": null,
-      "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.25,
+        "under": 1.62
+      },
+      "line": "3.5",
+      "oddsHigh": 2.25,
+      "oddsLow": 1.62,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.25,
+          "under": 1.62
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.353,
       "xgTotal": 3.353
     },
@@ -2686,31 +2464,43 @@
       "away": "Eibar",
       "awayEn": "Eibar",
       "kickoff": "2026-12-09T20:00Z",
-      "hadHome": null,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 1.67,
+      "hadDraw": 3.95,
+      "hadAway": 4.6,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "over": 1.65,
+          "under": 2.1,
+          "high": 1.65,
+          "low": 2.1,
           "isMain": true
         }
       ],
-      "espnQuote": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 1.65,
+        "under": 2.1
+      },
       "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "oddsHigh": 1.65,
+      "oddsLow": 2.1,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 1.65,
+          "under": 2.1
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.119,
-      "xgTotal": 2.119
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.129,
+      "xgTotal": 2.129
     },
     {
       "id": "GLB-401883122",
@@ -2723,31 +2513,43 @@
       "away": "Mallorca",
       "awayEn": "Mallorca",
       "kickoff": "2026-12-09T20:00Z",
-      "hadHome": null,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 2.4,
+      "hadDraw": 3.25,
+      "hadAway": 2.9,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "over": 2.0,
+          "under": 1.74,
+          "high": 2.0,
+          "low": 1.74,
           "isMain": true
         }
       ],
-      "espnQuote": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.0,
+        "under": 1.74
+      },
       "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "oddsHigh": 2.0,
+      "oddsLow": 1.74,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.0,
+          "under": 1.74
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.388,
-      "xgTotal": 2.388
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.4,
+      "xgTotal": 2.4
     },
     {
       "id": "GLB-401883142",
@@ -2760,31 +2562,43 @@
       "away": "Tenerife",
       "awayEn": "Tenerife",
       "kickoff": "2026-12-09T20:00Z",
-      "hadHome": 1.8,
-      "hadDraw": null,
-      "hadAway": null,
+      "hadHome": 1.95,
+      "hadDraw": 3.25,
+      "hadAway": 3.95,
       "lines": [
         {
           "line": "2.5",
-          "over": 1.88,
-          "under": 1.88,
-          "high": 1.88,
-          "low": 1.88,
+          "over": 2.2,
+          "under": 1.61,
+          "high": 2.2,
+          "low": 1.61,
           "isMain": true
         }
       ],
-      "espnQuote": null,
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 2.5,
+        "over": 2.2,
+        "under": 1.61
+      },
       "line": "2.5",
-      "oddsHigh": 1.88,
-      "oddsLow": 1.88,
+      "oddsHigh": 2.2,
+      "oddsLow": 1.61,
       "hasHilo": true,
-      "sharpQuotes": [],
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 2.5,
+          "over": 2.2,
+          "under": 1.61
+        }
+      ],
       "openLine": "2.5",
       "openHigh": 1.88,
       "openLow": 1.88,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
-      "formGoals": 2.652,
-      "xgTotal": 2.652
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
+      "formGoals": 2.545,
+      "xgTotal": 2.545
     },
     {
       "id": "GLB-401915281",
@@ -2798,15 +2612,15 @@
       "awayEn": "Fenerbahce",
       "kickoff": "2026-12-09T20:00Z",
       "hadHome": 2.75,
-      "hadDraw": 3.75,
+      "hadDraw": 3.8,
       "hadAway": 2.35,
       "lines": [
         {
           "line": "3.5",
           "over": 2.2,
-          "under": 1.65,
+          "under": 1.67,
           "high": 2.2,
-          "low": 1.65,
+          "low": 1.67,
           "isMain": true
         }
       ],
@@ -2814,24 +2628,24 @@
         "book": "Global Market",
         "line": 3.5,
         "over": 2.2,
-        "under": 1.65
+        "under": 1.67
       },
       "line": "3.5",
       "oddsHigh": 2.2,
-      "oddsLow": 1.65,
+      "oddsLow": 1.67,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
           "over": 2.2,
-          "under": 1.65
+          "under": 1.67
         }
       ],
       "openLine": "3.5",
       "openHigh": 2.2,
       "openLow": 1.65,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.816,
       "xgTotal": 3.816
     },
@@ -2846,16 +2660,16 @@
       "away": "Lille",
       "awayEn": "Lille",
       "kickoff": "2026-12-09T20:00Z",
-      "hadHome": 1.71,
-      "hadDraw": 4.3,
-      "hadAway": 4.2,
+      "hadHome": 1.8,
+      "hadDraw": 4.2,
+      "hadAway": 4.0,
       "lines": [
         {
           "line": "3.5",
           "over": 2.15,
-          "under": 1.67,
+          "under": 1.69,
           "high": 2.15,
-          "low": 1.67,
+          "low": 1.69,
           "isMain": true
         }
       ],
@@ -2863,24 +2677,24 @@
         "book": "Global Market",
         "line": 3.5,
         "over": 2.15,
-        "under": 1.67
+        "under": 1.69
       },
       "line": "3.5",
       "oddsHigh": 2.15,
-      "oddsLow": 1.67,
+      "oddsLow": 1.69,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
           "over": 2.15,
-          "under": 1.67
+          "under": 1.69
         }
       ],
       "openLine": "3.5",
       "openHigh": 2.15,
       "openLow": 1.67,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.131,
       "xgTotal": 3.131
     },
@@ -2895,16 +2709,16 @@
       "away": "Atlético Madrid",
       "awayEn": "Atlético Madrid",
       "kickoff": "2026-12-09T20:00Z",
-      "hadHome": 3.3,
-      "hadDraw": 4.1,
+      "hadHome": 3.35,
+      "hadDraw": 4.2,
       "hadAway": 1.95,
       "lines": [
         {
           "line": "3.5",
           "over": 2.0,
-          "under": 1.77,
+          "under": 1.8,
           "high": 2.0,
-          "low": 1.77,
+          "low": 1.8,
           "isMain": true
         }
       ],
@@ -2912,24 +2726,24 @@
         "book": "Global Market",
         "line": 3.5,
         "over": 2.0,
-        "under": 1.77
+        "under": 1.8
       },
       "line": "3.5",
       "oddsHigh": 2.0,
-      "oddsLow": 1.77,
+      "oddsLow": 1.8,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
           "over": 2.0,
-          "under": 1.77
+          "under": 1.8
         }
       ],
       "openLine": "3.5",
       "openHigh": 2.0,
       "openLow": 1.77,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.606,
       "xgTotal": 2.606
     },
@@ -2944,41 +2758,41 @@
       "away": "Real Madrid",
       "awayEn": "Real Madrid",
       "kickoff": "2026-12-09T20:00Z",
-      "hadHome": 2.2,
-      "hadDraw": 3.9,
-      "hadAway": 2.85,
+      "hadHome": 2.25,
+      "hadDraw": 3.95,
+      "hadAway": 2.9,
       "lines": [
         {
           "line": "3.5",
-          "over": 2.35,
-          "under": 1.57,
-          "high": 2.35,
-          "low": 1.57,
+          "over": 2.4,
+          "under": 1.59,
+          "high": 2.4,
+          "low": 1.59,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 3.5,
-        "over": 2.35,
-        "under": 1.57
+        "over": 2.4,
+        "under": 1.59
       },
       "line": "3.5",
-      "oddsHigh": 2.35,
-      "oddsLow": 1.57,
+      "oddsHigh": 2.4,
+      "oddsLow": 1.59,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
-          "over": 2.35,
-          "under": 1.57
+          "over": 2.4,
+          "under": 1.59
         }
       ],
       "openLine": "3.5",
       "openHigh": 2.35,
       "openLow": 1.57,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.67,
       "xgTotal": 3.67
     },
@@ -2994,8 +2808,8 @@
       "awayEn": "Internazionale",
       "kickoff": "2026-12-09T20:00Z",
       "hadHome": 2.5,
-      "hadDraw": 3.8,
-      "hadAway": 2.5,
+      "hadDraw": 3.9,
+      "hadAway": 2.6,
       "lines": [
         {
           "line": "3.5",
@@ -3027,7 +2841,7 @@
       "openLine": "3.5",
       "openHigh": 2.0,
       "openLow": 1.8,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.071,
       "xgTotal": 3.071
     },
@@ -3042,15 +2856,15 @@
       "away": "FC Porto",
       "awayEn": "FC Porto",
       "kickoff": "2026-12-09T20:00Z",
-      "hadHome": 1.5,
-      "hadDraw": 4.7,
+      "hadHome": 1.51,
+      "hadDraw": 4.8,
       "hadAway": null,
       "lines": [
         {
           "line": "3.5",
-          "over": 2.2,
+          "over": 2.25,
           "under": 1.65,
-          "high": 2.2,
+          "high": 2.25,
           "low": 1.65,
           "isMain": true
         }
@@ -3058,25 +2872,25 @@
       "espnQuote": {
         "book": "Global Market",
         "line": 3.5,
-        "over": 2.2,
+        "over": 2.25,
         "under": 1.65
       },
       "line": "3.5",
-      "oddsHigh": 2.2,
+      "oddsHigh": 2.25,
       "oddsLow": 1.65,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
-          "over": 2.2,
+          "over": 2.25,
           "under": 1.65
         }
       ],
       "openLine": "3.5",
       "openHigh": 2.2,
       "openLow": 1.65,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 4.016,
       "xgTotal": 4.016
     },
@@ -3092,40 +2906,40 @@
       "awayEn": "Bodo/Glimt",
       "kickoff": "2026-12-09T20:00Z",
       "hadHome": 2.3,
-      "hadDraw": 3.9,
+      "hadDraw": 3.95,
       "hadAway": 2.75,
       "lines": [
         {
           "line": "3.5",
-          "over": 1.95,
-          "under": 1.8,
-          "high": 1.95,
-          "low": 1.8,
+          "over": 2.0,
+          "under": 1.83,
+          "high": 2.0,
+          "low": 1.83,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 3.5,
-        "over": 1.95,
-        "under": 1.8
+        "over": 2.0,
+        "under": 1.83
       },
       "line": "3.5",
-      "oddsHigh": 1.95,
-      "oddsLow": 1.8,
+      "oddsHigh": 2.0,
+      "oddsLow": 1.83,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 3.5,
-          "over": 1.95,
-          "under": 1.8
+          "over": 2.0,
+          "under": 1.83
         }
       ],
       "openLine": "3.5",
       "openHigh": 1.95,
       "openLow": 1.8,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.575,
       "xgTotal": 3.575
     },
@@ -3174,7 +2988,7 @@
       "openLine": "2.5",
       "openHigh": 2.05,
       "openLow": 1.71,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.847,
       "xgTotal": 2.847
     },
@@ -3223,7 +3037,7 @@
       "openLine": "2.5",
       "openHigh": 1.67,
       "openLow": 2.15,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.543,
       "xgTotal": 2.543
     },
@@ -3272,7 +3086,7 @@
       "openLine": "3.5",
       "openHigh": 2.2,
       "openLow": 1.65,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.112,
       "xgTotal": 3.112
     },
@@ -3321,7 +3135,7 @@
       "openLine": "2.5",
       "openHigh": 1.95,
       "openLow": 1.8,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.279,
       "xgTotal": 2.279
     },
@@ -3370,7 +3184,7 @@
       "openLine": "3.5",
       "openHigh": 2.35,
       "openLow": 1.56,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.069,
       "xgTotal": 3.069
     },
@@ -3391,35 +3205,35 @@
       "lines": [
         {
           "line": "2.5",
-          "over": 1.65,
-          "under": 2.2,
-          "high": 1.65,
-          "low": 2.2,
+          "over": 1.62,
+          "under": 2.25,
+          "high": 1.62,
+          "low": 2.25,
           "isMain": true
         }
       ],
       "espnQuote": {
         "book": "Global Market",
         "line": 2.5,
-        "over": 1.65,
-        "under": 2.2
+        "over": 1.62,
+        "under": 2.25
       },
       "line": "2.5",
-      "oddsHigh": 1.65,
-      "oddsLow": 2.2,
+      "oddsHigh": 1.62,
+      "oddsLow": 2.25,
       "hasHilo": true,
       "sharpQuotes": [
         {
           "book": "Global Market",
           "line": 2.5,
-          "over": 1.65,
-          "under": 2.2
+          "over": 1.62,
+          "under": 2.25
         }
       ],
       "openLine": "2.5",
       "openHigh": 1.65,
       "openLow": 2.2,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.314,
       "xgTotal": 2.314
     },
@@ -3468,7 +3282,7 @@
       "openLine": "2.5",
       "openHigh": 1.57,
       "openLow": 2.35,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.723,
       "xgTotal": 3.723
     },
@@ -3517,7 +3331,7 @@
       "openLine": "3.5",
       "openHigh": 2.05,
       "openLow": 1.71,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.261,
       "xgTotal": 3.261
     },
@@ -3566,7 +3380,7 @@
       "openLine": "3.5",
       "openHigh": 2.0,
       "openLow": 1.77,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 4.032,
       "xgTotal": 4.032
     },
@@ -3615,7 +3429,7 @@
       "openLine": "3.5",
       "openHigh": 2.25,
       "openLow": 1.61,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.894,
       "xgTotal": 2.894
     },
@@ -3664,7 +3478,7 @@
       "openLine": "2.5",
       "openHigh": 1.77,
       "openLow": 2.0,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.953,
       "xgTotal": 2.953
     },
@@ -3713,7 +3527,7 @@
       "openLine": "2.5",
       "openHigh": 1.59,
       "openLow": 2.3,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.702,
       "xgTotal": 2.702
     },
@@ -3728,9 +3542,9 @@
       "away": "Red Star Belgrade",
       "awayEn": "Red Star Belgrade",
       "kickoff": "2026-12-10T17:45Z",
-      "hadHome": 5.0,
+      "hadHome": null,
       "hadDraw": 4.3,
-      "hadAway": 1.59,
+      "hadAway": 1.57,
       "lines": [
         {
           "line": "2.5",
@@ -3762,7 +3576,7 @@
       "openLine": "2.5",
       "openHigh": 1.61,
       "openLow": 2.25,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.722,
       "xgTotal": 2.722
     },
@@ -3811,7 +3625,7 @@
       "openLine": "2.5",
       "openHigh": 1.69,
       "openLow": 2.1,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.428,
       "xgTotal": 3.428
     },
@@ -3860,7 +3674,7 @@
       "openLine": "2.5",
       "openHigh": 1.8,
       "openLow": 2.0,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.879,
       "xgTotal": 2.879
     },
@@ -3909,7 +3723,7 @@
       "openLine": "2.5",
       "openHigh": 1.71,
       "openLow": 2.1,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.293,
       "xgTotal": 3.293
     },
@@ -3958,7 +3772,7 @@
       "openLine": "3.5",
       "openHigh": 1.91,
       "openLow": 1.87,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.05,
       "xgTotal": 3.05
     },
@@ -4007,7 +3821,7 @@
       "openLine": "3.5",
       "openHigh": 2.3,
       "openLow": 1.59,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.05,
       "xgTotal": 3.05
     },
@@ -4022,7 +3836,7 @@
       "away": "Torreense",
       "awayEn": "Torreense",
       "kickoff": "2026-12-10T20:00Z",
-      "hadHome": 1.22,
+      "hadHome": 1.2,
       "hadDraw": null,
       "hadAway": null,
       "lines": [
@@ -4056,7 +3870,7 @@
       "openLine": "3.5",
       "openHigh": 1.8,
       "openLow": 1.95,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.54,
       "xgTotal": 3.54
     },
@@ -4105,7 +3919,7 @@
       "openLine": "3.5",
       "openHigh": 1.65,
       "openLow": 2.2,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.299,
       "xgTotal": 3.299
     },
@@ -4154,7 +3968,7 @@
       "openLine": "3.5",
       "openHigh": 2.05,
       "openLow": 1.74,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 3.137,
       "xgTotal": 3.137
     },
@@ -4203,7 +4017,7 @@
       "openLine": "2.5",
       "openHigh": 1.83,
       "openLow": 1.91,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.695,
       "xgTotal": 2.695
     },
@@ -4252,9 +4066,56 @@
       "openLine": "2.5",
       "openHigh": 1.83,
       "openLow": 1.91,
-      "updatedAt": "2026-12-06T17:31:23.440663+00:00",
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00",
       "formGoals": 2.183,
       "xgTotal": 2.183
+    },
+    {
+      "id": "GLB-401878924",
+      "code": "GLB-8924",
+      "isGlobalBackfill": true,
+      "league": "Belgian Pro League",
+      "leagueEn": "Belgian Pro League",
+      "home": "Racing Genk",
+      "homeEn": "Racing Genk",
+      "away": "OH Leuven",
+      "awayEn": "OH Leuven",
+      "kickoff": "2026-12-11T19:45Z",
+      "hadHome": 1.54,
+      "hadDraw": 4.4,
+      "hadAway": 5.0,
+      "lines": [
+        {
+          "line": "3.5",
+          "over": 2.1,
+          "under": 1.62,
+          "high": 2.1,
+          "low": 1.62,
+          "isMain": true
+        }
+      ],
+      "espnQuote": {
+        "book": "Global Market",
+        "line": 3.5,
+        "over": 2.1,
+        "under": 1.62
+      },
+      "line": "3.5",
+      "oddsHigh": 2.1,
+      "oddsLow": 1.62,
+      "hasHilo": true,
+      "sharpQuotes": [
+        {
+          "book": "Global Market",
+          "line": 3.5,
+          "over": 2.1,
+          "under": 1.62
+        }
+      ],
+      "openLine": "3.5",
+      "openHigh": 2.1,
+      "openLow": 1.62,
+      "updatedAt": "2026-12-06T23:41:26.181369+00:00"
     }
   ]
 }
