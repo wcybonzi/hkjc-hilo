@@ -1,4 +1,4 @@
-name: Global 57-League Instant Odds Sync
+name: Auto-Sync 945-Team Instant Odds
 
 on:
   schedule:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: global-hilo-quant-sync
+  group: team-hilo-quant-sync
   cancel-in-progress: true
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Sync Pinnacle, Kambi & Global 57-League Odds
+      - name: Sync Pinnacle, Unibet/Kambi & Global Team Standings
         env:
           TZ: Asia/Hong_Kong
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
@@ -39,16 +39,16 @@ jobs:
       - name: Commit updated JSON and purge CDN
         run: |
           if test -f data/hkjc_hilo.json; then
-            cp data/hkjc_hilo.json /tmp/global_hilo_saved.json
+            cp data/hkjc_hilo.json /tmp/team_hilo_saved.json
             git config user.name "github-actions-bot"
             git config user.email "github-actions-bot@users.noreply.github.com"
             git pull --rebase origin HEAD || true
-            cp /tmp/global_hilo_saved.json data/hkjc_hilo.json
+            cp /tmp/team_hilo_saved.json data/hkjc_hilo.json
             git add data/hkjc_hilo.json
             if git diff --cached --quiet; then
               echo "No odds changes"
             else
-              git commit -m "chore: sync 57-league instant odds v41.0"
+              git commit -m "chore: auto-sync 945-team instant odds v42.0"
               git push origin HEAD
               curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" >/dev/null || true
             fi
