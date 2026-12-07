@@ -3,397 +3,371 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKJC HiLo Mathematical Quant Engine v40.0</title>
+  <title>Global 57-League HiLo Quant Engine v41.0</title>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <style>
-    :root {
-      --bg: #09101d; --card: #131d31; --inner: #0c1424; --border: #263654;
-      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .wrap { max-width: 1260px; margin: 0 auto; }
-    header { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    h1 { margin: 0; font-size: 1.18rem; color: var(--accent); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ver { background: rgba(34,197,94,0.18); color: var(--green); border: 1px solid rgba(34,197,94,0.4); font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 700; }
-    .subbar { font-size: 0.77rem; color: var(--muted); margin-top: 4px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    input, select, button { background: var(--inner); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 11px; font-size: 0.8rem; }
-    button { background: #2563eb; border: none; font-weight: 600; cursor: pointer; }
-    button.sec { background: #334155; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
-    .kpi .lbl { font-size: 0.71rem; color: var(--muted); }
-    .kpi .val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
-    .card.bet { border-color: var(--green); box-shadow: 0 0 0 1px rgba(34,197,94,0.32); }
-    .card.lean { border-color: var(--amber); }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .tag { font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
-    .tag.hkjc { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .tag.live { background: rgba(56,189,248,0.18); color: #7dd3fc; }
-    .ko { font-size: 0.73rem; color: #e2e8f0; background: var(--inner); padding: 2px 7px; border-radius: 4px; font-family: monospace; }
-    .teams { font-size: 0.99rem; font-weight: 700; }
-    .meta { font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
-    table { width: 100%; border-collapse: collapse; background: var(--inner); border-radius: 7px; overflow: hidden; font-size: 0.75rem; }
-    th { text-align: left; color: var(--muted); padding: 5px 7px; border-bottom: 1px solid #1e293b; font-size: 0.69rem; }
-    td { padding: 5px 7px; border-bottom: 1px solid rgba(51,65,85,0.38); }
-    tr.best { background: rgba(34,197,94,0.11); font-weight: 600; }
-    .fbox { background: var(--inner); border-radius: 6px; padding: 6px 9px; font-size: 0.72rem; color: #cbd5e1; }
-    .rec { padding: 7px 10px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-    .rec.bet { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
-    .rec.lean { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
-    .rec.pass { background: rgba(148,163,184,0.10); color: var(--muted); font-weight: 500; }
-    dialog { background: var(--card); color: var(--text); border: 1px solid #475569; border-radius: 10px; max-width: 430px; width: 92%; padding: 16px; }
-    dialog::backdrop { background: rgba(0,0,0,0.72); }
+    :root { --bg:#080f1d; --card:#111b2e; --in:#0b1322; --bd:#233453; --txt:#f8fafc; --mut:#94a3b8; --acc:#38bdf8; --grn:#22c55e; --amb:#f59e0b; }
+    * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--txt); padding:14px; }
+    .wrap { max-width:1280px; margin:0 auto; }
+    header { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:14px 16px; margin-bottom:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+    h1 { margin:0; font-size:1.16rem; color:var(--acc); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .ver { background:rgba(34,197,94,0.18); color:var(--grn); border:1px solid rgba(34,197,94,0.4); font-size:0.71rem; padding:2px 9px; border-radius:999px; font-weight:700; }
+    .sub { font-size:0.76rem; color:var(--mut); margin-top:4px; }
+    .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    input, select, button { background:var(--in); color:var(--txt); border:1px solid var(--bd); border-radius:7px; padding:7px 11px; font-size:0.79rem; }
+    button { background:#2563eb; border:none; font-weight:600; cursor:pointer; }
+    button.sec { background:#334155; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-bottom:14px; }
+    .kpi { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:9px 12px; }
+    .kpi .l { font-size:0.7rem; color:var(--mut); }
+    .kpi .v { font-size:1.05rem; font-weight:700; margin-top:2px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(365px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:11px; padding:13px; display:flex; flex-direction:column; gap:8px; }
+    .card.bet { border-color:var(--grn); box-shadow:0 0 0 1px rgba(34,197,94,0.3); }
+    .card.lean { border-color:var(--amb); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .tag { font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(56,189,248,0.16); color:#7dd3fc; }
+    .tag.pin { background:rgba(34,197,94,0.18); color:#86efac; }
+    .ko { font-size:0.72rem; color:#e2e8f0; background:var(--in); padding:2px 7px; border-radius:4px; font-family:monospace; }
+    .tms { font-size:0.98rem; font-weight:700; }
+    .meta { font-size:0.72rem; color:var(--mut); display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
+    table { width:100%; border-collapse:collapse; background:var(--in); border-radius:7px; overflow:hidden; font-size:0.74rem; }
+    th { text-align:left; color:var(--mut); padding:5px 7px; border-bottom:1px solid #1e293b; font-size:0.68rem; }
+    td { padding:5px 7px; border-bottom:1px solid rgba(51,65,85,0.35); }
+    tr.best { background:rgba(34,197,94,0.12); font-weight:600; }
+    .fbox { background:var(--in); border-radius:6px; padding:6px 9px; font-size:0.71rem; color:#cbd5e1; line-height:1.4; }
+    .rec { padding:7px 10px; border-radius:7px; font-size:0.75rem; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+    .rec.bet { background:rgba(34,197,94,0.18); color:#4ade80; border:1px solid rgba(34,197,94,0.4); }
+    .rec.lean { background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); }
+    .rec.pass { background:rgba(148,163,184,0.1); color:var(--mut); font-weight:500; }
+    dialog { background:var(--card); color:var(--txt); border:1px solid #475569; border-radius:10px; max-width:440px; width:92%; padding:16px; }
+    dialog::backdrop { background:rgba(0,0,0,0.72); }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>HKJC Mathematical HiLo Advisor <span class="ver">v40.0 FULL SCHEDULE</span></h1>
-      <div class="subbar" id="statusBar">Initializing multi-day HKJC coupon + live mathematical probability model...</div>
+      <h1>Global 57-League Over/Under Quant Advisor <span class="ver">v41.0 SHARP + EMPIRICAL SURVIVAL</span></h1>
+      <div class="sub" id="statusBar">Loading 57-league empirical priors + instant multi-bookmaker odds...</div>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button class="sec" onclick="document.getElementById('manModal').showModal()">+ Manual Match</button>
-      <button onclick="syncBoard(true)">Refresh Live</button>
+    <div style="display:flex; gap:7px; flex-wrap:wrap;">
+      <input type="file" id="docxInput" accept=".docx,.txt,.csv" style="display:none" onchange="handleDocxUpload(event)" />
+      <button class="sec" onclick="document.getElementById('docxInput').click()">Import .docx Registry</button>
+      <button class="sec" onclick="document.getElementById('apiModal').showModal()">Pinnacle Odds API</button>
+      <button onclick="syncAll(true)">Refresh Instant Odds</button>
     </div>
   </header>
 
-  <div class="controls">
-    <select id="daySelect" onchange="renderBoard()">
-      <option value="ALL">All Dates (Full 7-Day Schedule)</option>
-      <option value="AFTER20">After 20:00 Tonight &amp; Upcoming Days</option>
-    </select>
-    <select id="tierSelect" onchange="renderBoard()">
-      <option value="ALL">All Listed Matches</option>
-      <option value="HKJC">Official HKJC Coupon Only</option>
+  <div class="bar">
+    <select id="lgFilter" onchange="renderBoard()"><option value="ALL">All 57 Competitions (L01–L57)</option></select>
+    <select id="dayFilter" onchange="renderBoard()"><option value="ALL">All Upcoming Dates</option></select>
+    <select id="pickFilter" onchange="renderBoard()">
+      <option value="ALL">Show All Analyzed Matches</option>
+      <option value="ODDS">Matches With Instant Live Odds</option>
       <option value="ACTION">Recommended + Value Leans (A+ / A / B)</option>
-      <option value="BET">Top +EV Bets Only (A+ / A)</option>
+      <option value="BET">High-Conviction +EV Bets Only (A+ / A)</option>
     </select>
-    <select id="sortSelect" onchange="renderBoard()">
-      <option value="TIME">Sort: Kickoff Time (Chronological)</option>
-      <option value="EV">Sort: Highest Mathematical EV%</option>
-      <option value="EDGE">Sort: Highest Win% Edge</option>
+    <select id="sortFilter" onchange="renderBoard()">
+      <option value="TIME">Sort: Kickoff Time</option>
+      <option value="EV">Sort: Highest Net EV%</option>
+      <option value="EDGE">Sort: Highest Probability Edge%</option>
     </select>
-    <select id="modeSelect" onchange="renderBoard()">
-      <option value="STD">Long-Term Quant Gate (EV &ge; +1.0% &amp; Edge &ge; +2.0%)</option>
-      <option value="ACT">Active Math Edge (EV &ge; +0.3% or Edge &ge; +2.2%)</option>
-      <option value="STR">Strict High-Margin (EV &ge; +2.2%)</option>
-    </select>
-    <input id="searchInput" placeholder="Search team, league, FB code..." oninput="renderBoard()" style="flex:1; min-width:170px;" />
+    <input id="searchBox" placeholder="Search club, alias, league (L01–L57)..." oninput="renderBoard()" style="flex:1; min-width:180px;" />
   </div>
 
   <div class="kpis" id="kpiBar"></div>
   <div class="grid" id="boardGrid"></div>
 </div>
 
-<dialog id="manModal">
-  <h3 style="margin-top:0">Add / Override HKJC Match</h3>
-  <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-    <input id="mLg" placeholder="League (e.g. Eng Premier)" />
-    <input id="mHm" placeholder="Home Team" />
-    <input id="mAw" placeholder="Away Team" />
-    <div style="display:flex; gap:6px;">
-      <input id="mH1" type="number" step="0.01" placeholder="1X2 Home" style="flex:1" />
-      <input id="mHd" type="number" step="0.01" placeholder="1X2 Draw" style="flex:1" />
-      <input id="mH2" type="number" step="0.01" placeholder="1X2 Away" style="flex:1" />
-    </div>
-    <input id="mLn" value="2.5" placeholder="HKJC Line (e.g. 2.5 or 2.5/3.0)" />
-    <div style="display:flex; gap:6px;">
-      <input id="mOv" type="number" step="0.01" placeholder="HKJC Over" style="flex:1" />
-      <input id="mUn" type="number" step="0.01" placeholder="HKJC Under" style="flex:1" />
-    </div>
-  </div>
-  <div style="display:flex; justify-content:flex-end; gap:8px;">
-    <button class="sec" onclick="clearManual()">Clear Saved</button>
-    <button class="sec" onclick="document.getElementById('manModal').close()">Cancel</button>
-    <button onclick="saveManual()">Save Match</button>
+<dialog id="apiModal">
+  <h3 style="margin-top:0">Optional: The Odds API Key (Direct Pinnacle / Betfair)</h3>
+  <p style="font-size:0.77rem;color:var(--mut)">Instant Unibet/Kambi &amp; DraftKings/ESPN odds work automatically with zero key. Add a free key from the-odds-api.com to overlay live browser-side Pinnacle &amp; Betfair Exchange lines.</p>
+  <input id="apiKeyInput" placeholder="Paste The Odds API key..." style="width:100%;margin-bottom:12px;" />
+  <div style="display:flex;justify-content:flex-end;gap:8px;">
+    <button class="sec" onclick="document.getElementById('apiModal').close()">Cancel</button>
+    <button onclick="saveApiKey()">Save &amp; Sync</button>
   </div>
 </dialog>
 
 <script>
-const LEAGUES = Array.of(
-  "eng.1", "esp.1", "ger.1", "ita.1", "fra.1", "eng.2", "ger.2", "esp.2", "ita.2",
-  "ned.1", "por.1", "sco.1", "bel.1", "tur.1", "rus.1", "aut.1", "sui.1", "nor.1",
-  "jpn.1", "kor.1", "aus.1", "ksa.1", "usa.1", "mex.1", "bra.1", "arg.1",
-  "uefa.champions", "uefa.europa"
+// Exact calibrated 57-competition baseline registry from your uploaded dataset (with de-biased Right-Truncation corrections on L02, L03, L04, L17, L26, L27, L39)
+// Tuple: id, name, truncTop20, totalTeams, debiasedMu, minTop20Mu, s05, s15, s25, s35, s45, espnSlug, oddsKey, matchKeywords
+const LEAGUES_57 = Array.of(
+  Array.of("L01","Premier League",false,20,2.75,2.07,0.93,0.77,0.50,0.33,0.16,"eng.1","soccer_epl","premier league|epl"),
+  Array.of("L02","EFL Championship",true,24,2.82,2.53,0.94,0.77,0.56,0.34,0.15,"eng.2","soccer_efl_champ","championship"),
+  Array.of("L03","EFL League One",true,24,2.80,2.39,0.93,0.81,0.55,0.31,0.15,"eng.3","soccer_england_league1","league one|league 1"),
+  Array.of("L04","EFL League Two",true,24,2.74,2.44,0.92,0.79,0.51,0.31,0.16,"eng.4","soccer_england_league2","league two|league 2"),
+  Array.of("L05","Women's Super League",false,14,3.07,1.73,0.92,0.75,0.56,0.36,0.25,"eng.w.1","","women s super league|wsl"),
+  Array.of("L06","A-League Men",false,12,2.76,2.00,0.85,0.82,0.61,0.27,0.12,"aus.1","soccer_australia_aleague","a-league men|isuzu ute|a-league"),
+  Array.of("L07","A-League Women",false,11,2.27,0.83,0.93,0.64,0.32,0.25,0.13,"aus.w.1","","a-league women|ninja a-league|w-league"),
+  Array.of("L08","NPL New South Wales",false,16,2.83,2.34,0.93,0.76,0.55,0.32,0.17,"","","npl new south wales|npl nsw"),
+  Array.of("L09","NPL Victoria",false,14,2.97,2.30,0.92,0.78,0.56,0.35,0.20,"","","npl victoria|npl vic"),
+  Array.of("L10","NPL Queensland",false,12,3.66,2.95,0.96,0.89,0.76,0.53,0.27,"","","npl queensland|npl qld"),
+  Array.of("L11","J1 League",false,20,2.80,2.28,0.92,0.76,0.54,0.34,0.16,"jpn.1","soccer_japan_j_league","j1 league|j.league"),
+  Array.of("L12","J2 League",false,20,2.60,2.00,0.94,0.73,0.50,0.26,0.12,"","","j2 league"),
+  Array.of("L13","WE League",false,12,2.66,1.90,0.93,0.70,0.51,0.29,0.17,"","","we league"),
+  Array.of("L14","K League 1",false,12,2.55,2.24,0.90,0.73,0.48,0.25,0.13,"kor.1","soccer_korea_kleague1","k league 1"),
+  Array.of("L15","K League 2",false,17,2.73,2.25,0.92,0.75,0.52,0.33,0.15,"","","k league 2"),
+  Array.of("L16","La Liga",false,20,3.01,2.07,0.90,0.78,0.58,0.35,0.22,"esp.1","soccer_spain_la_liga","la liga|laliga"),
+  Array.of("L17","Segunda Division",true,22,2.68,2.06,0.93,0.76,0.50,0.31,0.15,"esp.2","soccer_spain_segunda_division","segunda|hypermotion|laliga 2"),
+  Array.of("L18","Liga F",false,16,3.03,2.36,0.93,0.75,0.58,0.41,0.21,"esp.w.1","","liga f|femenina"),
+  Array.of("L19","Serie A",false,20,3.13,2.15,0.96,0.82,0.59,0.35,0.19,"ita.1","soccer_italy_serie_a","italy serie a|serie a"),
+  Array.of("L20","Bundesliga",false,18,3.49,2.17,0.92,0.81,0.69,0.50,0.28,"ger.1","soccer_germany_bundesliga","bundesliga"),
+  Array.of("L21","2. Bundesliga",false,18,2.94,2.07,0.93,0.77,0.59,0.33,0.15,"ger.2","soccer_germany_bundesliga2","2. bundesliga|bundesliga 2"),
+  Array.of("L22","Ligue 1",false,18,2.96,1.77,0.93,0.80,0.56,0.35,0.17,"fra.1","soccer_france_ligue_one","ligue 1"),
+  Array.of("L23","Ligue 2",false,18,2.73,1.93,0.91,0.71,0.49,0.30,0.19,"fra.2","soccer_france_ligue_two","ligue 2"),
+  Array.of("L24","Liga MX",false,18,2.97,2.50,0.95,0.81,0.53,0.33,0.21,"mex.1","soccer_mexico_ligamx","liga mx"),
+  Array.of("L25","Liga de Expansion MX",false,16,3.14,2.35,0.93,0.83,0.60,0.42,0.22,"mex.2","","expansion mx"),
+  Array.of("L26","Major League Soccer",true,30,3.16,3.08,0.95,0.86,0.67,0.44,0.26,"usa.1","soccer_usa_mls","major league soccer|mls"),
+  Array.of("L27","USL Championship",true,24,2.80,2.41,0.92,0.77,0.53,0.35,0.19,"usa.usl.1","","usl championship"),
+  Array.of("L28","Thai League 1",false,16,3.11,1.89,0.94,0.82,0.65,0.36,0.24,"tha.1","","thai league"),
+  Array.of("L29","Qatar Stars League",false,12,3.56,2.83,0.90,0.85,0.72,0.53,0.32,"qat.1","","qatar stars league"),
+  Array.of("L30","QSL Cup",false,19,2.31,1.50,0.86,0.68,0.45,0.26,0.12,"","","qsl cup|qatar stars cup"),
+  Array.of("L31","Saudi Pro League",false,18,3.02,2.14,0.91,0.77,0.57,0.38,0.23,"ksa.1","soccer_saudi_arabia_pro_league","saudi pro league"),
+  Array.of("L32","UAE Pro League",false,14,3.18,2.33,0.95,0.85,0.60,0.35,0.22,"uae.1","","uae pro league|adnoc"),
+  Array.of("L33","UAE League Cup",false,14,2.78,1.50,0.90,0.74,0.53,0.32,0.17,"","","uae league cup|adib cup"),
+  Array.of("L34","Veikkausliiga",false,12,2.61,2.19,0.92,0.73,0.45,0.26,0.15,"fin.1","soccer_finland_veikkausliiga","veikkausliiga"),
+  Array.of("L35","Eliteserien",false,16,3.44,2.83,0.96,0.88,0.66,0.42,0.25,"nor.1","soccer_norway_eliteserien","eliteserien"),
+  Array.of("L36","Allsvenskan",false,16,2.81,2.33,0.93,0.78,0.53,0.28,0.15,"swe.1","soccer_sweden_allsvenskan","allsvenskan"),
+  Array.of("L37","Damallsvenskan",false,14,2.98,2.15,0.97,0.80,0.55,0.28,0.19,"","","damallsvenskan"),
+  Array.of("L38","Russian Premier League",false,16,2.71,2.06,0.92,0.79,0.53,0.28,0.13,"rus.1","","russian premier"),
+  Array.of("L39","Argentine Primera",true,28,2.19,2.09,0.90,0.70,0.41,0.20,0.07,"arg.1","soccer_argentina_primera_division","liga profesional|argentine primera"),
+  Array.of("L40","Argentina Femenino",false,16,2.45,1.90,0.90,0.67,0.43,0.25,0.12,"","","futbol femenino|femenino ypf"),
+  Array.of("L41","Brasileirao Serie A",false,20,2.66,2.29,0.94,0.77,0.52,0.25,0.13,"bra.1","soccer_brazil_campeonato","brasileirao|brazil serie a"),
+  Array.of("L42","Brasileirao Serie B",false,20,2.34,1.76,0.92,0.70,0.44,0.18,0.07,"bra.2","soccer_brazil_serie_b","brazil serie b"),
+  Array.of("L43","Campeonato Paulista",false,16,2.33,1.62,0.94,0.68,0.40,0.17,0.07,"bra.camp.paulista","","paulista"),
+  Array.of("L44","Brasileirao Feminino",false,18,2.56,1.82,0.90,0.74,0.50,0.26,0.11,"","","brasileiro feminino"),
+  Array.of("L45","Eredivisie",false,18,3.75,2.87,0.98,0.87,0.70,0.56,0.34,"ned.1","soccer_netherlands_eredivisie","eredivisie"),
+  Array.of("L46","Eerste Divisie",false,20,3.58,2.44,0.98,0.87,0.68,0.44,0.29,"ned.2","","eerste divisie"),
+  Array.of("L47","Primeira Liga",false,18,2.68,1.85,0.93,0.74,0.54,0.34,0.10,"por.1","soccer_portugal_primeira_liga","primeira liga|liga portugal"),
+  Array.of("L48","Scottish Premiership",false,12,3.15,2.53,0.97,0.81,0.64,0.35,0.18,"sco.1","soccer_spl","scottish premiership"),
+  Array.of("L49","Belgian Pro League",false,18,3.13,2.15,0.95,0.78,0.62,0.38,0.20,"bel.1","soccer_belgium_first_div","jupiler|belgian pro"),
+  Array.of("L50","Chilean Primera",false,16,2.82,2.23,0.94,0.73,0.55,0.30,0.17,"chi.1","soccer_chile_campeonato","primera division de chile|campeonato itau"),
+  Array.of("L51","Copa Chile",false,16,2.40,0.50,0.90,0.75,0.35,0.21,0.08,"chi.cup","","copa chile"),
+  Array.of("L52","Uruguayan Primera",false,16,2.36,2.14,0.92,0.69,0.43,0.21,0.08,"uru.1","","uruguay|campeonato uruguayo"),
+  Array.of("L53","Austrian Bundesliga",false,12,3.26,2.73,0.96,0.84,0.64,0.36,0.23,"aut.1","soccer_austria_bundesliga","austrian bundesliga|admiral"),
+  Array.of("L54","Swiss Super League",false,12,3.59,2.31,0.94,0.86,0.70,0.49,0.30,"sui.1","soccer_switzerland_superleague","swiss super league"),
+  Array.of("L55","Danish Superliga",false,12,3.02,2.56,0.93,0.82,0.57,0.38,0.19,"den.1","soccer_denmark_superliga","superliga"),
+  Array.of("L56","Egyptian Premier League",false,20,2.20,1.33,0.90,0.72,0.36,0.13,0.08,"egy.1","","egyptian premier|nile league"),
+  Array.of("L57","South African Premiership",false,16,2.25,1.18,0.87,0.67,0.38,0.22,0.12,"rsa.1","","betway premiership|south african")
 );
-const NOISE = new Set(Array.of("fc","sc","cf","afc","ac","as","fk","sk","bk","ik","cd","ud","sd","sv","vfb","vfl","sg","rkc","borussia","dynamo","real","club","sporting","united","utd"));
-const MAN_KEY = "hkjc_man_v40";
 
-let rawMergedMatches = Array.of();
-const clubRatings = new Map();
+const NOISE = new Set(Array.of("fc","sc","cf","afc","ac","as","fk","sk","bk","ik","cd","ud","sd","sv","vfb","vfl","sg","club","de","ca","cs"));
+const REG_KEY = "hilo_docx_clubs_v41";
+const API_KEY_STORE = "hilo_odds_api_key_v41";
 
-function detectRepo() {
-  const h = location.hostname;
-  if (!h.endsWith(".github.io")) return null;
-  const owner = h.replace(".github.io", "");
-  const segs = location.pathname.split("/").filter(Boolean);
-  const repo = segs.length > 0 ? segs.at(0) : `${owner}.github.io`;
-  return { owner, repo };
-}
-
-function parseKoMs(raw) {
-  if (!raw) return NaN;
-  let s = String(raw).trim();
-  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s)) s = s.replace(" ", "T");
-  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s)) s += "+08:00";
-  return Date.parse(s);
-}
-
-function fmtHkt(ms) {
-  if (!Number.isFinite(ms)) return "TBD";
-  return new Date(ms).toLocaleString("en-GB", {
-    timeZone: "Asia/Hong_Kong", weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false
+const lgMap = new Map();
+for (const r of LEAGUES_57) {
+  lgMap.set(r.at(0), {
+    id:r.at(0), name:r.at(1), trunc:r.at(2), totalN:r.at(3), mu:r.at(4), minMu:r.at(5),
+    surv:Array.of(r.at(6),r.at(7),r.at(8),r.at(9),r.at(10)), espn:r.at(11), oddsKey:r.at(12), kw:r.at(13)
   });
 }
 
-function hktDayKey(ms) {
-  if (!Number.isFinite(ms)) return "TBD";
-  return new Date(ms).toLocaleDateString("en-CA", { timeZone: "Asia/Hong_Kong" });
-}
+let clubRegistry = new Map();
+let liveStandings = new Map();
+let allMatches = Array.of();
 
-function normTokens(name) {
-  const s = String(name || "").toLowerCase()
-    .replace(/\W+/g, " ")
-    .replace(/\b(?:qadisiyah|qadsiah|qadisiya)\b/g, "qadisiya")
-    .replace(/\b(?:krylya|krylia)\b/g, "krylia")
-    .trim();
-  const w = s.split(/\s+/).filter(x => x && !Array.of("women","w","u19","u20","u21","u23").includes(x));
-  const c = w.filter(x => !NOISE.has(x) && x.length >= 2);
-  return c.length ? c : w;
+function normTeam(s) {
+  const clean = String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/\butd\b/g, "united").replace(/\W+/g, " ").trim();
+  const toks = clean.split(/\s+/).filter(w => w && !NOISE.has(w) && w.length >= 2);
+  return toks.length ? toks.join(" ") : clean;
 }
 
 function teamSim(a, b) {
   const la = String(a || "").toLowerCase(), lb = String(b || "").toLowerCase();
-  if (/\bwomen\b|\(w\)/.test(la) !== /\bwomen\b|\(w\)/.test(lb)) return 0;
-  if (/\bu(?:19|20|21|23)\b/.test(la) !== /\bu(?:19|20|21|23)\b/.test(lb)) return 0;
-  const ta = normTokens(a), tb = normTokens(b);
-  if (!ta.length || !tb.length) return 0;
-  if (ta.join(" ") === tb.join(" ")) return 1;
-  const sa = new Set(ta), sb = new Set(tb);
-  let hit = 0;
-  sa.forEach(x => { if (sb.has(x)) hit++; });
-  if (!hit) return 0;
-  const minCov = hit / Math.min(sa.size, sb.size);
-  const shortTok = (ta.length <= tb.length ? ta : tb).at(0) || "";
-  if (minCov >= 1 && shortTok.length >= 4) return 0.90;
-  return 0.55 * minCov + 0.45 * (hit / Math.max(sa.size, sb.size));
+  if (/\bwomen\b|femenin|feminino|ladies|dam\b/.test(la) !== /\bwomen\b|femenin|feminino|ladies|dam\b/.test(lb)) return 0;
+  const na = normTeam(a), nb = normTeam(b);
+  if (!na || !nb) return 0;
+  if (na === nb) return 1;
+  const sa = new Set(na.split(" ")), sb = new Set(nb.split(" "));
+  let hit = 0; sa.forEach(w => { if (sb.has(w)) hit++; });
+  if (!hit) return (na.includes(nb) || nb.includes(na)) && Math.min(na.length, nb.length) >= 5 ? 0.84 : 0;
+  const minC = hit / Math.min(sa.size, sb.size);
+  return minC >= 1 ? 0.90 : 0.55 * minC + 0.45 * (hit / Math.max(sa.size, sb.size));
 }
 
-function amToDec(val) {
-  if (val === null || val === undefined) return null;
-  const am = parseFloat(String(val).replace("+", ""));
-  if (!Number.isFinite(am) || am === 0) return null;
-  const d = am > 0 ? 1 + am / 100 : 1 + 100 / Math.abs(am);
-  return d >= 1.18 && d <= 5.20 ? Number(d.toFixed(2)) : null;
-}
-
-function normalizeRecord(m) {
-  const cleanLines = Array.of();
-  const rawList = Array.isArray(m.lines) ? m.lines : Array.of();
-  for (const l of rawList) {
-    if (!l) continue;
-    const ov = parseFloat(l.over ?? l.high ?? l.oddsHigh);
-    const un = parseFloat(l.under ?? l.low ?? l.oddsLow);
-    const cond = String(l.line ?? l.condition ?? "").trim();
-    if (Number.isFinite(ov) && Number.isFinite(un) && ov > 1.01 && un > 1.01 && cond && cond !== "Pending") {
-      cleanLines.push({ line: cond, over: ov, under: un, isMain: Boolean(l.isMain) });
+function indexClubRecord(c) {
+  const rec = { lid:c.lid, team:c.team, P:Number(c.P || 0), avg:Number(c.avg || 2.6), hi:Array.isArray(c.hi) ? c.hi.map(Number) : null };
+  clubRegistry.set(`${c.lid}:${normTeam(c.team)}`, rec);
+  clubRegistry.set(normTeam(c.team), rec);
+  for (const al of (c.aliases || Array.of())) {
+    if (al) {
+      clubRegistry.set(`${c.lid}:${normTeam(al)}`, rec);
+      clubRegistry.set(normTeam(al), rec);
     }
   }
-  const topO = parseFloat(m.oddsHigh ?? m.over), topU = parseFloat(m.oddsLow ?? m.under);
-  if (cleanLines.length === 0 && Number.isFinite(topO) && Number.isFinite(topU) && topO > 1.01 && topU > 1.01) {
-    cleanLines.push({ line: String(m.line || "2.5"), over: topO, under: topU, isMain: true });
-  }
-  const isBackfill = Boolean(m.isLiveBackfill || m.isGlobalBackfill);
-  return {
-    ...m,
-    id: String(m.id || m.code || ""),
-    code: String(m.code || m.frontEndId || "HKJC"),
-    home: String(m.homeEn || m.home || "").trim(),
-    away: String(m.awayEn || m.away || "").trim(),
-    league: String(m.leagueEn || m.league || "Football").trim(),
-    lines: cleanLines,
-    hasHilo: cleanLines.length > 0,
-    isBackfill
-  };
 }
 
-async function fetchBestCloudJson() {
-  const urls = Array.of(`./data/hkjc_hilo.json?t=${Date.now()}`);
-  const gh = detectRepo();
-  if (gh) {
-    urls.unshift(`https://cdn.jsdelivr.net/gh/${gh.owner}/${gh.repo}@main/data/hkjc_hilo.json?t=${Date.now()}`);
-    urls.unshift(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/master/data/hkjc_hilo.json?t=${Date.now()}`);
-    urls.unshift(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/data/hkjc_hilo.json?t=${Date.now()}`);
-    urls.unshift(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/data/hkjc_hilo.json?t=${Date.now()}`);
-  }
-  let best = null, bestScore = -1;
-  await Promise.all(urls.map(async u => {
-    try {
-      const headers = u.includes("api.github.com") ? { "Accept": "application/vnd.github.raw+json" } : {};
-      const r = await fetch(u, { headers, cache: "no-store" });
-      if (!r.ok) return;
-      const d = await r.json();
-      if (d && Array.isArray(d.matches)) {
-        const ts = d.updatedAt ? Date.parse(d.updatedAt) : 0;
-        const sc = d.matches.length * 1e10 + (Number.isFinite(ts) ? ts : 0);
-        if (sc > bestScore) { bestScore = sc; best = d; }
-      }
-    } catch (_) {}
-  }));
-  return best || { updatedAt: null, matches: Array.of() };
-}
-
-function fmtYmdUtc(ms) {
-  const d = new Date(ms);
-  return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
-}
-
-async function fetchLiveFeedsAndMerge(cloudMatches) {
-  const now = Date.now();
-  const dateParams = Array.of("", fmtYmdUtc(now + 86400000), fmtYmdUtc(now + 2 * 86400000));
-  const liveFx = Array.of();
-  const seen = new Set();
-
-  await Promise.all(LEAGUES.map(async lg => {
-    await Promise.all(dateParams.map(async ymd => {
-      try {
-        const q = ymd ? `?dates=${ymd}` : "";
-        const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard${q}`);
-        if (!r.ok) return;
-        const sb = await r.json();
-        const lgName = (sb.leagues && sb.leagues.at(0) && sb.leagues.at(0).name) || lg.toUpperCase();
-        for (const ev of (sb.events || Array.of())) {
-          const eid = String(ev.id || "");
-          if (!eid || seen.has(eid)) continue;
-          const comp = (ev.competitions || Array.of()).at(0);
-          if (!comp) continue;
-          const st = (((comp.status || {}).type || {}).state || "").toLowerCase();
-          if (st === "post" || st === "in") continue;
-          const koMs = parseKoMs(ev.date);
-          if (!Number.isFinite(koMs) || koMs <= now) continue;
-          const cs = comp.competitors || Array.of();
-          const hc = cs.find(c => c.homeAway === "home") || cs.at(0);
-          const ac = cs.find(c => c.homeAway === "away") || cs.at(1);
-          if (!hc || !ac) continue;
-          seen.add(eid);
-          const od = (comp.odds || Array.of()).at(0) || {};
-          const tot = od.total || {};
-          const lnNum = Number(od.overUnder || 2.5);
-          const oD = amToDec(((tot.over || {}).close || {}).odds || od.overOdds);
-          const uD = amToDec(((tot.under || {}).close || {}).odds || od.underOdds);
-          const ml = od.moneyline || {};
-          const h1 = amToDec(((ml.home || {}).close || {}).odds || (od.homeTeamOdds || {}).moneyLine);
-          const h2 = amToDec(((ml.away || {}).close || {}).odds || (od.awayTeamOdds || {}).moneyLine);
-          const hd = amToDec(((ml.draw || {}).close || {}).odds || od.drawOdds);
-          const oUse = oD || 1.88, uUse = uD || 1.88;
-          const lnStr = lnNum % 1 === 0 ? `${lnNum}.0` : String(lnNum);
-          liveFx.push(normalizeRecord({
-            id: `GLB-${eid}`, code: `MKT-${eid.slice(-4)}`, isLiveBackfill: true,
-            league: lgName, home: hc.team.displayName, away: ac.team.displayName, kickoff: ev.date,
-            hadHome: h1, hadDraw: hd, hadAway: h2,
-            lines: Array.of({ line: lnStr, over: oUse, under: uUse, isMain: true }),
-            sharpQuotes: (oD && uD) ? Array.of({ book: "Global Market", line: lnNum, over: oD, under: uD }) : Array.of()
-          }));
-        }
-      } catch (_) {}
-    }));
-
-    try {
-      const sr = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${lg}/standings`);
-      if (!sr.ok) return;
-      const st = await sr.json();
-      let gfS = 0, gpS = 0;
-      const rows = Array.of();
-      for (const ch of (st.children || Array.of(st))) {
-        for (const ent of ((ch.standings && ch.standings.entries) || Array.of())) {
-          const nm = ent.team && ent.team.displayName;
-          const sm = new Map();
-          for (const s of (ent.stats || Array.of())) sm.set(s.name, Number(s.value || 0));
-          const gp = sm.get("gamesPlayed") || 0, gf = sm.get("pointsFor") || 0, ga = sm.get("pointsAgainst") || 0;
-          if (nm && gp >= 3) { gfS += gf; gpS += gp; rows.push({ nm, gp, gf, ga }); }
-        }
-      }
-      const avg = gpS > 0 ? gfS / gpS : 1.35;
-      for (const x of rows) {
-        const k = normTokens(x.nm).join(" ");
-        if (k) clubRatings.set(k, { raw: x.nm, gf: (x.gp * (x.gf / x.gp) + 6 * avg) / (x.gp + 6), ga: (x.gp * (x.ga / x.gp) + 6 * avg) / (x.gp + 6), lgAvg: avg });
-      }
-    } catch (_) {}
-  }));
-
-  const merged = cloudMatches.map(normalizeRecord).filter(m => {
-    const ms = parseKoMs(m.kickoff);
-    return !Number.isFinite(ms) || ms > now - 120000;
-  });
-
-  for (const lf of liveFx) {
-    const lfMs = parseKoMs(lf.kickoff);
-    const hit = merged.find(hm => {
-      const hmMs = parseKoMs(hm.kickoff);
-      return Number.isFinite(hmMs) && Math.abs(hmMs - lfMs) <= 43200000 &&
-             teamSim(hm.home, lf.home) >= 0.68 && teamSim(hm.away, lf.away) >= 0.68;
+function parseRegistryText(txt) {
+  const list = Array.of();
+  const reA = /(L\d{2}),(\d+),([^,]+),([^,]*),(\d+),(\d+\.\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)/g;
+  let m;
+  while ((m = reA.exec(txt)) !== null) {
+    list.push({
+      lid:m.at(1), team:m.at(3).trim(), aliases:m.at(4).split("|").map(x => x.trim()).filter(Boolean),
+      P:Number(m.at(5)), avg:Number(m.at(6)),
+      hi:Array.of(Number(m.at(7)), Number(m.at(9)), Number(m.at(11)), Number(m.at(13)), Number(m.at(15)))
     });
-    if (hit) {
-      if ((!hit.sharpQuotes || hit.sharpQuotes.length === 0) && lf.sharpQuotes && lf.sharpQuotes.length > 0) {
-        hit.sharpQuotes = lf.sharpQuotes;
+  }
+  const reB = /(L30|L33),(\d+),([^,]+),([^,]*),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(-?\d+),(\d+\.\d+)/g;
+  while ((m = reB.exec(txt)) !== null) {
+    list.push({ lid:m.at(1), team:m.at(3).trim(), aliases:m.at(4).split("|").map(x => x.trim()).filter(Boolean), P:Number(m.at(5)), avg:Number(m.at(12)), hi:null });
+  }
+  return list;
+}
+
+async function handleDocxUpload(ev) {
+  const file = ev.target.files && ev.target.files.at(0);
+  if (!file) return;
+  let text = "";
+  if (file.name.endsWith(".docx") && window.JSZip) {
+    const zip = await JSZip.loadAsync(await file.arrayBuffer());
+    const docXml = await zip.file("word/document.xml").async("string");
+    text = docXml.replace(/<[^>]+>/g, " ");
+  } else {
+    text = await file.text();
+  }
+  const parsed = parseRegistryText(text);
+  if (parsed.length > 0) {
+    localStorage.setItem(REG_KEY, JSON.stringify(parsed));
+    clubRegistry.clear();
+    parsed.forEach(indexClubRecord);
+    alert(`Loaded ${parsed.length} club HiLo profiles across L01–L57!`);
+    renderBoard();
+  }
+}
+
+function loadSavedRegistry() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(REG_KEY) || "null");
+    if (Array.isArray(saved)) saved.forEach(indexClubRecord);
+  } catch (_) {}
+}
+
+function saveApiKey() {
+  localStorage.setItem(API_KEY_STORE, document.getElementById("apiKeyInput").value.trim());
+  document.getElementById("apiModal").close();
+  syncAll(true);
+}
+
+function lookupClubProfile(name, lid) {
+  const lg = lgMap.get(lid) || lgMap.get("L01");
+  const k = normTeam(name);
+  let hit = clubRegistry.get(`${lid}:${k}`) || clubRegistry.get(k) || null;
+  if (!hit) {
+    let bestSc = 0;
+    for (const c of clubRegistry.values()) {
+      if (c.lid === lid) {
+        const sc = teamSim(name, c.team);
+        if (sc >= 0.74 && sc > bestSc) { hit = c; bestSc = sc; }
       }
-      if (!hit.hadHome && lf.hadHome) {
-        hit.hadHome = lf.hadHome; hit.hadDraw = lf.hadDraw; hit.hadAway = lf.hadAway;
-      }
-    } else {
-      merged.push(lf);
     }
   }
-  merged.sort((a, b) => (parseKoMs(a.kickoff) || 9e15) - (parseKoMs(b.kickoff) || 9e15));
-  return merged;
+  const kappa = 10;
+  if (hit && hit.P > 0) {
+    const lam = (hit.P * hit.avg + kappa * lg.mu) / (hit.P + kappa);
+    const surv = hit.hi
+      ? hit.hi.map((hVal, idx) => (hVal + kappa * lg.surv.at(idx)) / (hit.P + kappa))
+      : lg.surv.slice();
+    // Compute club empirical dispersion D = Var(G) / Mean(G) from survival probabilities
+    const p0 = Math.max(0, 1 - surv.at(0));
+    const p1 = Math.max(0, surv.at(0) - surv.at(1));
+    const p2 = Math.max(0, surv.at(1) - surv.at(2));
+    const p3 = Math.max(0, surv.at(2) - surv.at(3));
+    const p4 = Math.max(0, surv.at(3) - surv.at(4));
+    const p5 = Math.max(0, surv.at(4));
+    const probs = Array.of(p0, p1, p2, p3, p4, p5);
+    const vals = Array.of(0, 1, 2, 3, 4, 5.4);
+    let m1 = 0, m2 = 0;
+    for (let i = 0; i < 6; i++) { m1 += probs.at(i) * vals.at(i); m2 += probs.at(i) * vals.at(i) * vals.at(i); }
+    const empVar = Math.max(0.35 * m1, m2 - m1 * m1);
+    const disp = Math.max(0.48, Math.min(1.55, empVar / Math.max(0.8, m1)));
+    return { lam, surv, disp, P:hit.P, status:"Registry" };
+  }
+  // Missing / Promoted / Relegated / Below-Top20 Imputation (Never skip match!)
+  const liveSt = liveStandings.get(k);
+  const baseUnlisted = lg.trunc ? 0.89 * lg.minMu : 0.96 * lg.mu;
+  const lam = liveSt && liveSt.gp >= 3
+    ? (liveSt.gp * liveSt.avg + 8 * baseUnlisted) / (liveSt.gp + 8)
+    : baseUnlisted;
+  const ratio = lam / Math.max(1.2, lg.mu);
+  const adjSurv = lg.surv.map(s => Math.max(0.02, Math.min(0.98, Math.pow(s, 1 / Math.max(0.65, Math.min(1.45, ratio))))));
+  return { lam, surv:adjSurv, disp:1.04, P:liveSt ? liveSt.gp : 0, status:lg.trunc ? "Below-Top20 Est." : "Promoted/Tier Est." };
 }
 
-function leagueProfile(lg) {
-  const s = String(lg || "").toLowerCase();
-  if (/bundesliga|german|eredivisie|dutch|swiss|norwegian|saudi|mls|australian/.test(s)) return { prior: 3.00, rho: -0.080, alpha: 0.082 };
-  if (/premier league|eng premier|champions|europa|belgian|austrian|japanese|scottish/.test(s)) return { prior: 2.86, rho: -0.095, alpha: 0.072 };
-  if (/serie b|spanish division 2|segunda|ligue 2|russian|argentin|greek/.test(s)) return { prior: 2.36, rho: -0.125, alpha: 0.050 };
-  return { prior: 2.65, rho: -0.105, alpha: 0.065 };
-}
-
-function poissonPmf(lam, maxK = 14) {
-  const out = Array.of(); let p = Math.exp(-lam);
-  for (let k = 0; k <= maxK; k++) { out.push(p); p = p * lam / (k + 1); }
+// Generalized Conway-Maxwell-Poisson (under-dispersed D < 1) + Negative Binomial NB2 (over-dispersed D >= 1) PMF
+function generalizedGoalPmf(lam, disp) {
+  const mu = Math.max(0.55, Math.min(6.2, lam));
+  const out = new Float64Array(19);
+  if (disp < 0.97) {
+    // Conway-Maxwell-Poisson with nu = 1 / disp > 1 captures tight 2-3 goal clustering (e.g. Brentford)
+    const nu = Math.min(2.15, 1 / Math.max(0.48, disp));
+    const logZ = nu * Math.log(mu);
+    let sum = 0, logFact = 0;
+    for (let k = 0; k <= 18; k++) {
+      if (k > 0) logFact += Math.log(k);
+      const v = Math.exp(k * logZ - nu * logFact);
+      out.set(Array.of(v), k); sum += v;
+    }
+    for (let k = 0; k <= 18; k++) out.set(Array.of(out.at(k) / sum), k);
+    return out;
+  }
+  const alpha = Math.max(0.015, (disp - 1) / mu + 0.03);
+  const r = 1 / alpha, p = r / (r + mu);
+  out.set(Array.of(Math.pow(p, r)), 0);
+  let sum = out.at(0);
+  for (let k = 1; k <= 18; k++) {
+    const nv = out.at(k - 1) * ((k - 1 + r) / k) * (1 - p);
+    out.set(Array.of(nv), k); sum += nv;
+  }
+  for (let k = 0; k <= 18; k++) out.set(Array.of(out.at(k) / sum), k);
   return out;
 }
 
-function ensembleGoalPmf(lamTot, share, rho, alpha) {
-  const lam = Math.max(0.45, lamTot);
-  const lh = lam * share, la = lam * (1 - share);
-  const ph = poissonPmf(lh, 12), pa = poissonPmf(la, 12);
-  const dc = new Float64Array(25);
-  let dcSum = 0;
-  for (let h = 0; h <= 12; h++) {
-    for (let a = 0; a <= 12; a++) {
-      let p = ph.at(h) * pa.at(a);
-      if (h === 0 && a === 0) p *= Math.max(0.2, 1 - lh * la * rho);
-      else if (h === 1 && a === 0) p *= Math.max(0.2, 1 + la * rho);
-      else if (h === 0 && a === 1) p *= Math.max(0.2, 1 + lh * rho);
-      else if (h === 1 && a === 1) p *= Math.max(0.2, 1 - rho);
-      dc.set(Array.of(dc.at(h + a) + p), h + a);
-      dcSum += p;
-    }
+function calibratedMatchPmf(lam, disp, homeP, awayP, lg) {
+  const paramPmf = generalizedGoalPmf(lam, disp);
+  // Blend parametric dispersion PMF with clubs' empirical survival curve at k = 0.5..4.5
+  const effN = Math.min(homeP.P, awayP.P);
+  const empW = Math.min(0.42, effN / (effN + 18));
+  if (empW < 0.05) return paramPmf;
+
+  const paramSurv = Array.of(0, 1, 2, 3, 4).map(k => {
+    let s = 0; for (let g = k + 1; g < paramPmf.length; g++) s += paramPmf.at(g);
+    return Math.max(0.005, Math.min(0.995, s));
+  });
+  const logit = p => Math.log(Math.max(1e-4, Math.min(0.9999, p)) / (1 - Math.max(1e-4, Math.min(0.9999, p))));
+  const invLogit = x => 1 / (1 + Math.exp(-x));
+
+  const targetSurv = paramSurv.map((ps, idx) => {
+    const empLogit = logit(homeP.surv.at(idx)) + logit(awayP.surv.at(idx)) - logit(lg.surv.at(idx));
+    return (1 - empW) * ps + empW * invLogit(empLogit);
+  });
+  for (let i = 1; i < 5; i++) {
+    if (targetSurv.at(i) > targetSurv.at(i - 1) - 0.01) targetSurv.splice(i, 1, Math.max(0.002, targetSurv.at(i - 1) - 0.01));
   }
-  const r = 1 / alpha, pNb = r / (r + lam);
-  const nb = new Float64Array(25);
-  nb.set(Array.of(Math.pow(pNb, r)), 0);
-  let nbSum = nb.at(0);
-  for (let k = 1; k < 25; k++) {
-    const nv = nb.at(k - 1) * ((k - 1 + r) / k) * (1 - pNb);
-    nb.set(Array.of(nv), k); nbSum += nv;
+
+  const finalPmf = new Float64Array(19);
+  finalPmf.set(Array.of(Math.max(0, 1 - targetSurv.at(0))), 0);
+  finalPmf.set(Array.of(Math.max(0, targetSurv.at(0) - targetSurv.at(1))), 1);
+  finalPmf.set(Array.of(Math.max(0, targetSurv.at(1) - targetSurv.at(2))), 2);
+  finalPmf.set(Array.of(Math.max(0, targetSurv.at(2) - targetSurv.at(3))), 3);
+  finalPmf.set(Array.of(Math.max(0, targetSurv.at(3) - targetSurv.at(4))), 4);
+  let tailParam = 0; for (let g = 5; g <= 18; g++) tailParam += paramPmf.at(g);
+  for (let g = 5; g <= 18; g++) {
+    finalPmf.set(Array.of(tailParam > 1e-6 ? targetSurv.at(4) * (paramPmf.at(g) / tailParam) : 0), g);
   }
-  const mix = new Float64Array(25);
-  for (let k = 0; k < 25; k++) mix.set(Array.of(0.55 * (dc.at(k) / dcSum) + 0.45 * (nb.at(k) / nbSum)), k);
-  return mix;
+  return finalPmf;
+}
+
+function shinDevig(o1, o2) {
+  const q1 = 1 / o1, q2 = 1 / o2, s = q1 + q2;
+  if (s <= 1.0001) return { pOver:q1 / s, pUnder:q2 / s };
+  const z = (s - 1) / (s + 1);
+  const pOver = (Math.sqrt(z * z + 4 * (1 - z) * (q1 * q1 / s)) - z) / (2 * (1 - z));
+  return { pOver, pUnder:1 - pOver };
 }
 
 function parseLegs(cond) {
@@ -403,296 +377,354 @@ function parseLegs(cond) {
     if (p.length === 2) return p;
   }
   const v = parseFloat(s);
-  if (!Number.isFinite(v)) return Array.of(2.5, 2.5);
   const rem = Math.round((v % 1) * 100);
   return (rem === 25 || rem === 75) ? Array.of(v - 0.25, v + 0.25) : Array.of(v, v);
 }
 
-function shinDevig(o1, o2) {
-  const q1 = 1 / o1, q2 = 1 / o2, s = q1 + q2;
-  if (s <= 1.0001) return { p1: q1 / s, p2: q2 / s };
-  const z = (s - 1) / (s + 1);
-  const p1 = (Math.sqrt(z * z + 4 * (1 - z) * (q1 * q1 / s)) - z) / (2 * (1 - z));
-  return { p1, p2: 1 - p1 };
-}
-
-function evalLineMetrics(cond, pmf, oddsOver, oddsUnder) {
+function scoreLine(cond, pmf, oOver, oUnder) {
   const legs = parseLegs(cond);
-  const scoreSide = (side, odds) => {
-    const b = odds - 1;
+  const calc = (side, odds) => {
     let ev = 0, w = 0, l = 0;
     for (let g = 0; g < pmf.length; g++) {
       const pr = pmf.at(g);
-      let rSum = 0;
+      let sub = 0;
       for (const L of legs) {
         if (Math.abs(g - L) < 1e-6) continue;
         const win = side === "OVER" ? g > L : g < L;
-        rSum += win ? b : -1;
+        sub += win ? (odds - 1) : -1;
         if (win) w += 0.5 * pr; else l += 0.5 * pr;
       }
-      ev += pr * 0.5 * rSum;
+      ev += pr * 0.5 * sub;
     }
-    const winEff = w / Math.max(0.02, w + l);
-    const kelly = ev > 0 ? Math.min(2.5, Math.max(0.5, Number(((ev / Math.max(0.1, b)) * 25).toFixed(1)))) : 0;
-    return { ev, winEff, kelly, fair: winEff > 0.02 ? 1 / winEff : 99 };
+    const winProb = w / Math.max(0.01, w + l);
+    const units = ev > 0 ? Math.min(2.5, Math.max(0.5, Number(((ev / Math.max(0.12, odds - 1)) * 22).toFixed(1)))) : 0;
+    return { ev, winProb, fair:winProb > 0.02 ? 1 / winProb : 99, units };
   };
-  return { ov: scoreSide("OVER", oddsOver), un: scoreSide("UNDER", oddsUnder) };
+  return { ov:calc("OVER", oOver || 2.0), un:calc("UNDER", oUnder || 2.0) };
 }
 
-function invertLineLam(cond, oO, oU, share, rho, alpha) {
-  const dv = shinDevig(oO, oU);
-  let lo = 0.9, hi = 5.4;
-  for (let i = 0; i < 18; i++) {
+function invertMarketLambda(cond, oOver, oUnder, disp) {
+  const dv = shinDevig(oOver, oUnder);
+  let lo = 0.85, hi = 5.6;
+  for (let i = 0; i < 16; i++) {
     const mid = 0.5 * (lo + hi);
-    const m = evalLineMetrics(cond, ensembleGoalPmf(mid, share, rho, alpha), 2.0, 2.0);
-    if (m.ov.winEff < dv.p1) lo = mid; else hi = mid;
+    const s = scoreLine(cond, generalizedGoalPmf(mid, disp), 2.0, 2.0);
+    if (s.ov.winProb < dv.pOver) lo = mid; else hi = mid;
   }
   return 0.5 * (lo + hi);
 }
 
-function invertHadLam(hO, dO, aO, rho) {
-  const oH = Number(hO), oD = Number(dO), oA = Number(aO);
-  if (!(oH > 1.03 && oD > 1.6 && oA > 1.03)) return null;
-  const inv = 1 / oH + 1 / oD + 1 / oA;
-  const pH = (1 / oH) / inv, pD = (1 / oD) / inv, pA = (1 / oA) / inv;
-  const share = Math.max(0.20, Math.min(0.80, 0.5 + 0.42 * (pH - pA)));
-  let bestL = 2.65, bestErr = 99;
-  for (let lam = 1.45; lam <= 4.35; lam += 0.06) {
-    const lh = lam * share, la = lam * (1 - share);
-    const ph = poissonPmf(lh, 8), pa = poissonPmf(la, 8);
-    let simD = 0, tot = 0;
-    for (let h = 0; h <= 8; h++) {
-      for (let a = 0; a <= 8; a++) {
-        let p = ph.at(h) * pa.at(a);
-        if (h === 0 && a === 0) p *= Math.max(0.2, 1 - lh * la * rho);
-        else if (h === 1 && a === 1) p *= Math.max(0.2, 1 - rho);
-        tot += p; if (h === a) simD += p;
-      }
-    }
-    const err = Math.abs(simD / tot - pD);
-    if (err < bestErr) { bestErr = err; bestL = lam; }
-  }
-  return { lambda: bestL, share };
-}
-
-function findRating(nm) {
-  const k = normTokens(nm).join(" ");
-  if (clubRatings.has(k)) return clubRatings.get(k);
-  let best = null, bSc = 0;
-  for (const r of clubRatings.values()) {
-    const sc = teamSim(nm, r.raw);
-    if (sc >= 0.72 && sc > bSc) { best = r; bSc = sc; }
-  }
-  return best;
-}
-
 function evaluateMatch(m) {
-  const { prior, rho, alpha } = leagueProfile(m.league);
-  const hadInv = invertHadLam(m.hadHome, m.hadDraw, m.hadAway, rho);
-  const share = hadInv ? hadInv.share : 0.54;
+  const lg = lgMap.get(m.leagueId) || lgMap.get("L01");
+  const hp = lookupClubProfile(m.home, lg.id);
+  const ap = lookupClubProfile(m.away, lg.id);
+  const disp = 0.5 * (hp.disp + ap.disp);
+  let statLam = Math.max(1.15, Math.min(5.10, (hp.lam * ap.lam) / Math.max(1.2, lg.mu)));
 
-  let clubLam = parseFloat(m.formGoals ?? m.xgTotal);
-  if (!Number.isFinite(clubLam)) {
-    const rh = findRating(m.home), ra = findRating(m.away);
-    if (rh && ra) {
-      const avg = 0.5 * (rh.lgAvg + ra.lgAvg);
-      clubLam = Math.max(1.20, Math.min(4.70, 1.06 * (rh.gf * ra.ga) / avg + 0.94 * (ra.gf * rh.ga) / avg));
+  // Adjust slightly for heavy 1X2 mismatch (mismatch favorites elevate goal ceiling)
+  if (m.hadHome > 1.04 && m.hadDraw > 1.8 && m.hadAway > 1.04) {
+    const inv = 1 / m.hadHome + 1 / m.hadDraw + 1 / m.hadAway;
+    const pDraw = (1 / m.hadDraw) / inv;
+    const drawAdj = (0.265 - pDraw) * 1.35;
+    statLam = Math.max(1.15, Math.min(5.2, statLam + drawAdj));
+  }
+
+  const validLines = (m.lines || Array.of()).filter(l => l.over > 1.03 && l.under > 1.03);
+  let mktLam = null;
+  if (validLines.length > 0) {
+    let wS = 0, lS = 0;
+    for (const ln of validLines) {
+      const vig = Math.max(0.02, (1 / ln.over + 1 / ln.under) - 1);
+      const w = 1 / (vig * vig);
+      lS += w * invertMarketLambda(ln.line, ln.over, ln.under, disp); wS += w;
     }
+    mktLam = lS / wS;
   }
-  const sq = Array.isArray(m.sharpQuotes) && m.sharpQuotes.length > 0 ? m.sharpQuotes.at(0) : null;
-  const mktLam = (sq && sq.over > 1.02 && sq.under > 1.02) ? invertLineLam(String(sq.line || "2.5"), sq.over, sq.under, share, rho, alpha) : null;
 
-  let wSum = 0, lSum = 0;
-  for (const ln of m.lines) {
-    const vig = Math.max(0.03, (1 / ln.over + 1 / ln.under) - 1);
-    const w = 1 / (vig * vig);
-    lSum += w * invertLineLam(ln.line, ln.over, ln.under, share, rho, alpha); wSum += w;
-  }
-  const hkjcLam = wSum > 0 ? lSum / wSum : prior;
-  const openLam = (m.openHigh > 1.01 && m.openLow > 1.01) ? invertLineLam(m.openLine || (m.lines.at(0) && m.lines.at(0).line) || "2.5", m.openHigh, m.openLow, share, rho, alpha) : hkjcLam;
-  const steam = hkjcLam - openLam;
-
-  let mSum = 0, mW = 0;
-  const factors = Array.of();
-  if (Number.isFinite(clubLam)) { mSum += 0.42 * clubLam; mW += 0.42; factors.push(`GF×GA ${clubLam.toFixed(2)}g`); }
-  if (hadInv) { mSum += 0.28 * hadInv.lambda; mW += 0.28; factors.push(`1X2-Inv ${hadInv.lambda.toFixed(2)}g`); }
-  if (mktLam && !m.isBackfill) { mSum += 0.20 * mktLam; mW += 0.20; factors.push(`Global ${mktLam.toFixed(2)}g`); }
-  const indepCount = factors.length;
-  mSum += 0.12 * prior; mW += 0.12;
-  if (m.hasHilo) {
-    const anchorW = indepCount >= 2 ? 0.14 : 0.34;
-    mSum += anchorW * openLam; mW += anchorW;
-  }
-  const modelLam = mSum / Math.max(0.01, mW);
-  const pmf = ensembleGoalPmf(modelLam, share, rho, alpha);
+  // Bayesian anchor: 65% Empirical-Dispersion Stat Model + 35% De-Vigged Sharp Market
+  const finalLam = mktLam !== null ? (0.65 * statLam + 0.35 * mktLam) : statLam;
+  const pmf = calibratedMatchPmf(finalLam, disp, hp, ap, lg);
+  const p25 = scoreLine("2.5", pmf, 2.0, 2.0).ov.winProb * 100;
 
   let best = null;
-  const lineRows = m.lines.map(ln => {
+  const rows = validLines.map(ln => {
     const dv = shinDevig(ln.over, ln.under);
-    const res = evalLineMetrics(ln.line, pmf, ln.over, ln.under);
-    const pickOver = res.ov.ev >= res.un.ev;
-    const row = {
-      ...ln,
-      winOver: res.ov.winEff * 100, winUnder: res.un.winEff * 100,
-      side: pickOver ? "OVER" : "UNDER",
-      evPct: (pickOver ? res.ov.ev : res.un.ev) * 100
-    };
+    const sc = scoreLine(ln.line, pmf, ln.over, ln.under);
+    const useOv = sc.ov.ev >= sc.un.ev;
     for (const c of Array.of(
-      { side: "OVER", line: ln.line, price: ln.over, evPct: res.ov.ev * 100, edgePct: (res.ov.winEff - dv.p1) * 100, units: res.ov.kelly, fair: res.ov.fair },
-      { side: "UNDER", line: ln.line, price: ln.under, evPct: res.un.ev * 100, edgePct: (res.un.winEff - dv.p2) * 100, units: res.un.kelly, fair: res.un.fair }
+      { side:"OVER", line:ln.line, odds:ln.over, book:ln.book || m.book, evPct:sc.ov.ev * 100, edgePct:(sc.ov.winProb - dv.pOver) * 100, fair:sc.ov.fair, units:sc.ov.units },
+      { side:"UNDER", line:ln.line, odds:ln.under, book:ln.book || m.book, evPct:sc.un.ev * 100, edgePct:(sc.un.winProb - dv.pUnder) * 100, fair:sc.un.fair, units:sc.un.units }
     )) {
-      if (c.price >= 1.54 && c.price <= 2.55) {
+      if (c.odds >= 1.52 && c.odds <= 2.48) {
         if (!best || c.evPct > best.evPct) best = c;
       }
     }
-    return row;
+    return { ...ln, winOv:sc.ov.winProb * 100, winUn:sc.un.winProb * 100, bestSide:useOv ? "OVER" : "UNDER", bestEv:(useOv ? sc.ov.ev : sc.un.ev) * 100 };
   });
 
-  const mode = document.getElementById("modeSelect").value;
-  let tier = "pass", grade = "PASS";
-  const reverseSteam = best && ((best.side === "OVER" && steam < -0.18) || (best.side === "UNDER" && steam > 0.18));
-  if (best && indepCount >= 1 && !reverseSteam) {
-    if (mode === "STR") {
-      if (best.evPct >= 2.2 && best.edgePct >= 2.4) { tier = "bet"; grade = best.evPct >= 3.5 ? "A+ BET" : "A BET"; }
-      else if (best.evPct >= 0.8) { tier = "lean"; grade = "B LEAN"; }
-    } else if (mode === "ACT") {
-      if (best.evPct >= 0.3 || best.edgePct >= 2.2) { tier = "bet"; grade = best.evPct >= 1.8 ? "A+ BET" : "A PICK"; }
-      else if (best.edgePct >= 1.4) { tier = "lean"; grade = "B LEAN"; }
-    } else {
-      if (best.evPct >= 1.0 && best.edgePct >= 2.0) { tier = "bet"; grade = best.evPct >= 2.4 ? "A+ BET" : "A BET"; }
-      else if (best.evPct >= 0.1 && best.edgePct >= 1.5) { tier = "lean"; grade = "B LEAN"; }
+  // Sanity veto: if statLam & mktLam diverge > 1.15g, major squad/rotation news is priced into the market
+  const newsDivergence = mktLam !== null && Math.abs(statLam - mktLam) > 1.15;
+  let tier = "pass", label = validLines.length ? "PASS (Fairly Priced)" : "MODEL PROJECTION ONLY";
+  if (best && !newsDivergence) {
+    if (best.evPct >= 2.2 && best.edgePct >= 2.5) { tier = "bet"; label = best.evPct >= 3.8 ? "A+ HIGH CONVICTION" : "A RECOMMENDED +EV"; }
+    else if (best.evPct >= 0.9 && best.edgePct >= 1.8) { tier = "lean"; label = "B VALUE LEAN"; }
+  }
+  return { ...m, lg, hp, ap, disp, statLam, mktLam, finalLam, p25, rows, best, tier, label };
+}
+
+function matchLeagueId(lgRaw, home, away) {
+  const low = String(lgRaw || "").toLowerCase();
+  const isW = /\bwomen\b|femenin|feminino|wsl|we league|damallsvenskan|liga f/.test(low + " " + home.toLowerCase());
+  for (const l of lgMap.values()) {
+    const lW = /women|wsl|we league|liga f|damallsvenskan|femenino|feminino/.test(l.name.toLowerCase());
+    if (isW !== lW) continue;
+    for (const pat of l.kw.split("|")) {
+      if (pat && low.includes(pat)) return l.id;
     }
   }
-  return { ...m, modelLam, hkjcLam, factors, lineRows, best, tier, grade };
+  const ch = clubRegistry.get(normTeam(home)) || clubRegistry.get(normTeam(away));
+  return ch ? ch.lid : null;
 }
 
-function getManual() { try { return JSON.parse(localStorage.getItem(MAN_KEY) || "null") || Array.of(); } catch (_) { return Array.of(); } }
-function clearManual() { localStorage.removeItem(MAN_KEY); document.getElementById("manModal").close(); renderBoard(); }
-function saveManual() {
-  const home = document.getElementById("mHm").value.trim(), away = document.getElementById("mAw").value.trim();
-  const ov = parseFloat(document.getElementById("mOv").value), un = parseFloat(document.getElementById("mUn").value);
-  const ln = document.getElementById("mLn").value.trim() || "2.5";
-  if (!home || !away || !(ov > 1.01) || !(un > 1.01)) return alert("Please enter both teams and valid HKJC Over/Under odds.");
-  const list = getManual();
-  list.unshift(normalizeRecord({
-    id: `MAN-${Date.now()}`, code: "MANUAL", league: document.getElementById("mLg").value.trim() || "HKJC Manual",
-    home, away, kickoff: new Date(Date.now() + 3600000).toISOString(),
-    hadHome: parseFloat(document.getElementById("mH1").value) || null,
-    hadDraw: parseFloat(document.getElementById("mHd").value) || null,
-    hadAway: parseFloat(document.getElementById("mH2").value) || null,
-    lines: Array.of({ line: ln, over: ov, under: un, isMain: true })
-  }));
-  localStorage.setItem(MAN_KEY, JSON.stringify(list));
-  document.getElementById("manModal").close();
-  renderBoard();
+function amToDec(v) {
+  const n = parseFloat(String(v || "").replace("+", ""));
+  if (!Number.isFinite(n) || n === 0) return null;
+  const d = n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n);
+  return d >= 1.08 && d <= 12 ? Number(d.toFixed(2)) : null;
 }
 
-function updateDayDropdown(items) {
-  const sel = document.getElementById("daySelect");
-  const prev = sel.value;
-  const counts = new Map();
-  for (const m of items) {
-    const k = hktDayKey(parseKoMs(m.kickoff));
-    counts.set(k, (counts.get(k) || 0) + 1);
+function detectRepo() {
+  if (!location.hostname.endsWith(".github.io")) return null;
+  const owner = location.hostname.replace(".github.io", "");
+  const seg = location.pathname.split("/").filter(Boolean);
+  return { owner, repo:seg.length ? seg.at(0) : `${owner}.github.io` };
+}
+
+async function syncAll() {
+  document.getElementById("statusBar").textContent = "Fetching instant odds from Unibet/Kambi, Cloud Pinnacle JSON & 40+ League Feeds...";
+  const merged = Array.of();
+  const addOrMerge = cand => {
+    const cMs = Date.parse(cand.kickoff || "");
+    if (!Number.isFinite(cMs) || cMs <= Date.now()) return;
+    const hit = merged.find(x => Math.abs(Date.parse(x.kickoff) - cMs) <= 43200000 && teamSim(x.home, cand.home) >= 0.68 && teamSim(x.away, cand.away) >= 0.68);
+    if (!hit) { merged.push(cand); return; }
+    const mp = new Map((hit.lines || Array.of()).map(l => Array.of(l.line, l)));
+    for (const ln of (cand.lines || Array.of())) { if (!mp.has(ln.line)) mp.set(ln.line, ln); }
+    hit.lines = Array.from(mp.values());
+    if (!hit.hadHome && cand.hadHome) { hit.hadHome = cand.hadHome; hit.hadDraw = cand.hadDraw; hit.hadAway = cand.hadAway; }
+    if (hit.book === "Schedule Only" && cand.lines && cand.lines.length) hit.book = cand.book;
+  };
+
+  // 1. Load Cloud JSON (Pinnacle + Kambi + Parsed .docx Registry from GitHub Actions)
+  const urls = Array.of(`./data/hkjc_hilo.json?t=${Date.now()}`);
+  const gh = detectRepo();
+  if (gh) urls.unshift(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/data/hkjc_hilo.json?t=${Date.now()}`);
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { cache:"no-store" });
+      if (r.ok) {
+        const d = await r.json();
+        if (Array.isArray(d.registryClubs) && d.registryClubs.length > clubRegistry.size / 2) {
+          d.registryClubs.forEach(indexClubRecord);
+        }
+        if (d.liveStandings) {
+          for (const e of Object.entries(d.liveStandings)) liveStandings.set(e.at(0), e.at(1));
+        }
+        if (Array.isArray(d.matches)) d.matches.forEach(addOrMerge);
+        break;
+      }
+    } catch (_) {}
   }
-  let html = `<option value="ALL">All Dates (${items.length} Matches)</option><option value="AFTER20">After 20:00 Tonight &amp; Upcoming Days</option>`;
-  for (const e of counts.entries()) html += `<option value="${e.at(0)}">${e.at(0)} HKT (${e.at(1)} matches)</option>`;
-  sel.innerHTML = html;
-  if (prev === "AFTER20" || Array.from(counts.keys()).includes(prev)) sel.value = prev;
+
+  // 2. Instant Browser Kambi / Unibet Sportsbook CDN
+  try {
+    const kr = await fetch("https://eu-offering-api.kambicdn.com/offering/v2018/ubca/listView/football/all/all/all/matches.json?lang=en_GB&market=ZZ&useCombined=true");
+    if (kr.ok) {
+      const kd = await kr.json();
+      for (const it of (kd.events || Array.of())) {
+        const ev = it.event || {};
+        if (String(ev.state || "").toUpperCase() === "STARTED") continue;
+        const home = String(ev.homeName || "").trim(), away = String(ev.awayName || "").trim();
+        const lgStr = (ev.path || Array.of()).map(p => p.englishName || p.name).join(" ");
+        const lid = matchLeagueId(lgStr, home, away);
+        if (!lid || !home || !away) continue;
+        const lines = Array.of(); let h1 = null, hd = null, h2 = null;
+        for (const bo of (it.betOffers || Array.of())) {
+          const bt = String((bo.betOfferType || {}).englishName || "").toLowerCase();
+          const cr = String((bo.criterion || {}).englishLabel || "").toLowerCase();
+          if ((bt.includes("over/under") || cr.includes("total goals")) && !cr.includes("half") && !cr.includes("team")) {
+            let oO = null, uO = null, lv = null;
+            for (const oc of (bo.outcomes || Array.of())) {
+              const lb = String(oc.englishLabel || oc.label || "").toUpperCase();
+              if (oc.odds && oc.line !== undefined) {
+                lv = oc.line / 1000;
+                if (lb.includes("OVER")) oO = Number((oc.odds / 1000).toFixed(2));
+                if (lb.includes("UNDER")) uO = Number((oc.odds / 1000).toFixed(2));
+              }
+            }
+            if (oO && uO && lv !== null) lines.push({ line:lv % 1 ? String(lv) : `${lv}.0`, over:oO, under:uO, book:"Unibet" });
+          } else if (bt.includes("match") || cr.includes("regular time")) {
+            for (const oc of (bo.outcomes || Array.of())) {
+              if (!oc.odds) continue;
+              const d = Number((oc.odds / 1000).toFixed(2));
+              if (oc.type === "OT_ONE") h1 = d; else if (oc.type === "OT_CROSS") hd = d; else if (oc.type === "OT_TWO") h2 = d;
+            }
+          }
+        }
+        addOrMerge({ id:`K-${ev.id}`, leagueId:lid, league:lgMap.get(lid).name, home, away, kickoff:ev.start, book:lines.length ? "Unibet Instant" : "Schedule Only", hadHome:h1, hadDraw:hd, hadAway:h2, lines });
+      }
+    }
+  } catch (_) {}
+
+  // 3. Instant Browser ESPN Multi-League Scoreboards (current matchweek + next 2 days)
+  const ymds = Array.of("", new Date(Date.now() + 86400000).toISOString().slice(0,10).replace(/-/g,""));
+  await Promise.all(LEAGUES_57.filter(r => r.at(11)).map(async r => {
+    const lid = r.at(0), lgName = r.at(1), slug = r.at(11);
+    for (const d of ymds) {
+      try {
+        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard${d ? `?dates=${d}` : ""}`);
+        if (!res.ok) continue;
+        const sb = await res.json();
+        for (const ev of (sb.events || Array.of())) {
+          const comp = (ev.competitions || Array.of()).at(0);
+          if (!comp) continue;
+          const st = (((comp.status || {}).type || {}).state || "").toLowerCase();
+          if (st === "in" || st === "post") continue;
+          const cs = comp.competitors || Array.of();
+          const hc = cs.find(c => c.homeAway === "home") || cs.at(0), ac = cs.find(c => c.homeAway === "away") || cs.at(1);
+          if (!hc || !ac) continue;
+          const od = (comp.odds || Array.of()).at(0) || {}, tot = od.total || {};
+          const oD = amToDec(((tot.over || {}).close || {}).odds || od.overOdds);
+          const uD = amToDec(((tot.under || {}).close || {}).odds || od.underOdds);
+          const ml = od.moneyline || {};
+          const h1 = amToDec(((ml.home || {}).close || {}).odds || (od.homeTeamOdds || {}).moneyLine);
+          const h2 = amToDec(((ml.away || {}).close || {}).odds || (od.awayTeamOdds || {}).moneyLine);
+          const hd = amToDec(((ml.draw || {}).close || {}).odds || od.drawOdds);
+          const lines = (od.overUnder && oD && uD) ? Array.of({ line:Number(od.overUnder) % 1 ? String(od.overUnder) : `${od.overUnder}.0`, over:oD, under:uD, book:"DraftKings" }) : Array.of();
+          addOrMerge({ id:`E-${ev.id}`, leagueId:lid, league:lgName, home:hc.team.displayName, away:ac.team.displayName, kickoff:ev.date, book:lines.length ? "DraftKings" : "Schedule Only", hadHome:h1, hadDraw:hd, hadAway:h2, lines });
+        }
+      } catch (_) {}
+    }
+  }));
+
+  // 4. Optional Direct Pinnacle / Betfair Browser Sync via The Odds API Key
+  const userKey = localStorage.getItem(API_KEY_STORE) || "";
+  if (userKey) {
+    await Promise.all(LEAGUES_57.filter(r => r.at(12)).slice(0, 14).map(async r => {
+      try {
+        const res = await fetch(`https://api.the-odds-api.com/v4/sports/${r.at(12)}/odds/?apiKey=${userKey}&regions=eu&markets=totals,h2h&oddsFormat=decimal`);
+        if (!res.ok) return;
+        for (const ev of await res.json()) {
+          const bm = (ev.bookmakers || Array.of()).find(b => b.key === "pinnacle") || (ev.bookmakers || Array.of()).at(0);
+          if (!bm) continue;
+          const lines = Array.of();
+          for (const mk of (bm.markets || Array.of())) {
+            if (mk.key === "totals") {
+              const ov = mk.outcomes.find(o => o.name === "Over"), un = mk.outcomes.find(o => o.name === "Under");
+              if (ov && un) lines.push({ line:ov.point % 1 ? String(ov.point) : `${ov.point}.0`, over:ov.price, under:un.price, book:bm.title });
+            }
+          }
+          if (lines.length) addOrMerge({ id:`P-${ev.id}`, leagueId:r.at(0), league:r.at(1), home:ev.home_team, away:ev.away_team, kickoff:ev.commence_time, book:bm.title, lines });
+        }
+      } catch (_) {}
+    }));
+  }
+
+  merged.sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff));
+  allMatches = merged;
+  populateFilters();
+  renderBoard();
+  document.getElementById("statusBar").textContent = `v41.0 Ready | ${allMatches.length} Upcoming Matches (L01–L57) | Loaded Club Profiles: ${Math.floor(clubRegistry.size / 2) || "57 League Priors (Click Import .docx for 945 clubs)"}`;
 }
 
-function isAfter20Tonight(ms) {
-  if (!Number.isFinite(ms)) return false;
-  const todayKey = hktDayKey(Date.now());
-  const mKey = hktDayKey(ms);
-  const hr = Number(new Date(ms).toLocaleString("en-GB", { timeZone: "Asia/Hong_Kong", hour: "2-digit", hour12: false }));
-  return mKey > todayKey || (mKey === todayKey && hr >= 20);
+function fmtHkt(iso) {
+  return new Date(iso).toLocaleString("en-GB", { timeZone:"Asia/Hong_Kong", weekday:"short", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit", hour12:false });
+}
+function hktDay(iso) { return new Date(iso).toLocaleDateString("en-CA", { timeZone:"Asia/Hong_Kong" }); }
+
+function populateFilters() {
+  const lgSel = document.getElementById("lgFilter"), daySel = document.getElementById("dayFilter");
+  const pLg = lgSel.value, pDay = daySel.value;
+  const lgCnt = new Map(), dayCnt = new Map();
+  for (const m of allMatches) {
+    lgCnt.set(m.leagueId, (lgCnt.get(m.leagueId) || 0) + 1);
+    const dk = hktDay(m.kickoff); dayCnt.set(dk, (dayCnt.get(dk) || 0) + 1);
+  }
+  lgSel.innerHTML = `<option value="ALL">All Active Competitions (${allMatches.length})</option>` +
+    Array.from(lgCnt.entries()).sort().map(e => `<option value="${e.at(0)}">${e.at(0)} · ${lgMap.get(e.at(0)).name} (${e.at(1)})</option>`).join("");
+  daySel.innerHTML = `<option value="ALL">All Upcoming Dates</option>` +
+    Array.from(dayCnt.entries()).sort().map(e => `<option value="${e.at(0)}">${e.at(0)} HKT (${e.at(1)} matches)</option>`).join("");
+  if (lgCnt.has(pLg)) lgSel.value = pLg;
+  if (dayCnt.has(pDay)) daySel.value = pDay;
 }
 
 function renderBoard() {
-  const evaluated = Array.of(...getManual(), ...rawMergedMatches).map(evaluateMatch);
-  updateDayDropdown(evaluated);
-
-  const dayF = document.getElementById("daySelect").value;
-  const tierF = document.getElementById("tierSelect").value;
-  const sortF = document.getElementById("sortSelect").value;
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const evaluated = allMatches.map(evaluateMatch);
+  const lgF = document.getElementById("lgFilter").value;
+  const dayF = document.getElementById("dayFilter").value;
+  const pickF = document.getElementById("pickFilter").value;
+  const sortF = document.getElementById("sortFilter").value;
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
 
   const filtered = evaluated.filter(m => {
-    const ms = parseKoMs(m.kickoff);
-    if (dayF === "AFTER20" && !isAfter20Tonight(ms)) return false;
-    if (dayF !== "ALL" && dayF !== "AFTER20" && hktDayKey(ms) !== dayF) return false;
-    if (tierF === "HKJC" && m.isBackfill) return false;
-    if (tierF === "ACTION" && m.tier !== "bet" && m.tier !== "lean") return false;
-    if (tierF === "BET" && m.tier !== "bet") return false;
-    if (q && !`${m.code} ${m.league} ${m.home} ${m.away}`.toLowerCase().includes(q)) return false;
+    if (lgF !== "ALL" && m.leagueId !== lgF) return false;
+    if (dayF !== "ALL" && hktDay(m.kickoff) !== dayF) return false;
+    if (pickF === "ODDS" && m.rows.length === 0) return false;
+    if (pickF === "ACTION" && m.tier !== "bet" && m.tier !== "lean") return false;
+    if (pickF === "BET" && m.tier !== "bet") return false;
+    if (q && !`${m.leagueId} ${m.league} ${m.home} ${m.away}`.toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => {
     if (sortF === "EV") return (b.best ? b.best.evPct : -99) - (a.best ? a.best.evPct : -99);
     if (sortF === "EDGE") return (b.best ? b.best.edgePct : -99) - (a.best ? a.best.edgePct : -99);
-    return (parseKoMs(a.kickoff) || 9e15) - (parseKoMs(b.kickoff) || 9e15);
+    return Date.parse(a.kickoff) - Date.parse(b.kickoff);
   });
 
-  const bets = evaluated.filter(m => m.tier === "bet");
-  const leans = evaluated.filter(m => m.tier === "lean");
-  const after20 = evaluated.filter(m => isAfter20Tonight(parseKoMs(m.kickoff))).length;
-  const lastKo = evaluated.length > 0 ? fmtHkt(parseKoMs(evaluated.at(-1).kickoff)) : "-";
+  const withOdds = evaluated.filter(m => m.rows.length > 0).length;
+  const bets = evaluated.filter(m => m.tier === "bet").length;
+  const leans = evaluated.filter(m => m.tier === "lean").length;
+  const imputedCnt = evaluated.filter(m => m.hp.status !== "Registry" || m.ap.status !== "Registry").length;
 
   document.getElementById("kpiBar").innerHTML = `
-    <div class="kpi"><div class="lbl">Upcoming Matches</div><div class="val">${evaluated.length}</div></div>
-    <div class="kpi"><div class="lbl">After 20:00 &amp; Next Days</div><div class="val" style="color:var(--accent)">${after20}</div></div>
-    <div class="kpi"><div class="lbl">Recommended +EV Bets</div><div class="val" style="color:var(--green)">${bets.length} <span style="font-size:0.75rem;color:var(--muted)">(+${leans.length} Leans)</span></div></div>
-    <div class="kpi"><div class="lbl">Latest Fixture HKT</div><div class="val" style="font-size:0.86rem;color:#fcd34d">${lastKo}</div></div>
+    <div class="kpi"><div class="l">57-League Upcoming Matches</div><div class="v">${evaluated.length}</div></div>
+    <div class="kpi"><div class="l">With Instant Bookmaker Odds</div><div class="v" style="color:var(--acc)">${withOdds}</div></div>
+    <div class="kpi"><div class="l">+EV Bets (A+ / A)</div><div class="v" style="color:var(--grn)">${bets} <span style="font-size:0.75rem;color:var(--mut)">(+${leans} B Leans)</span></div></div>
+    <div class="kpi"><div class="l">Promoted / Missing Imputed</div><div class="v" style="color:#fcd34d">${imputedCnt} Analyzed</div></div>
   `;
 
-  if (filtered.length === 0) {
-    document.getElementById("boardGrid").innerHTML = `<div class="card">No matches match the selected filter.</div>`;
+  if (!filtered.length) {
+    document.getElementById("boardGrid").innerHTML = `<div class="card">No matches match the current filter.</div>`;
     return;
   }
 
   document.getElementById("boardGrid").innerHTML = filtered.map(m => {
-    const koStr = fmtHkt(parseKoMs(m.kickoff));
-    const hadTxt = (m.hadHome && m.hadDraw && m.hadAway)
-      ? `1X2: H ${Number(m.hadHome).toFixed(2)} · D ${Number(m.hadDraw).toFixed(2)} · A ${Number(m.hadAway).toFixed(2)}`
-      : "1X2: Pending";
-    const srcBadge = m.isBackfill
-      ? `<span class="tag live">GLOBAL ODDS · SYNCING HKJC</span>`
-      : `<span class="tag hkjc">${m.code}</span>`;
-
-    const tbl = m.lineRows.length > 0
-      ? `<table><thead><tr><th>Line</th><th>Over</th><th>Under</th><th>Math O/U%</th><th>Best (EV)</th></tr></thead><tbody>${
-          m.lineRows.map(r => `<tr class="${m.best && r.line === m.best.line ? 'best' : ''}"><td><b>${r.line}</b></td><td>O <b>${r.over.toFixed(2)}</b></td><td>U <b>${r.under.toFixed(2)}</b></td><td>${r.winOver.toFixed(1)}% / ${r.winUnder.toFixed(1)}%</td><td>${r.side} (${r.evPct >= 0 ? '+' : ''}${r.evPct.toFixed(1)}%)</td></tr>`).join("")
+    const isPin = String(m.book || "").toLowerCase().includes("pinnacle");
+    const hadStr = (m.hadHome && m.hadDraw && m.hadAway) ? `1X2: ${m.hadHome.toFixed(2)} / ${m.hadDraw.toFixed(2)} / ${m.hadAway.toFixed(2)}` : "1X2: -";
+    const tbl = m.rows.length
+      ? `<table><thead><tr><th>Line (${m.book})</th><th>Over</th><th>Under</th><th>Model O/U%</th><th>Best EV</th></tr></thead><tbody>${
+          m.rows.map(r => `<tr class="${m.best && r.line === m.best.line ? 'best' : ''}"><td><b>${r.line}</b></td><td>O <b>${r.over.toFixed(2)}</b></td><td>U <b>${r.under.toFixed(2)}</b></td><td>${r.winOv.toFixed(1)}% / ${r.winUn.toFixed(1)}%</td><td>${r.bestSide} (${r.bestEv >= 0 ? '+' : ''}${r.bestEv.toFixed(1)}%)</td></tr>`).join("")
         }</tbody></table>`
-      : `<div class="fbox">HiLo lines awaiting opening · 1X2 active</div>`;
+      : `<div class="fbox">Awaiting sportsbook totals opening · Fair 2.5 Prob: <b>Over ${m.p25.toFixed(1)}%</b> (Fair O ${(100 / Math.max(5, m.p25)).toFixed(2)} / U ${(100 / Math.max(5, 100 - m.p25)).toFixed(2)})</div>`;
 
-    const recHtml = (m.tier === "bet" || m.tier === "lean") && m.best
-      ? `<div class="rec ${m.tier}"><span>${m.grade}: ${m.best.side} ${m.best.line} @ ${m.best.price.toFixed(2)} (${m.best.units}u)</span><span>EV +${m.best.evPct.toFixed(1)}% · Fair ${m.best.fair.toFixed(2)}</span></div>`
-      : `<div class="rec pass"><span>PASS (No Sufficient Edge)</span><span>Best EV: ${m.best ? `${m.best.evPct >= 0 ? '+' : ''}${m.best.evPct.toFixed(1)}%` : 'N/A'}</span></div>`;
+    const recBar = (m.tier === "bet" || m.tier === "lean") && m.best
+      ? `<div class="rec ${m.tier}"><span>${m.label}: ${m.best.side} ${m.best.line} @ ${m.best.odds.toFixed(2)} (${m.best.units}u)</span><span>EV +${m.best.evPct.toFixed(1)}% · Fair ${m.best.fair.toFixed(2)}</span></div>`
+      : `<div class="rec pass"><span>${m.label}</span><span>${m.best ? `Best EV: ${m.best.evPct >= 0 ? '+' : ''}${m.best.evPct.toFixed(1)}%` : `Proj O2.5: ${m.p25.toFixed(1)}%`}</span></div>`;
 
     return `
       <div class="card ${m.tier}">
-        <div class="row"><div style="display:flex;align-items:center;gap:6px;overflow:hidden;">${srcBadge}<span style="font-size:0.75rem;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.league}</span></div><span class="ko">${koStr} HKT</span></div>
-        <div class="teams">${m.home} <span style="color:var(--muted);font-weight:400">vs</span> ${m.away}</div>
-        <div class="meta"><span>${hadTxt}</span><span>Math &lambda;: <b style="color:var(--green)">${m.modelLam.toFixed(2)}g</b> vs Line &lambda;: <b>${m.hkjcLam.toFixed(2)}g</b></span></div>
+        <div class="row"><div style="display:flex;gap:6px;align-items:center;overflow:hidden;"><span class="tag ${isPin ? 'pin' : ''}">${m.leagueId} · ${m.book}</span><span style="font-size:0.75rem;color:var(--acc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.league}</span></div><span class="ko">${fmtHkt(m.kickoff)} HKT</span></div>
+        <div class="tms">${m.home} <span style="color:var(--mut);font-weight:400">vs</span> ${m.away}</div>
+        <div class="meta"><span>${hadStr}</span><span>Model &lambda;: <b style="color:var(--grn)">${m.finalLam.toFixed(2)}g</b> · Disp D: <b>${m.disp.toFixed(2)}</b></span></div>
         ${tbl}
-        <div class="fbox">Signals: ${m.factors.length ? m.factors.join(" · ") : "League Structural Prior"}</div>
-        ${recHtml}
+        <div class="fbox">Home: ${m.hp.lam.toFixed(2)}g (${m.hp.status}) · Away: ${m.ap.lam.toFixed(2)}g (${m.ap.status})${m.lg.trunc ? ' · Trunc-20 De-Biased' : ''}</div>
+        ${recBar}
       </div>`;
   }).join("");
 }
 
-async function syncBoard() {
-  const st = document.getElementById("statusBar");
-  st.textContent = "Syncing cloud HKJC multi-day coupon + live matchweek schedules & club GF/GA ratings...";
-  const cloud = await fetchBestCloudJson();
-  rawMergedMatches = await fetchLiveFeedsAndMerge(cloud.matches || Array.of());
-  const syncTxt = cloud.updatedAt ? fmtHkt(Date.parse(cloud.updatedAt)) + " HKT" : "Live Browser Feed";
-  st.textContent = `v40.0 Active | Cloud Coupon: ${syncTxt} | Rated Clubs: ${clubRatings.size} | Auto-refresh every 60s`;
-  renderBoard();
-}
-
-syncBoard();
-setInterval(syncBoard, 60000);
+loadSavedRegistry();
+syncAll();
+setInterval(syncAll, 90000);
 </script>
 </body>
 </html>
