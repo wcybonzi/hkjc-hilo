@@ -1,40 +1,82 @@
-import asyncio
+import glob
 import json
 import os
 import re
 import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from itertools import islice
-from playwright.async_api import async_playwright
 
 OUTPUT_PATH = "data/hkjc_hilo.json"
-HKJC_GQL_URL = "https://info.cld.hkjc.com/graphql/base/"
-HKJC_URLS = (
-    "https://bet.hkjc.com/en/football/hil",
-    "https://bet.hkjc.com/en/football/had",
-    "https://bet.hkjc.com/en/football/home",
-)
-HKT = timezone(timedelta(hours=8))
+ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
 
-ESPN_LEAGUES = (
-    "eng.1", "eng.2", "eng.3", "esp.1", "esp.2", "ger.1", "ger.2",
-    "ita.1", "ita.2", "fra.1", "fra.2", "ned.1", "ned.2", "por.1",
-    "bel.1", "sco.1", "tur.1", "rus.1", "aut.1", "sui.1", "nor.1", "swe.1",
-    "jpn.1", "kor.1", "aus.1", "ksa.1", "qat.1", "usa.1", "mex.1", "bra.1", "arg.1",
-    "uefa.champions", "uefa.europa", "uefa.europa.conf"
+LEAGUE_META = (
+    ("L01", "Premier League", "England", False, "eng.1", "soccer_epl", "england|premier league|epl"),
+    ("L02", "EFL Championship", "England", True, "eng.2", "soccer_efl_champ", "championship"),
+    ("L03", "EFL League One", "England", True, "eng.3", "soccer_england_league1", "league one|league 1"),
+    ("L04", "EFL League Two", "England", True, "eng.4", "soccer_england_league2", "league two|league 2"),
+    ("L05", "Women's Super League", "England", False, "eng.w.1", "", "women s super league|wsl|barclays wsl"),
+    ("L06", "A-League Men", "Australia", False, "aus.1", "soccer_australia_aleague", "a league men|isuzu ute|a-league"),
+    ("L07", "A-League Women", "Australia", False, "aus.w.1", "", "a league women|ninja a-league|w-league"),
+    ("L08", "NPL New South Wales", "Australia", False, "", "", "npl new south wales|npl nsw"),
+    ("L09", "NPL Victoria", "Australia", False, "", "", "npl victoria|npl vic"),
+    ("L10", "NPL Queensland", "Australia", False, "", "", "npl queensland|npl qld"),
+    ("L11", "J1 League", "Japan", False, "jpn.1", "soccer_japan_j_league", "j1 league|j league"),
+    ("L12", "J2 League", "Japan", False, "", "", "j2 league"),
+    ("L13", "WE League", "Japan", False, "", "", "we league"),
+    ("L14", "K League 1", "South Korea", False, "kor.1", "soccer_korea_kleague1", "k league 1"),
+    ("L15", "K League 2", "South Korea", False, "", "", "k league 2"),
+    ("L16", "La Liga", "Spain", False, "esp.1", "soccer_spain_la_liga", "la liga|laliga|primera division"),
+    ("L17", "Segunda Division", "Spain", True, "esp.2", "soccer_spain_segunda_division", "segunda|laliga 2|hypermotion"),
+    ("L18", "Liga F", "Spain", False, "esp.w.1", "", "liga f|primera division femenina"),
+    ("L19", "Serie A", "Italy", False, "ita.1", "soccer_italy_serie_a", "italy serie a|serie a"),
+    ("L20", "Bundesliga", "Germany", False, "ger.1", "soccer_germany_bundesliga", "bundesliga"),
+    ("L21", "2. Bundesliga", "Germany", False, "ger.2", "soccer_germany_bundesliga2", "2. bundesliga|bundesliga 2"),
+    ("L22", "Ligue 1", "France", False, "fra.1", "soccer_france_ligue_one", "ligue 1"),
+    ("L23", "Ligue 2", "France", False, "fra.2", "soccer_france_ligue_two", "ligue 2"),
+    ("L24", "Liga MX", "Mexico", False, "mex.1", "soccer_mexico_ligamx", "liga mx"),
+    ("L25", "Liga de Expansion MX", "Mexico", False, "mex.2", "", "expansion mx|ascenso"),
+    ("L26", "Major League Soccer", "USA", True, "usa.1", "soccer_usa_mls", "major league soccer|mls"),
+    ("L27", "USL Championship", "USA", True, "usa.usl.1", "", "usl championship"),
+    ("L28", "Thai League 1", "Thailand", False, "tha.1", "", "thai league"),
+    ("L29", "Qatar Stars League", "Qatar", False, "qat.1", "", "qatar stars league"),
+    ("L30", "QSL Cup", "Qatar", False, "", "", "qsl cup|qatar stars cup|ooredoo cup"),
+    ("L31", "Saudi Pro League", "Saudi Arabia", False, "ksa.1", "soccer_saudi_arabia_pro_league", "saudi pro league|roshan"),
+    ("L32", "UAE Pro League", "UAE", False, "uae.1", "", "uae pro league|arabian gulf league|adnoc"),
+    ("L33", "UAE League Cup", "UAE", False, "", "", "uae league cup|adib cup"),
+    ("L34", "Veikkausliiga", "Finland", False, "fin.1", "soccer_finland_veikkausliiga", "veikkausliiga"),
+    ("L35", "Eliteserien", "Norway", False, "nor.1", "soccer_norway_eliteserien", "eliteserien"),
+    ("L36", "Allsvenskan", "Sweden", False, "swe.1", "soccer_sweden_allsvenskan", "allsvenskan"),
+    ("L37", "Damallsvenskan", "Sweden", False, "", "", "damallsvenskan"),
+    ("L38", "Russian Premier League", "Russia", False, "rus.1", "", "russian premier"),
+    ("L39", "Argentine Primera", "Argentina", True, "arg.1", "soccer_argentina_primera_division", "liga profesional|argentine primera"),
+    ("L40", "Argentina Femenino", "Argentina", False, "", "", "femenino ypf|futbol femenino"),
+    ("L41", "Brasileirao Serie A", "Brazil", False, "bra.1", "soccer_brazil_campeonato", "brasileirao|brazil serie a"),
+    ("L42", "Brasileirao Serie B", "Brazil", False, "bra.2", "soccer_brazil_serie_b", "brazil serie b|brasileirao serie b"),
+    ("L43", "Campeonato Paulista", "Brazil", False, "bra.camp.paulista", "", "paulista|paulistao"),
+    ("L44", "Brasileirao Feminino", "Brazil", False, "", "", "brasileiro feminino|brasileirao feminino"),
+    ("L45", "Eredivisie", "Netherlands", False, "ned.1", "soccer_netherlands_eredivisie", "eredivisie"),
+    ("L46", "Eerste Divisie", "Netherlands", False, "ned.2", "", "eerste divisie|keuken kampioen"),
+    ("L47", "Primeira Liga", "Portugal", False, "por.1", "soccer_portugal_primeira_liga", "primeira liga|liga portugal"),
+    ("L48", "Scottish Premiership", "Scotland", False, "sco.1", "soccer_spl", "scottish premiership"),
+    ("L49", "Belgian Pro League", "Belgium", False, "bel.1", "soccer_belgium_first_div", "jupiler|belgian pro league|first division a"),
+    ("L50", "Chilean Primera", "Chile", False, "chi.1", "soccer_chile_campeonato", "primera division de chile|campeonato itau"),
+    ("L51", "Copa Chile", "Chile", False, "chi.cup", "", "copa chile"),
+    ("L52", "Uruguayan Primera", "Uruguay", False, "uru.1", "", "uruguay|campeonato uruguayo|liga auf"),
+    ("L53", "Austrian Bundesliga", "Austria", False, "aut.1", "soccer_austria_bundesliga", "austrian bundesliga|admiral bundesliga"),
+    ("L54", "Swiss Super League", "Switzerland", False, "sui.1", "soccer_switzerland_superleague", "swiss super league|brack super league"),
+    ("L55", "Danish Superliga", "Denmark", False, "den.1", "soccer_denmark_superliga", "superliga|3f superliga"),
+    ("L56", "Egyptian Premier League", "Egypt", False, "egy.1", "", "egyptian premier|nile league"),
+    ("L57", "South African Premiership", "South Africa", False, "rsa.1", "", "betway premiership|south african premier|psl"),
 )
 
-NOISE_WORDS = {
-    "fc", "sc", "cf", "afc", "ac", "as", "fk", "sk", "bk", "ik", "cd", "ud", "sd",
-    "sv", "tsv", "vfb", "vfl", "sg", "rkc", "borussia", "dynamo", "real", "club", "sporting"
-}
+NOISE = {"fc", "sc", "cf", "afc", "ac", "as", "fk", "sk", "bk", "ik", "cd", "ud", "sd", "sv", "vfb", "vfl", "sg", "club", "de", "ca", "cs"}
 
 
 def nth(seq, n, default=None):
-    if seq is None:
-        return default
-    return next(islice(seq, n, None), default)
+    return next(islice(seq, n, None), default) if seq is not None else default
 
 
 def put(d, k, v):
@@ -42,29 +84,35 @@ def put(d, k, v):
     return v
 
 
-def take_str(val, count):
-    return "".join(islice(str(val or ""), count))
+def norm_team(name):
+    s = str(name or "").lower()
+    s = re.sub(r"\([^)]*\)", " ", s)
+    s = re.sub(r"\b(?:utd)\b", "united", s)
+    s = re.sub(r"\W+", " ", s)
+    toks = list(t for t in s.split() if t not in NOISE and len(t) >= 2)
+    return " ".join(toks) if toks else s.strip()
 
 
-def tail_str(val, count):
-    s = str(val or "")
-    return "".join(islice(s, max(0, len(s) - count), None))
+def team_sim(a, b):
+    la, lb = str(a or "").lower(), str(b or "").lower()
+    if bool(re.search(r"\bwomen\b|femenin|feminino|ladies|dam\b", la)) != bool(re.search(r"\bwomen\b|femenin|feminino|ladies|dam\b", lb)):
+        return 0.0
+    na, nb = norm_team(a), norm_team(b)
+    if not na or not nb:
+        return 0.0
+    if na == nb:
+        return 1.0
+    sa, sb = set(na.split()), set(nb.split())
+    hit = len(sa & sb)
+    if not hit:
+        return 0.84 if (na in nb or nb in na) and min(len(na), len(nb)) >= 5 else 0.0
+    min_c = hit / min(len(sa), len(sb))
+    if min_c >= 1.0 and len(min(sa, sb, key=len)) >= 1:
+        return 0.90
+    return 0.55 * min_c + 0.45 * (hit / max(len(sa), len(sb)))
 
 
-def clean_float(val):
-    if val is None:
-        return None
-    try:
-        s = "".join(ch for ch in str(val).strip() if ch.isdigit() or ch == ".")
-        f = float(s) if s else 0.0
-        return round(f, 3) if 1.01 <= f <= 35.0 else None
-    except Exception:
-        return None
-
-
-def american_to_decimal(val):
-    if val is None:
-        return None
+def am_to_dec(val):
     try:
         s = str(val).strip().upper()
         if s == "EVEN":
@@ -72,590 +120,390 @@ def american_to_decimal(val):
         am = float(s.replace("+", ""))
         if am == 0:
             return None
-        dec = (1.0 + am / 100.0) if am > 0 else (1.0 + 100.0 / abs(am))
-        return round(dec, 2) if 1.18 <= dec <= 5.20 else None
+        d = (1.0 + am / 100.0) if am > 0 else (1.0 + 100.0 / abs(am))
+        return round(d, 3) if 1.08 <= d <= 12.0 else None
     except Exception:
         return None
 
 
-def normalize_line_str(raw):
-    s = "".join(ch for ch in str(raw or "").strip() if ch.isdigit() or ch in (".", "/"))
-    if not s:
-        return ""
-    if "/" in s:
-        parts = s.split("/")
-        if len(parts) == 2:
-            try:
-                p0, p1 = float(nth(parts, 0)), float(nth(parts, 1))
-                return f"{p0:g}/{p1:g}" if p0 != int(p0) or p1 != int(p1) else f"{p0:.1f}/{p1:.1f}"
-            except Exception:
-                return s
-    try:
-        v = float(s)
-        rem = round((v - int(v)) * 100)
-        return f"{v - 0.25:.1f}/{v + 0.25:.1f}" if rem in (25, 75) else f"{v:.1f}"
-    except Exception:
-        return s
-
-
-def normalize_kickoff(raw):
-    s = str(raw or "").strip()
-    if not s:
-        return ""
-    if re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}", s):
-        s = s.replace(" ", "T", 1)
-    if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$", s):
-        s += "+08:00"
-    return s
-
-
-def parse_iso_ts(s):
-    if not s:
-        return None
-    try:
-        return datetime.fromisoformat(normalize_kickoff(s).replace("Z", "+00:00")).timestamp()
-    except Exception:
-        return None
-
-
-def norm_tokens(name):
-    s = str(name or "").lower()
-    s = re.sub(r"\W+", " ", s)
-    s = re.sub(r"\b(?:qadisiyah|qadsiah|qadisiya)\b", "qadisiya", s)
-    s = re.sub(r"\b(?:krylya|krylia)\b", "krylia", s)
-    s = re.sub(r"\bman utd\b", "manchester united", s)
-    s = re.sub(r"\bman city\b", "manchester city", s)
-    words = list(w for w in s.split() if w not in ("women", "w", "u19", "u20", "u21", "u23"))
-    core = list(w for w in words if w not in NOISE_WORDS and len(w) >= 2)
-    return core if core else words
-
-
-def team_sim(a, b):
-    la, lb = str(a or "").lower(), str(b or "").lower()
-    if bool(re.search(r"\bwomen\b|\(w\)", la)) != bool(re.search(r"\bwomen\b|\(w\)", lb)):
-        return 0.0
-    if bool(re.search(r"\bu(?:19|20|21|23)\b", la)) != bool(re.search(r"\bu(?:19|20|21|23)\b", lb)):
-        return 0.0
-    ta, tb = norm_tokens(a), norm_tokens(b)
-    if not ta or not tb:
-        return 0.0
-    sa, sb = " ".join(ta), " ".join(tb)
-    if sa == sb:
-        return 1.0
-    set_a, set_b = set(ta), set(tb)
-    inter = len(set_a & set_b)
-    if inter > 0:
-        min_c = inter / min(len(set_a), len(set_b))
-        max_c = inter / max(len(set_a), len(set_b))
-        short_first = nth(ta if len(ta) <= len(tb) else tb, 0, "")
-        if min_c >= 1.0 and len(short_first) >= 4:
-            return 0.90
-        return 0.55 * min_c + 0.45 * max_c
-    return 0.85 if (sa in sb or sb in sa) and min(len(sa), len(sb)) >= 5 else 0.0
-
-
-def is_open_status(obj):
-    if not isinstance(obj, dict):
-        return True
-    st = str(obj.get("status") or obj.get("poolStatus") or obj.get("lineStatus") or "").upper()
-    return st not in ("SUSPENDED", "CLOSED", "UNAVAILABLE", "STOPPED", "INACTIVE", "REFUND", "CANCELLED")
-
-
-def extract_en_name(obj):
-    if isinstance(obj, str):
-        return obj.strip()
-    if not isinstance(obj, dict):
-        return ""
-    for k in ("name_en", "nameEn", "shortName_en", "enName", "displayName", "name"):
-        v = obj.get(k)
-        if v and str(v).strip():
-            return str(v).strip()
-    return ""
-
-
-def decode_side(comb):
-    toks = set()
-    for k in ("str", "sel", "combId", "code", "name_en", "nameEn"):
-        v = comb.get(k)
-        if v is not None and str(v).strip():
-            toks.add(str(v).strip().upper())
-    for s in (comb.get("selections") or ()):
-        if isinstance(s, dict):
-            for k in ("str", "sel", "selId", "name_en", "nameEn"):
-                v = s.get(k)
-                if v is not None and str(v).strip():
-                    toks.add(str(v).strip().upper())
-    if toks & {"H", "HIGH", "OVER", "O", "00", "HI", "101"}:
-        return "OVER"
-    if toks & {"L", "LOW", "UNDER", "U", "01", "LO", "102"}:
-        return "UNDER"
-    return ""
-
-
-def parse_hkjc_nodes(payload, store):
-    found = list()
-
-    def walk(node):
-        if isinstance(node, dict):
-            if node.get("homeTeam") and node.get("awayTeam"):
-                found.append(node)
-                return
-            for v in node.values():
-                walk(v)
-        elif isinstance(node, list):
-            for item in node:
-                walk(item)
-
-    walk(payload)
-    for m in found:
-        mid = str(m.get("id") or m.get("frontEndId") or "").strip()
-        if not mid:
-            continue
-        st = str(m.get("status") or "").upper()
-        if st in ("CLOSED", "COMPLETED", "CANCELLED", "ABANDONED", "POSTPONED", "INPLAY", "STARTED"):
-            continue
-        home = extract_en_name(m.get("homeTeam"))
-        away = extract_en_name(m.get("awayTeam"))
-        league = extract_en_name(m.get("tournament")) or "Football"
-        if not home or not away:
-            continue
-        code = str(m.get("frontEndId") or mid).strip()
-        ko = normalize_kickoff(m.get("kickOffTime") or m.get("matchTime") or m.get("matchDate") or "")
-        rec = store.get(mid) or dict(
-            id=mid, code=code, league=league, leagueEn=league,
-            home=home, homeEn=home, away=away, awayEn=away,
-            kickoff=ko, lines=list(), hadHome=None, hadDraw=None, hadAway=None
-        )
-        if ko and (not rec.get("kickoff") or "T" in ko):
-            put(rec, "kickoff", ko)
-
-        line_map = dict((ln.get("line"), ln) for ln in rec.get("lines", ()) if ln.get("line"))
-        for pool in (m.get("foPools") or m.get("pools") or ()):
-            if not isinstance(pool, dict) or not is_open_status(pool):
-                continue
-            ptype = str(pool.get("oddsType") or pool.get("poolType") or "").upper()
-            if ptype in ("HIL", "HILO"):
-                for idx_l, ln in enumerate(pool.get("lines") or ()):
-                    if not isinstance(ln, dict) or not is_open_status(ln):
-                        continue
-                    cond = normalize_line_str(ln.get("condition") or ln.get("line") or ln.get("mainLine"))
-                    if not cond:
-                        continue
-                    combos = list(c for c in (ln.get("combinations") or ln.get("selections") or ()) if isinstance(c, dict) and is_open_status(c))
-                    o_hi, o_lo = None, None
-                    for c in combos:
-                        odd = clean_float(c.get("currentOdds") or c.get("odds"))
-                        side = decode_side(c)
-                        if odd and side == "OVER":
-                            o_hi = odd
-                        elif odd and side == "UNDER":
-                            o_lo = odd
-                    if not (o_hi and o_lo) and len(combos) == 2:
-                        c0, c1 = nth(combos, 0, dict()), nth(combos, 1, dict())
-                        v0 = clean_float(c0.get("currentOdds") or c0.get("odds"))
-                        v1 = clean_float(c1.get("currentOdds") or c1.get("odds"))
-                        if v0 and v1:
-                            o_hi, o_lo = v0, v1
-                    if o_hi and o_lo:
-                        put(line_map, cond, dict(
-                            line=cond, over=o_hi, under=o_lo,
-                            high=o_hi, low=o_lo, isMain=bool(ln.get("main") or idx_l == 0)
-                        ))
-            elif ptype == "HAD":
-                for ln in (pool.get("lines") or ()):
-                    if not isinstance(ln, dict) or not is_open_status(ln):
-                        continue
-                    combos = list(c for c in (ln.get("combinations") or ()) if isinstance(c, dict) and is_open_status(c))
-                    for c in combos:
-                        odd = clean_float(c.get("currentOdds") or c.get("odds"))
-                        sel = str(c.get("str") or "").upper()
-                        if odd:
-                            if sel in ("H", "HOME", "00", "1"):
-                                put(rec, "hadHome", odd)
-                            elif sel in ("D", "DRAW", "01", "X"):
-                                put(rec, "hadDraw", odd)
-                            elif sel in ("A", "AWAY", "02", "2"):
-                                put(rec, "hadAway", odd)
-        put(rec, "lines", list(line_map.values()))
-        put(store, mid, rec)
-
-
-def count_after_20hkt(store):
-    now_hkt = datetime.now(HKT)
-    cutoff = now_hkt.replace(hour=20, minute=1, second=0, microsecond=0)
-    if now_hkt >= cutoff:
-        cutoff = now_hkt + timedelta(minutes=15)
-    cnt = 0
-    for rec in store.values():
-        ts = parse_iso_ts(rec.get("kickoff"))
-        if ts and ts >= cutoff.timestamp():
-            cnt += 1
-    return cnt
-
-
-def load_sdk_and_direct(store):
-    if os.path.exists("/tmp/sdk_matches.json"):
-        try:
-            with open("/tmp/sdk_matches.json", "r", encoding="utf-8") as f:
-                parse_hkjc_nodes(json.load(f), store)
-            print(f"SDK matches loaded: {len(store)} | Post-cutoff: {count_after_20hkt(store)}")
-        except Exception as e:
-            print(f"SDK file note: {e}")
-
-    if count_after_20hkt(store) >= 25 or not os.path.exists("/tmp/query.graphql"):
-        return
-
-    with open("/tmp/query.graphql", "r", encoding="utf-8") as f:
-        q_str = f.read()
-    types_pair = list(("HAD", "HIL"))
-    base = dict(
-        fbOddsTypes=types_pair, fbOddsTypesM=types_pair,
-        featuredMatchesOnly=False, earlySettlementOnly=False,
-        inplayOnly=False, showAllMatch=False,
-        startDate=None, endDate=None, tournIds=None,
-        matchIds=None, frontEndIds=None, startIndex=None, endIndex=None
-    )
-    now_hkt = datetime.now(HKT)
-    slices = list((None, None, i, i + 49) for i in (1, 51, 101, 151, 201, 251))
-    for d in range(7):
-        ymd = (now_hkt + timedelta(days=d)).strftime("%Y-%m-%d")
-        slices.append((ymd, ymd, None, None))
-        slices.append((ymd, ymd, 1, 50))
-        slices.append((ymd, ymd, 51, 100))
-
-    for sd, ed, si, ei in slices:
-        v = dict(base, startDate=sd, endDate=ed, startIndex=si, endIndex=ei)
-        body = json.dumps(dict(query=q_str, variables=v)).encode("utf-8")
-        req = urllib.request.Request(
-            HKJC_GQL_URL, data=body, method="POST",
-            headers=dict({
-                "Content-Type": "application/json", "Accept": "application/json",
-                "Origin": "https://bet.hkjc.com", "Referer": "https://bet.hkjc.com/",
-                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-            })
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=16) as resp:
-                res = json.loads(resp.read().decode("utf-8"))
-                if not res.get("errors"):
-                    parse_hkjc_nodes(res, store)
-        except Exception:
-            pass
-
-
-async def fetch_playwright_full(store):
-    now_hkt = datetime.now(HKT)
-    dates = list((now_hkt + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(7))
-    async with async_playwright() as pw:
-        for eng in ("firefox", "chromium"):
-            if count_after_20hkt(store) >= 25:
-                break
-            templates = list()
-            launcher = getattr(pw, eng)
-            args = list(("--no-sandbox",)) if eng == "chromium" else list()
-            browser = await launcher.launch(headless=True, args=args)
-            ctx_opts = dict(locale="en-US", timezone_id="Asia/Hong_Kong", viewport=dict(width=1440, height=2600))
-            if eng == "chromium" and browser.version:
-                put(ctx_opts, "user_agent", f"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{browser.version} Safari/537.36")
-            ctx = await browser.new_context(**ctx_opts)
-            page = await ctx.new_page()
-
-            async def on_resp(res):
-                if "graphql" in res.url.lower() and res.request.method == "POST":
-                    try:
-                        data = await res.json()
-                        before = len(store)
-                        parse_hkjc_nodes(data, store)
-                        pdata = res.request.post_data or ""
-                        if (len(store) > before or "matches" in pdata) and pdata:
-                            raw_h = await res.request.all_headers()
-                            safe_h = dict((k, v) for k, v in raw_h.items() if k.lower() not in ("content-length", "host", "connection", "cookie"))
-                            templates.append(dict(url=res.url, headers=safe_h, post_data=pdata))
-                    except Exception:
-                        pass
-
-            page.on("response", on_resp)
-            for u in HKJC_URLS:
-                if count_after_20hkt(store) >= 25:
-                    break
-                try:
-                    await page.goto(u, wait_until="domcontentloaded", timeout=50000)
-                    await page.wait_for_timeout(4000)
-                    for _ in range(14):
-                        await page.evaluate("""() => {
-                            window.scrollBy(0, 1100);
-                            for (const el of document.querySelectorAll('div, main, section')) {
-                                if (el.scrollHeight > el.clientHeight + 120) el.scrollTop += 1100;
-                            }
-                            for (const b of document.querySelectorAll('button, a, div, span')) {
-                                const t = (b.textContent || '').trim();
-                                if (/^(show more|load more|more matches)$/i.test(t)) b.click();
-                            }
-                        }""")
-                        await page.wait_for_timeout(900)
-                except Exception as e:
-                    print(f"Playwright {eng} nav note: {e}")
-
-            for tmpl in list(islice(templates, 3)):
-                try:
-                    body = json.loads(tmpl.get("post_data"))
-                    v = body.setdefault("variables", dict())
-                    for clr in ("matchIds", "frontEndIds", "tournIds"):
-                        put(v, clr, None)
-                    put(v, "featuredMatchesOnly", False)
-                    put(v, "inplayOnly", False)
-                    runs = list((None, None, s, s + 49) for s in (1, 51, 101, 151, 201, 251))
-                    for d_s in dates:
-                        runs.append((d_s, d_s, None, None))
-                        runs.append((d_s, d_s, 1, 50))
-                        runs.append((d_s, d_s, 51, 100))
-                    for sd, ed, si, ei in runs:
-                        put(v, "startDate", sd)
-                        put(v, "endDate", ed)
-                        put(v, "startIndex", si)
-                        put(v, "endIndex", ei)
-                        resp = await page.evaluate("""async ({url, headers, payload}) => {
-                            try {
-                                const r = await fetch(url, {
-                                    method: 'POST', credentials: 'include',
-                                    headers: Object.assign({'content-type': 'application/json'}, headers),
-                                    body: JSON.stringify(payload)
-                                });
-                                return await r.json();
-                            } catch (e) { return null; }
-                        }""", dict(url=tmpl.get("url"), headers=tmpl.get("headers"), payload=body))
-                        if resp:
-                            parse_hkjc_nodes(resp, store)
-                except Exception:
-                    pass
-            await browser.close()
-
-
-def fetch_json_url(url, timeout=9):
-    req = urllib.request.Request(url, headers=dict({"User-Agent": "Mozilla/5.0"}))
+def fetch_json(url, headers=None, timeout=10):
+    h = dict({"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, headers=h)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_espn_standings(lg):
-    out = dict()
-    try:
-        st = fetch_json_url(f"https://site.api.espn.com/apis/v2/sports/soccer/{lg}/standings", timeout=8)
-        entries = list()
-        for ch in (st.get("children") or (st,)):
-            entries.extend(((ch.get("standings") or dict()).get("entries")) or ())
-        gf_s, gp_s, rows = 0.0, 0.0, list()
-        for ent in entries:
-            nm = ((ent.get("team") or dict()).get("displayName") or "").strip()
-            smap = dict((s.get("name"), s.get("value")) for s in (ent.get("stats") or ()) if s.get("name"))
-            gp = float(smap.get("gamesPlayed") or 0)
-            gf = float(smap.get("pointsFor") or 0)
-            ga = float(smap.get("pointsAgainst") or 0)
-            if nm and gp >= 3:
-                gf_s += gf
-                gp_s += gp
-                rows.append((nm, gp, gf, ga))
-        avg = (gf_s / gp_s) if gp_s > 0 else 1.35
-        for nm, gp, gf, ga in rows:
-            k = " ".join(norm_tokens(nm))
-            if k:
-                put(out, k, dict(
-                    raw=nm, gp=int(gp),
-                    gf=round((gp * (gf / gp) + 6.0 * avg) / (gp + 6.0), 4),
-                    ga=round((gp * (ga / gp) + 6.0 * avg) / (gp + 6.0), 4),
-                    lgAvg=round(avg, 4)
+def parse_docx_registry():
+    clubs = list()
+    docx_files = glob.glob("*.docx") + glob.glob("data/*.docx")
+    for path in docx_files:
+        try:
+            with zipfile.ZipFile(path) as zf:
+                xml_bytes = zf.read("word/document.xml")
+            root = ET.fromstring(xml_bytes)
+            full_txt = " ".join(el.text for el in root.iter() if el.text)
+            # Schema A: Lxx,rank,team,aliases,P,avg,h0,l0,h1,l1,h2,l2,h3,l3,h4,l4
+            pat_a = re.compile(
+                r"(L\d{2}),(\d+),([^,]+),([^,]*),(\d+),(\d+\.\d+),"
+                r"(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)"
+            )
+            for m in pat_a.finditer(full_txt):
+                g = m.groups()
+                clubs.append(dict(
+                    lid=nth(g, 0), team=nth(g, 2).strip(),
+                    aliases=list(x.strip() for x in nth(g, 3).split("|") if x.strip()),
+                    P=int(nth(g, 4)), avg=float(nth(g, 5)),
+                    hi=list((int(nth(g, 6)), int(nth(g, 8)), int(nth(g, 10)), int(nth(g, 12)), int(nth(g, 14))))
                 ))
-    except Exception:
-        pass
+            # Schema B: L30 / L33 W/L derived avg_goals
+            pat_b = re.compile(
+                r"(L30|L33),(\d+),([^,]+),([^,]*),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(-?\d+),(\d+\.\d+)"
+            )
+            for m in pat_b.finditer(full_txt):
+                g = m.groups()
+                clubs.append(dict(
+                    lid=nth(g, 0), team=nth(g, 2).strip(),
+                    aliases=list(x.strip() for x in nth(g, 3).split("|") if x.strip()),
+                    P=int(nth(g, 4)), avg=float(nth(g, 11)), hi=None
+                ))
+            if clubs:
+                print(f"Parsed {len(clubs)} club records from {path}")
+                break
+        except Exception as e:
+            print(f"Docx parse note ({path}): {e}")
+    return clubs
+
+
+def match_competition(lg_text, home, away, club_index):
+    low_lg = f"{lg_text}".lower()
+    is_women = bool(re.search(r"\bwomen\b|femenin|feminino|wsl|we league|damallsvenskan|liga f", low_lg + " " + home.lower()))
+    for row in LEAGUE_META:
+        lid, title, country, _, _, _, kw = row
+        row_women = "women" in title.lower() or lid in ("L05", "L07", "L13", "L18", "L37", "L40", "L44")
+        if is_women != row_women:
+            continue
+        for pat in kw.split("|"):
+            if pat and pat in low_lg:
+                if pat in ("serie a", "primera division", "premier league", "bundesliga") and country.lower() not in low_lg:
+                    continue
+                return lid, title
+    # Fallback: identify competition directly via team membership in the 945-club registry
+    for nm in (home, away):
+        k = norm_team(nm)
+        if k in club_index:
+            lid = club_index.get(k)
+            meta = next((r for r in LEAGUE_META if nth(r, 0) == lid), None)
+            if meta:
+                return lid, nth(meta, 1)
+    return None, None
+
+
+def fetch_kambi_instant(club_index):
+    out = list()
+    urls = (
+        "https://eu-offering-api.kambicdn.com/offering/v2018/ubca/listView/football/all/all/all/matches.json?lang=en_GB&market=ZZ&useCombined=true",
+        "https://eu.offering-api.kambicdn.com/offering/v2018/pafse/listView/football/all/all/all/matches.json?lang=en_GB&market=ZZ&useCombined=true",
+    )
+    for u in urls:
+        try:
+            data = fetch_json(u, timeout=14)
+            for item in (data.get("events") or ()):
+                ev = item.get("event") or dict()
+                if str(ev.get("state") or "").upper() == "STARTED":
+                    continue
+                home = str(ev.get("homeName") or "").strip()
+                away = str(ev.get("awayName") or "").strip()
+                path_parts = list(str(p.get("englishName") or p.get("name") or "") for p in (ev.get("path") or ()))
+                lg_raw = " ".join(path_parts) or str(ev.get("group") or "")
+                lid, lg_name = match_competition(lg_raw, home, away, club_index)
+                if not lid or not home or not away:
+                    continue
+                lines = list()
+                h1, hd, h2 = None, None, None
+                for bo in (item.get("betOffers") or ()):
+                    bt = str((bo.get("betOfferType") or dict()).get("englishName") or "").lower()
+                    crit = str((bo.get("criterion") or dict()).get("englishLabel") or "").lower()
+                    outs = bo.get("outcomes") or ()
+                    if ("over/under" in bt or "total goals" in crit) and "half" not in crit and "team" not in crit:
+                        o_odd, u_odd, ln_val = None, None, None
+                        for oc in outs:
+                            lbl = str(oc.get("englishLabel") or oc.get("label") or "").upper()
+                            raw_o = oc.get("odds")
+                            raw_l = oc.get("line")
+                            if raw_o and raw_l is not None:
+                                dec = round(float(raw_o) / 1000.0, 3)
+                                ln_val = float(raw_l) / 1000.0
+                                if "OVER" in lbl:
+                                    o_odd = dec
+                                elif "UNDER" in lbl:
+                                    u_odd = dec
+                        if o_odd and u_odd and ln_val is not None:
+                            lines.append(dict(line=f"{ln_val:g}" if ln_val % 1 else f"{ln_val:.1f}", over=o_odd, under=u_odd, book="Unibet/Kambi"))
+                    elif "match" in bt or "1x2" in crit or "regular time" in crit:
+                        for oc in outs:
+                            tp = str(oc.get("type") or "").upper()
+                            raw_o = oc.get("odds")
+                            if raw_o:
+                                dec = round(float(raw_o) / 1000.0, 3)
+                                if tp in ("OT_ONE", "1"):
+                                    h1 = dec
+                                elif tp in ("OT_CROSS", "X"):
+                                    hd = dec
+                                elif tp in ("OT_TWO", "2"):
+                                    h2 = dec
+                if lines or h1:
+                    out.append(dict(
+                        id=f"KMB-{ev.get('id')}", leagueId=lid, league=lg_name,
+                        home=home, away=away, kickoff=ev.get("start") or "",
+                        book="Unibet / Kambi", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
+                    ))
+            if len(out) >= 25:
+                break
+        except Exception as e:
+            print(f"Kambi feed note: {e}")
     return out
 
 
-def fetch_espn_scoreboard_task(args):
-    lg, ymd = args
-    fx = list()
-    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
-    if ymd:
-        url = f"{url}?dates={ymd}"
+def fetch_pinnacle_and_oddsapi(club_index):
+    out = list()
+    # 1. Direct Pinnacle Guest Arcadia Feed
     try:
-        sb = fetch_json_url(url, timeout=8)
-        lg_obj = nth(sb.get("leagues") or (), 0, dict())
-        lg_title = lg_obj.get("name") or lg.upper()
+        mu_list = fetch_json("https://guest.api.arcadia.pinnacle.com/0.1/sports/29/matchups?withSpecials=false", timeout=12)
+        mk_list = fetch_json("https://guest.api.arcadia.pinnacle.com/0.1/sports/29/markets/straight", timeout=12)
+        mk_by_id = dict()
+        for mk in (mk_list or ()):
+            if mk.get("period") != 0 or mk.get("isAlternate"):
+                pass
+            if mk.get("period") == 0:
+                mid = mk.get("matchupId")
+                mk_by_id.setdefault(mid, list()).append(mk)
+        for mu in (mu_list or ()):
+            if mu.get("type") != "matchup" or mu.get("isLive"):
+                continue
+            parts = mu.get("participants") or ()
+            hc = next((p for p in parts if p.get("alignment") == "home"), None)
+            ac = next((p for p in parts if p.get("alignment") == "away"), None)
+            if not hc or not ac:
+                continue
+            home, away = str(hc.get("name") or "").strip(), str(ac.get("name") or "").strip()
+            lg_raw = str(((mu.get("league") or dict()).get("name")) or "")
+            lid, lg_name = match_competition(lg_raw, home, away, club_index)
+            if not lid:
+                continue
+            lines, h1, hd, h2 = list(), None, None, None
+            for mk in mk_by_id.get(mu.get("id"), ()):
+                mtype = mk.get("type")
+                prices = mk.get("prices") or ()
+                if mtype == "total":
+                    ov_p = next((x for x in prices if x.get("designation") == "over"), None)
+                    un_p = next((x for x in prices if x.get("designation") == "under"), None)
+                    if ov_p and un_p and ov_p.get("points") is not None:
+                        o_d, u_d = am_to_dec(ov_p.get("price")), am_to_dec(un_p.get("price"))
+                        pt = float(ov_p.get("points"))
+                        if o_d and u_d:
+                            lines.append(dict(line=f"{pt:g}" if pt % 1 else f"{pt:.1f}", over=o_d, under=u_d, book="Pinnacle", isMain=not mk.get("isAlternate")))
+                elif mtype == "moneyline":
+                    for x in prices:
+                        des = x.get("designation")
+                        dec = am_to_dec(x.get("price"))
+                        if des == "home":
+                            h1 = dec
+                        elif des == "draw":
+                            hd = dec
+                        elif des == "away":
+                            h2 = dec
+            if lines or h1:
+                out.append(dict(
+                    id=f"PIN-{mu.get('id')}", leagueId=lid, league=lg_name,
+                    home=home, away=away, kickoff=mu.get("startTime") or "",
+                    book="Pinnacle", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
+                ))
+    except Exception as e:
+        print(f"Pinnacle Arcadia note: {e}")
+
+    # 2. Optional Odds API (Pinnacle / Betfair / Bet365)
+    if ODDS_API_KEY:
+        for row in LEAGUE_META:
+            lid, lg_name, _, _, _, okey, _ = row
+            if not okey:
+                continue
+            try:
+                u = f"https://api.the-odds-api.com/v4/sports/{okey}/odds/?apiKey={ODDS_API_KEY}&regions=eu,uk&markets=totals,h2h&oddsFormat=decimal"
+                evs = fetch_json(u, timeout=9)
+                for ev in (evs or ()):
+                    bms = ev.get("bookmakers") or ()
+                    b_pick = next((b for b in bms if b.get("key") == "pinnacle"), nth(bms, 0))
+                    if not b_pick:
+                        continue
+                    lines, h1, hd, h2 = list(), None, None, None
+                    for mk in (b_pick.get("markets") or ()):
+                        outs = mk.get("outcomes") or ()
+                        if mk.get("key") == "totals":
+                            ov = next((o for o in outs if o.get("name") == "Over"), None)
+                            un = next((o for o in outs if o.get("name") == "Under"), None)
+                            if ov and un:
+                                pt = float(ov.get("point") or 2.5)
+                                lines.append(dict(line=f"{pt:g}" if pt % 1 else f"{pt:.1f}", over=float(ov.get("price")), under=float(un.get("price")), book=b_pick.get("title")))
+                        elif mk.get("key") == "h2h":
+                            for o in outs:
+                                if o.get("name") == ev.get("home_team"):
+                                    h1 = float(o.get("price"))
+                                elif o.get("name") == ev.get("away_team"):
+                                    h2 = float(o.get("price"))
+                                else:
+                                    hd = float(o.get("price"))
+                    if lines:
+                        out.append(dict(
+                            id=f"OAPI-{ev.get('id')}", leagueId=lid, league=lg_name,
+                            home=ev.get("home_team"), away=ev.get("away_team"), kickoff=ev.get("commence_time") or "",
+                            book=b_pick.get("title") or "Pinnacle", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
+                        ))
+            except Exception:
+                pass
+    return out
+
+
+def fetch_espn_task(args):
+    lid, lg_name, slug, ymd = args
+    fx, st_out = list(), dict()
+    if not slug:
+        return fx, st_out
+    if ymd == "STANDINGS":
+        try:
+            st = fetch_json(f"https://site.api.espn.com/apis/v2/sports/soccer/{slug}/standings", timeout=8)
+            for ch in (st.get("children") or (st,)):
+                for ent in (((ch.get("standings") or dict()).get("entries")) or ()):
+                    nm = ((ent.get("team") or dict()).get("displayName") or "").strip()
+                    smap = dict((s.get("name"), float(s.get("value") or 0)) for s in (ent.get("stats") or ()) if s.get("name"))
+                    gp = smap.get("gamesPlayed") or 0
+                    if nm and gp >= 3:
+                        put(st_out, norm_team(nm), dict(raw=nm, lid=lid, gp=int(gp), avg=round(((smap.get("pointsFor") or 0) + (smap.get("pointsAgainst") or 0)) / gp, 3)))
+        except Exception:
+            pass
+        return fx, st_out
+
+    try:
+        q = f"?dates={ymd}" if ymd else ""
+        sb = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard{q}", timeout=8)
         for ev in (sb.get("events") or ()):
             comp = nth(ev.get("competitions") or (), 0, dict())
             state = str(((comp.get("status") or dict()).get("type") or dict()).get("state") or "").lower()
             if state in ("post", "in"):
                 continue
-            comps = comp.get("competitors") or ()
-            if len(comps) < 2:
+            cs = comp.get("competitors") or ()
+            if len(cs) < 2:
                 continue
-            hc = next((c for c in comps if c.get("homeAway") == "home"), nth(comps, 0, dict()))
-            ac = next((c for c in comps if c.get("homeAway") == "away"), nth(comps, 1, dict()))
-            h_nm = ((hc.get("team") or dict()).get("displayName") or "").strip()
-            a_nm = ((ac.get("team") or dict()).get("displayName") or "").strip()
-            if not h_nm or not a_nm:
+            hc = next((c for c in cs if c.get("homeAway") == "home"), nth(cs, 0, dict()))
+            ac = next((c for c in cs if c.get("homeAway") == "away"), nth(cs, 1, dict()))
+            home = ((hc.get("team") or dict()).get("displayName") or "").strip()
+            away = ((ac.get("team") or dict()).get("displayName") or "").strip()
+            if not home or not away:
                 continue
             od = nth(comp.get("odds") or (), 0, dict())
-            ou = float(od.get("overUnder") or 2.5)
             tot = od.get("total") or dict()
-            o_dec = american_to_decimal(((tot.get("over") or dict()).get("close") or dict()).get("odds") or od.get("overOdds"))
-            u_dec = american_to_decimal(((tot.get("under") or dict()).get("close") or dict()).get("odds") or od.get("underOdds"))
+            o_d = am_to_dec(((tot.get("over") or dict()).get("close") or dict()).get("odds") or od.get("overOdds"))
+            u_d = am_to_dec(((tot.get("under") or dict()).get("close") or dict()).get("odds") or od.get("underOdds"))
+            ou_pt = od.get("overUnder")
             ml = od.get("moneyline") or dict()
-            h_had = american_to_decimal(((ml.get("home") or dict()).get("close") or dict()).get("odds") or (od.get("homeTeamOdds") or dict()).get("moneyLine"))
-            a_had = american_to_decimal(((ml.get("away") or dict()).get("close") or dict()).get("odds") or (od.get("awayTeamOdds") or dict()).get("moneyLine"))
-            d_had = american_to_decimal(((ml.get("draw") or dict()).get("close") or dict()).get("odds") or od.get("drawOdds"))
-            ev_id = str(ev.get("id") or "")
-            o_use, u_use = o_dec or 1.88, u_dec or 1.88
+            h1 = am_to_dec(((ml.get("home") or dict()).get("close") or dict()).get("odds") or (od.get("homeTeamOdds") or dict()).get("moneyLine"))
+            h2 = am_to_dec(((ml.get("away") or dict()).get("close") or dict()).get("odds") or (od.get("awayTeamOdds") or dict()).get("moneyLine"))
+            hd = am_to_dec(((ml.get("draw") or dict()).get("close") or dict()).get("odds") or od.get("drawOdds"))
+            lines = list()
+            if ou_pt is not None and o_d and u_d:
+                pt = float(ou_pt)
+                lines.append(dict(line=f"{pt:g}" if pt % 1 else f"{pt:.1f}", over=o_d, under=u_d, book="DraftKings / ESPN"))
             fx.append(dict(
-                id=f"GLB-{ev_id}",
-                code=f"GLB-{tail_str(ev_id, 4)}",
-                isGlobalBackfill=True,
-                league=lg_title, leagueEn=lg_title,
-                home=h_nm, homeEn=h_nm, away=a_nm, awayEn=a_nm,
-                kickoff=ev.get("date") or "",
-                hadHome=h_had, hadDraw=d_had, hadAway=a_had,
-                lines=list((dict(line=f"{ou:g}" if ou % 1 else f"{ou:.1f}", over=o_use, under=u_use, high=o_use, low=u_use, isMain=True),)),
-                espnQuote=dict(book="Global Market", line=ou, over=o_dec, under=u_dec) if (o_dec and u_dec) else None
+                id=f"ESPN-{ev.get('id')}", leagueId=lid, league=lg_name,
+                home=home, away=away, kickoff=ev.get("date") or "",
+                book="DraftKings / ESPN" if lines else "Schedule Only",
+                hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
             ))
     except Exception:
         pass
-    return fx
+    return fx, st_out
 
 
-def lookup_rating(name, ratings):
-    k = " ".join(norm_tokens(name))
-    if k in ratings:
-        return ratings.get(k)
-    best, b_sc = None, 0.0
-    for r in ratings.values():
-        sc = team_sim(name, r.get("raw"))
-        if sc >= 0.72 and sc > b_sc:
-            best, b_sc = r, sc
-    return best
-
-
-def line_sort_key(ln):
-    first = nth(str(ln.get("line") or "2.5").split("/"), 0, "2.5")
+def parse_ts(iso_s):
     try:
-        dist = abs(float(first) - 2.5)
+        return datetime.fromisoformat(str(iso_s).replace("Z", "+00:00")).timestamp()
     except Exception:
-        dist = 9.0
-    return (not ln.get("isMain"), dist)
+        return None
 
 
-async def main():
+def main():
     os.makedirs("data", exist_ok=True)
-    old_map = dict()
-    if os.path.exists(OUTPUT_PATH):
-        try:
-            with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
-                for pm in (json.load(f).get("matches") or ()):
-                    put(old_map, str(pm.get("id")), pm)
-        except Exception:
-            pass
-
-    store = dict()
-    load_sdk_and_direct(store)
-    if count_after_20hkt(store) < 25:
-        await fetch_playwright_full(store)
-    print(f"HKJC store count: {len(store)} | Post-cutoff count: {count_after_20hkt(store)}")
+    clubs = parse_docx_registry()
+    club_index = dict()
+    for c in clubs:
+        put(club_index, norm_team(c.get("team")), c.get("lid"))
+        for al in (c.get("aliases") or ()):
+            put(club_index, norm_team(al), c.get("lid"))
 
     now_utc = datetime.now(timezone.utc)
     now_ts = now_utc.timestamp()
-    single_dates = list((None,)) + list((now_utc + timedelta(days=d)).strftime("%Y%m%d") for d in (0, 1, 2, 3))
+    dates = list(("",)) + list((now_utc + timedelta(days=d)).strftime("%Y%m%d") for d in range(5))
 
-    ratings, espn_fx = dict(), list()
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        for r_loc in pool.map(fetch_espn_standings, ESPN_LEAGUES):
-            ratings.update(r_loc)
-        sb_tasks = list((lg, d) for lg in ESPN_LEAGUES for d in single_dates)
-        for fx_loc in pool.map(fetch_espn_scoreboard_task, sb_tasks):
-            espn_fx.extend(fx_loc)
+    pinnacle_fx = fetch_pinnacle_and_oddsapi(club_index)
+    kambi_fx = fetch_kambi_instant(club_index)
+    print(f"Pinnacle/Sharp: {len(pinnacle_fx)} | Kambi/Unibet: {len(kambi_fx)}")
 
-    matches = list()
-    for rec in store.values():
-        ko_ts = parse_iso_ts(rec.get("kickoff"))
-        if ko_ts and ko_ts < now_ts - 180:
-            continue
-        if not rec.get("lines") and not rec.get("hadHome"):
-            continue
-        if rec.get("lines"):
-            rec.get("lines").sort(key=line_sort_key)
-            m0 = nth(rec.get("lines"), 0)
-            put(rec, "line", m0.get("line"))
-            put(rec, "oddsHigh", m0.get("over"))
-            put(rec, "oddsLow", m0.get("under"))
-            put(rec, "hasHilo", True)
-        else:
-            put(rec, "line", "Pending")
-            put(rec, "oddsHigh", None)
-            put(rec, "oddsLow", None)
-            put(rec, "hasHilo", False)
-        matches.append(rec)
+    espn_fx, live_standings = list(), dict()
+    tasks = list()
+    for row in LEAGUE_META:
+        lid, lg_name, _, _, slug, _, _ = row
+        if slug:
+            tasks.append((lid, lg_name, slug, "STANDINGS"))
+            for d in dates:
+                tasks.append((lid, lg_name, slug, d))
+    with ThreadPoolExecutor(max_workers=14) as pool:
+        for f_loc, s_loc in pool.map(fetch_espn_task, tasks):
+            espn_fx.extend(f_loc)
+            live_standings.update(s_loc)
 
-    need_backfill = count_after_20hkt(store) < 20
-    seen_ids = set()
-    for ef in espn_fx:
-        eid = ef.get("id")
-        if not eid or eid in seen_ids:
-            continue
-        seen_ids.add(eid)
-        e_ts = parse_iso_ts(ef.get("kickoff"))
-        if not e_ts or e_ts < now_ts:
-            continue
-        paired = None
-        for hm in matches:
-            m_ts = parse_iso_ts(hm.get("kickoff"))
-            if m_ts and abs(m_ts - e_ts) <= 43200:
-                if team_sim(hm.get("home"), ef.get("home")) >= 0.68 and team_sim(hm.get("away"), ef.get("away")) >= 0.68:
-                    paired = hm
-                    break
-        if paired:
-            if ef.get("espnQuote"):
-                put(paired, "sharpQuotes", list((ef.get("espnQuote"),)))
-            if not paired.get("hadHome") and ef.get("hadHome"):
-                put(paired, "hadHome", ef.get("hadHome"))
-                put(paired, "hadDraw", ef.get("hadDraw"))
-                put(paired, "hadAway", ef.get("hadAway"))
-        elif need_backfill:
-            m0 = nth(ef.get("lines"), 0)
-            put(ef, "line", m0.get("line"))
-            put(ef, "oddsHigh", m0.get("over"))
-            put(ef, "oddsLow", m0.get("under"))
-            put(ef, "hasHilo", True)
-            put(ef, "sharpQuotes", list((ef.get("espnQuote"),)) if ef.get("espnQuote") else list())
-            matches.append(ef)
+    # Merge fixtures: Pinnacle > Kambi/Unibet > DraftKings/ESPN
+    merged = list()
+    for src_list in (pinnacle_fx, kambi_fx, espn_fx):
+        for cand in src_list:
+            c_ts = parse_ts(cand.get("kickoff"))
+            if not c_ts or c_ts <= now_ts:
+                continue
+            hit = None
+            for ex in merged:
+                e_ts = parse_ts(ex.get("kickoff"))
+                if e_ts and abs(e_ts - c_ts) <= 43200:
+                    if team_sim(ex.get("home"), cand.get("home")) >= 0.68 and team_sim(ex.get("away"), cand.get("away")) >= 0.68:
+                        hit = ex
+                        break
+            if not hit:
+                merged.append(cand)
+            else:
+                ex_map = dict((ln.get("line"), ln) for ln in (hit.get("lines") or ()))
+                for ln in (cand.get("lines") or ()):
+                    if ln.get("line") not in ex_map:
+                        ex_map.__setitem__(ln.get("line"), ln)
+                put(hit, "lines", list(ex_map.values()))
+                if not hit.get("hadHome") and cand.get("hadHome"):
+                    put(hit, "hadHome", cand.get("hadHome"))
+                    put(hit, "hadDraw", cand.get("hadDraw"))
+                    put(hit, "hadAway", cand.get("hadAway"))
+                if hit.get("book") == "Schedule Only" and cand.get("lines"):
+                    put(hit, "book", cand.get("book"))
 
-    if not matches:
-        print("0 matches available; preserving prior JSON.")
-        return
-
-    now_iso = now_utc.isoformat()
-    by_day = dict()
-    for m in matches:
-        prev = old_map.get(str(m.get("id")))
-        if m.get("hasHilo"):
-            put(m, "openLine", prev.get("openLine", m.get("line")) if (prev and prev.get("openHigh")) else m.get("line"))
-            put(m, "openHigh", prev.get("openHigh", m.get("oddsHigh")) if (prev and prev.get("openHigh")) else m.get("oddsHigh"))
-            put(m, "openLow", prev.get("openLow", m.get("oddsLow")) if (prev and prev.get("openLow")) else m.get("oddsLow"))
-        put(m, "updatedAt", now_iso)
-        ts = parse_iso_ts(m.get("kickoff"))
-        d_key = datetime.fromtimestamp(ts, HKT).strftime("%Y-%m-%d") if ts else take_str(m.get("kickoff") or "TBD", 10)
-        put(by_day, d_key, by_day.get(d_key, 0) + 1)
-
-        rh, ra = lookup_rating(m.get("home"), ratings), lookup_rating(m.get("away"), ratings)
-        if rh and ra:
-            avg = 0.5 * (rh.get("lgAvg") + ra.get("lgAvg"))
-            lam = 1.06 * (rh.get("gf") * ra.get("ga")) / max(0.6, avg) + 0.94 * (ra.get("gf") * rh.get("ga")) / max(0.6, avg)
-            val = round(max(1.18, min(4.75, lam)), 3)
-            put(m, "formGoals", val)
-            put(m, "xgTotal", val)
-
-    matches.sort(key=lambda x: (parse_iso_ts(x.get("kickoff")) or 9999999999, str(x.get("code") or "")))
-    out_doc = dict(version="40.0-math", updatedAt=now_iso, count=len(matches), matches=matches)
+    merged.sort(key=lambda x: parse_ts(x.get("kickoff")) or 9e15)
+    payload = dict(
+        version="41.0-global-57",
+        updatedAt=now_utc.isoformat(),
+        count=len(merged),
+        registryClubs=clubs,
+        liveStandings=live_standings,
+        matches=merged
+    )
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(out_doc, f, ensure_ascii=False, indent=2)
-    print(f"v40.0 saved {len(matches)} matches across HKT dates: {by_day}")
+        json.dump(payload, f, ensure_ascii=False)
+    print(f"Saved {len(merged)} upcoming 57-league matches to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
