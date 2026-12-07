@@ -9,66 +9,74 @@ from itertools import islice
 OUTPUT_PATH = "data/hkjc_hilo.json"
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
 
-LEAGUE_META = (
-    ("L01", "Premier League", "England", "eng.1", "soccer_epl", "premier league|epl"),
-    ("L02", "EFL Championship", "England", "eng.2", "soccer_efl_champ", "efl championship|sky bet championship|eng.2"),
-    ("L03", "EFL League One", "England", "eng.3", "soccer_england_league1", "league one|eng.3"),
-    ("L04", "EFL League Two", "England", "eng.4", "soccer_england_league2", "league two|eng.4"),
-    ("L05", "Women's Super League", "England", "eng.w.1", "", "women s super league|barclays wsl|fa wsl"),
-    ("L06", "A-League Men", "Australia", "aus.1", "soccer_australia_aleague", "a-league men|isuzu ute|australian a-league"),
-    ("L07", "A-League Women", "Australia", "aus.w.1", "", "a-league women|ninja a-league|w-league"),
-    ("L08", "NPL New South Wales", "Australia", "", "", "npl new south wales|npl nsw"),
-    ("L09", "NPL Victoria", "Australia", "", "", "npl victoria|npl vic"),
-    ("L10", "NPL Queensland", "Australia", "", "", "npl queensland|npl qld"),
-    ("L11", "J1 League", "Japan", "jpn.1", "soccer_japan_j_league", "j1 league|japanese j1"),
-    ("L12", "J2 League", "Japan", "", "", "j2 league|japanese j2"),
-    ("L13", "WE League", "Japan", "", "", "we league"),
-    ("L14", "K League 1", "South Korea", "kor.1", "soccer_korea_kleague1", "k league 1"),
-    ("L15", "K League 2", "South Korea", "", "", "k league 2"),
-    ("L16", "La Liga", "Spain", "esp.1", "soccer_spain_la_liga", "spanish laliga|la liga|laliga"),
-    ("L17", "Segunda Division", "Spain", "esp.2", "soccer_spain_segunda_division", "segunda division|laliga 2|hypermotion"),
-    ("L18", "Liga F", "Spain", "esp.w.1", "", "liga f|primera division femenina"),
-    ("L19", "Serie A", "Italy", "ita.1", "soccer_italy_serie_a", "italian serie a|italy serie a"),
-    ("L20", "Bundesliga", "Germany", "ger.1", "soccer_germany_bundesliga", "german bundesliga|1. bundesliga"),
-    ("L21", "2. Bundesliga", "Germany", "ger.2", "soccer_germany_bundesliga2", "2. bundesliga|german 2. bundesliga|bundesliga 2"),
-    ("L22", "Ligue 1", "France", "fra.1", "soccer_france_ligue_one", "french ligue 1|france ligue 1"),
-    ("L23", "Ligue 2", "France", "fra.2", "soccer_france_ligue_two", "french ligue 2|france ligue 2"),
-    ("L24", "Liga MX", "Mexico", "mex.1", "soccer_mexico_ligamx", "liga mx|mexican liga bbva"),
-    ("L25", "Liga de Expansion MX", "Mexico", "mex.2", "", "expansion mx"),
-    ("L26", "Major League Soccer", "USA", "usa.1", "soccer_usa_mls", "major league soccer|mls"),
-    ("L27", "USL Championship", "USA", "usa.usl.1", "", "usl championship"),
-    ("L28", "Thai League 1", "Thailand", "", "", "thai league"),
-    ("L29", "Qatar Stars League", "Qatar", "", "", "qatar stars league"),
-    ("L30", "QSL Cup", "Qatar", "", "", "qsl cup|qatar stars cup"),
-    ("L31", "Saudi Pro League", "Saudi Arabia", "ksa.1", "soccer_saudi_arabia_pro_league", "saudi pro league"),
-    ("L32", "UAE Pro League", "UAE", "", "", "uae pro league|arabian gulf league"),
-    ("L33", "UAE League Cup", "UAE", "", "", "uae league cup|adib cup"),
-    ("L34", "Veikkausliiga", "Finland", "fin.1", "soccer_finland_veikkausliiga", "veikkausliiga"),
-    ("L35", "Eliteserien", "Norway", "nor.1", "soccer_norway_eliteserien", "eliteserien|norwegian eliteserien"),
-    ("L36", "Allsvenskan", "Sweden", "swe.1", "soccer_sweden_allsvenskan", "allsvenskan|swedish allsvenskan"),
-    ("L37", "Damallsvenskan", "Sweden", "", "", "damallsvenskan"),
-    ("L38", "Russian Premier League", "Russia", "rus.1", "", "russian premier"),
-    ("L39", "Argentine Primera", "Argentina", "arg.1", "soccer_argentina_primera_division", "argentine liga profesional|liga profesional"),
-    ("L40", "Argentina Femenino", "Argentina", "", "", "campeonato de futbol femenino|femenino ypf"),
-    ("L41", "Brasileirao Serie A", "Brazil", "bra.1", "soccer_brazil_campeonato", "brazilian serie a|brasileirao serie a"),
-    ("L42", "Brasileirao Serie B", "Brazil", "bra.2", "soccer_brazil_serie_b", "brazilian serie b|brasileirao serie b"),
-    ("L43", "Campeonato Paulista", "Brazil", "", "", "paulista"),
-    ("L44", "Brasileirao Feminino", "Brazil", "", "", "brasileiro feminino"),
-    ("L45", "Eredivisie", "Netherlands", "ned.1", "soccer_netherlands_eredivisie", "dutch eredivisie|eredivisie"),
-    ("L46", "Eerste Divisie", "Netherlands", "ned.2", "", "eerste divisie|keuken kampioen"),
-    ("L47", "Primeira Liga", "Portugal", "por.1", "soccer_portugal_primeira_liga", "portuguese primeira|primeira liga|liga portugal"),
-    ("L48", "Scottish Premiership", "Scotland", "sco.1", "soccer_spl", "scottish premiership"),
-    ("L49", "Belgian Pro League", "Belgium", "bel.1", "soccer_belgium_first_div", "belgian pro league|jupiler"),
-    ("L50", "Chilean Primera", "Chile", "chi.1", "soccer_chile_campeonato", "chilean primera|primera division de chile"),
-    ("L51", "Copa Chile", "Chile", "", "", "copa chile"),
-    ("L52", "Uruguayan Primera", "Uruguay", "uru.1", "", "uruguayan primera|liga auf|campeonato uruguayo"),
-    ("L53", "Austrian Bundesliga", "Austria", "aut.1", "soccer_austria_bundesliga", "austrian bundesliga"),
-    ("L54", "Swiss Super League", "Switzerland", "sui.1", "soccer_switzerland_superleague", "swiss super league"),
-    ("L55", "Danish Superliga", "Denmark", "den.1", "soccer_denmark_superliga", "danish superliga|3f superliga"),
-    ("L56", "Egyptian Premier League", "Egypt", "", "", "egyptian premier"),
-    ("L57", "South African Premiership", "South Africa", "rsa.1", "", "south african premier|betway premiership"),
+# (id, title, country_tokens, exact_league_tokens, exclude_tokens, espn_slug, odds_api_key, is_truncated)
+LEAGUE_RULES = (
+    ("L01", "English Premier League", "england|english", "premier league|epl", "2|u18|u21|u23|women|wsl|national|northern|southern|isthmian|cup|trophy", "eng.1", "soccer_epl", False),
+    ("L02", "EFL Championship", "england|english", "championship", "u21|u23|women|scottish|usl|cup|trophy", "eng.2", "soccer_efl_champ", True),
+    ("L03", "EFL League One", "england|english", "league one|league 1", "u21|women|scottish|china|thai|french|cup|trophy", "eng.3", "soccer_england_league1", True),
+    ("L04", "EFL League Two", "england|english", "league two|league 2", "u21|women|scottish|greek|greece|french|cup|trophy", "eng.4", "soccer_england_league2", True),
+    ("L05", "Women's Super League", "england|english", "super league|wsl", "men|amateur|championship|cup", "eng.w.1", "", False),
+    ("L06", "A-League Men", "australia|australian", "a-league|a league", "women|w-league|youth|npl", "aus.1", "soccer_australia_aleague", False),
+    ("L07", "A-League Women", "australia|australian", "a-league women|w-league|ninja a-league", "youth|npl", "aus.w.1", "", False),
+    ("L08", "NPL New South Wales", "australia|australian", "npl new south wales|new south wales npl|nsw npl|npl nsw", "women|u20|2", "", "", False),
+    ("L09", "NPL Victoria", "australia|australian", "npl victoria|victoria npl|npl vic", "women|u20|2", "", "", False),
+    ("L10", "NPL Queensland", "australia|australian", "npl queensland|queensland npl|npl qld", "women|u20|2", "", "", False),
+    ("L11", "J1 League", "japan|japanese", "j1 league|j.league|j-league|j league 1", "j2|j3|women|we league|cup", "jpn.1", "soccer_japan_j_league", False),
+    ("L12", "J2 League", "japan|japanese", "j2 league|j.league 2|j league 2", "j1|j3|women|cup", "jpn.2", "", False),
+    ("L13", "WE League", "japan|japanese", "we league", "cup", "", "", False),
+    ("L14", "K League 1", "korea|south korea", "k league 1|k-league 1", "k league 2|k-league 2|women|cup", "kor.1", "soccer_korea_kleague1", False),
+    ("L15", "K League 2", "korea|south korea", "k league 2|k-league 2", "women|cup", "", "", False),
+    ("L16", "La Liga", "spain|spanish", "la liga|laliga|primera division", "2|segunda|hypermotion|women|femenina|liga f|rfef|cup", "esp.1", "soccer_spain_la_liga", False),
+    ("L17", "Segunda Division", "spain|spanish", "segunda division|laliga 2|la liga 2|hypermotion", "rfef|federacion|women|b", "esp.2", "soccer_spain_segunda_division", True),
+    ("L18", "Liga F", "spain|spanish", "liga f|primera division femenina|femenina", "2|cup", "esp.w.1", "", False),
+    ("L19", "Serie A", "italy|italian", "serie a", "serie b|serie c|women|femminile|primavera|cup|coppa", "ita.1", "soccer_italy_serie_a", False),
+    ("L20", "Bundesliga", "germany|german", "bundesliga|1. bundesliga", "2. bundesliga|bundesliga 2|3. liga|women|frauen|junior|u19|austria", "ger.1", "soccer_germany_bundesliga", False),
+    ("L21", "2. Bundesliga", "germany|german", "2. bundesliga|bundesliga 2", "women|frauen|austria", "ger.2", "soccer_germany_bundesliga2", False),
+    ("L22", "Ligue 1", "france|french", "ligue 1", "ligue 2|feminine|women|u19|cup|coupe", "fra.1", "soccer_france_ligue_one", False),
+    ("L23", "Ligue 2", "france|french", "ligue 2", "women|feminine|cup|coupe", "fra.2", "soccer_france_ligue_two", False),
+    ("L24", "Liga MX", "mexico|mexican", "liga mx|primera division", "expansion|femenil|women|u23|u20|cup", "mex.1", "soccer_mexico_ligamx", False),
+    ("L25", "Liga de Expansion MX", "mexico|mexican", "expansion mx|liga de expansion", "women|femenil", "mex.2", "", False),
+    ("L26", "Major League Soccer", "usa|united states", "major league soccer|mls", "next pro|usl|women|nwsl|cup", "usa.1", "soccer_usa_mls", True),
+    ("L27", "USL Championship", "usa|united states", "usl championship", "league one|league two|women|super league", "usa.usl.1", "", True),
+    ("L28", "Thai League 1", "thailand|thai", "thai league 1|thai league", "2|3|cup|women", "tha.1", "", False),
+    ("L29", "Qatar Stars League", "qatar|qatari", "stars league", "cup|2|reserve", "", "", False),
+    ("L30", "QSL Cup", "qatar|qatari", "stars cup|qsl cup|ooredoo cup", "league", "", "", False),
+    ("L31", "Saudi Pro League", "saudi", "pro league|professional league|roshan", "division 1|first division|women|youth|cup", "ksa.1", "soccer_saudi_arabia_pro_league", False),
+    ("L32", "UAE Pro League", "uae|united arab emirates", "pro league|arabian gulf league|adnoc", "cup|division 1|u21|u23", "", "", False),
+    ("L33", "UAE League Cup", "uae|united arab emirates", "league cup|adib cup|arabian gulf cup", "pro league", "", "", False),
+    ("L34", "Veikkausliiga", "finland|finnish", "veikkausliiga", "ykkonen|ykkosliiga|women|cup", "fin.1", "soccer_finland_veikkausliiga", False),
+    ("L35", "Eliteserien", "norway|norwegian", "eliteserien", "obos|1. divisjon|toppserien|women|cup", "nor.1", "soccer_norway_eliteserien", False),
+    ("L36", "Allsvenskan", "sweden|swedish", "allsvenskan", "superettan|damallsvenskan|women|u21|cup", "swe.1", "soccer_sweden_allsvenskan", False),
+    ("L37", "Damallsvenskan", "sweden|swedish", "damallsvenskan", "elitettan|cup", "", "", False),
+    ("L38", "Russian Premier League", "russia|russian", "premier league|premier liga", "first league|fnl|youth|women|cup", "rus.1", "", False),
+    ("L39", "Argentine Primera", "argentina|argentine", "liga profesional|primera division", "nacional|metro|b|c|reserve|women|femenino|cup|copa", "arg.1", "soccer_argentina_primera_division", True),
+    ("L40", "Argentina Femenino", "argentina|argentine", "femenino|primera a women", "reserve|b", "", "", False),
+    ("L41", "Brasileirao Serie A", "brazil|brazilian", "serie a|brasileirao", "serie b|serie c|serie d|paulista|carioca|gaucho|mineiro|women|feminino|u20|cup|copa", "bra.1", "soccer_brazil_campeonato", False),
+    ("L42", "Brasileirao Serie B", "brazil|brazilian", "serie b", "paulista|carioca|women|u20", "bra.2", "soccer_brazil_serie_b", False),
+    ("L43", "Campeonato Paulista", "brazil|brazilian", "paulista", "a2|a3|women|feminino|u20|cup", "bra.camp.paulista", "", False),
+    ("L44", "Brasileirao Feminino", "brazil|brazilian", "brasileiro feminino|serie a1 women|feminino a1", "a2|a3|paulista|u20", "", "", False),
+    ("L45", "Eredivisie", "netherlands|dutch|holland", "eredivisie", "eerste|women|vrouwen|cup|beker", "ned.1", "soccer_netherlands_eredivisie", False),
+    ("L46", "Eerste Divisie", "netherlands|dutch|holland", "eerste divisie|keuken kampioen", "women|cup", "ned.2", "", False),
+    ("L47", "Primeira Liga", "portugal|portuguese", "primeira liga|liga portugal", "2|segunda|liga 3|revelacao|u23|women|cup|taca", "por.1", "soccer_portugal_primeira_liga", False),
+    ("L48", "Scottish Premiership", "scotland|scottish", "premiership|premier league", "championship|league one|league two|women|cup", "sco.1", "soccer_spl", False),
+    ("L49", "Belgian Pro League", "belgium|belgian", "pro league|first division a|jupiler", "challenger|1b|women|u21|cup", "bel.1", "soccer_belgium_first_div", False),
+    ("L50", "Chilean Primera", "chile|chilean", "primera division|liga de primera", "primera b|segunda|cup|copa|women", "chi.1", "soccer_chile_campeonato", False),
+    ("L51", "Copa Chile", "chile|chilean", "copa chile", "primera division", "", "", False),
+    ("L52", "Uruguayan Primera", "uruguay|uruguayan", "primera division|liga auf", "segunda|reserve|women|cup", "uru.1", "", False),
+    ("L53", "Austrian Bundesliga", "austria|austrian", "bundesliga", "2. liga|erste|women|cup", "aut.1", "soccer_austria_bundesliga", False),
+    ("L54", "Swiss Super League", "switzerland|swiss", "super league", "challenge|women|cup", "sui.1", "soccer_switzerland_superleague", False),
+    ("L55", "Danish Superliga", "denmark|danish", "superliga|superligaen", "1st division|1. division|women|cup", "den.1", "soccer_denmark_superliga", False),
+    ("L56", "Egyptian Premier League", "egypt|egyptian", "premier league", "second|2|cup|women", "", "", False),
+    ("L57", "South African Premiership", "south africa|south african", "premiership|premier soccer league|psl|betway", "first division|motsepe|diski|cup|women", "rsa.1", "", False),
 )
 
+FAKE_RE = re.compile(
+    r"\b(?:esoccer|e-soccer|esports|e-sports|cyber|virtual|simulated|srl|volta|gt league|battle|"
+    r"live arena|2x4|2x5|2x6|2x8|8 mins|10 mins|12 mins|corners|bookings|cards|throw-ins|"
+    r"shots on target|offsides|1st half|first half|2nd half|u17|u18|u19|u20|u21|u23|reserves|friendly)\b",
+    re.I,
+)
+GAMER_TAG_RE = re.compile(r"\((?!w\)|women\))[^)]+\)", re.I)
 NOISE = {"fc", "sc", "cf", "afc", "ac", "as", "fk", "sk", "bk", "ik", "cd", "ud", "sd", "sv", "vfb", "vfl", "sg", "club", "de", "ca", "cs"}
 
 
@@ -81,10 +89,33 @@ def put(d, k, v):
     return v
 
 
+def is_fake_or_esports(home, away, league_text=""):
+    blob = f"{home} {away} {league_text}"
+    if GAMER_TAG_RE.search(str(home or "")) or GAMER_TAG_RE.search(str(away or "")):
+        return True
+    return bool(FAKE_RE.search(blob))
+
+
+def valid_goal_line(val):
+    try:
+        v = float(val)
+    except Exception:
+        return None
+    if v < 2.249 or v > 4.501:
+        return None
+    q = round(v * 4.0) / 4.0
+    if abs(v - q) > 0.02 or q < 2.25 or q > 4.50:
+        return None
+    return f"{q:.2f}".rstrip("0").rstrip(".") if q % 0.5 != 0 else f"{q:.1f}"
+
+
 def norm_team(name):
     s = str(name or "").lower()
-    s = re.sub(r"\([^)]*\)", " ", s)
+    s = re.sub(r"\((?:w|women)\)", " women ", s)
     s = re.sub(r"\butd\b", "united", s)
+    s = re.sub(r"\bpathumthani\b", "pathum", s)
+    s = re.sub(r"\b(?:qadsiah|qadisiyah)\b", "qadisiya", s)
+    s = re.sub(r"\bkrylya\b", "krylia", s)
     s = re.sub(r"\W+", " ", s)
     toks = list(t for t in s.split() if t not in NOISE and len(t) >= 2)
     return " ".join(toks) if toks else s.strip()
@@ -99,12 +130,15 @@ def team_sim(a, b):
         return 0.0
     if na == nb:
         return 1.0
-    sa, sb = set(na.split()), set(nb.split())
-    hit = len(sa & sb)
-    if not hit:
-        return 0.84 if (na in nb or nb in na) and min(len(na), len(nb)) >= 5 else 0.0
-    min_c = hit / min(len(sa), len(sb))
-    return 0.90 if min_c >= 1.0 else (0.55 * min_c + 0.45 * (hit / max(len(sa), len(sb))))
+    sa, sb = na.split(), nb.split()
+    hits = 0
+    for wa in sa:
+        if any(wa == wb or (min(len(wa), len(wb)) >= 6 and (wa.startswith(wb) or wb.startswith(wa))) for wb in sb):
+            hits += 1
+    if not hits:
+        return 0.0
+    min_c = hits / min(len(sa), len(sb))
+    return 0.90 if min_c >= 1.0 else (0.55 * min_c + 0.45 * (hits / max(len(sa), len(sb))))
 
 
 def am_to_dec(val):
@@ -116,7 +150,7 @@ def am_to_dec(val):
         if am == 0:
             return None
         d = (1.0 + am / 100.0) if am > 0 else (1.0 + 100.0 / abs(am))
-        return round(d, 3) if 1.08 <= d <= 12.0 else None
+        return round(d, 3) if 1.20 <= d <= 6.80 else None
     except Exception:
         return None
 
@@ -127,71 +161,91 @@ def fetch_json(url, timeout=9):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def load_embedded_team_index():
-    idx = dict()
+def load_embedded_clubs():
+    by_lid = dict()
     if not os.path.exists("index.html"):
-        return idx
+        return by_lid
     try:
         with open("index.html", "r", encoding="utf-8") as f:
             html = f.read()
         m = re.search(r"const\s+TEAM_DB_RAW\s*=\s*`([^`]+)`", html)
         if not m:
-            return idx
+            return by_lid
         for line in m.group(1).strip().splitlines():
-            line = line.strip()
             if "=" not in line:
                 continue
-            lid, rest = line.split("=", 1)
+            lid, rest = line.strip().split("=", 1)
+            lid = lid.strip()
+            club_list = by_lid.setdefault(lid, list())
             for item in rest.split(";"):
                 if not item.strip():
                     continue
-                names_part = nth(item.split(","), 0, "")
-                for nm in names_part.split("|"):
-                    k = norm_team(nm)
-                    if k:
-                        put(idx, k, lid.strip())
+                names = nth(item.split(","), 0, "").split("|")
+                for nm in names:
+                    if nm.strip():
+                        club_list.append(nm.strip())
     except Exception as e:
-        print(f"Embedded index note: {e}")
-    return idx
+        print(f"Club DB parse note: {e}")
+    return by_lid
 
 
-def resolve_league(lg_raw, home, away, club_index):
-    low = str(lg_raw or "").lower()
-    is_w = bool(re.search(r"\bwomen\b|femenin|feminino|wsl|we league|damallsvenskan|liga f", low + " " + str(home).lower()))
-    # First check exact club membership from the 945-team index (both teams in same league -> 100% match)
-    kh, ka = norm_team(home), norm_team(away)
-    lh, la = club_index.get(kh), club_index.get(ka)
-    if lh and lh == la:
-        meta = next((r for r in LEAGUE_META if nth(r, 0) == lh), None)
-        if meta:
-            return lh, nth(meta, 1)
-    for row in LEAGUE_META:
-        lid, title, country, _, _, kw = row
-        row_w = lid in ("L05", "L07", "L13", "L18", "L37", "L40", "L44")
-        if is_w != row_w:
+def club_in_league(team_name, lid, clubs_by_lid):
+    for ref in clubs_by_lid.get(lid, ()):
+        if team_sim(team_name, ref) >= 0.74:
+            return True
+    return False
+
+
+def strict_resolve_league(country_txt, league_txt, home, away, clubs_by_lid):
+    if is_fake_or_esports(home, away, f"{country_txt} {league_txt}"):
+        return None, None
+    c_low = str(country_txt or "").lower().strip()
+    l_low = str(league_txt or "").lower().strip()
+    full_low = f"{c_low} {l_low}".strip()
+    if any(w in full_low for w in ("uefa", "champions league", "europa", "conference league", "copa libertadores", "copa sudamericana", "world cup", "international", "fa cup", "efl cup", "carabao", "copa del rey", "coppa italia", "dfb pokal", "coupe de france")):
+        return None, None
+
+    for row in LEAGUE_RULES:
+        lid, title, c_pats, l_pats, ex_pats, _, _, is_trunc = row
+        # Country MUST match explicitly
+        if not any(cp in c_low or cp in full_low for cp in c_pats.split("|")):
             continue
-        for pat in kw.split("|"):
-            if pat and pat in low:
-                return lid, title
-    chosen = lh or la
-    if chosen:
-        meta = next((r for r in LEAGUE_META if nth(r, 0) == chosen), None)
-        if meta:
-            return chosen, nth(meta, 1)
+        # Exclusions MUST NOT match in league string
+        if ex_pats and any(re.search(rf"\b{re.escape(ep)}\b", l_low) for ep in ex_pats.split("|") if ep):
+            continue
+        # League pattern MUST match
+        if not any(lp in l_low for lp in l_pats.split("|")):
+            continue
+        # Verify club membership: non-truncated leagues have 100% of clubs (bar 1-3 promoted), so require >=1 known club in country pyramid; truncated Top-20 leagues allow newly promoted/bottom-4 if country+league is exact
+        h_ok = club_in_league(home, lid, clubs_by_lid)
+        a_ok = club_in_league(away, lid, clubs_by_lid)
+        if h_ok or a_ok or is_trunc:
+            return lid, title
+
+    # Fallback ONLY if BOTH teams are verified members of the EXACT same league in our 945-club registry
+    for row in LEAGUE_RULES:
+        lid, title = nth(row, 0), nth(row, 1)
+        if club_in_league(home, lid, clubs_by_lid) and club_in_league(away, lid, clubs_by_lid):
+            return lid, title
     return None, None
 
 
-def fetch_pinnacle(club_index):
+def fetch_pinnacle(clubs_by_lid):
     out = list()
     try:
         mu_list = fetch_json("https://guest.api.arcadia.pinnacle.com/0.1/sports/29/matchups?withSpecials=false", timeout=11)
         mk_list = fetch_json("https://guest.api.arcadia.pinnacle.com/0.1/sports/29/markets/straight", timeout=11)
         mk_map = dict()
         for mk in (mk_list or ()):
-            if mk.get("period") == 0:
+            if mk.get("period") == 0 and not mk.get("isAlternate"):
+                mk_map.setdefault(mk.get("matchupId"), list()).append(mk)
+            elif mk.get("period") == 0:
                 mk_map.setdefault(mk.get("matchupId"), list()).append(mk)
         for mu in (mu_list or ()):
-            if mu.get("type") != "matchup" or mu.get("isLive"):
+            if mu.get("type") != "matchup" or mu.get("isLive") or mu.get("parentId") is not None:
+                continue
+            units = str(mu.get("units") or "Regular")
+            if units != "Regular":
                 continue
             ps = mu.get("participants") or ()
             hc = next((p for p in ps if p.get("alignment") == "home"), None)
@@ -199,8 +253,11 @@ def fetch_pinnacle(club_index):
             if not hc or not ac:
                 continue
             home, away = str(hc.get("name") or "").strip(), str(ac.get("name") or "").strip()
-            lg_raw = str(((mu.get("league") or dict()).get("name")) or "")
-            lid, lg_name = resolve_league(lg_raw, home, away, club_index)
+            lg_full = str(((mu.get("league") or dict()).get("name")) or "")
+            parts = lg_full.split(" - ", 1)
+            c_txt = nth(parts, 0, "") if len(parts) == 2 else lg_full
+            l_txt = nth(parts, 1, lg_full) if len(parts) == 2 else lg_full
+            lid, lg_name = strict_resolve_league(c_txt, l_txt, home, away, clubs_by_lid)
             if not lid:
                 continue
             lines, h1, hd, h2 = list(), None, None, None
@@ -210,10 +267,10 @@ def fetch_pinnacle(club_index):
                     ov = next((x for x in prs if x.get("designation") == "over"), None)
                     un = next((x for x in prs if x.get("designation") == "under"), None)
                     if ov and un and ov.get("points") is not None:
+                        l_str = valid_goal_line(ov.get("points"))
                         od, ud = am_to_dec(ov.get("price")), am_to_dec(un.get("price"))
-                        pt = float(ov.get("points"))
-                        if od and ud:
-                            lines.append(dict(line=f"{pt:g}" if pt % 1 else f"{pt:.1f}", over=od, under=ud, book="Pinnacle"))
+                        if l_str and od and ud:
+                            lines.append(dict(line=l_str, over=od, under=ud, book="Pinnacle"))
                 elif mk.get("type") == "moneyline":
                     for x in prs:
                         dec = am_to_dec(x.get("price"))
@@ -227,19 +284,22 @@ def fetch_pinnacle(club_index):
                 out.append(dict(
                     id=f"PIN-{mu.get('id')}", leagueId=lid, league=lg_name,
                     home=home, away=away, kickoff=mu.get("startTime") or "",
-                    book="Pinnacle", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
+                    book="Pinnacle" if lines else "Schedule Only", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
                 ))
     except Exception as e:
         print(f"Pinnacle note: {e}")
 
     if ODDS_API_KEY:
-        for row in LEAGUE_META:
-            lid, lg_name, _, _, okey, _ = row
+        for row in LEAGUE_RULES:
+            lid, lg_name, _, _, _, _, okey, _ = row
             if not okey:
                 continue
             try:
                 evs = fetch_json(f"https://api.the-odds-api.com/v4/sports/{okey}/odds/?apiKey={ODDS_API_KEY}&regions=eu,uk&markets=totals,h2h&oddsFormat=decimal", timeout=8)
                 for ev in (evs or ()):
+                    home, away = str(ev.get("home_team") or ""), str(ev.get("away_team") or "")
+                    if is_fake_or_esports(home, away, lg_name):
+                        continue
                     bms = ev.get("bookmakers") or ()
                     bm = next((b for b in bms if b.get("key") == "pinnacle"), nth(bms, 0))
                     if not bm:
@@ -251,12 +311,14 @@ def fetch_pinnacle(club_index):
                             ov = next((o for o in outs if o.get("name") == "Over"), None)
                             un = next((o for o in outs if o.get("name") == "Under"), None)
                             if ov and un:
-                                pt = float(ov.get("point") or 2.5)
-                                lines.append(dict(line=f"{pt:g}" if pt % 1 else f"{pt:.1f}", over=float(ov.get("price")), under=float(un.get("price")), book=bm.get("title")))
+                                l_str = valid_goal_line(ov.get("point"))
+                                od, ud = float(ov.get("price") or 0), float(un.get("price") or 0)
+                                if l_str and 1.20 <= od <= 6.80 and 1.20 <= ud <= 6.80:
+                                    lines.append(dict(line=l_str, over=round(od, 3), under=round(ud, 3), book=bm.get("title")))
                     if lines:
                         out.append(dict(
                             id=f"OA-{ev.get('id')}", leagueId=lid, league=lg_name,
-                            home=ev.get("home_team"), away=ev.get("away_team"), kickoff=ev.get("commence_time") or "",
+                            home=home, away=away, kickoff=ev.get("commence_time") or "",
                             book=bm.get("title") or "Pinnacle", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
                         ))
             except Exception:
@@ -264,7 +326,7 @@ def fetch_pinnacle(club_index):
     return out
 
 
-def fetch_kambi(club_index):
+def fetch_kambi(clubs_by_lid):
     out = list()
     urls = (
         "https://eu-offering-api.kambicdn.com/offering/v2018/ubca/listView/football/all/all/all/matches.json?lang=en_GB&market=ZZ&useCombined=true",
@@ -277,30 +339,38 @@ def fetch_kambi(club_index):
                 ev = it.get("event") or dict()
                 if str(ev.get("state") or "").upper() == "STARTED":
                     continue
+                path = ev.get("path") or ()
+                if len(path) < 3:
+                    continue
+                sport_nm = str(nth(path, 0, dict()).get("englishName") or "").lower()
+                country_nm = str(nth(path, 1, dict()).get("englishName") or "")
+                league_nm = " ".join(str(p.get("englishName") or "") for p in islice(path, 2, None))
+                if sport_nm != "football":
+                    continue
                 home, away = str(ev.get("homeName") or "").strip(), str(ev.get("awayName") or "").strip()
-                lg_raw = " ".join(str(p.get("englishName") or p.get("name") or "") for p in (ev.get("path") or ()))
-                lid, lg_name = resolve_league(lg_raw, home, away, club_index)
-                if not lid or not home or not away:
+                lid, lg_name = strict_resolve_league(country_nm, league_nm, home, away, clubs_by_lid)
+                if not lid:
                     continue
                 lines, h1, hd, h2 = list(), None, None, None
                 for bo in (it.get("betOffers") or ()):
                     bt = str((bo.get("betOfferType") or dict()).get("englishName") or "").lower()
-                    cr = str((bo.get("criterion") or dict()).get("englishLabel") or "").lower()
+                    cr = str((bo.get("criterion") or dict()).get("englishLabel") or "").lower().strip()
                     outs = bo.get("outcomes") or ()
-                    if ("over/under" in bt or "total goals" in cr) and "half" not in cr and "team" not in cr:
-                        oo, uo, lv = None, None, None
+                    if bt == "over/under" and cr in ("total goals", "total goals - regular time"):
+                        oo, uo, l_str = None, None, None
                         for oc in outs:
                             lb = str(oc.get("englishLabel") or oc.get("label") or "").upper()
                             if oc.get("odds") and oc.get("line") is not None:
-                                lv = float(oc.get("line")) / 1000.0
+                                l_str = valid_goal_line(float(oc.get("line")) / 1000.0)
                                 dec = round(float(oc.get("odds")) / 1000.0, 3)
-                                if "OVER" in lb:
-                                    oo = dec
-                                elif "UNDER" in lb:
-                                    uo = dec
-                        if oo and uo and lv is not None:
-                            lines.append(dict(line=f"{lv:g}" if lv % 1 else f"{lv:.1f}", over=oo, under=uo, book="Unibet"))
-                    elif "match" in bt or "regular time" in cr:
+                                if 1.20 <= dec <= 6.80:
+                                    if lb.startswith("OVER"):
+                                        oo = dec
+                                    elif lb.startswith("UNDER"):
+                                        uo = dec
+                        if oo and uo and l_str:
+                            lines.append(dict(line=l_str, over=oo, under=uo, book="Unibet"))
+                    elif bt == "match" and cr in ("full time", "regular time", "1x2"):
                         for oc in outs:
                             if oc.get("odds"):
                                 dec = round(float(oc.get("odds")) / 1000.0, 3)
@@ -317,61 +387,19 @@ def fetch_kambi(club_index):
                         home=home, away=away, kickoff=ev.get("start") or "",
                         book="Unibet" if lines else "Schedule Only", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
                     ))
-            if len(out) >= 20:
+            if len(out) >= 15:
                 break
         except Exception as e:
             print(f"Kambi note: {e}")
     return out
 
 
-def fetch_global_day(args):
-    ymd, club_index = args
-    out = list()
-    try:
-        sb = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?limit=300&dates={ymd}", timeout=10)
-        for ev in (sb.get("events") or ()):
-            comp = nth(ev.get("competitions") or (), 0, dict())
-            st = str(((comp.get("status") or dict()).get("type") or dict()).get("state") or "").lower()
-            if st in ("in", "post"):
-                continue
-            cs = comp.get("competitors") or ()
-            if len(cs) < 2:
-                continue
-            hc = next((c for c in cs if c.get("homeAway") == "home"), nth(cs, 0, dict()))
-            ac = next((c for c in cs if c.get("homeAway") == "away"), nth(cs, 1, dict()))
-            home = ((hc.get("team") or dict()).get("displayName") or "").strip()
-            away = ((ac.get("team") or dict()).get("displayName") or "").strip()
-            slug_raw = str(((ev.get("season") or dict()).get("slug")) or "").replace("-", " ")
-            lid, lg_name = resolve_league(slug_raw, home, away, club_index)
-            if not lid or not home or not away:
-                continue
-            od = nth(comp.get("odds") or (), 0, dict())
-            tot = od.get("total") or dict()
-            o_d = am_to_dec(((tot.get("over") or dict()).get("close") or dict()).get("odds") or od.get("overOdds"))
-            u_d = am_to_dec(((tot.get("under") or dict()).get("close") or dict()).get("odds") or od.get("underOdds"))
-            ml = od.get("moneyline") or dict()
-            h1 = am_to_dec(((ml.get("home") or dict()).get("close") or dict()).get("odds") or (od.get("homeTeamOdds") or dict()).get("moneyLine"))
-            h2 = am_to_dec(((ml.get("away") or dict()).get("close") or dict()).get("odds") or (od.get("awayTeamOdds") or dict()).get("moneyLine"))
-            hd = am_to_dec(((ml.get("draw") or dict()).get("close") or dict()).get("odds") or od.get("drawOdds"))
-            lines = list()
-            if od.get("overUnder") is not None and o_d and u_d:
-                pt = float(od.get("overUnder"))
-                lines.append(dict(line=f"{pt:g}" if pt % 1 else f"{pt:.1f}", over=o_d, under=u_d, book="DraftKings"))
-            out.append(dict(
-                id=f"GLB-{ev.get('id')}", leagueId=lid, league=lg_name,
-                home=home, away=away, kickoff=ev.get("date") or "",
-                book="DraftKings" if lines else "Schedule Only", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
-            ))
-    except Exception as e:
-        print(f"Global day {ymd} note: {e}")
-    return out
-
-
-def fetch_standings(row):
-    lid, _, _, slug, _, _ = row
-    st_out = dict()
+def fetch_espn_exact_league(args):
+    row, ymd_window = args
+    lid, lg_name, _, _, _, slug, _, _ = row
+    out, st_out = list(), dict()
     if not slug:
-        return st_out
+        return out, st_out
     try:
         st = fetch_json(f"https://site.api.espn.com/apis/v2/sports/soccer/{slug}/standings", timeout=8)
         for ch in (st.get("children") or (st,)):
@@ -381,10 +409,47 @@ def fetch_standings(row):
                 gp = smap.get("gamesPlayed") or 0
                 if nm and gp >= 3:
                     avg = round(((smap.get("pointsFor") or 0) + (smap.get("pointsAgainst") or 0)) / gp, 3)
-                    put(st_out, norm_team(nm), dict(raw=nm, lid=lid, gp=int(gp), avg=avg))
+                    put(st_out, f"{lid}:{norm_team(nm)}", dict(raw=nm, lid=lid, gp=int(gp), avg=avg))
     except Exception:
         pass
-    return st_out
+
+    for q_sfx in ("", f"?dates={ymd_window}"):
+        try:
+            sb = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard{q_sfx}", timeout=8)
+            for ev in (sb.get("events") or ()):
+                comp = nth(ev.get("competitions") or (), 0, dict())
+                state = str(((comp.get("status") or dict()).get("type") or dict()).get("state") or "").lower()
+                if state in ("in", "post"):
+                    continue
+                cs = comp.get("competitors") or ()
+                if len(cs) < 2:
+                    continue
+                hc = next((c for c in cs if c.get("homeAway") == "home"), nth(cs, 0, dict()))
+                ac = next((c for c in cs if c.get("homeAway") == "away"), nth(cs, 1, dict()))
+                home = ((hc.get("team") or dict()).get("displayName") or "").strip()
+                away = ((ac.get("team") or dict()).get("displayName") or "").strip()
+                if not home or not away or is_fake_or_esports(home, away, lg_name):
+                    continue
+                od = nth(comp.get("odds") or (), 0, dict())
+                tot = od.get("total") or dict()
+                o_d = am_to_dec(((tot.get("over") or dict()).get("close") or dict()).get("odds") or od.get("overOdds"))
+                u_d = am_to_dec(((tot.get("under") or dict()).get("close") or dict()).get("odds") or od.get("underOdds"))
+                ml = od.get("moneyline") or dict()
+                h1 = am_to_dec(((ml.get("home") or dict()).get("close") or dict()).get("odds") or (od.get("homeTeamOdds") or dict()).get("moneyLine"))
+                h2 = am_to_dec(((ml.get("away") or dict()).get("close") or dict()).get("odds") or (od.get("awayTeamOdds") or dict()).get("moneyLine"))
+                hd = am_to_dec(((ml.get("draw") or dict()).get("close") or dict()).get("odds") or od.get("drawOdds"))
+                lines = list()
+                l_str = valid_goal_line(od.get("overUnder"))
+                if l_str and o_d and u_d:
+                    lines.append(dict(line=l_str, over=o_d, under=u_d, book="DraftKings"))
+                out.append(dict(
+                    id=f"ESP-{ev.get('id')}", leagueId=lid, league=lg_name,
+                    home=home, away=away, kickoff=ev.get("date") or "",
+                    book="DraftKings" if lines else "Schedule Only", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
+                ))
+        except Exception:
+            pass
+    return out, st_out
 
 
 def parse_ts(s):
@@ -396,56 +461,68 @@ def parse_ts(s):
 
 def main():
     os.makedirs("data", exist_ok=True)
-    club_index = load_embedded_team_index()
-    print(f"Indexed {len(club_index)} embedded team keys across L01-L57")
-
+    clubs_by_lid = load_embedded_clubs()
     now_utc = datetime.now(timezone.utc)
     now_ts = now_utc.timestamp()
-    ymds = list((now_utc + timedelta(days=d)).strftime("%Y%m%d") for d in range(6))
+    tmr_ymd = (now_utc + timedelta(days=2)).strftime("%Y%m%d")
 
-    pin_fx = fetch_pinnacle(club_index)
-    kmb_fx = fetch_kambi(club_index)
+    pin_fx = fetch_pinnacle(clubs_by_lid)
+    kmb_fx = fetch_kambi(clubs_by_lid)
 
-    glb_fx, live_st = list(), dict()
+    esp_fx, live_st = list(), dict()
     with ThreadPoolExecutor(max_workers=12) as pool:
-        for f_l in pool.map(fetch_global_day, list((d, club_index) for d in ymds)):
-            glb_fx.extend(f_l)
-        for s_l in pool.map(fetch_standings, LEAGUE_META):
-            live_st.update(s_l)
+        for fx_l, st_l in pool.map(fetch_espn_exact_league, list((r, tmr_ymd) for r in LEAGUE_RULES)):
+            esp_fx.extend(fx_l)
+            live_st.update(st_l)
 
     merged = list()
-    for batch in (pin_fx, kmb_fx, glb_fx):
+    for batch in (pin_fx, kmb_fx, esp_fx):
         for cand in batch:
             c_ts = parse_ts(cand.get("kickoff"))
             if not c_ts or c_ts <= now_ts:
                 continue
+            # Strictly keep only valid 2.25..4.5 lines
+            clean_l = list()
+            seen_l = set()
+            for ln in (cand.get("lines") or ()):
+                ls = valid_goal_line(ln.get("line"))
+                if ls and ls not in seen_l:
+                    seen_l.add(ls)
+                    put(ln, "line", ls)
+                    clean_l.append(ln)
+            clean_l.sort(key=lambda x: float(x.get("line")))
+            put(cand, "lines", clean_l)
+            if not clean_l and cand.get("book") != "Schedule Only":
+                put(cand, "book", "Schedule Only")
+
             hit = None
             for ex in merged:
                 e_ts = parse_ts(ex.get("kickoff"))
-                if e_ts and abs(e_ts - c_ts) <= 43200:
-                    if team_sim(ex.get("home"), cand.get("home")) >= 0.68 and team_sim(ex.get("away"), cand.get("away")) >= 0.68:
+                if ex.get("leagueId") == cand.get("leagueId") and e_ts and abs(e_ts - c_ts) <= 43200:
+                    if team_sim(ex.get("home"), cand.get("home")) >= 0.70 and team_sim(ex.get("away"), cand.get("away")) >= 0.70:
                         hit = ex
                         break
             if not hit:
                 merged.append(cand)
             else:
                 lmap = dict((ln.get("line"), ln) for ln in (hit.get("lines") or ()))
-                for ln in (cand.get("lines") or ()):
+                for ln in clean_l:
                     if ln.get("line") not in lmap:
                         put(lmap, ln.get("line"), ln)
-                put(hit, "lines", list(lmap.values()))
+                sorted_l = sorted(lmap.values(), key=lambda x: float(x.get("line")))
+                put(hit, "lines", sorted_l)
                 if not hit.get("hadHome") and cand.get("hadHome"):
                     put(hit, "hadHome", cand.get("hadHome"))
                     put(hit, "hadDraw", cand.get("hadDraw"))
                     put(hit, "hadAway", cand.get("hadAway"))
-                if hit.get("book") == "Schedule Only" and cand.get("lines"):
+                if hit.get("book") == "Schedule Only" and sorted_l:
                     put(hit, "book", cand.get("book"))
 
     merged.sort(key=lambda x: parse_ts(x.get("kickoff")) or 9e15)
-    doc = dict(version="42.0-team-945", updatedAt=now_utc.isoformat(), count=len(merged), liveStandings=live_st, matches=merged)
+    doc = dict(version="43.0-verified-225-450", updatedAt=now_utc.isoformat(), count=len(merged), liveStandings=live_st, matches=merged)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False)
-    print(f"v42.0 saved {len(merged)} upcoming matches across L01-L57")
+    print(f"v43.0 saved {len(merged)} verified real-football matches (lines strictly 2.25-4.5)")
 
 
 if __name__ == "__main__":
