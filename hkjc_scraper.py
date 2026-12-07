@@ -9,7 +9,6 @@ from itertools import islice
 OUTPUT_PATH = "data/hkjc_hilo.json"
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
 
-# (id, title, country_tokens, exact_league_tokens, exclude_tokens, espn_slug, odds_api_key, is_truncated)
 LEAGUE_RULES = (
     ("L01", "English Premier League", "england|english", "premier league|epl", "2|u18|u21|u23|women|wsl|national|northern|southern|isthmian|cup|trophy", "eng.1", "soccer_epl", False),
     ("L02", "EFL Championship", "england|english", "championship", "u21|u23|women|scottish|usl|cup|trophy", "eng.2", "soccer_efl_champ", True),
@@ -70,6 +69,8 @@ LEAGUE_RULES = (
     ("L57", "South African Premiership", "south africa|south african", "premiership|premier soccer league|psl|betway", "first division|motsepe|diski|cup|women", "rsa.1", "", False),
 )
 
+ALLOWED_NON_INT_LINES = (2.25, 2.5, 2.75, 3.25, 3.5, 3.75, 4.25, 4.5)
+
 FAKE_RE = re.compile(
     r"\b(?:esoccer|e-soccer|esports|e-sports|cyber|virtual|simulated|srl|volta|gt league|battle|"
     r"live arena|2x4|2x5|2x6|2x8|8 mins|10 mins|12 mins|corners|bookings|cards|throw-ins|"
@@ -97,16 +98,23 @@ def is_fake_or_esports(home, away, league_text=""):
 
 
 def valid_goal_line(val):
+    if val is None:
+        return None
+    s = str(val).strip()
     try:
-        v = float(val)
+        if "/" in s:
+            parts = s.split("/")
+            if len(parts) != 2:
+                return None
+            v = 0.5 * (float(nth(parts, 0)) + float(nth(parts, 1)))
+        else:
+            v = float(s)
     except Exception:
         return None
-    if v < 2.249 or v > 4.501:
-        return None
     q = round(v * 4.0) / 4.0
-    if abs(v - q) > 0.02 or q < 2.25 or q > 4.50:
+    if abs(v - q) > 0.02 or q not in ALLOWED_NON_INT_LINES:
         return None
-    return f"{q:.2f}".rstrip("0").rstrip(".") if q % 0.5 != 0 else f"{q:.1f}"
+    return f"{q:.1f}" if (q * 2.0) % 1.0 == 0 else f"{q:.2f}"
 
 
 def norm_team(name):
@@ -207,22 +215,17 @@ def strict_resolve_league(country_txt, league_txt, home, away, clubs_by_lid):
 
     for row in LEAGUE_RULES:
         lid, title, c_pats, l_pats, ex_pats, _, _, is_trunc = row
-        # Country MUST match explicitly
         if not any(cp in c_low or cp in full_low for cp in c_pats.split("|")):
             continue
-        # Exclusions MUST NOT match in league string
         if ex_pats and any(re.search(rf"\b{re.escape(ep)}\b", l_low) for ep in ex_pats.split("|") if ep):
             continue
-        # League pattern MUST match
         if not any(lp in l_low for lp in l_pats.split("|")):
             continue
-        # Verify club membership: non-truncated leagues have 100% of clubs (bar 1-3 promoted), so require >=1 known club in country pyramid; truncated Top-20 leagues allow newly promoted/bottom-4 if country+league is exact
         h_ok = club_in_league(home, lid, clubs_by_lid)
         a_ok = club_in_league(away, lid, clubs_by_lid)
         if h_ok or a_ok or is_trunc:
             return lid, title
 
-    # Fallback ONLY if BOTH teams are verified members of the EXACT same league in our 945-club registry
     for row in LEAGUE_RULES:
         lid, title = nth(row, 0), nth(row, 1)
         if club_in_league(home, lid, clubs_by_lid) and club_in_league(away, lid, clubs_by_lid):
@@ -237,15 +240,12 @@ def fetch_pinnacle(clubs_by_lid):
         mk_list = fetch_json("https://guest.api.arcadia.pinnacle.com/0.1/sports/29/markets/straight", timeout=11)
         mk_map = dict()
         for mk in (mk_list or ()):
-            if mk.get("period") == 0 and not mk.get("isAlternate"):
-                mk_map.setdefault(mk.get("matchupId"), list()).append(mk)
-            elif mk.get("period") == 0:
+            if mk.get("period") == 0:
                 mk_map.setdefault(mk.get("matchupId"), list()).append(mk)
         for mu in (mu_list or ()):
             if mu.get("type") != "matchup" or mu.get("isLive") or mu.get("parentId") is not None:
                 continue
-            units = str(mu.get("units") or "Regular")
-            if units != "Regular":
+            if str(mu.get("units") or "Regular") != "Regular":
                 continue
             ps = mu.get("participants") or ()
             hc = next((p for p in ps if p.get("alignment") == "home"), None)
@@ -295,7 +295,7 @@ def fetch_pinnacle(clubs_by_lid):
             if not okey:
                 continue
             try:
-                evs = fetch_json(f"https://api.the-odds-api.com/v4/sports/{okey}/odds/?apiKey={ODDS_API_KEY}&regions=eu,uk&markets=totals,h2h&oddsFormat=decimal", timeout=8)
+                evs = fetch_json(f"https://api.the-odds-api.com/v4/sports/{okey}/odds/?apiKey={ODDS_API_KEY}&regions=eu&markets=totals&oddsFormat=decimal", timeout=8)
                 for ev in (evs or ()):
                     home, away = str(ev.get("home_team") or ""), str(ev.get("away_team") or "")
                     if is_fake_or_esports(home, away, lg_name):
@@ -304,7 +304,7 @@ def fetch_pinnacle(clubs_by_lid):
                     bm = next((b for b in bms if b.get("key") == "pinnacle"), nth(bms, 0))
                     if not bm:
                         continue
-                    lines, h1, hd, h2 = list(), None, None, None
+                    lines = list()
                     for mk in (bm.get("markets") or ()):
                         outs = mk.get("outcomes") or ()
                         if mk.get("key") == "totals":
@@ -319,10 +319,11 @@ def fetch_pinnacle(clubs_by_lid):
                         out.append(dict(
                             id=f"OA-{ev.get('id')}", leagueId=lid, league=lg_name,
                             home=home, away=away, kickoff=ev.get("commence_time") or "",
-                            book=bm.get("title") or "Pinnacle", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
+                            book=bm.get("title") or "Pinnacle", hadHome=None, hadDraw=None, hadAway=None, lines=lines
                         ))
-            except Exception:
-                pass
+            except Exception as err:
+                if "401" in str(err):
+                    break
     return out
 
 
@@ -481,7 +482,6 @@ def main():
             c_ts = parse_ts(cand.get("kickoff"))
             if not c_ts or c_ts <= now_ts:
                 continue
-            # Strictly keep only valid 2.25..4.5 lines
             clean_l = list()
             seen_l = set()
             for ln in (cand.get("lines") or ()):
@@ -519,10 +519,10 @@ def main():
                     put(hit, "book", cand.get("book"))
 
     merged.sort(key=lambda x: parse_ts(x.get("kickoff")) or 9e15)
-    doc = dict(version="43.0-verified-225-450", updatedAt=now_utc.isoformat(), count=len(merged), liveStandings=live_st, matches=merged)
+    doc = dict(version="44.0-nonint-225-450", updatedAt=now_utc.isoformat(), count=len(merged), liveStandings=live_st, matches=merged)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False)
-    print(f"v43.0 saved {len(merged)} verified real-football matches (lines strictly 2.25-4.5)")
+    print(f"v44.0 saved {len(merged)} verified real-football matches (non-integer lines 2.25-4.5 only)")
 
 
 if __name__ == "__main__":
