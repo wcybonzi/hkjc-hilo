@@ -1,4 +1,4 @@
-name: HKJC Full Schedule Auto Sync
+name: Global 57-League Instant Odds Sync
 
 on:
   schedule:
@@ -12,107 +12,43 @@ permissions:
   contents: write
 
 concurrency:
-  group: hkjc-quant-sync
+  group: global-hilo-quant-sync
   cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Query multi-day HKJC coupon via official hkjc-api SDK
-        run: |
-          rm -rf /tmp/hkjc_sdk /tmp/sdk_matches.json /tmp/query.graphql
-          git clone --depth 1 https://github.com/alextsang1991-debug/hkjc-api.git /tmp/hkjc_sdk || true
-          if test -d /tmp/hkjc_sdk; then
-            cd /tmp/hkjc_sdk
-            npm install --no-audit --no-fund >/dev/null 2>&1 || true
-            npm run build >/dev/null 2>&1 || true
-            node --input-type=module -e '
-              import fs from "fs";
-              try {
-                const sdk = await import("./dist/index.js");
-                if (sdk.footballMatchesQuery) {
-                  fs.writeFileSync("/tmp/query.graphql", String(sdk.footballMatchesQuery));
-                }
-                const api = new sdk.FootballAPI();
-                const map = new Map();
-                const ingest = (arr) => {
-                  if (!Array.isArray(arr)) return;
-                  for (const m of arr) {
-                    if (m && (m.id || m.frontEndId)) map.set(String(m.id || m.frontEndId), m);
-                  }
-                };
-                const types = Array.of("HAD", "HIL");
-                try { ingest(await api.getAllFootballMatches()); } catch (_) {}
-                for (const showAll of Array.of(false, true)) {
-                  for (const sIdx of Array.of(1, 51, 101, 151, 201, 251)) {
-                    try {
-                      ingest(await api.getAllFootballMatches({
-                        oddsTypes: types, featuredMatchesOnly: false,
-                        showAllMatch: showAll, startIndex: sIdx, endIndex: sIdx + 49
-                      }));
-                    } catch (_) {}
-                  }
-                }
-                const nowHkt = Date.now() + 8 * 3600 * 1000;
-                for (let d = 0; d < 7; d++) {
-                  const ymd = new Date(nowHkt + d * 86400000).toISOString().slice(0, 10);
-                  for (const sIdx of Array.of(null, 1, 51, 101)) {
-                    try {
-                      const opts = sIdx === null
-                        ? { startDate: ymd, endDate: ymd, oddsTypes: types, featuredMatchesOnly: false, showAllMatch: false }
-                        : { startDate: ymd, endDate: ymd, oddsTypes: types, featuredMatchesOnly: false, showAllMatch: false, startIndex: sIdx, endIndex: sIdx + 49 };
-                      ingest(await api.getAllFootballMatches(opts));
-                    } catch (_) {}
-                  }
-                }
-                fs.writeFileSync("/tmp/sdk_matches.json", JSON.stringify(Array.from(map.values())));
-                console.log("SDK captured matches:", map.size);
-              } catch (e) {
-                console.log("SDK step note:", e.message);
-              }
-            ' || true
-          fi
-
-      - name: Install Playwright browsers
-        run: |
-          pip install playwright
-          playwright install --with-deps firefox chromium
-
-      - name: Run full-coupon scraper and math engine
+      - name: Sync Pinnacle, Kambi & Global 57-League Odds
         env:
           TZ: Asia/Hong_Kong
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python hkjc_scraper.py
 
-      - name: Commit and purge CDN cache
+      - name: Commit updated JSON and purge CDN
         run: |
           if test -f data/hkjc_hilo.json; then
-            cp data/hkjc_hilo.json /tmp/hkjc_hilo_saved.json
+            cp data/hkjc_hilo.json /tmp/global_hilo_saved.json
             git config user.name "github-actions-bot"
             git config user.email "github-actions-bot@users.noreply.github.com"
             git pull --rebase origin HEAD || true
-            cp /tmp/hkjc_hilo_saved.json data/hkjc_hilo.json
+            cp /tmp/global_hilo_saved.json data/hkjc_hilo.json
             git add data/hkjc_hilo.json
             if git diff --cached --quiet; then
-              echo "No changes to commit"
+              echo "No odds changes"
             else
-              git commit -m "chore: sync full multi-day HKJC coupon v40.0"
+              git commit -m "chore: sync 57-league instant odds v41.0"
               git push origin HEAD
               curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" >/dev/null || true
             fi
