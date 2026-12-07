@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>945-Team Verified Over/Under Quant Advisor v43.0</title>
+  <title>945-Team Over/Under Quant Advisor v44.0</title>
   <style>
-    :root { --bg:#080f1d; --card:#111b2e; --in:#0b1322; --bd:#233453; --txt:#f8fafc; --mut:#94a3b8; --acc:#38bdf8; --grn:#22c55e; --amb:#f59e0b; }
+    :root { --bg:#080f1d; --card:#111b2e; --in:#0b1322; --bd:#233453; --txt:#f8fafc; --mut:#94a3b8; --acc:#38bdf8; --grn:#22c55e; --amb:#f59e0b; --red:#f87171; }
     * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     body { margin:0; background:var(--bg); color:var(--txt); padding:14px; }
     .wrap { max-width:1280px; margin:0 auto; }
@@ -17,17 +17,20 @@
     input, select, button { background:var(--in); color:var(--txt); border:1px solid var(--bd); border-radius:7px; padding:7px 11px; font-size:0.79rem; }
     button { background:#2563eb; border:none; font-weight:600; cursor:pointer; }
     button.sec { background:#334155; }
+    button.grn { background:#16a34a; }
+    button.sm { padding:4px 8px; font-size:0.71rem; border-radius:5px; }
     .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-bottom:14px; }
     .kpi { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:9px 12px; }
     .kpi .l { font-size:0.7rem; color:var(--mut); }
     .kpi .v { font-size:1.05rem; font-weight:700; margin-top:2px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(365px,1fr)); gap:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(370px,1fr)); gap:12px; }
     .card { background:var(--card); border:1px solid var(--bd); border-radius:11px; padding:13px; display:flex; flex-direction:column; gap:8px; }
     .card.bet { border-color:var(--grn); box-shadow:0 0 0 1px rgba(34,197,94,0.3); }
     .card.lean { border-color:var(--amb); }
     .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .tag { font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(56,189,248,0.16); color:#7dd3fc; }
     .tag.pin { background:rgba(34,197,94,0.18); color:#86efac; }
+    .tag.usr { background:rgba(245,158,11,0.2); color:#fcd34d; }
     .ko { font-size:0.72rem; color:#e2e8f0; background:var(--in); padding:2px 7px; border-radius:4px; font-family:monospace; }
     .tms { font-size:0.98rem; font-weight:700; }
     .meta { font-size:0.72rem; color:var(--mut); display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
@@ -36,23 +39,30 @@
     td { padding:5px 7px; border-bottom:1px solid rgba(51,65,85,0.35); }
     tr.best { background:rgba(34,197,94,0.12); font-weight:600; }
     .fbox { background:var(--in); border-radius:6px; padding:6px 9px; font-size:0.71rem; color:#cbd5e1; line-height:1.42; }
-    .rec { padding:7px 10px; border-radius:7px; font-size:0.75rem; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+    .calc-box { background:#0d172a; border:1px dashed #334e7b; border-radius:8px; padding:8px 9px; display:none; flex-direction:column; gap:6px; }
+    .calc-box.open { display:flex; }
+    .calc-inputs { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+    .calc-inputs select { padding:4px 6px; font-size:0.73rem; }
+    .calc-inputs input { width:76px; padding:4px 6px; font-size:0.74rem; }
+    .verdict { font-size:0.72rem; padding:6px 8px; border-radius:6px; background:var(--in); border:1px solid var(--bd); line-height:1.45; }
+    .rec { padding:7px 10px; border-radius:7px; font-size:0.75rem; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:6px; }
     .rec.bet { background:rgba(34,197,94,0.18); color:#4ade80; border:1px solid rgba(34,197,94,0.4); }
     .rec.lean { background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); }
     .rec.pass { background:rgba(148,163,184,0.1); color:var(--mut); font-weight:500; }
-    dialog { background:var(--card); color:var(--txt); border:1px solid #475569; border-radius:10px; max-width:440px; width:92%; padding:16px; }
-    dialog::backdrop { background:rgba(0,0,0,0.72); }
+    dialog { background:var(--card); color:var(--txt); border:1px solid #475569; border-radius:11px; max-width:470px; width:94%; padding:16px; }
+    dialog::backdrop { background:rgba(0,0,0,0.74); }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>945-Team Verified Over/Under Advisor <span class="ver">v43.0 REAL FOOTBALL · LINES 2.25–4.5</span></h1>
-      <div class="sub" id="statusBar">Loading verified real-football fixtures &amp; 2.25–4.5 goal lines across L01–L57...</div>
+      <h1>945-Team Verified Over/Under Advisor <span class="ver">v44.0 LIVE ODDS CALCULATOR · NON-INTEGER 2.25–4.5</span></h1>
+      <div class="sub" id="statusBar">Loading verified real-football fixtures &amp; non-integer 2.25–4.5 lines across L01–L57...</div>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button class="sec" onclick="document.getElementById('apiModal').showModal()">Optional Pinnacle Key</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="grn" onclick="openCustomCalcModal()">&#9889; Custom Match Calculator</button>
+      <button class="sec" onclick="openApiKeyModal()">Optional API Key</button>
       <button onclick="syncAll()">Refresh Now</button>
     </div>
   </header>
@@ -62,7 +72,7 @@
     <select id="dayFilter" onchange="renderBoard()"><option value="ALL">All Upcoming Dates</option></select>
     <select id="pickFilter" onchange="renderBoard()">
       <option value="ALL">Show All Verified Matches</option>
-      <option value="ODDS">Matches With Live 2.25–4.5 Odds</option>
+      <option value="ODDS">Matches With Live Non-Integer Odds</option>
       <option value="ACTION">Recommended + Value Leans (A+ / A / B)</option>
       <option value="BET">High-Conviction +EV Bets Only (A+ / A)</option>
     </select>
@@ -78,18 +88,70 @@
   <div class="grid" id="boardGrid"></div>
 </div>
 
+<dialog id="customModal">
+  <h3 style="margin:0 0 8px 0; color:var(--acc);">&#9889; Instant Match &amp; Live Odds Calculator</h3>
+  <p style="margin:0 0 10px 0; font-size:0.74rem; color:var(--mut);">Select any L01–L57 competition and teams, then type your current bookmaker odds to check instant EV% and Fair Odds (integers 2, 3, 4 excluded).</p>
+  <div style="display:flex; flex-direction:column; gap:8px;">
+    <select id="cmLg" onchange="refreshClubDatalist(); updateCustomPreview();"></select>
+    <datalist id="clubSuggestions"></datalist>
+    <div style="display:flex; gap:6px;">
+      <input id="cmHome" list="clubSuggestions" placeholder="Home Team (e.g. Arsenal)" oninput="updateCustomPreview()" style="flex:1;" />
+      <input id="cmAway" list="clubSuggestions" placeholder="Away Team (e.g. Chelsea)" oninput="updateCustomPreview()" style="flex:1;" />
+    </div>
+    <div style="display:flex; gap:6px;">
+      <select id="cmLine" onchange="updateCustomPreview()" style="flex:1.15;">
+        <option value="2.25">Line 2.25 (2/2.5)</option>
+        <option value="2.5" selected>Line 2.5</option>
+        <option value="2.75">Line 2.75 (2.5/3)</option>
+        <option value="3.25">Line 3.25 (3/3.5)</option>
+        <option value="3.5">Line 3.5</option>
+        <option value="3.75">Line 3.75 (3.5/4)</option>
+        <option value="4.25">Line 4.25 (4/4.5)</option>
+        <option value="4.5">Line 4.5</option>
+      </select>
+      <input id="cmOver" type="number" step="0.01" placeholder="Over Odds" oninput="updateCustomPreview()" style="flex:1;" />
+      <input id="cmUnder" type="number" step="0.01" placeholder="Under Odds" oninput="updateCustomPreview()" style="flex:1;" />
+    </div>
+    <div style="display:flex; gap:6px;">
+      <input id="cmH1" type="number" step="0.01" placeholder="1X2 H (opt)" oninput="updateCustomPreview()" style="flex:1;" />
+      <input id="cmHd" type="number" step="0.01" placeholder="1X2 D (opt)" oninput="updateCustomPreview()" style="flex:1;" />
+      <input id="cmH2" type="number" step="0.01" placeholder="1X2 A (opt)" oninput="updateCustomPreview()" style="flex:1;" />
+    </div>
+    <div class="verdict" id="cmResult">Enter Home &amp; Away teams above to run the 945-team model.</div>
+    <div style="display:flex; justify-content:space-between; gap:8px; margin-top:4px;">
+      <button class="sec sm" onclick="clearAllManualData()">Clear All Pinned Odds</button>
+      <div style="display:flex; gap:6px;">
+        <button class="sec" onclick="document.getElementById('customModal').close()">Close</button>
+        <button class="grn" onclick="pinCustomMatchToBoard()">Pin Match to Board</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="apiModal">
-  <h3 style="margin-top:0">Optional: Direct Browser Pinnacle / Exchange Key</h3>
-  <p style="font-size:0.77rem;color:var(--mut)">All 945 clubs, verified league feeds, Unibet/Kambi, and GitHub cloud Pinnacle odds run automatically. Add a key from the-odds-api.com only if you want extra browser-side Pinnacle lines.</p>
-  <input id="apiKeyInput" placeholder="Optional Odds API key..." style="width:100%;margin-bottom:12px;" />
+  <h3 style="margin-top:0">Optional: Browser Odds API Key</h3>
+  <p style="font-size:0.76rem;color:var(--mut)">Leave blank if your monthly free credits are used—Unibet, DraftKings/ESPN, cloud Pinnacle, and the manual live calculator run 100% free with no key.</p>
+  <input id="apiKeyInput" placeholder="Leave empty if out of credits..." style="width:100%;margin-bottom:12px;" />
   <div style="display:flex;justify-content:flex-end;gap:8px;">
-    <button class="sec" onclick="document.getElementById('apiModal').close()">Close</button>
+    <button class="sec" onclick="document.getElementById('apiKeyInput').value=''; saveApiKey();">Clear Key</button>
+    <button class="sec" onclick="document.getElementById('apiModal').close()">Cancel</button>
     <button onclick="saveApiKey()">Save</button>
   </div>
 </dialog>
 
 <script>
-// [id, name, trunc, mu, minMu, s05, s15, s25, s35, s45, espnSlug, oddsApiKey, countryPats, leaguePats, excludePats]
+const NON_INT_LINES = Array.of(
+  { val:"2.25", label:"2.25 (2/2.5)" },
+  { val:"2.5",  label:"2.5" },
+  { val:"2.75", label:"2.75 (2.5/3)" },
+  { val:"3.25", label:"3.25 (3/3.5)" },
+  { val:"3.5",  label:"3.5" },
+  { val:"3.75", label:"3.75 (3.5/4)" },
+  { val:"4.25", label:"4.25 (4/4.5)" },
+  { val:"4.5",  label:"4.5" }
+);
+const ALLOWED_SET = new Set(NON_INT_LINES.map(x => Number(x.val)));
+
 const LEAGUES_57 = Array.of(
   Array.of("L01","English Premier League",false,2.75,2.07,0.93,0.77,0.50,0.33,0.16,"eng.1","soccer_epl","england|english","premier league|epl","2|u18|u21|u23|women|wsl|national|northern|southern|isthmian|cup|trophy"),
   Array.of("L02","EFL Championship",true,2.82,2.53,0.94,0.77,0.56,0.34,0.15,"eng.2","soccer_efl_champ","england|english","championship","u21|u23|women|scottish|usl|cup|trophy"),
@@ -168,7 +230,7 @@ L14=Gwangju FC,38,3.05,34,28,20,15,10;Ulsan HD|Ulsan Hyundai,38,3.03,36,32,26,13
 L15=Daegu FC,34,3.15,32,28,20,14,8;Jeonnam Dragons,32,3.09,31,24,21,14,6;Ansan Greeners,32,3.03,32,27,21,13,4;Seoul E-Land,34,3.03,32,28,20,12,5;Suwon FC|Suwon City,32,2.97,31,26,21,12,4;Gimhae FC,32,2.91,32,27,16,9,5;Chungbuk Cheongju,32,2.84,28,26,18,12,5;Yongin FC,32,2.84,29,27,19,12,3;Suwon Bluewings|Suwon Samsung Bluewings,32,2.66,29,21,17,12,6;Busan IPark,33,2.64,30,24,16,10,6;Cheonan City,32,2.62,30,20,15,12,4;Gimpo FC,32,2.56,31,22,14,9,4;Seongnam FC,32,2.47,29,23,15,9,3;Hwaseong FC,33,2.45,30,22,14,9,5;Chungnam Asan,32,2.44,28,23,13,9,4;Gyeongnam FC,32,2.38,30,22,12,8,4;Paju Frontier,32,2.25,28,20,14,6,4
 L16=Barcelona|Barca,16,5.00,16,16,15,11,10;Santander|Racing Santander,15,3.93,15,14,13,8,5;Real Sociedad,16,3.75,15,13,13,9,7;Atletico Madrid|Atleti,16,3.44,16,14,12,5,2;Real Madrid,16,3.31,16,14,13,6,4;Betis|Real Betis,15,3.27,14,9,6,4,4;Sevilla,14,3.14,13,11,8,7,3;Levante,15,3.07,12,12,9,6,3;Vallecano|Rayo Vallecano,14,2.93,14,11,8,3,3;Villarreal,15,2.93,14,11,10,7,2;Alaves|Deportivo Alaves,15,2.87,13,11,9,4,2;CF Elche|Elche,15,2.87,13,12,7,6,5;Malaga,14,2.86,13,11,6,4,2;Deportivo|Deportivo La Coruna,15,2.80,14,12,7,5,3;Osasuna,15,2.67,14,12,5,3,2;Bilbao|Athletic Bilbao|Athletic Club,14,2.57,12,11,6,4,1;Valencia,15,2.27,13,8,7,4,2;Espanyol,15,2.13,13,10,7,2,0;Getafe,15,2.13,14,10,6,2,0;Celta Vigo|Celta,15,2.07,10,10,7,2,2
 L17=Cordoba,16,3.56,16,15,13,8,4;FC Andorra|Andorra,16,3.25,15,11,10,9,5;Celta Fortuna|Celta Vigo B,17,3.06,16,14,9,7,4;Ceuta,17,3.00,16,16,10,6,2;Las Palmas,16,3.00,15,12,9,6,4;Valladolid|Real Valladolid,17,3.00,17,14,9,6,3;Real Sociedad B,17,2.94,16,12,10,8,3;Girona,17,2.76,16,14,8,3,3;Oviedo|Real Oviedo,17,2.71,15,12,11,6,2;Cadiz,16,2.69,15,13,9,5,1;Eibar,16,2.69,15,13,9,5,1;Almeria,17,2.65,17,12,8,4,3;Leganes,17,2.59,15,12,7,6,2;Burgos,16,2.56,15,10,9,5,2;CF Granada|Granada,16,2.56,14,12,7,5,3;Albacete,17,2.53,16,13,9,4,1;CD Eldense|Eldense,17,2.53,16,13,7,4,3;Tenerife,16,2.50,15,13,5,5,2;Gijon|Sporting Gijon,17,2.12,15,10,6,4,1;Castellon,16,2.06,14,11,5,2,1
-L18=Barcelona Women|Barcelona Femeni,12,4.50,12,12,10,8,6;Real Madrid Women|Real Madrid Femenino,12,4.42,11,11,9,9,6;Madrid CFF Women|Madrid CFF,12,3.75,12,10,10,8,3;Atletico Madrid Women,12,3.42,12,10,9,6,3;Tenerife Women|Costa Adeje Tenerife,11,3.18,10,10,8,5,2;Levante Badalona Women,12,3.17,11,8,8,6,3;Bilbao Women|Athletic Club Femenino,12,2.92,11,8,6,6,3;DUX Logrono Women,12,2.83,12,9,7,4,2;Real Sociedad Women,12,2.83,11,9,5,3,3;CF Granada Women|Granada Femenino,12,2.58,10,7,6,4,3;Espanyol Women,12,2.58,12,8,5,4,1;Sevilla Women,12,2.58,11,7,6,5,1;Eibar Women,12,2.50,10,7,7,4,2;Deportivo Women|Deportivo Abanca,12,2.42,11,10,6,1,1;Valencia Women,12,2.42,11,9,6,3,0;Alaves Women,11,2.36,11,7,4,2,1
+L18=Barcelona Women|Barcelona Femeni,12,4.50,12,12,10,8,6;Real Madrid Women|Real Madrid Femenino,12,4.42,11,11,9,9,6;Madrid CFF Women|Madrid CFF,12,3.75,12,10,10,8,3;Atletico Madrid Women,12,3.42,12,10,9,6,3;Tenerife Women|Costa Adeje Tenerife,11,3.18,10,10,8,5,2;Levante Badalona Women,12,3.17,11,8,8,6,3;Bilbao Women|Athletic Club Femenino,12,2.92,11,8,6,6,3;DUX Logrono Women,12,2.83,12,9,3,7,4,2;Real Sociedad Women,12,2.83,11,9,5,3,3;CF Granada Women|Granada Femenino,12,2.58,10,7,6,4,3;Espanyol Women,12,2.58,12,8,5,4,1;Sevilla Women,12,2.58,11,7,6,5,1;Eibar Women,12,2.50,10,7,7,4,2;Deportivo Women|Deportivo Abanca,12,2.42,11,10,6,1,1;Valencia Women,12,2.42,11,9,6,3,0;Alaves Women,11,2.36,11,7,4,2,1
 L19=Inter Milan|Internazionale|Inter,14,4.36,14,13,11,9,5;Frosinone,14,4.00,14,12,9,6,6;Atalanta,14,3.71,14,12,11,6,3;Roma|AS Roma,14,3.71,13,12,10,8,4;Monza,14,3.64,14,13,11,8,5;Sassuolo,13,3.62,12,12,9,5,4;Fiorentina,13,3.54,13,12,11,6,2;AC Milan|Milan,14,3.14,14,12,8,5,3;Lazio,14,3.14,14,12,10,4,1;Udinese,14,3.14,13,11,8,4,3;Lecce,14,2.93,14,12,9,3,2;AC Torino|Torino,14,2.86,14,13,9,3,1;Juventus,14,2.71,14,13,6,4,1;Genoa,14,2.64,14,12,7,3,1;Parma,14,2.57,13,11,9,1,1;Venezia,13,2.54,12,9,5,4,2;Como,14,2.50,13,12,6,3,1;Napoli,14,2.43,13,9,5,3,3;Bologna,14,2.36,13,9,6,3,1;Cagliari,13,2.15,13,7,4,2,1
 L20=RB Leipzig|Leipzig,12,4.50,12,12,10,9,5;Augsburg,12,4.17,12,12,10,8,4;Elversberg,12,4.00,11,9,9,7,6;Leverkusen|Bayer Leverkusen,12,4.00,12,12,11,7,3;Mainz|Mainz 05,12,4.00,11,10,10,8,5;Monchengladbach|Borussia Monchengladbach|Gladbach,12,4.00,11,10,10,7,5;Werder Bremen|Bremen,12,3.75,12,11,9,8,4;Frankfurt|Eintracht Frankfurt,12,3.58,12,9,9,8,3;Bayern Munich|Bayern,12,3.42,10,9,8,6,3;Stuttgart,12,3.42,11,8,7,6,5;Hoffenheim,12,3.33,12,11,9,5,3;Union Berlin,12,3.33,11,10,7,5,3;Freiburg,12,3.08,12,10,8,5,2;Hamburg|Hamburger SV,12,3.08,11,9,8,6,3;Cologne|FC Koln,12,2.75,11,10,6,3,3;Paderborn,12,2.75,10,7,6,5,1;Dortmund|Borussia Dortmund,12,2.33,11,7,6,3,1;Schalke 04|Schalke,12,2.17,8,6,5,2,1
 L21=Heidenheim,14,3.57,13,11,10,8,3;Nurnberg|Nuremberg,14,3.57,14,12,10,7,3;Wolfsburg,14,3.57,13,11,8,5,4;Cottbus|Energie Cottbus,14,3.43,13,13,10,5,2;Hertha Berlin|Hertha BSC,14,3.43,13,11,11,6,3;Magdeburg,14,3.43,14,14,10,3,3;Karlsruher|Karlsruhe,14,3.14,12,10,9,6,3;Dresden|Dynamo Dresden,14,3.00,13,12,10,3,1;Braunschweig|Eintracht Braunschweig,14,2.86,13,9,6,5,2;Greuther Furth|Furth,14,2.86,13,11,7,3,3;Hannover|Hannover 96,14,2.86,14,11,9,4,1;Bielefeld|Arminia Bielefeld,14,2.64,12,10,10,4,1;Darmstadt,14,2.64,13,10,7,5,1;St. Pauli|St Pauli,14,2.64,13,12,7,4,1;Osnabruck,14,2.57,13,10,7,3,1;Bochum,14,2.29,14,10,5,2,1;Holstein Kiel|Kiel,14,2.29,13,9,7,3,0;Kaiserslautern,14,2.07,11,8,7,2,1
@@ -179,7 +241,7 @@ L25=Tlaxcala,17,3.71,17,16,11,11,5;Dorados,15,3.67,15,13,10,8,4;Tepatitlan,15,3.
 L26=Orlando City,35,4.14,35,31,27,22,17;FC Cincinnati|Cincinnati,38,4.00,38,33,25,22,14;Inter Miami CF|Inter Miami,36,3.97,35,33,27,21,11;Portland Timbers,36,3.61,35,34,26,18,10;Sporting Kansas City|Sporting KC,34,3.56,34,32,26,16,7;San Diego FC|San Diego,34,3.53,34,26,23,19,12;Toronto FC,34,3.50,32,31,24,13,10;Chicago Fire,36,3.44,35,31,28,15,8;Charlotte FC,37,3.43,35,31,28,19,8;Minnesota Utd|Minnesota United,34,3.35,31,27,23,17,8;Philadelphia Union,37,3.35,34,29,24,16,10;FC Dallas|Dallas,37,3.30,34,29,24,17,10;New York Red Bulls|NY Red Bulls,34,3.24,33,29,20,13,9;San Jose Earthquakes,37,3.24,36,31,23,18,9;Columbus Crew,37,3.19,36,33,26,13,7;St. Louis City SC|St Louis City,38,3.16,37,31,21,16,10;Austin FC,34,3.15,32,30,24,12,6;LA Galaxy|Los Angeles Galaxy,34,3.15,33,31,23,12,5;CF Montreal|Montreal,34,3.12,33,29,20,11,5;Vancouver Whitecaps,36,3.08,34,28,20,13,10
 L27=Sporting Club Jacksonville|Sporting JAX,30,3.67,30,25,20,15,11;Brooklyn FC,30,3.23,30,25,20,14,6;Lexington SC,31,3.16,27,24,18,14,10;Charleston Battery,33,3.06,33,28,17,12,7;Louisville City,34,3.03,31,28,17,11,8;Phoenix Rising,31,3.00,30,28,18,10,4;Las Vegas Lights,30,2.97,28,24,16,9,8;Miami FC,32,2.97,27,26,18,11,9;Orange County SC,30,2.93,29,24,15,10,7;El Paso Locomotive,32,2.88,32,25,20,10,5;Birmingham Legion,30,2.87,27,22,17,12,5;Loudoun Utd|Loudoun United,30,2.87,24,19,14,13,9;Monterey Bay,30,2.80,28,22,16,10,6;Colorado Springs Switchbacks|Switchbacks,32,2.75,29,22,15,11,6;New Mexico Utd|New Mexico United,33,2.64,30,20,17,10,5;Oakland Roots,30,2.63,26,19,14,10,6;Tampa Bay Rowdies,31,2.58,29,22,13,9,3;Indy Eleven,30,2.53,30,21,14,10,1;Rhode Island FC,31,2.48,30,22,13,8,3;Hartford Athletic,32,2.41,26,23,16,8,3
 L28=Rasisalai Utd|Rasisalai United,11,4.18,11,10,9,6,6;Uthai Thani,11,3.55,11,11,9,5,2;Pattani,11,3.45,10,9,9,5,3;Rayong,11,3.45,11,9,7,6,4;Sukhothai,11,3.45,9,8,8,5,4;Sisaket Utd|Sisaket United,10,3.40,10,8,7,5,2;Ratchaburi,10,3.30,10,8,7,3,2;Buriram Utd|Buriram United,9,3.22,9,7,5,4,3;Lamphun Warriors,11,3.09,10,10,7,5,2;Port FC|Thai Port,9,3.00,9,9,5,2,2;Chiangrai Utd|Chiangrai United,10,2.90,10,8,5,3,2;Ayutthaya Utd|Ayutthaya United,11,2.82,11,10,7,2,1;Chonburi,11,2.82,11,8,7,2,2;BG Pathum Utd|BG Pathum United|BG Pathumthani United,8,2.50,7,6,3,2,2;Bangkok Utd|Bangkok United,11,2.36,9,8,5,3,1;Prachuap|PT Prachuap,9,1.89,8,5,4,0,0
-L29=Al Sadd,12,5.17,12,11,11,11,8;Al Sailiya,12,4.33,12,12,9,7,6;Al Shahania,12,4.17,12,11,10,7,5;Al Ahli Doha,12,3.50,12,11,10,6,2;Al Shamal,12,3.50,11,10,8,8,4;Al Rayyan,12,3.42,10,9,8,4,3;Al Wakrah,12,3.25,11,10,9,6,3;Qatar SC,12,3.25,10,9,8,6,3;Al Gharafa,12,3.17,10,10,8,6,4;Al Duhail,12,3.08,12,12,8,4,1;Al Arabi Doha,12,3.00,10,9,6,6,4;Lusail SC,12,2.83,10,8,7,5,3
+L29=Al Sadd,12,5.17,12,11,11,11,8;Al Sailiya,12,4.33,12,12,9,7,5,6;Al Shahania,12,4.17,12,11,10,7,5;Al Ahli Doha,12,3.50,12,11,10,6,2;Al Shamal,12,3.50,11,10,8,8,4;Al Rayyan,12,3.42,10,9,8,4,3;Al Wakrah,12,3.25,11,10,9,6,3;Qatar SC,12,3.25,10,9,8,6,3;Al Gharafa,12,3.17,10,10,8,6,4;Al Duhail,12,3.08,12,12,8,4,1;Al Arabi Doha,12,3.00,10,9,6,6,4;Lusail SC,12,2.83,10,8,7,5,3
 L30=Al Shamal,2,3.50;Al Duhail,2,3.00;Umm Salal,2,1.50;Al Waab,2,1.50;Al Wakrah,2,1.50;Lusail SC,2,1.50;Qatar SC,2,2.50;Al Gharafa,1,6.00;Muaither SC,2,2.50;Al Shahania,2,2.50;Al Rayyan,2,3.00;Al Ahli Doha,2,1.50;Al Kharaitiyat,2,1.50;Al Markhiya,2,1.50;Al Sailiya,2,1.50;Al Arabi Doha,1,2.00;Mesaimeer,2,3.50;Al Khor,2,2.00;Al Bidda,2,2.50
 L31=Al Ahli Jeddah|Al Ahli Saudi,14,4.14,14,13,13,11,5;Al Kholood,13,3.85,13,13,10,7,4;Al Hilal,13,3.69,13,12,9,6,5;Al Riyadh,13,3.46,12,9,7,6,5;Al Qadsiah|Al Qadisiya,14,3.36,14,11,8,7,5;Al Nassr,14,3.21,14,11,10,5,2;Al Faisaly FC,14,3.14,12,11,9,8,3;Al Hazem|Al Hazm,14,3.07,13,9,7,6,4;Al Fayha,14,3.00,12,12,9,6,3;Al Ettifaq,14,2.86,13,9,7,5,4;Al Fateh,14,2.86,12,10,8,6,3;Al Khaleej,14,2.86,11,11,7,5,4;Al Ittihad,13,2.85,12,10,7,5,3;Al Shabab,13,2.85,11,9,7,5,2;Al Taawoun,14,2.36,11,9,7,3,2;NEOM SC,14,2.36,14,10,5,2,1;Abha FC,13,2.31,12,9,6,2,1;Diriyah Club,14,2.14,13,10,6,1,0
 L32=Dubai United FC|United FC Dubai,9,4.44,9,9,6,6,6;Ajman Club|Ajman,9,3.89,9,9,7,5,3;Al Wasl,10,3.80,10,9,8,4,3;Kalba FC|Ittihad Kalba,9,3.67,9,9,8,5,2;Khor Fakkan|Khorfakkan,9,3.44,8,8,5,4,3;Sharjah FC|Al Sharjah,9,3.33,9,8,6,4,1;Al Dhafra,10,3.20,10,8,6,4,2;Hatta Club,9,3.00,9,8,6,1,1;Al Ain,9,2.78,8,8,5,2,1;Al Jazira,9,2.78,9,9,5,2,0;Al Nasr SC|Al Nasr Dubai,9,2.67,9,7,5,2,1;Shabab Al Ahli,9,2.67,9,7,3,3,1;Baniyas,9,2.56,8,6,4,2,2;Al Wahda,9,2.33,8,5,4,2,2
@@ -214,7 +276,9 @@ const NOISE = new Set(Array.of("fc","sc","cf","afc","ac","as","fk","sk","bk","ik
 const FAKE_RE = /\b(?:esoccer|e-soccer|esports|e-sports|cyber|virtual|simulated|srl|volta|gt league|battle|live arena|2x4|2x5|2x6|2x8|8 mins|10 mins|12 mins|corners|bookings|cards|throw-ins|shots on target|offsides|1st half|first half|2nd half|u17|u18|u19|u20|u21|u23|reserves|friendly)\b/i;
 const GAMER_PARENTHESES_RE = /\((?!w\)|women\))[^)]+\)/i;
 const INTL_CUP_RE = /\b(?:uefa|champions league|europa|conference league|libertadores|sudamericana|world cup|international|fa cup|efl cup|carabao|copa del rey|coppa italia|dfb pokal|coupe de france)\b/i;
-const API_KEY_STORE = "hilo_odds_api_key_v43";
+const API_KEY_STORE = "hilo_odds_api_key_v44";
+const PINNED_LINES_STORE = "hilo_pinned_lines_v44";
+const CUSTOM_MATCHES_STORE = "hilo_custom_matches_v44";
 
 const lgMap = new Map();
 for (const r of LEAGUES_57) {
@@ -227,6 +291,7 @@ for (const r of LEAGUES_57) {
 
 const clubRegistry = new Map();
 const clubsByLeague = new Map();
+const evalByKey = new Map();
 let liveStandings = new Map();
 let allMatches = Array.of();
 
@@ -235,7 +300,7 @@ function isFakeOrEsports(home, away, lgTxt = "") {
   return FAKE_RE.test(`${home} ${away} ${lgTxt}`);
 }
 
-// STRICT GOAL LINE FILTER: ONLY 2.25 TO 4.5 ALLOWED
+// STRICT NON-INTEGER GOAL LINE FILTER: 2.25, 2.5, 2.75, 3.25, 3.5, 3.75, 4.25, 4.5 ONLY (NO 2.0, 3.0, 4.0)
 function validGoalLine(rawVal) {
   const s = String(rawVal ?? "").trim();
   if (!s) return null;
@@ -246,10 +311,10 @@ function validGoalLine(rawVal) {
   } else {
     num = parseFloat(s);
   }
-  if (!Number.isFinite(num) || num < 2.249 || num > 4.501) return null;
+  if (!Number.isFinite(num)) return null;
   const q = Math.round(num * 4) / 4;
-  if (Math.abs(num - q) > 0.02 || q < 2.25 || q > 4.50) return null;
-  return q % 0.5 === 0 ? q.toFixed(1) : q.toFixed(2);
+  if (Math.abs(num - q) > 0.02 || !ALLOWED_SET.has(q)) return null;
+  return (q * 2) % 1 === 0 ? q.toFixed(1) : q.toFixed(2);
 }
 
 function normTeam(s) {
@@ -263,6 +328,21 @@ function normTeam(s) {
     .trim();
   const toks = clean.split(/\s+/).filter(w => w && !NOISE.has(w) && w.length >= 2);
   return toks.length ? toks.join(" ") : clean;
+}
+
+function matchStoreKey(lid, home, away) {
+  return `${lid}::${normTeam(home)}::${normTeam(away)}`;
+}
+
+function getPinnedLinesMap() {
+  try { return JSON.parse(localStorage.getItem(PINNED_LINES_STORE) || "{}") || {}; }
+  catch (_) { return {}; }
+}
+function getCustomMatches() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(CUSTOM_MATCHES_STORE) || "null") || Array.of();
+    return arr.filter(m => Date.parse(m.kickoff || "") > Date.now() - 7200000);
+  } catch (_) { return Array.of(); }
 }
 
 function teamSim(a, b) {
@@ -336,7 +416,6 @@ function strictResolveLeague(countryTxt, leagueTxt, home, away) {
     const aKnown = Boolean(findClubInLeague(away, lg.id));
     if (hKnown || aKnown || lg.trunc) return lg.id;
   }
-
   for (const lg of lgMap.values()) {
     if (findClubInLeague(home, lg.id) && findClubInLeague(away, lg.id)) return lg.id;
   }
@@ -437,25 +516,29 @@ function parseLegs(cond) {
   return (rem === 25 || rem === 75) ? Array.of(v - 0.25, v + 0.25) : Array.of(v, v);
 }
 
-function scoreLine(cond, pmf, oOver, oUnder) {
+function scoreSingleSide(cond, pmf, side, odds) {
   const legs = parseLegs(cond);
-  const calc = (side, odds) => {
-    let ev = 0, w = 0, l = 0;
-    for (let g = 0; g < pmf.length; g++) {
-      const pr = pmf.at(g); let sub = 0;
-      for (const L of legs) {
-        if (Math.abs(g - L) < 1e-6) continue;
-        const win = side === "OVER" ? g > L : g < L;
-        sub += win ? (odds - 1) : -1;
-        if (win) w += 0.5 * pr; else l += 0.5 * pr;
-      }
-      ev += pr * 0.5 * sub;
+  let ev = 0, w = 0, l = 0;
+  for (let g = 0; g < pmf.length; g++) {
+    const pr = pmf.at(g); let sub = 0;
+    for (const L of legs) {
+      if (Math.abs(g - L) < 1e-6) continue;
+      const win = side === "OVER" ? g > L : g < L;
+      sub += win ? (odds - 1) : -1;
+      if (win) w += 0.5 * pr; else l += 0.5 * pr;
     }
-    const winProb = w / Math.max(0.01, w + l);
-    const units = ev > 0 ? Math.min(2.5, Math.max(0.5, Number(((ev / Math.max(0.12, odds - 1)) * 22).toFixed(1)))) : 0;
-    return { ev, winProb, fair:winProb > 0.02 ? 1 / winProb : 99, units };
+    ev += pr * 0.5 * sub;
+  }
+  const winProb = w / Math.max(0.01, w + l);
+  const units = ev > 0 ? Math.min(2.5, Math.max(0.5, Number(((ev / Math.max(0.12, odds - 1)) * 22).toFixed(1)))) : 0;
+  return { ev, winProb, fair:winProb > 0.02 ? 1 / winProb : 99, units };
+}
+
+function scoreLine(cond, pmf, oOver, oUnder) {
+  return {
+    ov:scoreSingleSide(cond, pmf, "OVER", oOver || 2.0),
+    un:scoreSingleSide(cond, pmf, "UNDER", oUnder || 2.0)
   };
-  return { ov:calc("OVER", oOver || 2.0), un:calc("UNDER", oUnder || 2.0) };
 }
 
 function invertMarketLam(cond, oO, oU, disp) {
@@ -480,54 +563,246 @@ function evaluateMatch(m) {
     teamLam = Math.max(1.15, Math.min(5.15, teamLam + (0.265 - (1 / m.hadDraw) / inv) * 1.20));
   }
 
-  // Strictly enforce lines 2.25..4.5 only
-  const validLines = (m.lines || Array.of())
-    .map(l => ({ ...l, clean:validGoalLine(l.line) }))
-    .filter(l => l.clean && Number(l.over) >= 1.20 && Number(l.over) <= 6.80 && Number(l.under) >= 1.20 && Number(l.under) <= 6.80)
-    .sort((a, b) => parseFloat(a.clean) - parseFloat(b.clean));
+  const sKey = matchStoreKey(lg.id, m.home, m.away);
+  const pinnedMap = getPinnedLinesMap();
+  const userLines = pinnedMap[sKey] || Array.of();
+
+  const mergedLineMap = new Map();
+  for (const l of (m.lines || Array.of())) {
+    const cl = validGoalLine(l.line);
+    if (cl && Number(l.over) >= 1.15 && Number(l.under) >= 1.15) {
+      mergedLineMap.set(cl, { line:cl, over:Number(l.over), under:Number(l.under), book:l.book || m.book || "Book", isUser:false });
+    }
+  }
+  for (const ul of userLines) {
+    const cl = validGoalLine(ul.line);
+    if (cl && Number(ul.over) >= 1.05 && Number(ul.under) >= 1.05) {
+      mergedLineMap.set(cl, { line:cl, over:Number(ul.over), under:Number(ul.under), book:"MY ODDS", isUser:true });
+    }
+  }
+  const validLines = Array.from(mergedLineMap.values()).sort((a, b) => parseFloat(a.line) - parseFloat(b.line));
 
   let mktLam = null;
-  if (validLines.length > 0) {
+  const feedLines = validLines.filter(l => !l.isUser);
+  if (feedLines.length > 0) {
     let wS = 0, lS = 0;
-    for (const ln of validLines) {
+    for (const ln of feedLines) {
       const vig = Math.max(0.02, (1 / ln.over + 1 / ln.under) - 1);
       const w = 1 / (vig * vig);
-      lS += w * invertMarketLam(ln.clean, ln.over, ln.under, disp); wS += w;
+      lS += w * invertMarketLam(ln.line, ln.over, ln.under, disp); wS += w;
     }
     mktLam = lS / wS;
   }
 
   const finalLam = mktLam !== null ? (0.68 * teamLam + 0.32 * mktLam) : teamLam;
   const pmf = teamCalibratedPmf(finalLam, disp, hp, ap, lg);
-  const p25 = scoreLine("2.5", pmf, 2.0, 2.0).ov.winProb * 100;
+  const p25 = scoreSingleSide("2.5", pmf, "OVER", 2.0).winProb * 100;
 
   let best = null;
   const rows = validLines.map(ln => {
     const ov = Number(ln.over), un = Number(ln.under);
     const dv = shinDevig(ov, un);
-    const sc = scoreLine(ln.clean, pmf, ov, un);
+    const sc = scoreLine(ln.line, pmf, ov, un);
     const useOv = sc.ov.ev >= sc.un.ev;
     for (const c of Array.of(
-      { side:"OVER", line:ln.clean, odds:ov, evPct:sc.ov.ev * 100, edgePct:(sc.ov.winProb - dv.pOver) * 100, fair:sc.ov.fair, units:sc.ov.units },
-      { side:"UNDER", line:ln.clean, odds:un, evPct:sc.un.ev * 100, edgePct:(sc.un.winProb - dv.pUnder) * 100, fair:sc.un.fair, units:sc.un.units }
+      { side:"OVER", line:ln.line, odds:ov, evPct:sc.ov.ev * 100, edgePct:(sc.ov.winProb - dv.pOver) * 100, fair:sc.ov.fair, units:sc.ov.units, isUser:ln.isUser },
+      { side:"UNDER", line:ln.line, odds:un, evPct:sc.un.ev * 100, edgePct:(sc.un.winProb - dv.pUnder) * 100, fair:sc.un.fair, units:sc.un.units, isUser:ln.isUser }
     )) {
-      if (c.odds >= 1.54 && c.odds <= 2.48 && c.evPct <= 24.0) {
+      const oddsGate = ln.isUser ? (c.odds >= 1.35 && c.odds <= 3.40) : (c.odds >= 1.54 && c.odds <= 2.48 && c.evPct <= 24.0);
+      if (oddsGate) {
         if (!best || c.evPct > best.evPct) best = c;
       }
     }
-    return { line:ln.clean, over:ov, under:un, winOv:sc.ov.winProb * 100, winUn:sc.un.winProb * 100, bestSide:useOv ? "OVER" : "UNDER", bestEv:(useOv ? sc.ov.ev : sc.un.ev) * 100 };
+    return { line:ln.line, over:ov, under:un, isUser:ln.isUser, winOv:sc.ov.winProb * 100, winUn:sc.un.winProb * 100, bestSide:useOv ? "OVER" : "UNDER", bestEv:(useOv ? sc.ov.ev : sc.un.ev) * 100 };
   });
 
   const bothImputed = hp.imputed && ap.imputed;
-  const divergenceVeto = mktLam !== null && Math.abs(teamLam - mktLam) > 1.05;
-  let tier = "pass", label = rows.length ? "PASS (Fairly Priced)" : (p25 >= 57.5 ? "MODEL LEAN: OVER 2.5" : (p25 <= 42.5 ? "MODEL LEAN: UNDER 2.5" : "BALANCED PROJECTION"));
+  const divergenceVeto = mktLam !== null && Math.abs(teamLam - mktLam) > 1.05 && !(best && best.isUser);
+  let tier = "pass", label = rows.length ? "PASS (No +EV Edge)" : (p25 >= 57.5 ? "MODEL LEAN: OVER 2.5" : (p25 <= 42.5 ? "MODEL LEAN: UNDER 2.5" : "BALANCED PROJECTION"));
   if (best && !divergenceVeto && !bothImputed) {
-    if (best.evPct >= 2.0 && best.edgePct >= 2.3) { tier = "bet"; label = best.evPct >= 3.8 ? "A+ HIGH CONVICTION" : "A RECOMMENDED +EV"; }
-    else if (best.evPct >= 0.9 && best.edgePct >= 1.6) { tier = "lean"; label = "B VALUE LEAN"; }
+    if (best.evPct >= 2.0 && (best.edgePct >= 2.2 || best.isUser)) { tier = "bet"; label = best.evPct >= 3.8 ? "A+ WORTH BETTING" : "A WORTH BETTING"; }
+    else if (best.evPct >= 0.8) { tier = "lean"; label = "B MARGINAL LEAN"; }
   } else if (best && !divergenceVeto && bothImputed && best.evPct >= 2.5) {
     tier = "lean"; label = "B IMPUTED LEAN";
   }
-  return { ...m, lg, hp, ap, disp, teamLam, mktLam, finalLam, p25, rows, best, tier, label };
+
+  const outObj = { ...m, sKey, hasPinned:userLines.length > 0, lg, hp, ap, disp, teamLam, mktLam, finalLam, pmf, p25, rows, best, tier, label };
+  evalByKey.set(sKey, outObj);
+  return outObj;
+}
+
+// INSTANT SINGLE-SIDE OR TWO-SIDED LIVE ODDS VERDICT FORMATTER
+function formatInstantVerdictHtml(pmf, lineStr, overVal, underVal) {
+  const cleanL = validGoalLine(lineStr);
+  if (!cleanL) return `<span style="color:var(--red)">Integer lines (2, 3, 4) are disabled. Select a non-integer line (2.25–4.5).</span>`;
+  const oNum = parseFloat(overVal), uNum = parseFloat(underVal);
+  const oValid = Number.isFinite(oNum) && oNum > 1.02;
+  const uValid = Number.isFinite(uNum) && uNum > 1.02;
+  const baseOv = scoreSingleSide(cleanL, pmf, "OVER", oValid ? oNum : 2.0);
+  const baseUn = scoreSingleSide(cleanL, pmf, "UNDER", uValid ? uNum : 2.0);
+
+  if (!oValid && !uValid) {
+    return `<b>Line ${cleanL} Model Fair Odds:</b> Over <b>${baseOv.fair.toFixed(2)}</b> (${(baseOv.winProb * 100).toFixed(1)}%) · Under <b>${baseUn.fair.toFixed(2)}</b> (${(baseUn.winProb * 100).toFixed(1)}%)<br/><span style="color:var(--mut)">Type your live Over and/or Under odds above to see instant EV% &amp; bet verdict.</span>`;
+  }
+
+  const parts = Array.of();
+  if (oValid) {
+    const evP = baseOv.ev * 100;
+    const badge = evP >= 2.0
+      ? `<b style="color:var(--grn)">&#9989; WORTH BETTING (${baseOv.units}u)</b>`
+      : (evP >= 0.5 ? `<b style="color:var(--amb)">&#9888; MARGINAL LEAN</b>` : `<b style="color:var(--red)">&#10060; DO NOT BET</b>`);
+    parts.push(`<div><b>OVER ${cleanL} @ ${oNum.toFixed(2)}:</b> EV <b>${evP >= 0 ? "+" : ""}${evP.toFixed(1)}%</b> · Win ${(baseOv.winProb * 100).toFixed(1)}% (Min Fair &ge; ${baseOv.fair.toFixed(2)}) &rarr; ${badge}</div>`);
+  }
+  if (uValid) {
+    const evP = baseUn.ev * 100;
+    const badge = evP >= 2.0
+      ? `<b style="color:var(--grn)">&#9989; WORTH BETTING (${baseUn.units}u)</b>`
+      : (evP >= 0.5 ? `<b style="color:var(--amb)">&#9888; MARGINAL LEAN</b>` : `<b style="color:var(--red)">&#10060; DO NOT BET</b>`);
+    parts.push(`<div><b>UNDER ${cleanL} @ ${uNum.toFixed(2)}:</b> EV <b>${evP >= 0 ? "+" : ""}${evP.toFixed(1)}%</b> · Win ${(baseUn.winProb * 100).toFixed(1)}% (Min Fair &ge; ${baseUn.fair.toFixed(2)}) &rarr; ${badge}</div>`);
+  }
+  return parts.join("");
+}
+
+function toggleCardCalc(encKey) {
+  const el = document.getElementById(`calc-${encKey}`);
+  if (!el) return;
+  el.classList.toggle("open");
+  if (el.classList.contains("open")) runCardCalc(encKey);
+}
+
+function runCardCalc(encKey) {
+  const sKey = decodeURIComponent(encKey);
+  const m = evalByKey.get(sKey);
+  if (!m) return;
+  const ln = document.getElementById(`cln-${encKey}`).value;
+  const ov = document.getElementById(`cov-${encKey}`).value;
+  const un = document.getElementById(`cun-${encKey}`).value;
+  document.getElementById(`cres-${encKey}`).innerHTML = formatInstantVerdictHtml(m.pmf, ln, ov, un);
+}
+
+function pinCardOdds(encKey) {
+  const sKey = decodeURIComponent(encKey);
+  const m = evalByKey.get(sKey);
+  if (!m) return;
+  const ln = validGoalLine(document.getElementById(`cln-${encKey}`).value);
+  let ov = parseFloat(document.getElementById(`cov-${encKey}`).value);
+  let un = parseFloat(document.getElementById(`cun-${encKey}`).value);
+  if (!ln || (!(ov > 1.02) && !(un > 1.02))) {
+    alert("Please enter at least one valid Over or Under decimal price (> 1.02) on a non-integer line.");
+    return;
+  }
+  // If user only typed one side on their betting app, pair with implied 5% vig counterpart so table renders cleanly
+  if (!(ov > 1.02)) ov = Number((1 / Math.max(0.06, 1.05 - 1 / un)).toFixed(2));
+  if (!(un > 1.02)) un = Number((1 / Math.max(0.06, 1.05 - 1 / ov)).toFixed(2));
+
+  const store = getPinnedLinesMap();
+  const list = (store[sKey] || Array.of()).filter(x => x.line !== ln);
+  list.push({ line:ln, over:ov, under:un });
+  store[sKey] = list;
+  localStorage.setItem(PINNED_LINES_STORE, JSON.stringify(store));
+  renderBoard();
+}
+
+function clearCardOdds(encKey) {
+  const sKey = decodeURIComponent(encKey);
+  const store = getPinnedLinesMap();
+  delete store[sKey];
+  localStorage.setItem(PINNED_LINES_STORE, JSON.stringify(store));
+  const customs = getCustomMatches().filter(c => matchStoreKey(c.leagueId, c.home, c.away) !== sKey);
+  localStorage.setItem(CUSTOM_MATCHES_STORE, JSON.stringify(customs));
+  renderBoard();
+}
+
+function openCustomCalcModal() {
+  const sel = document.getElementById("cmLg");
+  if (!sel.options.length) {
+    sel.innerHTML = LEAGUES_57.map(r => `<option value="${r.at(0)}">${r.at(0)} · ${r.at(1)}</option>`).join("");
+  }
+  refreshClubDatalist();
+  updateCustomPreview();
+  document.getElementById("customModal").showModal();
+}
+
+function refreshClubDatalist() {
+  const lid = document.getElementById("cmLg").value || "L01";
+  const clubs = clubsByLeague.get(lid) || Array.of();
+  document.getElementById("clubSuggestions").innerHTML = clubs.map(c => `<option value="${c.team}"></option>`).join("");
+}
+
+function buildCustomTempEval() {
+  const lid = document.getElementById("cmLg").value || "L01";
+  const home = document.getElementById("cmHome").value.trim();
+  const away = document.getElementById("cmAway").value.trim();
+  if (!home || !away) return null;
+  const h1 = parseFloat(document.getElementById("cmH1").value) || null;
+  const hd = parseFloat(document.getElementById("cmHd").value) || null;
+  const h2 = parseFloat(document.getElementById("cmH2").value) || null;
+  return evaluateMatch({
+    id:`CUST-${Date.now()}`, leagueId:lid, league:(lgMap.get(lid) || {name:"Football"}).name,
+    home, away, kickoff:new Date(Date.now() + 3600000).toISOString(),
+    book:"MY ODDS", hadHome:h1, hadDraw:hd, hadAway:h2, lines:Array.of()
+  });
+}
+
+function updateCustomPreview() {
+  const resEl = document.getElementById("cmResult");
+  const evObj = buildCustomTempEval();
+  if (!evObj) {
+    resEl.innerHTML = "Enter Home &amp; Away teams above to run the 945-team model.";
+    return;
+  }
+  const ln = document.getElementById("cmLine").value;
+  const ov = document.getElementById("cmOver").value;
+  const un = document.getElementById("cmUnder").value;
+  resEl.innerHTML = `<div style="margin-bottom:4px;color:var(--acc);"><b>Model &lambda;: ${evObj.finalLam.toFixed(2)}g</b> · Disp D: ${evObj.disp.toFixed(2)} | H: ${evObj.hp.tag} · A: ${evObj.ap.tag}</div>` +
+    formatInstantVerdictHtml(evObj.pmf, ln, ov, un);
+}
+
+function pinCustomMatchToBoard() {
+  const lid = document.getElementById("cmLg").value || "L01";
+  const home = document.getElementById("cmHome").value.trim();
+  const away = document.getElementById("cmAway").value.trim();
+  const ln = validGoalLine(document.getElementById("cmLine").value);
+  let ov = parseFloat(document.getElementById("cmOver").value);
+  let un = parseFloat(document.getElementById("cmUnder").value);
+  if (!home || !away || !ln || (!(ov > 1.02) && !(un > 1.02))) {
+    alert("Please enter Home Team, Away Team, and at least one Over or Under decimal price (> 1.02).");
+    return;
+  }
+  if (!(ov > 1.02)) ov = Number((1 / Math.max(0.06, 1.05 - 1 / un)).toFixed(2));
+  if (!(un > 1.02)) un = Number((1 / Math.max(0.06, 1.05 - 1 / ov)).toFixed(2));
+
+  const sKey = matchStoreKey(lid, home, away);
+  const store = getPinnedLinesMap();
+  const lList = (store[sKey] || Array.of()).filter(x => x.line !== ln);
+  lList.push({ line:ln, over:ov, under:un });
+  store[sKey] = lList;
+  localStorage.setItem(PINNED_LINES_STORE, JSON.stringify(store));
+
+  const existsOnFeed = allMatches.some(x => matchStoreKey(x.leagueId, x.home, x.away) === sKey);
+  if (!existsOnFeed) {
+    const customs = getCustomMatches().filter(x => matchStoreKey(x.leagueId, x.home, x.away) !== sKey);
+    customs.unshift({
+      id:`CUST-${Date.now()}`, leagueId:lid, league:(lgMap.get(lid) || {name:"Football"}).name,
+      home, away, kickoff:new Date(Date.now() + 3600000).toISOString(),
+      book:"MY ODDS",
+      hadHome:parseFloat(document.getElementById("cmH1").value) || null,
+      hadDraw:parseFloat(document.getElementById("cmHd").value) || null,
+      hadAway:parseFloat(document.getElementById("cmH2").value) || null,
+      lines:Array.of({ line:ln, over:ov, under:un, book:"MY ODDS" })
+    });
+    localStorage.setItem(CUSTOM_MATCHES_STORE, JSON.stringify(customs));
+  }
+  document.getElementById("customModal").close();
+  populateFilters();
+  renderBoard();
+}
+
+function clearAllManualData() {
+  localStorage.removeItem(PINNED_LINES_STORE);
+  localStorage.removeItem(CUSTOM_MATCHES_STORE);
+  document.getElementById("customModal").close();
+  renderBoard();
 }
 
 function amToDec(v) {
@@ -544,6 +819,11 @@ function detectRepo() {
   return { owner, repo:seg.length ? seg.at(0) : `${owner}.github.io` };
 }
 
+function openApiKeyModal() {
+  document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
+  document.getElementById("apiModal").showModal();
+}
+
 function saveApiKey() {
   localStorage.setItem(API_KEY_STORE, document.getElementById("apiKeyInput").value.trim());
   document.getElementById("apiModal").close();
@@ -552,7 +832,7 @@ function saveApiKey() {
 
 async function syncAll() {
   const stBar = document.getElementById("statusBar");
-  stBar.textContent = "Syncing verified real-football fixtures & 2.25–4.5 lines across L01–L57...";
+  stBar.textContent = "Syncing verified real-football fixtures & non-integer 2.25–4.5 lines across L01–L57...";
   const merged = Array.of();
 
   const normalizeAndMerge = (raw, trustedLid = null) => {
@@ -566,7 +846,6 @@ async function syncAll() {
     if (!lid) {
       if (raw.leagueId && lgMap.has(raw.leagueId)) {
         const refLg = lgMap.get(raw.leagueId);
-        // Re-verify cloud match club membership so old cached v42 JSON pollution is filtered out immediately
         if (findClubInLeague(home, refLg.id) || findClubInLeague(away, refLg.id)) lid = refLg.id;
       } else {
         lid = strictResolveLeague(raw.country || "", lgHint, home, away);
@@ -610,10 +889,9 @@ async function syncAll() {
     allMatches = merged.slice();
     populateFilters();
     renderBoard();
-    stBar.textContent = `v43.0 Verified Real Football | ${allMatches.length} Matches | Lines Strictly 2.25–4.5 ${note || ""}`;
+    stBar.textContent = `v44.0 Active | ${allMatches.length} Verified Matches | Non-Integer Lines Only (2.25, 2.5, 2.75, 3.25, 3.5, 3.75, 4.25, 4.5) ${note || ""}`;
   };
 
-  // Channel 1: Exact Verified Per-League Endpoints (Zero foreign league leakage!)
   const espnLeagues = LEAGUES_57.filter(r => r.at(10));
   await Promise.all(espnLeagues.map(async r => {
     const lid = r.at(0), slug = r.at(10);
@@ -641,9 +919,8 @@ async function syncAll() {
       }
     } catch (_) {}
   }));
-  refreshView("| Overlaying Unibet & Pinnacle 2.25–4.5 Odds...");
+  refreshView("| Overlaying Unibet & Pinnacle Lines...");
 
-  // Channel 2: Strict Real-Football Unibet / Kambi (Requires path[0] === "Football" & Country+League match & Total Goals Regular Time)
   for (const brand of Array.of("ubca", "pafse")) {
     try {
       const kr = await fetchWithTimeout(`https://eu-offering-api.kambicdn.com/offering/v2018/${brand}/listView/football/all/all/all/matches.json?lang=en_GB&market=ZZ&useCombined=true`, 5000);
@@ -654,8 +931,7 @@ async function syncAll() {
           if (String(ev.state || "").toUpperCase() === "STARTED") continue;
           const path = ev.path || Array.of();
           if (path.length < 3) continue;
-          const sportNm = String((path.at(0) || {}).englishName || "").toLowerCase();
-          if (sportNm !== "football") continue;
+          if (String((path.at(0) || {}).englishName || "").toLowerCase() !== "football") continue;
           const countryNm = String((path.at(1) || {}).englishName || "");
           const leagueNm = path.slice(2).map(p => p.englishName || p.name).join(" ");
           const lid = strictResolveLeague(countryNm, leagueNm, ev.homeName, ev.awayName);
@@ -692,7 +968,6 @@ async function syncAll() {
     } catch (_) {}
   }
 
-  // Channel 3: Cloud Auto-Sync JSON (Re-verified to strip any pre-v43 cached noise)
   const urls = Array.of(`./data/hkjc_hilo.json?t=${Date.now()}`);
   const gh = detectRepo();
   if (gh) urls.unshift(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/data/hkjc_hilo.json?t=${Date.now()}`);
@@ -702,20 +977,20 @@ async function syncAll() {
       if (r.ok) {
         const d = await r.json();
         if (d.liveStandings) { for (const e of Object.entries(d.liveStandings)) liveStandings.set(e.at(0), e.at(1)); }
-        const isV43 = String(d.version || "").startsWith("43.");
-        if (Array.isArray(d.matches)) d.matches.forEach(m => normalizeAndMerge(m, isV43 ? m.leagueId : null));
+        const isTrustedVer = String(d.version || "").startsWith("43.") || String(d.version || "").startsWith("44.");
+        if (Array.isArray(d.matches)) d.matches.forEach(m => normalizeAndMerge(m, isTrustedVer ? m.leagueId : null));
         break;
       }
     } catch (_) {}
   }
 
-  // Channel 4: Optional Browser Pinnacle Key
   const userKey = localStorage.getItem(API_KEY_STORE) || "";
   if (userKey) {
-    await Promise.all(LEAGUES_57.filter(r => r.at(11)).slice(0, 14).map(async r => {
+    for (const r of LEAGUES_57.filter(x => x.at(11)).slice(0, 12)) {
       try {
         const res = await fetchWithTimeout(`https://api.the-odds-api.com/v4/sports/${r.at(11)}/odds/?apiKey=${userKey}&regions=eu&markets=totals&oddsFormat=decimal`, 4500);
-        if (!res.ok) return;
+        if (res.status === 401) break;
+        if (!res.ok) continue;
         for (const ev of await res.json()) {
           const bm = (ev.bookmakers || Array.of()).find(b => b.key === "pinnacle") || (ev.bookmakers || Array.of()).at(0);
           if (!bm) continue;
@@ -730,7 +1005,7 @@ async function syncAll() {
           if (lines.length) normalizeAndMerge({ id:`P-${ev.id}`, home:ev.home_team, away:ev.away_team, kickoff:ev.commence_time, book:bm.title, lines }, r.at(0));
         }
       } catch (_) {}
-    }));
+    }
   }
   refreshView("");
 }
@@ -740,16 +1015,23 @@ function fmtHkt(iso) {
 }
 function hktDay(iso) { return new Date(iso).toLocaleDateString("en-CA", { timeZone:"Asia/Hong_Kong" }); }
 
+function combinedMatchPool() {
+  const customs = getCustomMatches();
+  const seen = new Set(allMatches.map(m => matchStoreKey(m.leagueId, m.home, m.away)));
+  return Array.of(...customs.filter(c => !seen.has(matchStoreKey(c.leagueId, c.home, c.away))), ...allMatches);
+}
+
 function populateFilters() {
+  const pool = combinedMatchPool();
   const lgSel = document.getElementById("lgFilter"), daySel = document.getElementById("dayFilter");
   const pLg = lgSel.value, pDay = daySel.value;
   const lgCnt = new Map(), dayCnt = new Map();
-  for (const m of allMatches) {
+  for (const m of pool) {
     if (!lgMap.has(m.leagueId)) continue;
     lgCnt.set(m.leagueId, (lgCnt.get(m.leagueId) || 0) + 1);
     const dk = hktDay(m.kickoff); dayCnt.set(dk, (dayCnt.get(dk) || 0) + 1);
   }
-  lgSel.innerHTML = `<option value="ALL">All Verified Competitions (${allMatches.length})</option>` +
+  lgSel.innerHTML = `<option value="ALL">All Verified Competitions (${pool.length})</option>` +
     Array.from(lgCnt.entries()).sort().map(e => `<option value="${e.at(0)}">${e.at(0)} · ${(lgMap.get(e.at(0)) || {name:"Football"}).name} (${e.at(1)})</option>`).join("");
   daySel.innerHTML = `<option value="ALL">All Upcoming Dates</option>` +
     Array.from(dayCnt.entries()).sort().map(e => `<option value="${e.at(0)}">${e.at(0)} HKT (${e.at(1)} matches)</option>`).join("");
@@ -758,7 +1040,8 @@ function populateFilters() {
 }
 
 function renderBoard() {
-  const evaluated = allMatches.map(evaluateMatch);
+  evalByKey.clear();
+  const evaluated = combinedMatchPool().map(evaluateMatch);
   const lgF = document.getElementById("lgFilter").value;
   const dayF = document.getElementById("dayFilter").value;
   const pickF = document.getElementById("pickFilter").value;
@@ -774,6 +1057,7 @@ function renderBoard() {
     if (q && !`${m.leagueId} ${m.league} ${m.home} ${m.away}`.toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => {
+    if (a.hasPinned !== b.hasPinned && sortF === "TIME") return a.hasPinned ? -1 : 1;
     if (sortF === "EV") return (b.best ? b.best.evPct : -99) - (a.best ? a.best.evPct : -99);
     if (sortF === "PROB") return b.p25 - a.p25;
     return Date.parse(a.kickoff) - Date.parse(b.kickoff);
@@ -782,13 +1066,13 @@ function renderBoard() {
   const withOdds = evaluated.filter(m => m.rows.length > 0).length;
   const bets = evaluated.filter(m => m.tier === "bet").length;
   const leans = evaluated.filter(m => m.tier === "lean").length;
-  const impCnt = evaluated.filter(m => m.hp.imputed || m.ap.imputed).length;
+  const pinnedCnt = evaluated.filter(m => m.hasPinned).length;
 
   document.getElementById("kpiBar").innerHTML = `
-    <div class="kpi"><div class="l">Verified Real-Football Matches</div><div class="v">${evaluated.length}</div></div>
-    <div class="kpi"><div class="l">With Live 2.25–4.5 Odds</div><div class="v" style="color:var(--acc)">${withOdds}</div></div>
-    <div class="kpi"><div class="l">+EV Team-Model Bets</div><div class="v" style="color:var(--grn)">${bets} <span style="font-size:0.75rem;color:var(--mut)">(+${leans} B Leans)</span></div></div>
-    <div class="kpi"><div class="l">Promoted / Missing Imputed</div><div class="v" style="color:#fcd34d">${impCnt} Analyzed</div></div>
+    <div class="kpi"><div class="l">Verified Matches</div><div class="v">${evaluated.length}</div></div>
+    <div class="kpi"><div class="l">Non-Integer 2.25–4.5 Odds</div><div class="v" style="color:var(--acc)">${withOdds}</div></div>
+    <div class="kpi"><div class="l">+EV Worth Betting</div><div class="v" style="color:var(--grn)">${bets} <span style="font-size:0.75rem;color:var(--mut)">(+${leans} Leans)</span></div></div>
+    <div class="kpi"><div class="l">Pinned Manual Live Odds</div><div class="v" style="color:#fcd34d">${pinnedCnt} Active</div></div>
   `;
 
   if (!filtered.length) {
@@ -797,13 +1081,20 @@ function renderBoard() {
   }
 
   document.getElementById("boardGrid").innerHTML = filtered.map(m => {
+    const encKey = encodeURIComponent(m.sKey);
     const isPin = String(m.book || "").toLowerCase().includes("pinnacle");
+    const tagCls = m.hasPinned ? "usr" : (isPin ? "pin" : "");
+    const bookBadge = m.hasPinned ? `${m.leagueId} · MY ODDS` : `${m.leagueId} · ${m.book}`;
     const hadStr = (m.hadHome && m.hadDraw && m.hadAway) ? `1X2: ${m.hadHome.toFixed(2)} / ${m.hadDraw.toFixed(2)} / ${m.hadAway.toFixed(2)}` : "1X2: -";
+    const defLine = (m.best && m.best.line) || (m.rows.at(0) && m.rows.at(0).line) || "2.5";
+
+    const lineOptsHtml = NON_INT_LINES.map(o => `<option value="${o.val}" ${o.val === defLine ? "selected" : ""}>${o.label}</option>`).join("");
+
     const tbl = m.rows.length
-      ? `<table><thead><tr><th>Line (2.25–4.5)</th><th>Over</th><th>Under</th><th>Team Model O/U%</th><th>Best EV</th></tr></thead><tbody>${
-          m.rows.map(r => `<tr class="${m.best && r.line === m.best.line ? 'best' : ''}"><td><b>${r.line}</b></td><td>O <b>${r.over.toFixed(2)}</b></td><td>U <b>${r.under.toFixed(2)}</b></td><td>${r.winOv.toFixed(1)}% / ${r.winUn.toFixed(1)}%</td><td>${r.bestSide} (${r.bestEv >= 0 ? '+' : ''}${r.bestEv.toFixed(1)}%)</td></tr>`).join("")
+      ? `<table><thead><tr><th>Line (No Int)</th><th>Over</th><th>Under</th><th>Model O/U%</th><th>Best EV</th></tr></thead><tbody>${
+          m.rows.map(r => `<tr class="${m.best && r.line === m.best.line ? 'best' : ''}"><td><b>${r.line}</b>${r.isUser ? ' <span style="color:#fcd34d;font-size:0.65rem;">[MY]</span>' : ''}</td><td>O <b>${r.over.toFixed(2)}</b></td><td>U <b>${r.under.toFixed(2)}</b></td><td>${r.winOv.toFixed(1)}% / ${r.winUn.toFixed(1)}%</td><td>${r.bestSide} (${r.bestEv >= 0 ? '+' : ''}${r.bestEv.toFixed(1)}%)</td></tr>`).join("")
         }</tbody></table>`
-      : `<div class="fbox">Awaiting 2.25–4.5 bookmaker line · Team-Model 2.5 Prob: <b>Over ${m.p25.toFixed(1)}% / Under ${(100 - m.p25).toFixed(1)}%</b> (Fair O ${(100 / Math.max(5, m.p25)).toFixed(2)} · Fair U ${(100 / Math.max(5, 100 - m.p25)).toFixed(2)})</div>`;
+      : `<div class="fbox">No non-integer feed line yet · Model 2.5 Prob: <b>Over ${m.p25.toFixed(1)}% / Under ${(100 - m.p25).toFixed(1)}%</b> (Fair O ${(100 / Math.max(5, m.p25)).toFixed(2)} · Fair U ${(100 / Math.max(5, 100 - m.p25)).toFixed(2)})</div>`;
 
     const recBar = (m.tier === "bet" || m.tier === "lean") && m.best
       ? `<div class="rec ${m.tier}"><span>${m.label}: ${m.best.side} ${m.best.line} @ ${m.best.odds.toFixed(2)} (${m.best.units}u)</span><span>EV +${m.best.evPct.toFixed(1)}% · Fair ${m.best.fair.toFixed(2)}</span></div>`
@@ -811,10 +1102,29 @@ function renderBoard() {
 
     return `
       <div class="card ${m.tier}">
-        <div class="row"><div style="display:flex;gap:6px;align-items:center;overflow:hidden;"><span class="tag ${isPin ? 'pin' : ''}">${m.leagueId} · ${m.book}</span><span style="font-size:0.75rem;color:var(--acc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.league}</span></div><span class="ko">${fmtHkt(m.kickoff)} HKT</span></div>
+        <div class="row">
+          <div style="display:flex;gap:6px;align-items:center;overflow:hidden;">
+            <span class="tag ${tagCls}">${bookBadge}</span>
+            <span style="font-size:0.75rem;color:var(--acc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.league}</span>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+            <button class="sec sm" onclick="toggleCardCalc('${encKey}')">&#9889; Live Odds</button>
+            <span class="ko">${fmtHkt(m.kickoff)} HKT</span>
+          </div>
+        </div>
         <div class="tms">${m.home} <span style="color:var(--mut);font-weight:400">vs</span> ${m.away}</div>
         <div class="meta"><span>${hadStr}</span><span>Team &lambda;: <b style="color:var(--grn)">${m.finalLam.toFixed(2)}g</b> · Disp D: <b>${m.disp.toFixed(2)}</b></span></div>
         ${tbl}
+        <div class="calc-box" id="calc-${encKey}">
+          <div class="calc-inputs">
+            <select id="cln-${encKey}" onchange="runCardCalc('${encKey}')">${lineOptsHtml}</select>
+            <input id="cov-${encKey}" type="number" step="0.01" placeholder="Over Odds" oninput="runCardCalc('${encKey}')" />
+            <input id="cun-${encKey}" type="number" step="0.01" placeholder="Under Odds" oninput="runCardCalc('${encKey}')" />
+            <button class="grn sm" onclick="pinCardOdds('${encKey}')">Pin Odds</button>
+            ${m.hasPinned ? `<button class="sec sm" onclick="clearCardOdds('${encKey}')">Clear</button>` : ""}
+          </div>
+          <div class="verdict" id="cres-${encKey}"></div>
+        </div>
         <div class="fbox"><b>H:</b> ${m.hp.lam.toFixed(2)}g · ${m.hp.tag}<br/><b>A:</b> ${m.ap.lam.toFixed(2)}g · ${m.ap.tag}</div>
         ${recBar}
       </div>`;
@@ -823,7 +1133,11 @@ function renderBoard() {
 
 compileEmbeddedTeams();
 syncAll();
-setInterval(syncAll, 90000);
+setInterval(() => {
+  // Pause background DOM re-render if user is actively typing inside an open card calculator
+  if (document.querySelector(".calc-box.open")) return;
+  syncAll();
+}, 90000);
 </script>
 </body>
 </html>
