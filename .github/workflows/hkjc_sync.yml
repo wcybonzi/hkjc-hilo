@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Sync Pinnacle, Unibet/Kambi & Global Team Standings
+      - name: Sync Verified Real-Football Fixtures & Lines (2.25 to 4.5)
         env:
           TZ: Asia/Hong_Kong
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
@@ -48,7 +48,7 @@ jobs:
             if git diff --cached --quiet; then
               echo "No odds changes"
             else
-              git commit -m "chore: auto-sync 945-team instant odds v42.0"
+              git commit -m "chore: sync verified real-football odds (2.25-4.5) v43.0"
               git push origin HEAD
               curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" >/dev/null || true
             fi
