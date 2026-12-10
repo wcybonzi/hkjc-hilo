@@ -1,4 +1,4 @@
-name: HKJC Auto Sync
+name: Auto-Sync 945-Team Instant Odds
 
 on:
   schedule:
@@ -12,87 +12,44 @@ permissions:
   contents: write
 
 concurrency:
-  group: hkjc-auto-sync
+  group: team-hilo-quant-sync
   cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Fetch full 7-day HKJC schedule via hkjc-api SDK
-        run: |
-          rm -rf /tmp/hkjc_sdk /tmp/sdk_matches.json
-          git clone --depth 1 https://github.com/alextsang1991-debug/hkjc-api.git /tmp/hkjc_sdk || true
-          if test -d /tmp/hkjc_sdk; then
-            cd /tmp/hkjc_sdk
-            npm install --no-audit --no-fund || true
-            npm run build || true
-            node -e '
-              (async () => {
-                try {
-                  const fs = require("fs");
-                  const sdk = require("./dist/index.js");
-                  const api = new sdk.FootballAPI();
-                  const map = new Map();
-                  const addAll = (arr) => {
-                    if (!Array.isArray(arr)) return;
-                    for (const m of arr) { if (m && m.id) map.set(String(m.id), m); }
-                  };
-                  const types = Array.of("HAD", "HIL");
-                  for (const flag of Array.of(true, false)) {
-                    try {
-                      addAll(await api.getAllFootballMatches({ oddsTypes: types, featuredMatchesOnly: false, showAllMatch: flag }));
-                    } catch (e) {}
-                  }
-                  const now = Date.now() + 8 * 3600 * 1000;
-                  for (let i = 0; i < 8; i++) {
-                    const d = new Date(now + i * 86400000).toISOString().slice(0, 10);
-                    try {
-                      addAll(await api.getAllFootballMatches({ startDate: d, endDate: d, oddsTypes: types, featuredMatchesOnly: false, showAllMatch: true }));
-                    } catch (e) {}
-                  }
-                  fs.writeFileSync("/tmp/sdk_matches.json", JSON.stringify(Array.from(map.values())));
-                  console.log("SDK fetched matches:", map.size);
-                } catch (err) {
-                  console.log("SDK step note:", err.message);
-                }
-              })();
-            ' || true
-          fi
-
-      - name: Install Playwright browsers
-        run: |
-          pip install playwright
-          playwright install --with-deps firefox chromium
-
-      - name: Run Python scraper and math engine
+      - name: Sync Verified Real-Football Fixtures & Non-Integer Lines (2.25 to 4.5)
+        env:
+          TZ: Asia/Hong_Kong
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python hkjc_scraper.py
 
-      - name: Commit and push updated JSON
+      - name: Commit updated JSON and purge CDN
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git add data/hkjc_hilo.json
-          if git diff --cached --quiet; then
-            echo "No changes in hkjc_hilo.json"
-          else
-            git commit -m "Auto-sync HKJC multi-day odds v38"
+          if test -f data/hkjc_hilo.json; then
+            cp data/hkjc_hilo.json /tmp/team_hilo_saved.json
+            git config user.name "github-actions-bot"
+            git config user.email "github-actions-bot@users.noreply.github.com"
             git pull --rebase origin HEAD || true
-            git push origin HEAD
+            cp /tmp/team_hilo_saved.json data/hkjc_hilo.json
+            git add data/hkjc_hilo.json
+            if git diff --cached --quiet; then
+              echo "No odds changes"
+            else
+              git commit -m "chore: sync unified non-integer real-football odds v44.1"
+              git push origin HEAD
+              curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" >/dev/null || true
+            fi
           fi
