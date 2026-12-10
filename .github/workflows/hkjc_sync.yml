@@ -48,7 +48,7 @@ jobs:
             if git diff --cached --quiet; then
               echo "No odds changes"
             else
-              git commit -m "chore: sync non-integer real-football odds (2.25-4.5) v44.0"
+              git commit -m "chore: sync unified non-integer real-football odds v44.1"
               git push origin HEAD
               curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/hkjc_hilo.json" >/dev/null || true
             fi
