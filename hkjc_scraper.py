@@ -1,3 +1,5 @@
+import asyncio
+import glob
 import json
 import os
 import re
@@ -5,86 +7,85 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from itertools import islice
+from playwright.async_api import async_playwright
 
 OUTPUT_PATH = "data/hkjc_hilo.json"
-ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
-WOMEN_LIDS = {"L05", "L07", "L13", "L18", "L37", "L40", "L44"}
-WOMEN_TAG_RE = re.compile(r"\b(?:women|woman|w-league|wsl|liga f|we league|damallsvenskan|femenina|femenino|feminino|femminile|frauen|ladies|dam|vrouwen)\b|\(\s*w\s*\)|\ba-league\s+w\b", re.I)
+HKJC_GQL_ENDPOINT = "https://info.cld.hkjc.com/graphql/base/"
+HKJC_WEB_URL = "https://bet.hkjc.com/en/football/hil"
+LB = chr(91)
+RB = chr(93)
 
-LEAGUE_RULES = (
-    ("L05", "Women's Super League", "england|english", "super league|wsl", "men|amateur|championship|cup", "eng.w.1", "", False),
-    ("L07", "A-League Women", "australia|australian", "a-league|w-league|ninja", "youth|npl", "aus.w.1", "", False),
-    ("L13", "WE League", "japan|japanese", "we league", "cup", "", "", False),
-    ("L18", "Liga F", "spain|spanish", "liga f|primera division femenina|femenina", "2|cup", "esp.w.1", "", False),
-    ("L37", "Damallsvenskan", "sweden|swedish", "damallsvenskan", "elitettan|cup", "", "", False),
-    ("L40", "Argentina Femenino", "argentina|argentine", "femenino|primera a", "reserve|b", "", "", False),
-    ("L44", "Brasileirao Feminino", "brazil|brazilian", "brasileiro feminino|serie a1|feminino", "a2|a3|paulista|u20", "", "", False),
-    ("L01", "English Premier League", "england|english", "premier league|epl", "2|u18|u21|u23|women|wsl|national|northern|southern|isthmian|cup|trophy", "eng.1", "soccer_epl", False),
-    ("L02", "EFL Championship", "england|english", "championship", "u21|u23|women|scottish|usl|cup|trophy", "eng.2", "soccer_efl_champ", True),
-    ("L03", "EFL League One", "england|english", "league one|league 1", "u21|women|scottish|china|thai|french|cup|trophy", "eng.3", "soccer_england_league1", True),
-    ("L04", "EFL League Two", "england|english", "league two|league 2", "u21|women|scottish|greek|greece|french|cup|trophy", "eng.4", "soccer_england_league2", True),
-    ("L06", "A-League Men", "australia|australian", "a-league|a league", "women|w-league|youth|npl", "aus.1", "soccer_australia_aleague", False),
-    ("L08", "NPL New South Wales", "australia|australian", "npl new south wales|new south wales npl|nsw npl|npl nsw", "women|u20|2", "", "", False),
-    ("L09", "NPL Victoria", "australia|australian", "npl victoria|victoria npl|npl vic", "women|u20|2", "", "", False),
-    ("L10", "NPL Queensland", "australia|australian", "npl queensland|queensland npl|npl qld", "women|u20|2", "", "", False),
-    ("L11", "J1 League", "japan|japanese", "j1 league|j.league|j-league|j league 1", "j2|j3|women|we league|cup", "jpn.1", "soccer_japan_j_league", False),
-    ("L12", "J2 League", "japan|japanese", "j2 league|j.league 2|j league 2", "j1|j3|women|cup", "jpn.2", "", False),
-    ("L14", "K League 1", "korea|south korea", "k league 1|k-league 1", "k league 2|k-league 2|women|cup", "kor.1", "soccer_korea_kleague1", False),
-    ("L15", "K League 2", "korea|south korea", "k league 2|k-league 2", "women|cup", "", "", False),
-    ("L16", "La Liga", "spain|spanish", "la liga|laliga|primera division", "2|segunda|hypermotion|women|femenina|liga f|rfef|cup", "esp.1", "soccer_spain_la_liga", False),
-    ("L17", "Segunda Division", "spain|spanish", "segunda division|laliga 2|la liga 2|hypermotion", "rfef|federacion|women|b", "esp.2", "soccer_spain_segunda_division", True),
-    ("L19", "Serie A", "italy|italian", "serie a", "serie b|serie c|women|femminile|primavera|cup|coppa", "ita.1", "soccer_italy_serie_a", False),
-    ("L20", "Bundesliga", "germany|german", "bundesliga|1. bundesliga", "2. bundesliga|bundesliga 2|3. liga|women|frauen|junior|u19|austria", "ger.1", "soccer_germany_bundesliga", False),
-    ("L21", "2. Bundesliga", "germany|german", "2. bundesliga|bundesliga 2", "women|frauen|austria", "ger.2", "soccer_germany_bundesliga2", False),
-    ("L22", "Ligue 1", "france|french", "ligue 1", "ligue 2|feminine|women|u19|cup|coupe", "fra.1", "soccer_france_ligue_one", False),
-    ("L23", "Ligue 2", "france|french", "ligue 2", "women|feminine|cup|coupe", "fra.2", "soccer_france_ligue_two", False),
-    ("L24", "Liga MX", "mexico|mexican", "liga mx|primera division", "expansion|femenil|women|u23|u20|cup", "mex.1", "soccer_mexico_ligamx", False),
-    ("L25", "Liga de Expansion MX", "mexico|mexican", "expansion mx|liga de expansion", "women|femenil", "mex.2", "", False),
-    ("L26", "Major League Soccer", "usa|united states", "major league soccer|mls", "next pro|usl|women|nwsl|cup", "usa.1", "soccer_usa_mls", True),
-    ("L27", "USL Championship", "usa|united states", "usl championship", "league one|league two|women|super league", "usa.usl.1", "", True),
-    ("L28", "Thai League 1", "thailand|thai", "thai league 1|thai league", "2|3|cup|women", "tha.1", "", False),
-    ("L29", "Qatar Stars League", "qatar|qatari", "stars league", "cup|2|reserve", "", "", False),
-    ("L30", "QSL Cup", "qatar|qatari", "stars cup|qsl cup|ooredoo cup", "league", "", "", False),
-    ("L31", "Saudi Pro League", "saudi", "pro league|professional league|roshan", "division 1|first division|women|youth|cup", "ksa.1", "soccer_saudi_arabia_pro_league", False),
-    ("L32", "UAE Pro League", "uae|united arab emirates", "pro league|arabian gulf league|adnoc", "cup|division 1|u21|u23", "", "", False),
-    ("L33", "UAE League Cup", "uae|united arab emirates", "league cup|adib cup|arabian gulf cup", "pro league", "", "", False),
-    ("L34", "Veikkausliiga", "finland|finnish", "veikkausliiga", "ykkonen|ykkosliiga|women|cup", "fin.1", "soccer_finland_veikkausliiga", False),
-    ("L35", "Eliteserien", "norway|norwegian", "eliteserien", "obos|1. divisjon|toppserien|women|cup", "nor.1", "soccer_norway_eliteserien", False),
-    ("L36", "Allsvenskan", "sweden|swedish", "allsvenskan", "superettan|damallsvenskan|women|u21|cup", "swe.1", "soccer_sweden_allsvenskan", False),
-    ("L38", "Russian Premier League", "russia|russian", "premier league|premier liga", "first league|fnl|youth|women|cup", "rus.1", "", False),
-    ("L39", "Argentine Primera", "argentina|argentine", "liga profesional|primera division", "nacional|metro|b|c|reserve|women|femenino|cup|copa", "arg.1", "soccer_argentina_primera_division", True),
-    ("L41", "Brasileirao Serie A", "brazil|brazilian", "serie a|brasileirao", "serie b|serie c|serie d|paulista|carioca|gaucho|mineiro|women|feminino|u20|cup|copa", "bra.1", "soccer_brazil_campeonato", False),
-    ("L42", "Brasileirao Serie B", "brazil|brazilian", "serie b", "paulista|carioca|women|u20", "bra.2", "soccer_brazil_serie_b", False),
-    ("L43", "Campeonato Paulista", "brazil|brazilian", "paulista", "a2|a3|women|feminino|u20|cup", "bra.camp.paulista", "", False),
-    ("L45", "Eredivisie", "netherlands|dutch|holland", "eredivisie", "eerste|women|vrouwen|cup|beker", "ned.1", "soccer_netherlands_eredivisie", False),
-    ("L46", "Eerste Divisie", "netherlands|dutch|holland", "eerste divisie|keuken kampioen", "women|cup", "ned.2", "", False),
-    ("L47", "Primeira Liga", "portugal|portuguese", "primeira liga|liga portugal", "2|segunda|liga 3|revelacao|u23|women|cup|taca", "por.1", "soccer_portugal_primeira_liga", False),
-    ("L48", "Scottish Premiership", "scotland|scottish", "premiership|premier league", "championship|league one|league two|women|cup", "sco.1", "soccer_spl", False),
-    ("L49", "Belgian Pro League", "belgium|belgian", "pro league|first division a|jupiler", "challenger|1b|women|u21|cup", "bel.1", "soccer_belgium_first_div", False),
-    ("L50", "Chilean Primera", "chile|chilean", "primera division|liga de primera", "primera b|segunda|cup|copa|women", "chi.1", "soccer_chile_campeonato", False),
-    ("L51", "Copa Chile", "chile|chilean", "copa chile", "primera division", "", "", False),
-    ("L52", "Uruguayan Primera", "uruguay|uruguayan", "primera division|liga auf", "segunda|reserve|women|cup", "uru.1", "", False),
-    ("L53", "Austrian Bundesliga", "austria|austrian", "bundesliga", "2. liga|erste|women|cup", "aut.1", "soccer_austria_bundesliga", False),
-    ("L54", "Swiss Super League", "switzerland|swiss", "super league", "challenge|women|cup", "sui.1", "soccer_switzerland_superleague", False),
-    ("L55", "Danish Superliga", "denmark|danish", "superliga|superligaen", "1st division|1. division|women|cup", "den.1", "soccer_denmark_superliga", False),
-    ("L56", "Egyptian Premier League", "egypt|egyptian", "premier league", "second|2|cup|women", "", "", False),
-    ("L57", "South African Premiership", "south africa|south african", "premiership|premier soccer league|psl|betway", "first division|motsepe|diski|cup|women", "rsa.1", "", False),
+FALLBACK_QUERY = f"""
+query matchList(
+  $startIndex: Int,
+  $endIndex: Int,
+  $startDate: String,
+  $endDate: String,
+  $matchIds: {LB}String{RB},
+  $tournIds: {LB}String{RB},
+  $fbOddsTypes: {LB}FBOddsType{RB}!,
+  $fbOddsTypesM: {LB}FBOddsType{RB}!,
+  $inplayOnly: Boolean,
+  $featuredMatchesOnly: Boolean,
+  $frontEndIds: {LB}String{RB},
+  $earlySettlementOnly: Boolean,
+  $showAllMatch: Boolean
+) {{
+  matches(
+    startIndex: $startIndex,
+    endIndex: $endIndex,
+    startDate: $startDate,
+    endDate: $endDate,
+    matchIds: $matchIds,
+    tournIds: $tournIds,
+    fbOddsTypes: $fbOddsTypes,
+    inplayOnly: $inplayOnly,
+    featuredMatchesOnly: $featuredMatchesOnly,
+    frontEndIds: $frontEndIds,
+    earlySettlementOnly: $earlySettlementOnly,
+    showAllMatch: $showAllMatch
+  ) {{
+    id
+    frontEndId
+    matchDate
+    kickOffTime
+    status
+    homeTeam {{ id name_en name_ch }}
+    awayTeam {{ id name_en name_ch }}
+    tournament {{ id code name_en name_ch }}
+    foPools(fbOddsTypes: $fbOddsTypesM) {{
+      id
+      status
+      oddsType
+      lines {{
+        lineId
+        status
+        condition
+        combinations {{
+          combId
+          str
+          status
+          currentOdds
+          selections {{ selId str name_en name_ch }}
+        }}
+      }}
+    }}
+  }}
+}}
+"""
+
+ESPN_LEAGUES = (
+    "eng.1", "eng.2", "esp.1", "esp.2", "ger.1", "ger.2", "ita.1", "ita.2",
+    "fra.1", "fra.2", "ned.1", "por.1", "bel.1", "sco.1", "tur.1", "rus.1",
+    "jpn.1", "aus.1", "usa.1", "mex.1", "bra.1", "arg.1", "ksa.1",
+    "uefa.champions", "uefa.europa", "uefa.europa.conf"
 )
-
-ALLOWED_NON_INT_LINES = (2.25, 2.5, 2.75, 3.25, 3.5, 3.75, 4.25, 4.5)
-
-FAKE_RE = re.compile(
-    r"\b(?:esoccer|e-soccer|esports|e-sports|cyber|virtual|simulated|srl|volta|gt league|battle|"
-    r"live arena|2x4|2x5|2x6|2x8|8 mins|10 mins|12 mins|corners|bookings|cards|throw-ins|"
-    r"shots on target|offsides|1st half|first half|2nd half|u17|u18|u19|u20|u21|u23|reserves|friendly)\b",
-    re.I,
-)
-GAMER_TAG_RE = re.compile(r"\((?!\s*w\s*\)|\s*women\s*\))[^)]+\)", re.I)
-NOISE = {"fc", "sc", "cf", "afc", "ac", "as", "fk", "sk", "bk", "ik", "cd", "ud", "sd", "sv", "vfb", "vfl", "sg", "club", "de", "ca", "cs"}
 
 
 def nth(seq, n, default=None):
-    return next(islice(seq, n, None), default) if seq is not None else default
+    if seq is None:
+        return default
+    return next(islice(seq, n, None), default)
 
 
 def put(d, k, v):
@@ -92,457 +93,548 @@ def put(d, k, v):
     return v
 
 
-def is_fake_or_esports(home, away, league_text=""):
-    blob = f"{home} {away} {league_text}"
-    if GAMER_TAG_RE.search(str(home or "")) or GAMER_TAG_RE.search(str(away or "")):
-        return True
-    return bool(FAKE_RE.search(blob))
+def take_str(val, count):
+    return "".join(islice(str(val or ""), count))
 
 
-def valid_goal_line(val):
-    if val is None:
-        return None
-    s = str(val).strip()
+def tail_str(val, count):
+    s = str(val or "")
+    start = max(0, len(s) - count)
+    return "".join(islice(s, start, None))
+
+
+def load_sdk_query():
+    for path in glob.glob("/tmp/hkjc_sdk/**/*", recursive=True):
+        if os.path.isfile(path) and path.endswith((".ts", ".js")):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    txt = f.read()
+                m = re.search(r"(query\s+matchList\s*\((?:.|\n)+?foPools(?:.|\n)+?\}\s*\}\s*\})", txt)
+                if m:
+                    return m.group(1)
+            except Exception:
+                pass
+    return FALLBACK_QUERY
+
+
+def clean_float(val):
     try:
-        if "/" in s:
-            parts = s.split("/")
-            if len(parts) != 2:
-                return None
-            v = 0.5 * (float(nth(parts, 0)) + float(nth(parts, 1)))
-        else:
-            v = float(s)
+        f = float(str(val).strip())
+        return f if 1.01 <= f <= 35.0 else None
     except Exception:
         return None
-    q = round(v * 4.0) / 4.0
-    if abs(v - q) > 0.02 or q not in ALLOWED_NON_INT_LINES:
+
+
+def american_to_decimal(val):
+    try:
+        am = float(str(val).strip().replace("+", ""))
+        if am == 0:
+            return None
+        dec = (1.0 + am / 100.0) if am > 0 else (1.0 + 100.0 / abs(am))
+        return round(dec, 2) if 1.20 <= dec <= 4.80 else None
+    except Exception:
         return None
-    return f"{q:.1f}" if (q * 2.0) % 1.0 == 0 else f"{q:.2f}"
 
 
-def norm_team(name, strip_women=False):
+def norm_team(name):
     s = str(name or "").lower()
-    s = re.sub(r"\(\s*(?:w|women)\s*\)", " women ", s)
-    if strip_women:
-        s = re.sub(r"\b(?:women|woman|femenino|femenina|feminino|ladies|dam)\b", " ", s)
-    s = re.sub(r"\butd\b", "united", s)
-    s = re.sub(r"\bpathumthani\b", "pathum", s)
-    s = re.sub(r"\b(?:qadsiah|qadisiyah)\b", "qadisiya", s)
-    s = re.sub(r"\bkrylya\b", "krylia", s)
+    s = re.sub(r"\b(?:fc|sc|cf|afc|fk|sk|bk|ik|cd|ud|sd|sv|vfb|tsv)\b", " ", s)
     s = re.sub(r"\W+", " ", s)
-    toks = list(t for t in s.split() if t not in NOISE and len(t) >= 2)
-    return " ".join(toks) if toks else s.strip()
+    return re.sub(r"\s+", " ", s).strip()
 
 
-def team_sim(a, b, ignore_gender=False):
-    if not ignore_gender:
-        la, lb = str(a or "").lower(), str(b or "").lower()
-        if bool(WOMEN_TAG_RE.search(la)) != bool(WOMEN_TAG_RE.search(lb)):
-            return 0.0
-    na, nb = norm_team(a, ignore_gender), norm_team(b, ignore_gender)
+def team_sim(a, b):
+    na, nb = norm_team(a), norm_team(b)
     if not na or not nb:
         return 0.0
     if na == nb:
         return 1.0
-    sa, sb = na.split(), nb.split()
-    hits = 0
-    for wa in sa:
-        if any(wa == wb or (min(len(wa), len(wb)) >= 6 and (wa.startswith(wb) or wb.startswith(wa))) for wb in sb):
-            hits += 1
-    if not hits:
-        return 0.0
-    min_c = hits / min(len(sa), len(sb))
-    return 0.90 if min_c >= 1.0 else (0.55 * min_c + 0.45 * (hits / max(len(sa), len(sb))))
+    sa, sb = set(na.split()), set(nb.split())
+    overlap = len(sa & sb) / max(len(sa), len(sb))
+    if (na in nb or nb in na) and overlap >= 0.5:
+        return 0.88
+    return overlap
 
 
-def am_to_dec(val):
-    try:
-        s = str(val).strip().upper()
-        if s == "EVEN":
-            return 2.0
-        am = float(s.replace("+", ""))
-        if am == 0:
-            return None
-        d = (1.0 + am / 100.0) if am > 0 else (1.0 + 100.0 / abs(am))
-        return round(d, 3) if 1.20 <= d <= 6.80 else None
-    except Exception:
-        return None
+def is_open_status(obj):
+    st = str((obj or {}).get("status") or "").upper()
+    return st not in ("SUSPENDED", "CLOSED", "UNAVAILABLE", "STOPPED", "INACTIVE", "REFUND")
 
 
-def fetch_json(url, timeout=9):
-    req = urllib.request.Request(url, headers=dict({"User-Agent": "Mozilla/5.0", "Accept": "application/json"}))
+def extract_en_name(obj):
+    if not isinstance(obj, dict):
+        return ""
+    return str(obj.get("name_en") or obj.get("nameEn") or obj.get("shortName_en") or obj.get("name") or "").strip()
+
+
+def decode_side(comb):
+    parts = list((str(comb.get("str") or ""), str(comb.get("sel") or ""), str(comb.get("name_en") or "")))
+    for s in (comb.get("selections") or ()):
+        if isinstance(s, dict):
+            parts.extend((str(s.get("str") or ""), str(s.get("name_en") or ""), str(s.get("selId") or "")))
+    blob = " ".join(parts).upper()
+    if re.search(r"\b(?:H|HIGH|OVER|O|00)\b", blob):
+        return "OVER"
+    if re.search(r"\b(?:L|LOW|UNDER|U|01)\b", blob):
+        return "UNDER"
+    return ""
+
+
+def parse_hkjc_nodes(payload, store):
+    found = list()
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("homeTeam") and node.get("awayTeam"):
+                found.append(node)
+                return
+            for k in ("matches", "matchList"):
+                if isinstance(node.get(k), list):
+                    found.extend(node.get(k))
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(payload)
+    for m in found:
+        if not isinstance(m, dict):
+            continue
+        mid = str(m.get("id") or m.get("frontEndId") or "").strip()
+        if not mid:
+            continue
+        st = str(m.get("status") or "").upper()
+        if st in ("CLOSED", "COMPLETED", "CANCELLED", "ABANDONED", "POSTPONED", "INPLAY"):
+            continue
+        home = extract_en_name(m.get("homeTeam"))
+        away = extract_en_name(m.get("awayTeam"))
+        league = extract_en_name(m.get("tournament")) or "Football"
+        if not home or not away:
+            continue
+
+        code = str(m.get("frontEndId") or mid).strip()
+        kickoff = m.get("kickOffTime") or m.get("matchTime") or m.get("matchDate") or ""
+        rec = store.get(mid) or dict(
+            id=mid, code=code,
+            league=league, leagueEn=league,
+            home=home, homeEn=home,
+            away=away, awayEn=away,
+            kickoff=kickoff, lines=list(),
+            hadHome=None, hadDraw=None, hadAway=None
+        )
+        if kickoff and not rec.get("kickoff"):
+            put(rec, "kickoff", kickoff)
+
+        line_map = dict((ln.get("line"), ln) for ln in rec.get("lines", ()) if ln.get("line"))
+        for pool in (m.get("foPools") or m.get("pools") or ()):
+            if not isinstance(pool, dict) or not is_open_status(pool):
+                continue
+            ptype = str(pool.get("oddsType") or pool.get("poolType") or "").upper()
+            if ptype in ("HIL", "HILO"):
+                for idx_ln, ln in enumerate(pool.get("lines") or ()):
+                    if not isinstance(ln, dict) or not is_open_status(ln):
+                        continue
+                    cond = str(ln.get("condition") or ln.get("mainLine") or "").strip()
+                    if not cond:
+                        continue
+                    combos = list(c for c in (ln.get("combinations") or ()) if isinstance(c, dict) and is_open_status(c))
+                    o_hi, o_lo = None, None
+                    for c in combos:
+                        odd = clean_float(c.get("currentOdds") or c.get("odds"))
+                        side = decode_side(c)
+                        if odd and side == "OVER":
+                            o_hi = odd
+                        elif odd and side == "UNDER":
+                            o_lo = odd
+                    if (not o_hi or not o_lo) and len(combos) == 2:
+                        c0, c1 = nth(combos, 0, dict()), nth(combos, 1, dict())
+                        v0 = clean_float(c0.get("currentOdds") or c0.get("odds"))
+                        v1 = clean_float(c1.get("currentOdds") or c1.get("odds"))
+                        if v0 and v1:
+                            o_hi, o_lo = v0, v1
+                    if o_hi and o_lo:
+                        is_main = bool(ln.get("main") or ln.get("isMain") or idx_ln == 0)
+                        put(line_map, cond, dict(
+                            line=cond, over=o_hi, under=o_lo,
+                            high=o_hi, low=o_lo, isMain=is_main
+                        ))
+            elif ptype == "HAD":
+                for ln in (pool.get("lines") or ()):
+                    if not is_open_status(ln):
+                        continue
+                    for c in (ln.get("combinations") or ()):
+                        sel = str(c.get("str") or "").upper()
+                        odd = clean_float(c.get("currentOdds") or c.get("odds"))
+                        if odd:
+                            if sel in ("H", "HOME", "1"):
+                                put(rec, "hadHome", odd)
+                            elif sel in ("D", "DRAW", "X"):
+                                put(rec, "hadDraw", odd)
+                            elif sel in ("A", "AWAY", "2"):
+                                put(rec, "hadAway", odd)
+        put(rec, "lines", list(line_map.values()))
+        put(store, mid, rec)
+
+
+def post_gql(query_str, variables):
+    payload = json.dumps(dict(operationName="matchList", query=query_str, variables=variables)).encode("utf-8")
+    req = urllib.request.Request(
+        HKJC_GQL_ENDPOINT,
+        data=payload,
+        method="POST",
+        headers=dict({
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Origin": "https://bet.hkjc.com",
+            "Referer": "https://bet.hkjc.com/",
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        }),
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_direct_hkjc(store):
+    if os.path.exists("/tmp/sdk_matches.json"):
+        try:
+            with open("/tmp/sdk_matches.json", "r", encoding="utf-8") as f:
+                parse_hkjc_nodes(json.load(f), store)
+            print(f"Loaded {len(store)} matches from SDK output.")
+        except Exception as e:
+            print(f"SDK file note: {e}")
+
+    q_str = load_sdk_query()
+    types_list = list(("HAD", "HIL"))
+    base = dict(
+        fbOddsTypes=types_list,
+        fbOddsTypesM=types_list,
+        featuredMatchesOnly=False,
+        earlySettlementOnly=False,
+        inplayOnly=False,
+        showAllMatch=True,
+        startDate=None,
+        endDate=None,
+        tournIds=None,
+        matchIds=None,
+        frontEndIds=None,
+        startIndex=None,
+        endIndex=None,
+    )
+    now_hkt = datetime.now(timezone(timedelta(hours=8)))
+    for q_cand in (q_str, FALLBACK_QUERY):
+        if len(store) >= 75:
+            break
+        for flag in (True, False):
+            try:
+                res = post_gql(q_cand, dict(base, showAllMatch=flag))
+                if not res.get("errors"):
+                    parse_hkjc_nodes(res, store)
+            except Exception:
+                pass
+        for day_i in range(8):
+            d_s = (now_hkt + timedelta(days=day_i)).strftime("%Y-%m-%d")
+            for si, ei in ((None, None), (1, 100), (51, 180)):
+                try:
+                    res = post_gql(q_cand, dict(base, startDate=d_s, endDate=d_s, startIndex=si, endIndex=ei))
+                    if not res.get("errors"):
+                        parse_hkjc_nodes(res, store)
+                except Exception:
+                    pass
+
+
+async def fetch_playwright_hkjc(store):
+    now_hkt = datetime.now(timezone(timedelta(hours=8)))
+    date_list = list((now_hkt + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(7))
+    async with async_playwright() as pw:
+        for eng in ("firefox", "chromium"):
+            if len(store) >= 70:
+                break
+            templates = list()
+            launcher = getattr(pw, eng)
+            args = list(("--no-sandbox",)) if eng == "chromium" else list()
+            browser = await launcher.launch(headless=True, args=args)
+            ctx = await browser.new_context(locale="en-US", timezone_id="Asia/Hong_Kong", viewport=dict(width=1440, height=2400))
+            page = await ctx.new_page()
+
+            async def on_resp(res):
+                if "graphql" in res.url.lower() and res.request.method == "POST":
+                    try:
+                        data = await res.json()
+                        before = len(store)
+                        parse_hkjc_nodes(data, store)
+                        if len(store) > before and res.request.post_data:
+                            raw_h = await res.request.all_headers()
+                            safe_h = dict((k, v) for k, v in raw_h.items() if k.lower() not in ("content-length", "host", "connection", "cookie"))
+                            templates.append(dict(url=res.url, headers=safe_h, post_data=res.request.post_data))
+                    except Exception:
+                        pass
+
+            page.on("response", on_resp)
+            try:
+                await page.goto(HKJC_WEB_URL, wait_until="domcontentloaded", timeout=50000)
+                await page.wait_for_timeout(4500)
+                for tmpl in list(islice(templates, 2)):
+                    body = json.loads(tmpl.get("post_data"))
+                    v = body.setdefault("variables", dict())
+                    for k_clr in ("matchIds", "frontEndIds", "tournIds"):
+                        put(v, k_clr, None)
+                    put(v, "featuredMatchesOnly", False)
+                    put(v, "inplayOnly", False)
+                    windows = list(((None, None, None, None), (None, None, 1, 150), (None, None, 101, 280)))
+                    for d_s in date_list:
+                        windows.append((d_s, d_s, None, None))
+                        windows.append((d_s, d_s, 1, 120))
+                    for sd, ed, si, ei in windows:
+                        put(v, "startDate", sd)
+                        put(v, "endDate", ed)
+                        put(v, "startIndex", si)
+                        put(v, "endIndex", ei)
+                        resp = await page.evaluate("""async ({url, headers, payload}) => {
+                            const r = await fetch(url, {
+                                method: 'POST',
+                                headers: Object.assign({'content-type': 'application/json'}, headers),
+                                body: JSON.stringify(payload)
+                            });
+                            return await r.json();
+                        }""", dict(url=tmpl.get("url"), headers=tmpl.get("headers"), payload=body))
+                        parse_hkjc_nodes(resp, store)
+            except Exception as e:
+                print(f"Playwright {eng} note: {e}")
+            await browser.close()
+
+
+def fetch_json_url(url, timeout=8):
+    req = urllib.request.Request(url, headers=dict({"User-Agent": "ScoreboardApp/1.0"}))
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def load_embedded_clubs():
-    by_lid = dict()
-    if not os.path.exists("index.html"):
-        return by_lid
+def fetch_espn_standings(lg):
+    out = dict()
     try:
-        with open("index.html", "r", encoding="utf-8") as f:
-            html = f.read()
-        m = re.search(r"const\s+TEAM_DB_RAW\s*=\s*`([^`]+)`", html)
-        if not m:
-            return by_lid
-        for line in m.group(1).strip().splitlines():
-            if "=" not in line:
-                continue
-            lid, rest = line.strip().split("=", 1)
-            lid = lid.strip()
-            club_list = by_lid.setdefault(lid, list())
-            for item in rest.split(";"):
-                if not item.strip():
-                    continue
-                names = nth(item.split(","), 0, "").split("|")
-                for nm in names:
-                    if nm.strip():
-                        club_list.append(nm.strip())
-    except Exception as e:
-        print(f"Club DB parse note: {e}")
-    return by_lid
-
-
-def club_in_league(team_name, lid, clubs_by_lid):
-    ig = lid in WOMEN_LIDS
-    for ref in clubs_by_lid.get(lid, ()):
-        if team_sim(team_name, ref, ignore_gender=ig) >= 0.74:
-            return True
-    return False
-
-
-def strict_resolve_league(country_txt, league_txt, home, away, clubs_by_lid):
-    if is_fake_or_esports(home, away, f"{country_txt} {league_txt}"):
-        return None, None
-    c_low = str(country_txt or "").lower().strip()
-    l_low = str(league_txt or "").lower().strip()
-    full_low = f"{c_low} {l_low}".strip()
-    if any(w in full_low for w in ("uefa", "champions league", "europa", "conference league", "copa libertadores", "copa sudamericana", "world cup", "international", "fa cup", "efl cup", "carabao", "copa del rey", "coppa italia", "dfb pokal", "coupe de france")):
-        return None, None
-
-    is_women_ctx = bool(WOMEN_TAG_RE.search(f"{full_low} {home} {away}"))
-
-    for row in LEAGUE_RULES:
-        lid, title, c_pats, l_pats, ex_pats, _, _, is_trunc = row
-        if (lid in WOMEN_LIDS) != is_women_ctx:
-            continue
-        if not any(cp in c_low or cp in full_low for cp in c_pats.split("|")):
-            continue
-        if ex_pats and any(re.search(rf"\b{re.escape(ep)}\b", l_low) for ep in ex_pats.split("|") if ep):
-            continue
-        if not any(lp in l_low for lp in l_pats.split("|")):
-            continue
-        h_ok = club_in_league(home, lid, clubs_by_lid)
-        a_ok = club_in_league(away, lid, clubs_by_lid)
-        if h_ok or a_ok or is_trunc:
-            return lid, title
-
-    for row in LEAGUE_RULES:
-        lid, title = nth(row, 0), nth(row, 1)
-        if (lid in WOMEN_LIDS) != is_women_ctx:
-            continue
-        if club_in_league(home, lid, clubs_by_lid) and club_in_league(away, lid, clubs_by_lid):
-            return lid, title
-    return None, None
-
-
-def fetch_pinnacle(clubs_by_lid):
-    out = list()
-    try:
-        mu_list = fetch_json("https://guest.api.arcadia.pinnacle.com/0.1/sports/29/matchups?withSpecials=false", timeout=11)
-        mk_list = fetch_json("https://guest.api.arcadia.pinnacle.com/0.1/sports/29/markets/straight", timeout=11)
-        mk_map = dict()
-        for mk in (mk_list or ()):
-            if mk.get("period") == 0:
-                mk_map.setdefault(mk.get("matchupId"), list()).append(mk)
-        for mu in (mu_list or ()):
-            if mu.get("type") != "matchup" or mu.get("isLive") or mu.get("parentId") is not None:
-                continue
-            if str(mu.get("units") or "Regular") != "Regular":
-                continue
-            ps = mu.get("participants") or ()
-            hc = next((p for p in ps if p.get("alignment") == "home"), None)
-            ac = next((p for p in ps if p.get("alignment") == "away"), None)
-            if not hc or not ac:
-                continue
-            home, away = str(hc.get("name") or "").strip(), str(ac.get("name") or "").strip()
-            lg_full = str(((mu.get("league") or dict()).get("name")) or "")
-            parts = lg_full.split(" - ", 1)
-            c_txt = nth(parts, 0, "") if len(parts) == 2 else lg_full
-            l_txt = nth(parts, 1, lg_full) if len(parts) == 2 else lg_full
-            lid, lg_name = strict_resolve_league(c_txt, l_txt, home, away, clubs_by_lid)
-            if not lid:
-                continue
-            lines, h1, hd, h2 = list(), None, None, None
-            for mk in mk_map.get(mu.get("id"), ()):
-                prs = mk.get("prices") or ()
-                if mk.get("type") == "total":
-                    ov = next((x for x in prs if x.get("designation") == "over"), None)
-                    un = next((x for x in prs if x.get("designation") == "under"), None)
-                    if ov and un and ov.get("points") is not None:
-                        l_str = valid_goal_line(ov.get("points"))
-                        od, ud = am_to_dec(ov.get("price")), am_to_dec(un.get("price"))
-                        if l_str and od and ud:
-                            lines.append(dict(line=l_str, over=od, under=ud, book="Pinnacle"))
-                elif mk.get("type") == "moneyline":
-                    for x in prs:
-                        dec = am_to_dec(x.get("price"))
-                        if x.get("designation") == "home":
-                            h1 = dec
-                        elif x.get("designation") == "draw":
-                            hd = dec
-                        elif x.get("designation") == "away":
-                            h2 = dec
-            if lines or h1:
-                out.append(dict(
-                    id=f"PIN-{mu.get('id')}", leagueId=lid, league=lg_name,
-                    home=home, away=away, kickoff=mu.get("startTime") or "",
-                    book="Pinnacle" if lines else "Schedule Only", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
-                ))
-    except Exception as e:
-        print(f"Pinnacle note: {e}")
-
-    if ODDS_API_KEY:
-        for row in LEAGUE_RULES:
-            lid, lg_name, _, _, _, _, okey, _ = row
-            if not okey:
-                continue
-            try:
-                evs = fetch_json(f"https://api.the-odds-api.com/v4/sports/{okey}/odds/?apiKey={ODDS_API_KEY}&regions=eu&markets=totals&oddsFormat=decimal", timeout=8)
-                for ev in (evs or ()):
-                    home, away = str(ev.get("home_team") or ""), str(ev.get("away_team") or "")
-                    if is_fake_or_esports(home, away, lg_name):
-                        continue
-                    bms = ev.get("bookmakers") or ()
-                    bm = next((b for b in bms if b.get("key") == "pinnacle"), nth(bms, 0))
-                    if not bm:
-                        continue
-                    lines = list()
-                    for mk in (bm.get("markets") or ()):
-                        outs = mk.get("outcomes") or ()
-                        if mk.get("key") == "totals":
-                            ov = next((o for o in outs if o.get("name") == "Over"), None)
-                            un = next((o for o in outs if o.get("name") == "Under"), None)
-                            if ov and un:
-                                l_str = valid_goal_line(ov.get("point"))
-                                od, ud = float(ov.get("price") or 0), float(un.get("price") or 0)
-                                if l_str and 1.20 <= od <= 6.80 and 1.20 <= ud <= 6.80:
-                                    lines.append(dict(line=l_str, over=round(od, 3), under=round(ud, 3), book=bm.get("title")))
-                    if lines:
-                        out.append(dict(
-                            id=f"OA-{ev.get('id')}", leagueId=lid, league=lg_name,
-                            home=home, away=away, kickoff=ev.get("commence_time") or "",
-                            book=bm.get("title") or "Pinnacle", hadHome=None, hadDraw=None, hadAway=None, lines=lines
-                        ))
-            except Exception as err:
-                if "401" in str(err):
-                    break
-    return out
-
-
-def fetch_kambi(clubs_by_lid):
-    out = list()
-    urls = (
-        "https://eu-offering-api.kambicdn.com/offering/v2018/ubca/listView/football/all/all/all/matches.json?lang=en_GB&market=ZZ&useCombined=true",
-        "https://eu-offering-api.kambicdn.com/offering/v2018/pafse/listView/football/all/all/all/matches.json?lang=en_GB&market=ZZ&useCombined=true",
-    )
-    for u in urls:
-        try:
-            data = fetch_json(u, timeout=12)
-            for it in (data.get("events") or ()):
-                ev = it.get("event") or dict()
-                if str(ev.get("state") or "").upper() == "STARTED":
-                    continue
-                path = ev.get("path") or ()
-                if len(path) < 3:
-                    continue
-                sport_nm = str(nth(path, 0, dict()).get("englishName") or "").lower()
-                country_nm = str(nth(path, 1, dict()).get("englishName") or "")
-                league_nm = " ".join(str(p.get("englishName") or "") for p in islice(path, 2, None))
-                if sport_nm != "football":
-                    continue
-                home, away = str(ev.get("homeName") or "").strip(), str(ev.get("awayName") or "").strip()
-                lid, lg_name = strict_resolve_league(country_nm, league_nm, home, away, clubs_by_lid)
-                if not lid:
-                    continue
-                lines, h1, hd, h2 = list(), None, None, None
-                for bo in (it.get("betOffers") or ()):
-                    bt = str((bo.get("betOfferType") or dict()).get("englishName") or "").lower()
-                    cr = str((bo.get("criterion") or dict()).get("englishLabel") or "").lower().strip()
-                    outs = bo.get("outcomes") or ()
-                    if bt == "over/under" and cr in ("total goals", "total goals - regular time"):
-                        oo, uo, l_str = None, None, None
-                        for oc in outs:
-                            lb = str(oc.get("englishLabel") or oc.get("label") or "").upper()
-                            if oc.get("odds") and oc.get("line") is not None:
-                                l_str = valid_goal_line(float(oc.get("line")) / 1000.0)
-                                dec = round(float(oc.get("odds")) / 1000.0, 3)
-                                if 1.20 <= dec <= 6.80:
-                                    if lb.startswith("OVER"):
-                                        oo = dec
-                                    elif lb.startswith("UNDER"):
-                                        uo = dec
-                        if oo and uo and l_str:
-                            lines.append(dict(line=l_str, over=oo, under=uo, book="Unibet"))
-                    elif bt == "match" and cr in ("full time", "regular time", "1x2"):
-                        for oc in outs:
-                            if oc.get("odds"):
-                                dec = round(float(oc.get("odds")) / 1000.0, 3)
-                                tp = str(oc.get("type") or "")
-                                if tp == "OT_ONE":
-                                    h1 = dec
-                                elif tp == "OT_CROSS":
-                                    hd = dec
-                                elif tp == "OT_TWO":
-                                    h2 = dec
-                if lines or h1:
-                    out.append(dict(
-                        id=f"KMB-{ev.get('id')}", leagueId=lid, league=lg_name,
-                        home=home, away=away, kickoff=ev.get("start") or "",
-                        book="Unibet" if lines else "Schedule Only", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
-                    ))
-            if len(out) >= 15:
-                break
-        except Exception as e:
-            print(f"Kambi note: {e}")
-    return out
-
-
-def fetch_espn_exact_league(args):
-    row, ymd_window = args
-    lid, lg_name, _, _, _, slug, _, _ = row
-    out, st_out = list(), dict()
-    if not slug:
-        return out, st_out
-    is_w = lid in WOMEN_LIDS
-    try:
-        st = fetch_json(f"https://site.api.espn.com/apis/v2/sports/soccer/{slug}/standings", timeout=8)
-        for ch in (st.get("children") or (st,)):
-            for ent in (((ch.get("standings") or dict()).get("entries")) or ()):
-                nm = ((ent.get("team") or dict()).get("displayName") or "").strip()
-                smap = dict((s.get("name"), float(s.get("value") or 0)) for s in (ent.get("stats") or ()) if s.get("name"))
-                gp = smap.get("gamesPlayed") or 0
-                if nm and gp >= 3:
-                    avg = round(((smap.get("pointsFor") or 0) + (smap.get("pointsAgainst") or 0)) / gp, 3)
-                    put(st_out, f"{lid}:{norm_team(nm, is_w)}", dict(raw=nm, lid=lid, gp=int(gp), avg=avg))
+        st_data = fetch_json_url(f"https://site.web.api.espn.com/apis/v2/sports/soccer/{lg}/standings", timeout=7)
+        entries = list()
+        for child in (st_data.get("children") or (st_data,)):
+            entries.extend(((child.get("standings") or dict()).get("entries")) or ())
+        lg_gf, lg_gp, temp = 0.0, 0.0, list()
+        for ent in entries:
+            t_name = ((ent.get("team") or dict()).get("displayName") or "").strip()
+            stats = dict((s.get("name"), s.get("value")) for s in (ent.get("stats") or ()) if s.get("name"))
+            gp = float(stats.get("gamesPlayed") or 0)
+            gf = float(stats.get("pointsFor") or 0)
+            ga = float(stats.get("pointsAgainst") or 0)
+            if t_name and gp >= 3:
+                lg_gf += gf
+                lg_gp += gp
+                temp.append((t_name, gp, gf, ga))
+        lg_avg = (lg_gf / lg_gp) if lg_gp > 0 else 1.35
+        for t_name, gp, gf, ga in temp:
+            put(out, norm_team(t_name), dict(
+                raw=t_name, gp=int(gp),
+                gf=(gp * (gf / gp) + 6.0 * lg_avg) / (gp + 6.0),
+                ga=(gp * (ga / gp) + 6.0 * lg_avg) / (gp + 6.0),
+                lgAvg=lg_avg
+            ))
     except Exception:
         pass
-
-    for q_sfx in ("", f"?dates={ymd_window}"):
-        try:
-            sb = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard{q_sfx}", timeout=8)
-            for ev in (sb.get("events") or ()):
-                comp = nth(ev.get("competitions") or (), 0, dict())
-                state = str(((comp.get("status") or dict()).get("type") or dict()).get("state") or "").lower()
-                if state in ("in", "post"):
-                    continue
-                cs = comp.get("competitors") or ()
-                if len(cs) < 2:
-                    continue
-                hc = next((c for c in cs if c.get("homeAway") == "home"), nth(cs, 0, dict()))
-                ac = next((c for c in cs if c.get("homeAway") == "away"), nth(cs, 1, dict()))
-                home = ((hc.get("team") or dict()).get("displayName") or "").strip()
-                away = ((ac.get("team") or dict()).get("displayName") or "").strip()
-                if not home or not away or is_fake_or_esports(home, away, lg_name):
-                    continue
-                if is_w and not WOMEN_TAG_RE.search(home):
-                    home = f"{home} Women"
-                if is_w and not WOMEN_TAG_RE.search(away):
-                    away = f"{away} Women"
-                od = nth(comp.get("odds") or (), 0, dict())
-                tot = od.get("total") or dict()
-                o_d = am_to_dec(((tot.get("over") or dict()).get("close") or dict()).get("odds") or od.get("overOdds"))
-                u_d = am_to_dec(((tot.get("under") or dict()).get("close") or dict()).get("odds") or od.get("underOdds"))
-                ml = od.get("moneyline") or dict()
-                h1 = am_to_dec(((ml.get("home") or dict()).get("close") or dict()).get("odds") or (od.get("homeTeamOdds") or dict()).get("moneyLine"))
-                h2 = am_to_dec(((ml.get("away") or dict()).get("close") or dict()).get("odds") or (od.get("awayTeamOdds") or dict()).get("moneyLine"))
-                hd = am_to_dec(((ml.get("draw") or dict()).get("close") or dict()).get("odds") or od.get("drawOdds"))
-                lines = list()
-                l_str = valid_goal_line(od.get("overUnder"))
-                if l_str and o_d and u_d:
-                    lines.append(dict(line=l_str, over=o_d, under=u_d, book="DraftKings"))
-                out.append(dict(
-                    id=f"ESP-{ev.get('id')}", leagueId=lid, league=lg_name,
-                    home=home, away=away, kickoff=ev.get("date") or "",
-                    book="DraftKings" if lines else "Schedule Only", hadHome=h1, hadDraw=hd, hadAway=h2, lines=lines
-                ))
-        except Exception:
-            pass
-    return out, st_out
+    return out
 
 
-def parse_ts(s):
+def fetch_espn_single_day(args):
+    lg, ymd = args
+    fx = list()
+    try:
+        sb = fetch_json_url(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={ymd}", timeout=8)
+        lg_obj = nth(sb.get("leagues") or (), 0, dict())
+        lg_title = lg_obj.get("name") or lg.upper()
+        for ev in (sb.get("events") or ()):
+            comp = nth(ev.get("competitions") or (), 0, dict())
+            st_state = str(((comp.get("status") or dict()).get("type") or dict()).get("state") or "").lower()
+            if st_state in ("post", "in"):
+                continue
+            comps = comp.get("competitors") or ()
+            if len(comps) < 2:
+                continue
+            hc = next((c for c in comps if c.get("homeAway") == "home"), nth(comps, 0, dict()))
+            ac = next((c for c in comps if c.get("homeAway") == "away"), nth(comps, 1, dict()))
+            h_name = ((hc.get("team") or dict()).get("displayName") or "").strip()
+            a_name = ((ac.get("team") or dict()).get("displayName") or "").strip()
+            if not h_name or not a_name:
+                continue
+            odds_obj = nth(comp.get("odds") or (), 0, dict())
+            ou_line = float(odds_obj.get("overUnder") or 2.5)
+            tot_obj = odds_obj.get("total") or dict()
+            o_am = ((tot_obj.get("over") or dict()).get("close") or dict()).get("odds") or odds_obj.get("overOdds")
+            u_am = ((tot_obj.get("under") or dict()).get("close") or dict()).get("odds") or odds_obj.get("underOdds")
+            o_dec = american_to_decimal(o_am) or 1.88
+            u_dec = american_to_decimal(u_am) or 1.88
+            ml = odds_obj.get("moneyline") or dict()
+            h_had = american_to_decimal(((ml.get("home") or dict()).get("close") or dict()).get("odds") or (odds_obj.get("homeTeamOdds") or dict()).get("moneyLine"))
+            a_had = american_to_decimal(((ml.get("away") or dict()).get("close") or dict()).get("odds") or (odds_obj.get("awayTeamOdds") or dict()).get("moneyLine"))
+            d_had = american_to_decimal(((ml.get("draw") or dict()).get("close") or dict()).get("odds") or odds_obj.get("drawOdds"))
+            ev_id = str(ev.get("id") or "")
+            fx.append(dict(
+                id=f"GLB-{ev_id}",
+                code=f"GLB-{tail_str(ev_id, 4)}",
+                isGlobalBackfill=True,
+                league=lg_title, leagueEn=lg_title,
+                home=h_name, homeEn=h_name,
+                away=a_name, awayEn=a_name,
+                kickoff=ev.get("date") or "",
+                hadHome=h_had, hadDraw=d_had, hadAway=a_had,
+                lines=list((dict(line=str(ou_line), over=o_dec, under=u_dec, high=o_dec, low=u_dec, isMain=True),)),
+                espnQuote=dict(book="Global Market", line=ou_line, over=o_dec, under=u_dec)
+            ))
+    except Exception:
+        pass
+    return fx
+
+
+def line_sort_key(ln_obj):
+    raw = str(ln_obj.get("line") or "2.5")
+    first_part = nth(raw.split("/"), 0, "2.5")
+    try:
+        dist = abs(float(first_part) - 2.5)
+    except Exception:
+        dist = 9.0
+    return (not ln_obj.get("isMain"), dist)
+
+
+def lookup_rating(name, ratings):
+    k = norm_team(name)
+    if k in ratings:
+        return ratings.get(k)
+    best, best_sc = None, 0.0
+    for r in ratings.values():
+        sc = team_sim(name, r.get("raw"))
+        if sc >= 0.72 and sc > best_sc:
+            best, best_sc = r, sc
+    return best
+
+
+def parse_iso_ts(s):
+    if not s:
+        return None
     try:
         return datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
     except Exception:
         return None
 
 
-def main():
+async def main():
     os.makedirs("data", exist_ok=True)
-    clubs_by_lid = load_embedded_clubs()
+    old_map = dict()
+    if os.path.exists(OUTPUT_PATH):
+        try:
+            with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+                for m in json.load(f).get("matches", ()):
+                    put(old_map, str(m.get("id")), m)
+        except Exception:
+            pass
+
+    store = dict()
+    fetch_direct_hkjc(store)
+    print(f"Direct + SDK HKJC count: {len(store)}")
+    if len(store) < 65:
+        await fetch_playwright_hkjc(store)
+        print(f"After Playwright HKJC count: {len(store)}")
+
     now_utc = datetime.now(timezone.utc)
-    now_ts = now_utc.timestamp()
-    tmr_ymd = (now_utc + timedelta(days=2)).strftime("%Y%m%d")
+    single_dates = list((now_utc + timedelta(days=d)).strftime("%Y%m%d") for d in (-1, 0, 1, 2, 3))
 
-    pin_fx = fetch_pinnacle(clubs_by_lid)
-    kmb_fx = fetch_kambi(clubs_by_lid)
-
-    esp_fx, live_st = list(), dict()
+    ratings = dict()
+    espn_fx = list()
     with ThreadPoolExecutor(max_workers=12) as pool:
-        for fx_l, st_l in pool.map(fetch_espn_exact_league, list((r, tmr_ymd) for r in LEAGUE_RULES)):
-            esp_fx.extend(fx_l)
-            live_st.update(st_l)
+        for r_l in pool.map(fetch_espn_standings, ESPN_LEAGUES):
+            ratings.update(r_l)
+        tasks = list((lg, ymd) for lg in ESPN_LEAGUES for ymd in single_dates)
+        for fx_l in pool.map(fetch_espn_single_day, tasks):
+            espn_fx.extend(fx_l)
 
-    merged = list()
-    for batch in (pin_fx, kmb_fx, esp_fx):
-        for cand in batch:
-            c_ts = parse_ts(cand.get("kickoff"))
-            if not c_ts or c_ts <= now_ts:
-                continue
-            lid = cand.get("leagueId")
-            ig = lid in WOMEN_LIDS
-            clean_l = list()
-            seen_l = set()
-            for ln in (cand.get("lines") or ()):
-                ls = valid_goal_line(ln.get("line"))
-                if ls and ls not in seen_l:
-                    seen_l.add(ls)
-                    put(ln, "line", ls)
-                    clean_l.append(ln)
-            clean_l.sort(key=lambda x: float(x.get("line")))
-            put(cand, "lines", clean_l)
-            if not clean_l and cand.get("book") != "Schedule Only":
-                put(cand, "book", "Schedule Only")
+    matches = list()
+    for rec in store.values():
+        if not rec.get("lines") and not rec.get("hadHome"):
+            continue
+        if rec.get("kickoff"):
+            try:
+                ko = datetime.fromisoformat(str(rec.get("kickoff")).replace("Z", "+00:00"))
+                if ko < now_utc - timedelta(minutes=5):
+                    continue
+            except Exception:
+                pass
+        if rec.get("lines"):
+            rec.get("lines").sort(key=line_sort_key)
+            main_ln = nth(rec.get("lines"), 0)
+            put(rec, "line", main_ln.get("line"))
+            put(rec, "oddsHigh", main_ln.get("over"))
+            put(rec, "oddsLow", main_ln.get("under"))
+        else:
+            put(rec, "line", "2.5")
+            put(rec, "oddsHigh", None)
+            put(rec, "oddsLow", None)
+        matches.append(rec)
 
-            hit = None
-            for ex in merged:
-                e_ts = parse_ts(ex.get("kickoff"))
-                if ex.get("leagueId") == lid and e_ts and abs(e_ts - c_ts) <= 43200:
-                    if team_sim(ex.get("home"), cand.get("home"), ig) >= 0.70 and team_sim(ex.get("away"), cand.get("away"), ig) >= 0.70:
-                        hit = ex
-                        break
-            if not hit:
-                merged.append(cand)
-            else:
-                lmap = dict((ln.get("line"), ln) for ln in (hit.get("lines") or ()))
-                for ln in clean_l:
-                    if ln.get("line") not in lmap:
-                        put(lmap, ln.get("line"), ln)
-                sorted_l = sorted(lmap.values(), key=lambda x: float(x.get("line")))
-                put(hit, "lines", sorted_l)
-                if not hit.get("hadHome") and cand.get("hadHome"):
-                    put(hit, "hadHome", cand.get("hadHome"))
-                    put(hit, "hadDraw", cand.get("hadDraw"))
-                    put(hit, "hadAway", cand.get("hadAway"))
-                if hit.get("book") == "Schedule Only" and sorted_l:
-                    put(hit, "book", cand.get("book"))
+    seen_espn = set()
+    for ef in espn_fx:
+        ef_id = ef.get("id")
+        if ef_id in seen_espn:
+            continue
+        seen_espn.add(ef_id)
+        e_ts = parse_iso_ts(ef.get("kickoff"))
+        if not e_ts or e_ts < now_utc.timestamp():
+            continue
+        matched_hkjc = None
+        for hm in matches:
+            m_ts = parse_iso_ts(hm.get("kickoff"))
+            if m_ts and abs(m_ts - e_ts) <= 43200:
+                if team_sim(hm.get("home"), ef.get("home")) >= 0.68 and team_sim(hm.get("away"), ef.get("away")) >= 0.68:
+                    matched_hkjc = hm
+                    break
+        if matched_hkjc:
+            put(matched_hkjc, "sharpQuotes", list((ef.get("espnQuote"),)))
+            if not matched_hkjc.get("hadHome") and ef.get("hadHome"):
+                put(matched_hkjc, "hadHome", ef.get("hadHome"))
+                put(matched_hkjc, "hadDraw", ef.get("hadDraw"))
+                put(matched_hkjc, "hadAway", ef.get("hadAway"))
+        elif len(matches) < 75:
+            main_l = nth(ef.get("lines"), 0)
+            put(ef, "line", main_l.get("line"))
+            put(ef, "oddsHigh", main_l.get("over"))
+            put(ef, "oddsLow", main_l.get("under"))
+            put(ef, "sharpQuotes", list((ef.get("espnQuote"),)))
+            matches.append(ef)
 
-    merged.sort(key=lambda x: parse_ts(x.get("kickoff")) or 9e15)
-    doc = dict(version="44.1-unified-nonint", updatedAt=now_utc.isoformat(), count=len(merged), liveStandings=live_st, matches=merged)
+    if not matches:
+        print("0 matches available; keeping existing JSON.")
+        return
+
+    now_iso = now_utc.isoformat()
+    day_counts = dict()
+    for m in matches:
+        prev = old_map.get(str(m.get("id")))
+        put(m, "openLine", prev.get("openLine", m.get("line")) if (prev and prev.get("openHigh")) else m.get("line"))
+        put(m, "openHigh", prev.get("openHigh", m.get("oddsHigh")) if (prev and prev.get("openHigh")) else m.get("oddsHigh"))
+        put(m, "openLow", prev.get("openLow", m.get("oddsLow")) if (prev and prev.get("openLow")) else m.get("oddsLow"))
+        put(m, "updatedAt", now_iso)
+        d_key = take_str(m.get("kickoff") or "TBD", 10)
+        put(day_counts, d_key, day_counts.get(d_key, 0) + 1)
+
+        rh, ra = lookup_rating(m.get("home"), ratings), lookup_rating(m.get("away"), ratings)
+        if rh and ra:
+            lg_avg = 0.5 * (rh.get("lgAvg") + ra.get("lgAvg"))
+            lam = 1.07 * (rh.get("gf") * ra.get("ga")) / max(0.6, lg_avg) + 0.93 * (ra.get("gf") * rh.get("ga")) / max(0.6, lg_avg)
+            val = round(max(1.15, min(4.75, lam)), 3)
+            put(m, "formGoals", val)
+            put(m, "xgTotal", val)
+            put(m, "gamesPlayed", min(rh.get("gp"), ra.get("gp")))
+
+    matches.sort(key=lambda x: str(x.get("kickoff") or "9999"))
+    out_doc = dict(version="38.0-en", updatedAt=now_iso, count=len(matches), matches=matches)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False)
-    print(f"v44.1 saved {len(merged)} unified verified matches (non-integer 2.25-4.5 only)")
+        json.dump(out_doc, f, ensure_ascii=False, indent=2)
+    print(f"Saved {len(matches)} matches across dates: {day_counts}")
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
