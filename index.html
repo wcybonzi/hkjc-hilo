@@ -3,1141 +3,647 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>945-Team Over/Under Quant Advisor v44.0</title>
-  <style>
-    :root { --bg:#080f1d; --card:#111b2e; --in:#0b1322; --bd:#233453; --txt:#f8fafc; --mut:#94a3b8; --acc:#38bdf8; --grn:#22c55e; --amb:#f59e0b; --red:#f87171; }
-    * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--txt); padding:14px; }
-    .wrap { max-width:1280px; margin:0 auto; }
-    header { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:14px 16px; margin-bottom:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
-    h1 { margin:0; font-size:1.15rem; color:var(--acc); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .ver { background:rgba(34,197,94,0.18); color:var(--grn); border:1px solid rgba(34,197,94,0.4); font-size:0.71rem; padding:2px 9px; border-radius:999px; font-weight:700; }
-    .sub { font-size:0.76rem; color:var(--mut); margin-top:4px; }
-    .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-    input, select, button { background:var(--in); color:var(--txt); border:1px solid var(--bd); border-radius:7px; padding:7px 11px; font-size:0.79rem; }
-    button { background:#2563eb; border:none; font-weight:600; cursor:pointer; }
-    button.sec { background:#334155; }
-    button.grn { background:#16a34a; }
-    button.sm { padding:4px 8px; font-size:0.71rem; border-radius:5px; }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-bottom:14px; }
-    .kpi { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:9px 12px; }
-    .kpi .l { font-size:0.7rem; color:var(--mut); }
-    .kpi .v { font-size:1.05rem; font-weight:700; margin-top:2px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(370px,1fr)); gap:12px; }
-    .card { background:var(--card); border:1px solid var(--bd); border-radius:11px; padding:13px; display:flex; flex-direction:column; gap:8px; }
-    .card.bet { border-color:var(--grn); box-shadow:0 0 0 1px rgba(34,197,94,0.3); }
-    .card.lean { border-color:var(--amb); }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .tag { font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(56,189,248,0.16); color:#7dd3fc; }
-    .tag.pin { background:rgba(34,197,94,0.18); color:#86efac; }
-    .tag.usr { background:rgba(245,158,11,0.2); color:#fcd34d; }
-    .ko { font-size:0.72rem; color:#e2e8f0; background:var(--in); padding:2px 7px; border-radius:4px; font-family:monospace; }
-    .tms { font-size:0.98rem; font-weight:700; }
-    .meta { font-size:0.72rem; color:var(--mut); display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
-    table { width:100%; border-collapse:collapse; background:var(--in); border-radius:7px; overflow:hidden; font-size:0.74rem; }
-    th { text-align:left; color:var(--mut); padding:5px 7px; border-bottom:1px solid #1e293b; font-size:0.68rem; }
-    td { padding:5px 7px; border-bottom:1px solid rgba(51,65,85,0.35); }
-    tr.best { background:rgba(34,197,94,0.12); font-weight:600; }
-    .fbox { background:var(--in); border-radius:6px; padding:6px 9px; font-size:0.71rem; color:#cbd5e1; line-height:1.42; }
-    .calc-box { background:#0d172a; border:1px dashed #334e7b; border-radius:8px; padding:8px 9px; display:none; flex-direction:column; gap:6px; }
-    .calc-box.open { display:flex; }
-    .calc-inputs { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
-    .calc-inputs select { padding:4px 6px; font-size:0.73rem; }
-    .calc-inputs input { width:76px; padding:4px 6px; font-size:0.74rem; }
-    .verdict { font-size:0.72rem; padding:6px 8px; border-radius:6px; background:var(--in); border:1px solid var(--bd); line-height:1.45; }
-    .rec { padding:7px 10px; border-radius:7px; font-size:0.75rem; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:6px; }
-    .rec.bet { background:rgba(34,197,94,0.18); color:#4ade80; border:1px solid rgba(34,197,94,0.4); }
-    .rec.lean { background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); }
-    .rec.pass { background:rgba(148,163,184,0.1); color:var(--mut); font-weight:500; }
-    dialog { background:var(--card); color:var(--txt); border:1px solid #475569; border-radius:11px; max-width:470px; width:94%; padding:16px; }
-    dialog::backdrop { background:rgba(0,0,0,0.74); }
-  </style>
+  <title>HKJC HiLo Quantitative Math Engine v38.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>945-Team Verified Over/Under Advisor <span class="ver">v44.0 LIVE ODDS CALCULATOR · NON-INTEGER 2.25–4.5</span></h1>
-      <div class="sub" id="statusBar">Loading verified real-football fixtures &amp; non-integer 2.25–4.5 lines across L01–L57...</div>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="grn" onclick="openCustomCalcModal()">&#9889; Custom Match Calculator</button>
-      <button class="sec" onclick="openApiKeyModal()">Optional API Key</button>
-      <button onclick="syncAll()">Refresh Now</button>
-    </div>
-  </header>
-
-  <div class="bar">
-    <select id="lgFilter" onchange="renderBoard()"><option value="ALL">All Verified Competitions (L01–L57)</option></select>
-    <select id="dayFilter" onchange="renderBoard()"><option value="ALL">All Upcoming Dates</option></select>
-    <select id="pickFilter" onchange="renderBoard()">
-      <option value="ALL">Show All Verified Matches</option>
-      <option value="ODDS">Matches With Live Non-Integer Odds</option>
-      <option value="ACTION">Recommended + Value Leans (A+ / A / B)</option>
-      <option value="BET">High-Conviction +EV Bets Only (A+ / A)</option>
-    </select>
-    <select id="sortFilter" onchange="renderBoard()">
-      <option value="TIME">Sort: Kickoff Time</option>
-      <option value="EV">Sort: Highest Net EV%</option>
-      <option value="PROB">Sort: Highest Over 2.5 Prob%</option>
-    </select>
-    <input id="searchBox" placeholder="Search team, alias, league (L01–L57)..." oninput="renderBoard()" style="flex:1; min-width:180px;" />
-  </div>
-
-  <div class="kpis" id="kpiBar"></div>
-  <div class="grid" id="boardGrid"></div>
-</div>
-
-<dialog id="customModal">
-  <h3 style="margin:0 0 8px 0; color:var(--acc);">&#9889; Instant Match &amp; Live Odds Calculator</h3>
-  <p style="margin:0 0 10px 0; font-size:0.74rem; color:var(--mut);">Select any L01–L57 competition and teams, then type your current bookmaker odds to check instant EV% and Fair Odds (integers 2, 3, 4 excluded).</p>
-  <div style="display:flex; flex-direction:column; gap:8px;">
-    <select id="cmLg" onchange="refreshClubDatalist(); updateCustomPreview();"></select>
-    <datalist id="clubSuggestions"></datalist>
-    <div style="display:flex; gap:6px;">
-      <input id="cmHome" list="clubSuggestions" placeholder="Home Team (e.g. Arsenal)" oninput="updateCustomPreview()" style="flex:1;" />
-      <input id="cmAway" list="clubSuggestions" placeholder="Away Team (e.g. Chelsea)" oninput="updateCustomPreview()" style="flex:1;" />
-    </div>
-    <div style="display:flex; gap:6px;">
-      <select id="cmLine" onchange="updateCustomPreview()" style="flex:1.15;">
-        <option value="2.25">Line 2.25 (2/2.5)</option>
-        <option value="2.5" selected>Line 2.5</option>
-        <option value="2.75">Line 2.75 (2.5/3)</option>
-        <option value="3.25">Line 3.25 (3/3.5)</option>
-        <option value="3.5">Line 3.5</option>
-        <option value="3.75">Line 3.75 (3.5/4)</option>
-        <option value="4.25">Line 4.25 (4/4.5)</option>
-        <option value="4.5">Line 4.5</option>
-      </select>
-      <input id="cmOver" type="number" step="0.01" placeholder="Over Odds" oninput="updateCustomPreview()" style="flex:1;" />
-      <input id="cmUnder" type="number" step="0.01" placeholder="Under Odds" oninput="updateCustomPreview()" style="flex:1;" />
-    </div>
-    <div style="display:flex; gap:6px;">
-      <input id="cmH1" type="number" step="0.01" placeholder="1X2 H (opt)" oninput="updateCustomPreview()" style="flex:1;" />
-      <input id="cmHd" type="number" step="0.01" placeholder="1X2 D (opt)" oninput="updateCustomPreview()" style="flex:1;" />
-      <input id="cmH2" type="number" step="0.01" placeholder="1X2 A (opt)" oninput="updateCustomPreview()" style="flex:1;" />
-    </div>
-    <div class="verdict" id="cmResult">Enter Home &amp; Away teams above to run the 945-team model.</div>
-    <div style="display:flex; justify-content:space-between; gap:8px; margin-top:4px;">
-      <button class="sec sm" onclick="clearAllManualData()">Clear All Pinned Odds</button>
-      <div style="display:flex; gap:6px;">
-        <button class="sec" onclick="document.getElementById('customModal').close()">Close</button>
-        <button class="grn" onclick="pinCustomMatchToBoard()">Pin Match to Board</button>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <header class="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-5 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">v38.0 MATH ENGINE</span>
+            <span id="syncBadge" class="px-2.5 py-0.5 text-xs rounded-full bg-slate-800 text-slate-300">Loading schedule...</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-2 text-white">HKJC Over/Under Quantitative Advisor</h1>
+          <p class="text-xs text-slate-400 mt-0.5">4-Factor Dixon-Coles + NB2 + 1X2 Cross-Pool Poisson Inversion + Empirical Bayes GF×GA</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="dayFilter" class="bg-slate-800 border border-slate-700 text-xs rounded-lg px-3 py-2 text-slate-200">
+            <option value="ALL">All Dates (Full Schedule)</option>
+          </select>
+          <select id="recFilter" class="bg-slate-800 border border-slate-700 text-xs rounded-lg px-3 py-2 text-slate-200">
+            <option value="ALL">Show All Matches</option>
+            <option value="REC">Recommended +EV Only</option>
+          </select>
+          <button id="refreshBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">Refresh Live</button>
+        </div>
       </div>
-    </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-800 text-center">
+        <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+          <div class="text-xs text-slate-400">Upcoming Matches</div>
+          <div id="statTotal" class="text-lg font-bold text-white mt-0.5">-</div>
+        </div>
+        <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+          <div class="text-xs text-slate-400">After 20:00 Tonight</div>
+          <div id="statLate" class="text-lg font-bold text-sky-400 mt-0.5">-</div>
+        </div>
+        <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+          <div class="text-xs text-slate-400">Recommended (+EV)</div>
+          <div id="statRec" class="text-lg font-bold text-emerald-400 mt-0.5">-</div>
+        </div>
+        <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+          <div class="text-xs text-slate-400">Latest Fixture HKT</div>
+          <div id="statLatestKo" class="text-sm font-bold text-amber-300 mt-1">-</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="matchGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
   </div>
-</dialog>
 
-<dialog id="apiModal">
-  <h3 style="margin-top:0">Optional: Browser Odds API Key</h3>
-  <p style="font-size:0.76rem;color:var(--mut)">Leave blank if your monthly free credits are used—Unibet, DraftKings/ESPN, cloud Pinnacle, and the manual live calculator run 100% free with no key.</p>
-  <input id="apiKeyInput" placeholder="Leave empty if out of credits..." style="width:100%;margin-bottom:12px;" />
-  <div style="display:flex;justify-content:flex-end;gap:8px;">
-    <button class="sec" onclick="document.getElementById('apiKeyInput').value=''; saveApiKey();">Clear Key</button>
-    <button class="sec" onclick="document.getElementById('apiModal').close()">Cancel</button>
-    <button onclick="saveApiKey()">Save</button>
-  </div>
-</dialog>
+  <script>
+    const LIVE_LEAGUES = Array.of(
+      "eng.1", "esp.1", "ger.1", "ita.1", "fra.1", "eng.2", "ger.2", "esp.2",
+      "ita.2", "ned.1", "por.1", "sco.1", "bel.1", "tur.1", "jpn.1", "aus.1",
+      "usa.1", "mex.1", "bra.1", "arg.1", "ksa.1", "uefa.champions", "uefa.europa"
+    );
 
-<script>
-const NON_INT_LINES = Array.of(
-  { val:"2.25", label:"2.25 (2/2.5)" },
-  { val:"2.5",  label:"2.5" },
-  { val:"2.75", label:"2.75 (2.5/3)" },
-  { val:"3.25", label:"3.25 (3/3.5)" },
-  { val:"3.5",  label:"3.5" },
-  { val:"3.75", label:"3.75 (3.5/4)" },
-  { val:"4.25", label:"4.25 (4/4.5)" },
-  { val:"4.5",  label:"4.5" }
-);
-const ALLOWED_SET = new Set(NON_INT_LINES.map(x => Number(x.val)));
-
-const LEAGUES_57 = Array.of(
-  Array.of("L01","English Premier League",false,2.75,2.07,0.93,0.77,0.50,0.33,0.16,"eng.1","soccer_epl","england|english","premier league|epl","2|u18|u21|u23|women|wsl|national|northern|southern|isthmian|cup|trophy"),
-  Array.of("L02","EFL Championship",true,2.82,2.53,0.94,0.77,0.56,0.34,0.15,"eng.2","soccer_efl_champ","england|english","championship","u21|u23|women|scottish|usl|cup|trophy"),
-  Array.of("L03","EFL League One",true,2.80,2.39,0.93,0.81,0.55,0.31,0.15,"eng.3","soccer_england_league1","england|english","league one|league 1","u21|women|scottish|china|thai|french|cup|trophy"),
-  Array.of("L04","EFL League Two",true,2.74,2.44,0.92,0.79,0.51,0.31,0.16,"eng.4","soccer_england_league2","england|english","league two|league 2","u21|women|scottish|greek|greece|french|cup|trophy"),
-  Array.of("L05","Women's Super League",false,3.07,1.73,0.92,0.75,0.56,0.36,0.25,"eng.w.1","","england|english","super league|wsl","men|amateur|championship|cup"),
-  Array.of("L06","A-League Men",false,2.76,2.00,0.85,0.82,0.61,0.27,0.12,"aus.1","soccer_australia_aleague","australia|australian","a-league|a league","women|w-league|youth|npl"),
-  Array.of("L07","A-League Women",false,2.27,0.83,0.93,0.64,0.32,0.25,0.13,"aus.w.1","","australia|australian","a-league women|w-league|ninja a-league","youth|npl"),
-  Array.of("L08","NPL New South Wales",false,2.83,2.34,0.93,0.76,0.55,0.32,0.17,"","","australia|australian","npl new south wales|new south wales npl|nsw npl|npl nsw","women|u20|2"),
-  Array.of("L09","NPL Victoria",false,2.97,2.30,0.92,0.78,0.56,0.35,0.20,"","","australia|australian","npl victoria|victoria npl|npl vic","women|u20|2"),
-  Array.of("L10","NPL Queensland",false,3.66,2.95,0.96,0.89,0.76,0.53,0.27,"","","australia|australian","npl queensland|queensland npl|npl qld","women|u20|2"),
-  Array.of("L11","J1 League",false,2.80,2.28,0.92,0.76,0.54,0.34,0.16,"jpn.1","soccer_japan_j_league","japan|japanese","j1 league|j.league|j-league|j league 1","j2|j3|women|we league|cup"),
-  Array.of("L12","J2 League",false,2.60,2.00,0.94,0.73,0.50,0.26,0.12,"jpn.2","","japan|japanese","j2 league|j.league 2|j league 2","j1|j3|women|cup"),
-  Array.of("L13","WE League",false,2.66,1.90,0.93,0.70,0.51,0.29,0.17,"","","japan|japanese","we league","cup"),
-  Array.of("L14","K League 1",false,2.55,2.24,0.90,0.73,0.48,0.25,0.13,"kor.1","soccer_korea_kleague1","korea|south korea","k league 1|k-league 1","k league 2|k-league 2|women|cup"),
-  Array.of("L15","K League 2",false,2.73,2.25,0.92,0.75,0.52,0.33,0.15,"","","korea|south korea","k league 2|k-league 2","women|cup"),
-  Array.of("L16","La Liga",false,3.01,2.07,0.90,0.78,0.58,0.35,0.22,"esp.1","soccer_spain_la_liga","spain|spanish","la liga|laliga|primera division","2|segunda|hypermotion|women|femenina|liga f|rfef|cup"),
-  Array.of("L17","Segunda Division",true,2.68,2.06,0.93,0.76,0.50,0.31,0.15,"esp.2","soccer_spain_segunda_division","spain|spanish","segunda division|laliga 2|la liga 2|hypermotion","rfef|federacion|women|b"),
-  Array.of("L18","Liga F",false,3.03,2.36,0.93,0.75,0.58,0.41,0.21,"esp.w.1","","spain|spanish","liga f|primera division femenina|femenina","2|cup"),
-  Array.of("L19","Serie A",false,3.13,2.15,0.96,0.82,0.59,0.35,0.19,"ita.1","soccer_italy_serie_a","italy|italian","serie a","serie b|serie c|women|femminile|primavera|cup|coppa"),
-  Array.of("L20","Bundesliga",false,3.49,2.17,0.92,0.81,0.69,0.50,0.28,"ger.1","soccer_germany_bundesliga","germany|german","bundesliga|1. bundesliga","2. bundesliga|bundesliga 2|3. liga|women|frauen|junior|u19|austria"),
-  Array.of("L21","2. Bundesliga",false,2.94,2.07,0.93,0.77,0.59,0.33,0.15,"ger.2","soccer_germany_bundesliga2","germany|german","2. bundesliga|bundesliga 2","women|frauen|austria"),
-  Array.of("L22","Ligue 1",false,2.96,1.77,0.93,0.80,0.56,0.35,0.17,"fra.1","soccer_france_ligue_one","france|french","ligue 1","ligue 2|feminine|women|u19|cup|coupe"),
-  Array.of("L23","Ligue 2",false,2.73,1.93,0.91,0.71,0.49,0.30,0.19,"fra.2","soccer_france_ligue_two","france|french","ligue 2","women|feminine|cup|coupe"),
-  Array.of("L24","Liga MX",false,2.97,2.50,0.95,0.81,0.53,0.33,0.21,"mex.1","soccer_mexico_ligamx","mexico|mexican","liga mx|primera division","expansion|femenil|women|u23|u20|cup"),
-  Array.of("L25","Liga de Expansion MX",false,3.14,2.35,0.93,0.83,0.60,0.42,0.22,"mex.2","","mexico|mexican","expansion mx|liga de expansion","women|femenil"),
-  Array.of("L26","Major League Soccer",true,3.16,3.08,0.95,0.86,0.67,0.44,0.26,"usa.1","soccer_usa_mls","usa|united states","major league soccer|mls","next pro|usl|women|nwsl|cup"),
-  Array.of("L27","USL Championship",true,2.80,2.41,0.92,0.77,0.53,0.35,0.19,"usa.usl.1","","usa|united states","usl championship","league one|league two|women|super league"),
-  Array.of("L28","Thai League 1",false,3.11,1.89,0.94,0.82,0.65,0.36,0.24,"tha.1","","thailand|thai","thai league 1|thai league","2|3|cup|women"),
-  Array.of("L29","Qatar Stars League",false,3.56,2.83,0.90,0.85,0.72,0.53,0.32,"","","qatar|qatari","stars league","cup|2|reserve"),
-  Array.of("L30","QSL Cup",false,2.31,1.50,0.86,0.68,0.45,0.26,0.12,"","","qatar|qatari","stars cup|qsl cup|ooredoo cup","league"),
-  Array.of("L31","Saudi Pro League",false,3.02,2.14,0.91,0.77,0.57,0.38,0.23,"ksa.1","soccer_saudi_arabia_pro_league","saudi","pro league|professional league|roshan","division 1|first division|women|youth|cup"),
-  Array.of("L32","UAE Pro League",false,3.18,2.33,0.95,0.85,0.60,0.35,0.22,"","","uae|united arab emirates","pro league|arabian gulf league|adnoc","cup|division 1|u21|u23"),
-  Array.of("L33","UAE League Cup",false,2.78,1.50,0.90,0.74,0.53,0.32,0.17,"","","uae|united arab emirates","league cup|adib cup|arabian gulf cup","pro league"),
-  Array.of("L34","Veikkausliiga",false,2.61,2.19,0.92,0.73,0.45,0.26,0.15,"fin.1","soccer_finland_veikkausliiga","finland|finnish","veikkausliiga","ykkonen|ykkosliiga|women|cup"),
-  Array.of("L35","Eliteserien",false,3.44,2.83,0.96,0.88,0.66,0.42,0.25,"nor.1","soccer_norway_eliteserien","norway|norwegian","eliteserien","obos|1. divisjon|toppserien|women|cup"),
-  Array.of("L36","Allsvenskan",false,2.81,2.33,0.93,0.78,0.53,0.28,0.15,"swe.1","soccer_sweden_allsvenskan","sweden|swedish","allsvenskan","superettan|damallsvenskan|women|u21|cup"),
-  Array.of("L37","Damallsvenskan",false,2.98,2.15,0.97,0.80,0.55,0.28,0.19,"","","sweden|swedish","damallsvenskan","elitettan|cup"),
-  Array.of("L38","Russian Premier League",false,2.71,2.06,0.92,0.79,0.53,0.28,0.13,"rus.1","","russia|russian","premier league|premier liga","first league|fnl|youth|women|cup"),
-  Array.of("L39","Argentine Primera",true,2.19,2.09,0.90,0.70,0.41,0.20,0.07,"arg.1","soccer_argentina_primera_division","argentina|argentine","liga profesional|primera division","nacional|metro|b|c|reserve|women|femenino|cup|copa"),
-  Array.of("L40","Argentina Femenino",false,2.45,1.90,0.90,0.67,0.43,0.25,0.12,"","","argentina|argentine","femenino|primera a women","reserve|b"),
-  Array.of("L41","Brasileirao Serie A",false,2.66,2.29,0.94,0.77,0.52,0.25,0.13,"bra.1","soccer_brazil_campeonato","brazil|brazilian","serie a|brasileirao","serie b|serie c|serie d|paulista|carioca|gaucho|mineiro|women|feminino|u20|cup|copa"),
-  Array.of("L42","Brasileirao Serie B",false,2.34,1.76,0.92,0.70,0.44,0.18,0.07,"bra.2","soccer_brazil_serie_b","brazil|brazilian","serie b","paulista|carioca|women|u20"),
-  Array.of("L43","Campeonato Paulista",false,2.33,1.62,0.94,0.68,0.40,0.17,0.07,"bra.camp.paulista","","brazil|brazilian","paulista","a2|a3|women|feminino|u20|cup"),
-  Array.of("L44","Brasileirao Feminino",false,2.56,1.82,0.90,0.74,0.50,0.26,0.11,"","","brazil|brazilian","brasileiro feminino|serie a1 women|feminino a1","a2|a3|paulista|u20"),
-  Array.of("L45","Eredivisie",false,3.75,2.87,0.98,0.87,0.70,0.56,0.34,"ned.1","soccer_netherlands_eredivisie","netherlands|dutch|holland","eredivisie","eerste|women|vrouwen|cup|beker"),
-  Array.of("L46","Eerste Divisie",false,3.58,2.44,0.98,0.87,0.68,0.44,0.29,"ned.2","","netherlands|dutch|holland","eerste divisie|keuken kampioen","women|cup"),
-  Array.of("L47","Primeira Liga",false,2.68,1.85,0.93,0.74,0.54,0.34,0.10,"por.1","soccer_portugal_primeira_liga","portugal|portuguese","primeira liga|liga portugal","2|segunda|liga 3|revelacao|u23|women|cup|taca"),
-  Array.of("L48","Scottish Premiership",false,3.15,2.53,0.97,0.81,0.64,0.35,0.18,"sco.1","soccer_spl","scotland|scottish","premiership|premier league","championship|league one|league two|women|cup"),
-  Array.of("L49","Belgian Pro League",false,3.13,2.15,0.95,0.78,0.62,0.38,0.20,"bel.1","soccer_belgium_first_div","belgium|belgian","pro league|first division a|jupiler","challenger|1b|women|u21|cup"),
-  Array.of("L50","Chilean Primera",false,2.82,2.23,0.94,0.73,0.55,0.30,0.17,"chi.1","soccer_chile_campeonato","chile|chilean","primera division|liga de primera","primera b|segunda|cup|copa|women"),
-  Array.of("L51","Copa Chile",false,2.40,0.50,0.90,0.75,0.35,0.21,0.08,"","","chile|chilean","copa chile","primera division"),
-  Array.of("L52","Uruguayan Primera",false,2.36,2.14,0.92,0.69,0.43,0.21,0.08,"uru.1","","uruguay|uruguayan","primera division|liga auf","segunda|reserve|women|cup"),
-  Array.of("L53","Austrian Bundesliga",false,3.26,2.73,0.96,0.84,0.64,0.36,0.23,"aut.1","soccer_austria_bundesliga","austria|austrian","bundesliga","2. liga|erste|women|cup"),
-  Array.of("L54","Swiss Super League",false,3.59,2.31,0.94,0.86,0.70,0.49,0.30,"sui.1","soccer_switzerland_superleague","switzerland|swiss","super league","challenge|women|cup"),
-  Array.of("L55","Danish Superliga",false,3.02,2.56,0.93,0.82,0.57,0.38,0.19,"den.1","soccer_denmark_superliga","denmark|danish","superliga|superligaen","1st division|1. division|women|cup"),
-  Array.of("L56","Egyptian Premier League",false,2.20,1.33,0.90,0.72,0.36,0.13,0.08,"","","egypt|egyptian","premier league","second|2|cup|women"),
-  Array.of("L57","South African Premiership",false,2.25,1.18,0.87,0.67,0.38,0.22,0.12,"rsa.1","","south africa|south african","premiership|premier soccer league|psl|betway","first division|motsepe|diski|cup|women")
-);
-
-const TEAM_DB_RAW = `
-L01=Crystal Palace|Palace,14,3.79,13,13,10,9,7;Chelsea,14,3.64,14,13,10,6,5;Manchester Utd|Man United,14,3.43,14,13,8,6,2;Ipswich|Ipswich Town,14,3.29,14,13,9,5,3;Aston Villa|Villa,14,3.14,12,10,9,6,3;Manchester City|Man City,14,3.14,14,11,8,5,3;Coventry|Coventry City,14,3.07,14,10,9,7,3;Brentford,14,2.79,14,14,7,4,0;Newcastle|Newcastle United,14,2.71,14,10,7,5,2;Bournemouth,14,2.64,13,12,7,3,1;Brighton|Brighton Hove Albion,14,2.57,12,10,5,4,3;Liverpool,14,2.57,13,11,8,4,0;Everton,14,2.50,13,11,6,5,0;Fulham,14,2.36,13,10,5,3,2;Hull City|Hull,14,2.36,13,10,5,4,1;Arsenal,14,2.29,14,10,6,2,0;Leeds|Leeds United,14,2.21,12,10,5,2,2;Nottingham Forest|Nottm Forest,14,2.21,12,9,5,4,1;Sunderland,14,2.21,12,9,4,2,1;Tottenham|Tottenham Hotspur|Spurs,14,2.07,12,11,3,2,1
-L02=Cardiff|Cardiff City,19,3.63,19,17,14,9,4;West Ham|West Ham United,19,3.47,19,16,12,9,6;Bolton|Bolton Wanderers,19,3.42,17,14,13,11,6;Norwich|Norwich City,19,3.42,19,16,13,8,5;Burnley,19,3.26,18,17,11,9,3;Middlesbrough|Boro,19,3.05,18,16,11,7,3;Millwall,19,3.05,19,15,14,7,2;Swansea|Swansea City,19,2.95,17,15,14,7,2;Blackburn|Blackburn Rovers,19,2.89,18,15,14,7,1;Southampton,19,2.89,18,15,9,7,5;Wolves|Wolverhampton Wanderers,19,2.89,18,14,12,7,3;Birmingham|Birmingham City,19,2.84,18,15,13,6,1;Preston|Preston North End,19,2.79,19,15,10,7,2;Bristol City,19,2.68,18,13,9,6,4;Derby|Derby County,19,2.68,18,16,10,5,2;Lincoln City|Lincoln,19,2.68,17,12,11,7,3;Sheff Utd|Sheffield United,19,2.63,17,14,10,6,3;West Bromwich|West Brom|West Bromwich Albion,19,2.58,19,14,9,6,1;QPR|Queens Park Rangers,19,2.53,17,14,9,5,3;Stoke|Stoke City,19,2.53,18,13,11,4,2
-L03=Wycombe|Wycombe Wanderers,17,3.59,17,16,10,9,5;Luton|Luton Town,17,3.35,17,16,11,6,3;Bromley,17,3.29,17,14,10,7,4;Milton Keynes Dons|MK Dons,17,3.18,14,13,8,7,5;Burton Albion|Burton,18,3.06,17,15,12,6,2;Cambridge Utd|Cambridge United,17,3.00,17,16,12,4,2;Doncaster|Doncaster Rovers,16,3.00,15,13,9,6,3;Reading,18,2.94,16,13,10,7,4;Stockport|Stockport County,18,2.89,17,14,10,6,2;Barnsley,17,2.88,16,15,12,4,1;Oxford Utd|Oxford United,17,2.88,16,15,10,5,1;Plymouth|Plymouth Argyle,18,2.83,17,16,9,5,3;Leicester|Leicester City,17,2.82,16,14,10,5,1;Sheff Wednesday|Sheffield Wednesday,18,2.78,15,14,10,4,3;Huddersfield|Huddersfield Town,17,2.76,16,14,10,5,2;Leyton Orient|Orient,16,2.75,15,13,9,4,3;Blackpool,17,2.71,16,14,8,5,2;Mansfield|Mansfield Town,16,2.69,14,12,8,4,3;Peterborough|Peterborough United,17,2.59,16,15,8,4,1;Wigan|Wigan Athletic,18,2.39,16,12,9,4,2
-L04=Cheltenham|Cheltenham Town,18,3.28,18,16,13,8,3;Barnet,17,3.24,16,16,13,8,1;Shrewsbury|Shrewsbury Town,18,3.11,18,15,11,7,4;Chesterfield,18,3.06,18,14,9,6,5;Grimsby|Grimsby Town,18,3.06,16,14,11,8,4;Rochdale,18,3.06,17,14,12,6,5;Rotherham|Rotherham United,17,3.00,16,13,10,6,4;York City|York,18,3.00,17,16,9,6,4;Accrington Stanley|Accrington,18,2.89,16,16,8,7,4;Newport County|Newport,18,2.89,16,13,10,7,3;Crewe|Crewe Alexandra,18,2.83,17,14,7,7,4;Gillingham,18,2.83,16,15,10,5,4;Salford City|Salford,18,2.78,18,13,10,4,3;Bristol Rovers,18,2.72,16,13,9,6,2;Tranmere|Tranmere Rovers,18,2.61,17,15,8,5,1;Port Vale,17,2.53,16,12,6,4,3;Colchester|Colchester United,17,2.47,16,14,8,4,0;Crawley Town|Crawley,17,2.47,15,13,8,4,2;Walsall,17,2.47,13,13,8,5,2;Oldham|Oldham Athletic,18,2.44,16,14,8,3,3
-L05=Tottenham Women|Spurs Women,11,4.27,10,10,9,7,4;London City Lionesses Women|London City Lionesses,11,4.09,11,11,9,5,4;Manchester City Women|Man City Women,11,3.82,11,9,8,7,5;Crystal Palace Women,11,3.55,10,8,6,5,4;Charlton Women|Charlton Athletic Women,11,3.36,11,8,6,6,4;Birmingham Women|Birmingham City Women,11,3.27,11,9,7,5,3;Chelsea Women,11,3.09,10,8,5,4,3;Brighton Women,11,3.00,11,9,7,3,2;Liverpool Women,11,3.00,10,9,7,4,2;West Ham Women,11,2.73,10,8,7,3,2;Aston Villa Women,11,2.64,11,9,4,3,2;Manchester Utd Women|Manchester United Women,11,2.36,10,8,5,2,1;Arsenal Women,11,2.00,9,7,3,1,1;Everton Women,11,1.73,9,5,3,1,1
-L06=Adelaide Utd|Adelaide United,5,4.00,5,5,5,3,1;Auckland FC|Auckland,6,3.33,5,5,3,3,2;Central Coast Mariners|CC Mariners,6,3.00,5,5,3,3,2;Newcastle Jets,4,3.00,4,4,3,1,0;Melbourne Victory,6,2.83,6,6,3,2,0;Western Sydney Wanderers|WS Wanderers,6,2.83,4,3,3,2,2;Melbourne City,5,2.80,5,5,3,1,0;Sydney FC,6,2.50,4,4,4,2,1;Perth Glory,6,2.33,5,4,4,1,0;Wellington Phoenix,6,2.33,5,5,4,0,0;Macarthur FC|Macarthur,6,2.17,5,5,3,0,0;Brisbane Roar,4,2.00,3,3,2,0,0
-L07=Sydney FC Women,5,3.60,5,4,4,4,1;Central Coast Mariners Women,5,3.40,5,4,2,2,2;Canberra Utd Women|Canberra United Women,5,2.80,5,3,2,2,1;Melbourne City Women,4,2.75,4,3,2,1,1;Brisbane Roar Women,6,2.50,6,3,2,2,1;Wellington Phoenix Women,6,2.50,6,6,2,1,0;Western Sydney Wanderers Women,4,2.25,4,3,1,1,0;Adelaide Utd Women|Adelaide United Women,5,2.00,4,4,1,1,0;Newcastle Jets Women,4,1.50,4,2,0,0,0;Melbourne Victory Women,6,1.33,5,3,0,0,0;Perth Glory Women,6,0.83,4,1,0,0,0
-L08=Western Sydney Wanderers B|WSW Youth,30,3.47,29,26,22,13,8;Wests APIA FC|APIA Leichhardt,32,3.38,30,29,22,14,9;Sydney Olympic,30,3.13,30,28,20,11,4;Southern Districts Raiders|SD Raiders,30,3.10,29,22,18,12,7;Rockdale Ilinden,30,2.90,29,24,16,10,6;UNSW FC,30,2.90,29,26,15,10,5;Blacktown City,30,2.87,25,22,18,14,5;St George FC|St George Saints,30,2.77,27,22,17,8,5;Sutherland Sharks,31,2.77,30,23,20,8,4;Sydney FC B|Sydney FC Youth,30,2.70,26,21,14,10,7;Wollongong Wolves,30,2.60,28,22,16,7,4;NWS Spirit|Spirit FC,32,2.56,30,24,17,9,2;St George City,30,2.53,28,18,13,8,5;Manly Utd|Manly United,32,2.50,29,23,14,10,3;Marconi Stallions,31,2.45,30,19,13,7,4;Sydney Utd|Sydney United 58,32,2.34,29,19,13,7,4
-L09=Avondale,29,3.66,28,27,18,14,10;Hume City,27,3.41,26,21,17,13,9;Dandenong Thunder,26,3.38,26,21,16,10,6;Melbourne City B|Melbourne City Youth,26,3.23,26,22,15,10,5;St Albans Dinamo|St Albans Saints,26,3.04,25,21,16,10,5;Bentleigh Greens,26,3.00,23,19,14,9,5;Oakleigh Cannons,28,2.96,26,23,16,12,6;Heidelberg Utd|Heidelberg United,27,2.93,25,20,17,8,4;South Melbourne,28,2.89,27,23,19,7,3;Green Gully,26,2.88,24,21,16,10,4;Altona Magic,26,2.69,25,21,11,8,3;Caroline Springs George Cross|George Cross,26,2.65,21,19,12,8,6;Dandenong City,26,2.54,21,17,13,7,6;Preston Lions,27,2.30,25,17,12,6,2
-L10=Brisbane City,22,4.32,21,21,18,16,8;Magic Utd|Magic United,22,4.18,22,21,19,13,7;Moreton City Excelsior|Moreton Bay United,23,3.96,22,21,18,12,9;Rochedale Rovers,22,3.91,22,21,18,13,6;Brisbane Roar B|Brisbane Roar Youth,22,3.82,22,20,18,13,8;Olympic FC|Brisbane Olympic,22,3.73,22,21,17,9,5;Gold Coast Knights,22,3.55,21,19,16,10,7;Lions FC|Queensland Lions,23,3.48,23,18,15,12,5;Wynnum Wolves,22,3.45,20,20,18,9,4;Peninsula Power,24,3.42,23,20,17,15,6;Eastern Suburbs FC|Eastern Suburbs Brisbane,22,3.14,20,18,16,9,4;Gold Coast Utd|Gold Coast United,22,2.95,22,18,12,7,3
-L11=Kashima Antlers,17,3.65,17,16,10,8,7;Kashiwa Reysol,17,3.35,16,13,11,9,5;Kawasaki Frontale,18,3.33,18,15,13,6,4;Urawa Reds|Urawa Red Diamonds,18,3.33,17,13,13,10,5;Cerezo Osaka,18,3.06,16,14,10,7,5;Sanfrecce Hiroshima,18,3.06,16,14,12,8,3;Kyoto Sanga,17,3.00,17,15,11,6,2;JEF United Chiba,18,2.94,17,15,11,6,3;FC Tokyo|Tokyo,18,2.83,17,15,9,6,2;Machida Zelvia,17,2.76,13,12,9,7,4;Vissel Kobe,17,2.65,16,11,10,6,1;V-Varen Nagasaki,18,2.61,17,14,9,5,1;Gamba Osaka,17,2.59,14,12,8,6,2;Avispa Fukuoka,18,2.50,18,12,10,3,2;Fagiano Okayama,18,2.50,17,15,10,2,1;Mito Hollyhock,18,2.50,18,13,7,3,2;Yokohama F.Marinos|Yokohama Marinos,18,2.50,15,13,6,5,3;Nagoya Grampus,18,2.33,16,13,9,4,0;Shimizu S-Pulse,18,2.33,18,11,7,5,1;Tokyo Verdy,18,2.28,15,12,7,6,1
-L12=RB Omiya Ardija|Omiya Ardija,21,3.19,19,18,15,8,5;Iwaki FC,21,3.10,21,18,12,9,4;Albirex Niigata,21,3.05,21,14,13,7,5;Tochigi City,21,3.05,19,17,15,8,3;FC Imabari,20,2.95,20,16,13,6,3;FC Yokohama|Yokohama FC,21,2.95,21,19,12,7,2;Ventforet Kofu,21,2.95,21,16,11,5,4;Kataller Toyama,21,2.81,20,15,10,7,5;Vegalta Sendai,21,2.81,19,17,12,7,2;Tegevajaro Miyazaki,21,2.67,20,18,10,4,3;Hokkaido Consadole Sapporo|Consadole Sapporo,21,2.57,21,15,10,5,3;Oita Trinita,20,2.45,17,14,8,4,3;Sagan Tosu,21,2.43,20,16,10,5,0;Vanraure Hachinohe,21,2.33,20,13,8,5,2;Blaublitz Akita,21,2.24,19,13,9,5,1;Montedio Yamagata,21,2.24,20,15,8,2,1;Fujieda MYFC,21,2.14,19,12,7,5,2;Tokushima Vortis,21,2.14,19,12,10,2,2;Jubilo Iwata,21,2.10,20,15,7,2,0;Shonan Bellmare,21,2.00,20,13,8,6,3,0
-L13=Kobe Leonessa Women|INAC Kobe,10,4.00,10,10,8,5,4;Tokyo Verdy Women|NTV Beleza,11,3.91,11,10,10,6,5;Cerezo Osaka Women,11,3.18,11,10,8,6,0;Mynavi Sendai Women,11,3.09,10,8,7,4,3;Sanfrecce Hiroshima Women|Hiroshima Regina,11,2.55,11,8,5,2,2;Urawa Reds Women,11,2.55,11,8,4,3,1;Elfen Saitama Women,11,2.36,10,6,5,3,2;RB Omiya Ardija Women|Omiya Ardija Ventus,11,2.27,11,8,4,1,1;JEF United Chiba Women,11,2.09,10,7,5,1,0;Nojima Stella Sagamihara Women,11,2.09,9,5,3,3,2;Nagano Parceiro Women,11,2.00,9,5,4,3,1;Albirex Niigata Women,10,1.90,9,5,3,1,1
-L14=Gwangju FC,38,3.05,34,28,20,15,10;Ulsan HD|Ulsan Hyundai,38,3.03,36,32,26,13,5;Daejeon Citizen|Daejeon Hana Citizen,38,2.87,34,30,21,15,8;FC Seoul|Seoul,38,2.68,34,24,21,11,7;Bucheon FC,38,2.58,34,28,20,10,5;FC Anyang,38,2.53,36,28,16,7,5;Incheon Utd|Incheon United,38,2.42,36,26,19,7,3;Gangwon FC,38,2.34,33,30,16,7,3;Jeonbuk Motors|Jeonbuk Hyundai Motors,38,2.32,32,26,16,9,5;Pohang Steelers,38,2.32,34,26,15,8,4;Gimcheon Sangmu,38,2.26,33,28,14,8,3;Jeju SK|Jeju United,38,2.24,34,26,16,6,2
-L15=Daegu FC,34,3.15,32,28,20,14,8;Jeonnam Dragons,32,3.09,31,24,21,14,6;Ansan Greeners,32,3.03,32,27,21,13,4;Seoul E-Land,34,3.03,32,28,20,12,5;Suwon FC|Suwon City,32,2.97,31,26,21,12,4;Gimhae FC,32,2.91,32,27,16,9,5;Chungbuk Cheongju,32,2.84,28,26,18,12,5;Yongin FC,32,2.84,29,27,19,12,3;Suwon Bluewings|Suwon Samsung Bluewings,32,2.66,29,21,17,12,6;Busan IPark,33,2.64,30,24,16,10,6;Cheonan City,32,2.62,30,20,15,12,4;Gimpo FC,32,2.56,31,22,14,9,4;Seongnam FC,32,2.47,29,23,15,9,3;Hwaseong FC,33,2.45,30,22,14,9,5;Chungnam Asan,32,2.44,28,23,13,9,4;Gyeongnam FC,32,2.38,30,22,12,8,4;Paju Frontier,32,2.25,28,20,14,6,4
-L16=Barcelona|Barca,16,5.00,16,16,15,11,10;Santander|Racing Santander,15,3.93,15,14,13,8,5;Real Sociedad,16,3.75,15,13,13,9,7;Atletico Madrid|Atleti,16,3.44,16,14,12,5,2;Real Madrid,16,3.31,16,14,13,6,4;Betis|Real Betis,15,3.27,14,9,6,4,4;Sevilla,14,3.14,13,11,8,7,3;Levante,15,3.07,12,12,9,6,3;Vallecano|Rayo Vallecano,14,2.93,14,11,8,3,3;Villarreal,15,2.93,14,11,10,7,2;Alaves|Deportivo Alaves,15,2.87,13,11,9,4,2;CF Elche|Elche,15,2.87,13,12,7,6,5;Malaga,14,2.86,13,11,6,4,2;Deportivo|Deportivo La Coruna,15,2.80,14,12,7,5,3;Osasuna,15,2.67,14,12,5,3,2;Bilbao|Athletic Bilbao|Athletic Club,14,2.57,12,11,6,4,1;Valencia,15,2.27,13,8,7,4,2;Espanyol,15,2.13,13,10,7,2,0;Getafe,15,2.13,14,10,6,2,0;Celta Vigo|Celta,15,2.07,10,10,7,2,2
-L17=Cordoba,16,3.56,16,15,13,8,4;FC Andorra|Andorra,16,3.25,15,11,10,9,5;Celta Fortuna|Celta Vigo B,17,3.06,16,14,9,7,4;Ceuta,17,3.00,16,16,10,6,2;Las Palmas,16,3.00,15,12,9,6,4;Valladolid|Real Valladolid,17,3.00,17,14,9,6,3;Real Sociedad B,17,2.94,16,12,10,8,3;Girona,17,2.76,16,14,8,3,3;Oviedo|Real Oviedo,17,2.71,15,12,11,6,2;Cadiz,16,2.69,15,13,9,5,1;Eibar,16,2.69,15,13,9,5,1;Almeria,17,2.65,17,12,8,4,3;Leganes,17,2.59,15,12,7,6,2;Burgos,16,2.56,15,10,9,5,2;CF Granada|Granada,16,2.56,14,12,7,5,3;Albacete,17,2.53,16,13,9,4,1;CD Eldense|Eldense,17,2.53,16,13,7,4,3;Tenerife,16,2.50,15,13,5,5,2;Gijon|Sporting Gijon,17,2.12,15,10,6,4,1;Castellon,16,2.06,14,11,5,2,1
-L18=Barcelona Women|Barcelona Femeni,12,4.50,12,12,10,8,6;Real Madrid Women|Real Madrid Femenino,12,4.42,11,11,9,9,6;Madrid CFF Women|Madrid CFF,12,3.75,12,10,10,8,3;Atletico Madrid Women,12,3.42,12,10,9,6,3;Tenerife Women|Costa Adeje Tenerife,11,3.18,10,10,8,5,2;Levante Badalona Women,12,3.17,11,8,8,6,3;Bilbao Women|Athletic Club Femenino,12,2.92,11,8,6,6,3;DUX Logrono Women,12,2.83,12,9,3,7,4,2;Real Sociedad Women,12,2.83,11,9,5,3,3;CF Granada Women|Granada Femenino,12,2.58,10,7,6,4,3;Espanyol Women,12,2.58,12,8,5,4,1;Sevilla Women,12,2.58,11,7,6,5,1;Eibar Women,12,2.50,10,7,7,4,2;Deportivo Women|Deportivo Abanca,12,2.42,11,10,6,1,1;Valencia Women,12,2.42,11,9,6,3,0;Alaves Women,11,2.36,11,7,4,2,1
-L19=Inter Milan|Internazionale|Inter,14,4.36,14,13,11,9,5;Frosinone,14,4.00,14,12,9,6,6;Atalanta,14,3.71,14,12,11,6,3;Roma|AS Roma,14,3.71,13,12,10,8,4;Monza,14,3.64,14,13,11,8,5;Sassuolo,13,3.62,12,12,9,5,4;Fiorentina,13,3.54,13,12,11,6,2;AC Milan|Milan,14,3.14,14,12,8,5,3;Lazio,14,3.14,14,12,10,4,1;Udinese,14,3.14,13,11,8,4,3;Lecce,14,2.93,14,12,9,3,2;AC Torino|Torino,14,2.86,14,13,9,3,1;Juventus,14,2.71,14,13,6,4,1;Genoa,14,2.64,14,12,7,3,1;Parma,14,2.57,13,11,9,1,1;Venezia,13,2.54,12,9,5,4,2;Como,14,2.50,13,12,6,3,1;Napoli,14,2.43,13,9,5,3,3;Bologna,14,2.36,13,9,6,3,1;Cagliari,13,2.15,13,7,4,2,1
-L20=RB Leipzig|Leipzig,12,4.50,12,12,10,9,5;Augsburg,12,4.17,12,12,10,8,4;Elversberg,12,4.00,11,9,9,7,6;Leverkusen|Bayer Leverkusen,12,4.00,12,12,11,7,3;Mainz|Mainz 05,12,4.00,11,10,10,8,5;Monchengladbach|Borussia Monchengladbach|Gladbach,12,4.00,11,10,10,7,5;Werder Bremen|Bremen,12,3.75,12,11,9,8,4;Frankfurt|Eintracht Frankfurt,12,3.58,12,9,9,8,3;Bayern Munich|Bayern,12,3.42,10,9,8,6,3;Stuttgart,12,3.42,11,8,7,6,5;Hoffenheim,12,3.33,12,11,9,5,3;Union Berlin,12,3.33,11,10,7,5,3;Freiburg,12,3.08,12,10,8,5,2;Hamburg|Hamburger SV,12,3.08,11,9,8,6,3;Cologne|FC Koln,12,2.75,11,10,6,3,3;Paderborn,12,2.75,10,7,6,5,1;Dortmund|Borussia Dortmund,12,2.33,11,7,6,3,1;Schalke 04|Schalke,12,2.17,8,6,5,2,1
-L21=Heidenheim,14,3.57,13,11,10,8,3;Nurnberg|Nuremberg,14,3.57,14,12,10,7,3;Wolfsburg,14,3.57,13,11,8,5,4;Cottbus|Energie Cottbus,14,3.43,13,13,10,5,2;Hertha Berlin|Hertha BSC,14,3.43,13,11,11,6,3;Magdeburg,14,3.43,14,14,10,3,3;Karlsruher|Karlsruhe,14,3.14,12,10,9,6,3;Dresden|Dynamo Dresden,14,3.00,13,12,10,3,1;Braunschweig|Eintracht Braunschweig,14,2.86,13,9,6,5,2;Greuther Furth|Furth,14,2.86,13,11,7,3,3;Hannover|Hannover 96,14,2.86,14,11,9,4,1;Bielefeld|Arminia Bielefeld,14,2.64,12,10,10,4,1;Darmstadt,14,2.64,13,10,7,5,1;St. Pauli|St Pauli,14,2.64,13,12,7,4,1;Osnabruck,14,2.57,13,10,7,3,1;Bochum,14,2.29,14,10,5,2,1;Holstein Kiel|Kiel,14,2.29,13,9,7,3,0;Kaiserslautern,14,2.07,11,8,7,2,1
-L22=Rennes|Stade Rennais,13,4.31,13,12,11,8,6;Strasbourg,13,3.62,13,12,10,6,2;Marseille|Olympique Marseille,13,3.38,13,11,7,5,4;Auxerre,13,3.31,13,11,7,6,3;Angers SCO|Angers,13,3.23,11,11,7,5,3;Lens|RC Lens,13,3.23,13,10,9,4,2;Paris Saint Germain|PSG,13,3.15,13,11,8,6,2;Le Havre,13,3.08,12,9,7,6,3;Brest|Stade Brestois,13,3.00,13,10,7,4,2;Le Mans,13,3.00,12,12,8,5,2;Nice|OGC Nice,13,2.92,12,10,8,3,3;Toulouse,13,2.92,12,11,7,6,2;Troyes,13,2.77,11,10,6,4,2;Monaco|AS Monaco,13,2.54,13,11,6,3,0;Lyon|Olympique Lyonnais,13,2.46,12,11,6,3,0;Paris FC,13,2.46,10,7,7,4,2;Lille|LOSC Lille,13,2.08,13,9,4,1,0;Lorient,13,1.77,11,8,3,1,0
-L23=Rodez,13,3.38,13,10,8,6,3;Metz,14,3.21,13,12,9,6,4;Annecy FC|Annecy,14,3.14,14,12,10,4,2;Dunkerque,14,3.14,14,11,7,5,5;Laval|Stade Lavallois,14,3.14,14,11,8,5,4;Reims|Stade Reims,13,3.08,11,10,7,6,4;Dijon,14,2.93,13,10,7,5,4;Guingamp,14,2.93,14,11,10,4,1;Grenoble Foot|Grenoble,14,2.79,13,11,8,4,2;Pau FC|Pau,14,2.79,14,10,7,4,2;Red Star,14,2.79,13,9,8,5,4;St. Etienne|Saint Etienne,14,2.64,13,10,8,5,1;Clermont|Clermont Foot,14,2.50,11,10,5,4,3;Nantes,14,2.50,13,8,5,3,3;Montpellier,14,2.14,13,9,5,2,1;Boulogne Sur Mer|Boulogne,14,2.00,11,9,4,1,1;Sochaux,14,2.00,11,8,4,3,2;Nancy,14,1.93,12,5,4,2,2
-L24=Cruz Azul,21,3.67,21,18,16,11,7;Atlas,19,3.63,19,17,10,9,7;CF America|Club America,19,3.37,18,16,11,7,4;Toluca,21,3.29,20,19,13,10,4;Juarez,17,3.12,17,13,9,6,4;Pachuca,19,3.11,19,17,13,5,4;Pumas UNAM|UNAM Pumas,17,3.06,16,16,10,5,3;Club Leon|Leon,19,2.89,19,17,9,5,2;Necaxa,17,2.88,17,13,9,6,2;Tijuana|Xolos,17,2.82,15,11,8,7,4;Monterrey|Rayados,20,2.80,17,14,9,7,5;Queretaro,17,2.71,16,13,9,6,2;Santos Laguna,17,2.71,16,11,9,5,5;Atletico San Luis,17,2.65,16,13,9,5,2;Puebla,17,2.59,16,12,6,4,4;Atlante,17,2.53,16,13,6,3,3;Tigres UANL|Tigres,17,2.53,15,13,7,5,3;Guadalajara|Chivas,20,2.50,19,14,7,4,3
-L25=Tlaxcala,17,3.71,17,16,11,11,5;Dorados,15,3.67,15,13,10,8,4;Tepatitlan,15,3.67,15,12,11,10,6;Venados,17,3.65,16,16,13,7,6;Tapatio,15,3.53,14,12,10,9,6;Atletico La Paz,21,3.52,21,19,15,11,5;Mineros Zacatecas,15,3.47,15,12,10,7,4;Universidad Guadalajara|Leones Negros,19,3.11,18,16,11,7,2;Correcaminos UAT|Correcaminos,15,3.00,12,11,10,8,3;Cancun FC,17,2.94,17,15,8,6,3;Atletico Morelia|Morelia,21,2.90,20,16,13,7,4;Cruz Azul Hidalgo,15,2.73,13,13,8,3,2;Jaiba Brava|Tampico Madero,15,2.67,13,11,8,5,1;Oaxaca|Alebrijes Oaxaca,15,2.67,15,12,9,3,1;Piratas FC|Piratas Veracruz,19,2.63,18,16,8,4,3;Alacranes de Durango|Durango,17,2.35,15,10,7,4,3
-L26=Orlando City,35,4.14,35,31,27,22,17;FC Cincinnati|Cincinnati,38,4.00,38,33,25,22,14;Inter Miami CF|Inter Miami,36,3.97,35,33,27,21,11;Portland Timbers,36,3.61,35,34,26,18,10;Sporting Kansas City|Sporting KC,34,3.56,34,32,26,16,7;San Diego FC|San Diego,34,3.53,34,26,23,19,12;Toronto FC,34,3.50,32,31,24,13,10;Chicago Fire,36,3.44,35,31,28,15,8;Charlotte FC,37,3.43,35,31,28,19,8;Minnesota Utd|Minnesota United,34,3.35,31,27,23,17,8;Philadelphia Union,37,3.35,34,29,24,16,10;FC Dallas|Dallas,37,3.30,34,29,24,17,10;New York Red Bulls|NY Red Bulls,34,3.24,33,29,20,13,9;San Jose Earthquakes,37,3.24,36,31,23,18,9;Columbus Crew,37,3.19,36,33,26,13,7;St. Louis City SC|St Louis City,38,3.16,37,31,21,16,10;Austin FC,34,3.15,32,30,24,12,6;LA Galaxy|Los Angeles Galaxy,34,3.15,33,31,23,12,5;CF Montreal|Montreal,34,3.12,33,29,20,11,5;Vancouver Whitecaps,36,3.08,34,28,20,13,10
-L27=Sporting Club Jacksonville|Sporting JAX,30,3.67,30,25,20,15,11;Brooklyn FC,30,3.23,30,25,20,14,6;Lexington SC,31,3.16,27,24,18,14,10;Charleston Battery,33,3.06,33,28,17,12,7;Louisville City,34,3.03,31,28,17,11,8;Phoenix Rising,31,3.00,30,28,18,10,4;Las Vegas Lights,30,2.97,28,24,16,9,8;Miami FC,32,2.97,27,26,18,11,9;Orange County SC,30,2.93,29,24,15,10,7;El Paso Locomotive,32,2.88,32,25,20,10,5;Birmingham Legion,30,2.87,27,22,17,12,5;Loudoun Utd|Loudoun United,30,2.87,24,19,14,13,9;Monterey Bay,30,2.80,28,22,16,10,6;Colorado Springs Switchbacks|Switchbacks,32,2.75,29,22,15,11,6;New Mexico Utd|New Mexico United,33,2.64,30,20,17,10,5;Oakland Roots,30,2.63,26,19,14,10,6;Tampa Bay Rowdies,31,2.58,29,22,13,9,3;Indy Eleven,30,2.53,30,21,14,10,1;Rhode Island FC,31,2.48,30,22,13,8,3;Hartford Athletic,32,2.41,26,23,16,8,3
-L28=Rasisalai Utd|Rasisalai United,11,4.18,11,10,9,6,6;Uthai Thani,11,3.55,11,11,9,5,2;Pattani,11,3.45,10,9,9,5,3;Rayong,11,3.45,11,9,7,6,4;Sukhothai,11,3.45,9,8,8,5,4;Sisaket Utd|Sisaket United,10,3.40,10,8,7,5,2;Ratchaburi,10,3.30,10,8,7,3,2;Buriram Utd|Buriram United,9,3.22,9,7,5,4,3;Lamphun Warriors,11,3.09,10,10,7,5,2;Port FC|Thai Port,9,3.00,9,9,5,2,2;Chiangrai Utd|Chiangrai United,10,2.90,10,8,5,3,2;Ayutthaya Utd|Ayutthaya United,11,2.82,11,10,7,2,1;Chonburi,11,2.82,11,8,7,2,2;BG Pathum Utd|BG Pathum United|BG Pathumthani United,8,2.50,7,6,3,2,2;Bangkok Utd|Bangkok United,11,2.36,9,8,5,3,1;Prachuap|PT Prachuap,9,1.89,8,5,4,0,0
-L29=Al Sadd,12,5.17,12,11,11,11,8;Al Sailiya,12,4.33,12,12,9,7,5,6;Al Shahania,12,4.17,12,11,10,7,5;Al Ahli Doha,12,3.50,12,11,10,6,2;Al Shamal,12,3.50,11,10,8,8,4;Al Rayyan,12,3.42,10,9,8,4,3;Al Wakrah,12,3.25,11,10,9,6,3;Qatar SC,12,3.25,10,9,8,6,3;Al Gharafa,12,3.17,10,10,8,6,4;Al Duhail,12,3.08,12,12,8,4,1;Al Arabi Doha,12,3.00,10,9,6,6,4;Lusail SC,12,2.83,10,8,7,5,3
-L30=Al Shamal,2,3.50;Al Duhail,2,3.00;Umm Salal,2,1.50;Al Waab,2,1.50;Al Wakrah,2,1.50;Lusail SC,2,1.50;Qatar SC,2,2.50;Al Gharafa,1,6.00;Muaither SC,2,2.50;Al Shahania,2,2.50;Al Rayyan,2,3.00;Al Ahli Doha,2,1.50;Al Kharaitiyat,2,1.50;Al Markhiya,2,1.50;Al Sailiya,2,1.50;Al Arabi Doha,1,2.00;Mesaimeer,2,3.50;Al Khor,2,2.00;Al Bidda,2,2.50
-L31=Al Ahli Jeddah|Al Ahli Saudi,14,4.14,14,13,13,11,5;Al Kholood,13,3.85,13,13,10,7,4;Al Hilal,13,3.69,13,12,9,6,5;Al Riyadh,13,3.46,12,9,7,6,5;Al Qadsiah|Al Qadisiya,14,3.36,14,11,8,7,5;Al Nassr,14,3.21,14,11,10,5,2;Al Faisaly FC,14,3.14,12,11,9,8,3;Al Hazem|Al Hazm,14,3.07,13,9,7,6,4;Al Fayha,14,3.00,12,12,9,6,3;Al Ettifaq,14,2.86,13,9,7,5,4;Al Fateh,14,2.86,12,10,8,6,3;Al Khaleej,14,2.86,11,11,7,5,4;Al Ittihad,13,2.85,12,10,7,5,3;Al Shabab,13,2.85,11,9,7,5,2;Al Taawoun,14,2.36,11,9,7,3,2;NEOM SC,14,2.36,14,10,5,2,1;Abha FC,13,2.31,12,9,6,2,1;Diriyah Club,14,2.14,13,10,6,1,0
-L32=Dubai United FC|United FC Dubai,9,4.44,9,9,6,6,6;Ajman Club|Ajman,9,3.89,9,9,7,5,3;Al Wasl,10,3.80,10,9,8,4,3;Kalba FC|Ittihad Kalba,9,3.67,9,9,8,5,2;Khor Fakkan|Khorfakkan,9,3.44,8,8,5,4,3;Sharjah FC|Al Sharjah,9,3.33,9,8,6,4,1;Al Dhafra,10,3.20,10,8,6,4,2;Hatta Club,9,3.00,9,8,6,1,1;Al Ain,9,2.78,8,8,5,2,1;Al Jazira,9,2.78,9,9,5,2,0;Al Nasr SC|Al Nasr Dubai,9,2.67,9,7,5,2,1;Shabab Al Ahli,9,2.67,9,7,3,3,1;Baniyas,9,2.56,8,6,4,2,2;Al Wahda,9,2.33,8,5,4,2,2
-L33=Al Ain,7,2.29;Al Wahda,7,2.71;Al Nasr SC,6,3.00;Al Wasl,4,3.75;Al Jazira,4,1.75;Sharjah FC,4,3.00;Khor Fakkan,4,3.00;Shabab Al Ahli,2,4.00;Kalba FC,2,1.00;Al Bataeh,2,2.50;Baniyas,2,2.50;Ajman Club,2,4.00;Dibba FC|Dibba Al Fujairah,2,1.50;Al Dhafra,2,6.00
-L34=HJK Helsinki|HJK,32,3.28,31,25,21,13,7;Ilves,27,3.11,27,22,16,12,5;Gnistan,32,3.09,31,26,15,11,9;IFK Mariehamn,27,2.63,27,23,12,5,2;Jaro|FF Jaro,27,2.63,25,22,12,6,4;AC Oulu,32,2.53,29,18,13,7,7;KuPS,32,2.47,30,25,11,7,3;SJK Seinajoki|SJK,27,2.44,24,21,13,6,2;VPS Vaasa,32,2.34,29,18,12,9,4;TPS Turku,27,2.30,24,17,12,6,2;Lahti,27,2.26,25,18,10,4,3;Inter Turku,32,2.19,26,19,11,6,4
-L35=Molde,29,4.31,29,26,22,16,14;Aalesund,29,4.17,29,28,22,16,11;Viking|Viking Stavanger,29,4.07,29,27,23,12,11;Valerenga,29,3.72,29,24,18,14,8;Brann,29,3.62,28,27,23,14,10;Bodo Glimt,29,3.55,29,26,21,14,10;Ham-Kam|HamKam,29,3.41,28,26,21,13,7;Rosenborg,29,3.38,28,28,20,11,6;Start|IK Start,29,3.34,29,26,18,9,8;Tromso,29,3.34,26,25,16,15,9;KFUM Oslo,29,3.28,28,26,19,12,5;Kristiansund,29,3.14,28,25,18,11,4;Fredrikstad,29,3.00,28,24,17,10,5;Sandefjord,29,2.90,27,21,15,9,4;Sarpsborg|Sarpsborg 08,29,2.90,27,23,18,8,5;Lillestrom,29,2.83,28,26,15,10,3
-L36=AIK Solna|AIK,30,3.33,27,25,21,11,7;Orgryte,30,3.33,28,27,18,11,7;Sirius,30,3.17,30,24,18,11,7;Brommapojkarna,30,2.93,28,25,19,9,1;Hammarby,30,2.93,30,25,15,9,5;Goteborg|IFK Goteborg,30,2.90,29,23,14,10,6;Hacken|BK Hacken,30,2.90,27,22,16,11,7;Djurgardens|Djurgarden,30,2.83,29,21,16,9,6;Vasteras SK,30,2.77,27,19,15,10,6;Malmo|Malmo FF,30,2.73,27,20,16,10,7;Elfsborg,30,2.60,29,25,16,7,1;Halmstads,30,2.60,30,27,14,4,1;Mjallby,30,2.60,26,23,13,6,5;Kalmar,30,2.53,28,19,15,8,6;Degerfors,30,2.43,29,25,14,4,1;GAIS,30,2.33,28,22,12,6,1
-L37=Uppsala Women,26,4.50,25,22,21,17,14;Hacken Women,26,3.77,26,24,19,11,10;Brommapojkarna Women,26,3.38,26,23,17,8,6;AIK Solna Women,26,3.27,26,20,17,8,6;Kristianstads Women,26,3.23,26,21,16,12,8;Hammarby Women,26,2.96,26,22,16,7,4;Vaxjo Women,26,2.96,25,22,17,7,4;Djurgardens Women,26,2.85,25,19,14,7,6;Vittsjo Women,26,2.77,26,22,12,6,2;Malmo Women,26,2.62,25,20,12,6,3;Norrkoping Women,26,2.58,25,22,10,6,3;Pitea Women,26,2.54,24,19,11,6,5;Rosengard Women|FC Rosengard,26,2.19,26,19,8,3,1;Eskilstuna Utd Women,26,2.15,25,15,10,2,2
-L38=Rodina Moscow,17,3.41,17,14,12,5,3;Zenit St. Petersburg|Zenit,17,3.41,17,16,13,7,5;CSKA Moscow,17,3.35,15,14,11,7,4;Dynamo Makhachkala,17,3.00,17,15,11,6,2;Akron Tolyatti|Akron Togliatti,17,2.88,16,15,10,5,2;FK Krasnodar|Krasnodar,17,2.82,16,12,8,6,4;Rostov,17,2.71,15,13,10,5,2;Krylya Sovetov Samara|Krylia Sovetov,17,2.65,15,15,9,3,2;Lokomotiv Moscow,17,2.65,16,12,8,5,3;Spartak Moscow,17,2.59,16,15,10,3,0;Akhmat Grozny,17,2.53,15,11,7,5,4;Dinamo Moscow|Dynamo Moscow,17,2.47,15,12,10,5,0;Rubin Kazan,17,2.35,17,13,6,4,0;Fakel Voronezh,17,2.24,14,9,8,5,2;Baltika Kaliningrad,17,2.18,15,12,7,2,1;FC Orenburg|Orenburg,17,2.06,14,12,6,3,0
-L39=Union Santa Fe|CA Union,34,2.85,32,29,19,10,4;Independiente Rivadavia,34,2.76,31,27,18,10,5;Gimnasia LP|Gimnasia La Plata,36,2.50,34,28,19,7,2;Sarmiento,32,2.50,31,24,15,7,3;Banfield,32,2.47,30,23,15,8,3;Independiente,36,2.47,33,26,14,7,4;Rosario Central,37,2.41,34,28,18,7,2;River Plate,39,2.33,38,24,14,9,4;Instituto de Cordoba|Instituto,34,2.32,33,21,14,7,3;Defensa y Justicia,33,2.30,30,24,13,5,2;Gimnasia Mendoza,33,2.27,31,20,13,7,3;Newell's Old Boys|Newells,33,2.27,29,24,12,7,3;Racing Club,34,2.21,30,26,15,4,0;CA Central Cordoba|Central Cordoba,32,2.19,28,19,11,7,3;Talleres|Talleres Cordoba,33,2.15,28,22,16,5,0;Velez Sarsfield,35,2.14,32,22,10,8,3;Atletico Tucuman,32,2.12,26,20,15,5,2;Estudiantes|Estudiantes La Plata,33,2.12,29,20,13,5,2;Aldosivi,32,2.09,27,20,11,6,1;Boca Juniors,35,2.09,32,24,12,5,0
-L40=Racing Club Women,29,3.14,28,23,17,14,7;Independiente Women,30,3.03,30,21,17,12,6;Union Santa Fe Women,30,3.00,27,24,19,10,6;River Plate Women,28,2.86,27,20,14,9,6;Gimnasia LP Women,30,2.73,29,24,15,7,4;Ferro Carril Oeste Women,30,2.57,27,20,12,9,6;San Lorenzo Women,28,2.57,26,19,14,8,4;San Luis Women,29,2.41,27,23,11,6,2;Boca Juniors Women,29,2.24,26,20,12,3,3;Talleres Women,29,2.24,25,22,11,6,1;Banfield Women,30,2.23,27,19,13,6,2;SAT Women|Social Atletico Television,30,2.10,26,18,9,7,3;Huracan Women,30,2.07,26,19,9,6,2;Newell's Old Boys Women,30,2.07,26,16,11,6,3;Lanus Women,29,2.00,25,14,9,6,3;Belgrano Women,29,1.90,24,14,9,5,2
-L41=Cruzeiro,38,3.03,37,31,25,13,6;Botafogo,38,2.95,36,31,24,12,6;Chapecoense,38,2.92,36,33,22,11,6;Santos,38,2.92,36,33,24,12,5;Clube do Remo|Remo,38,2.87,36,31,20,10,7;Flamengo,38,2.87,37,34,24,10,3;Athletico Paranaense|CA Paranaense,38,2.84,36,31,20,11,7;Vasco da Gama|Vasco,38,2.74,36,28,22,10,7;Vitoria,38,2.74,36,32,18,11,4;Fluminense,38,2.71,37,29,21,10,5;Bahia,38,2.68,35,30,20,9,7;Coritiba,38,2.61,37,26,17,11,6;Internacional,38,2.53,35,28,17,9,5;Palmeiras,38,2.50,33,27,18,9,5;Gremio,38,2.42,33,27,16,8,4;Mirassol,38,2.42,37,27,17,8,2;Atletico Mineiro,38,2.39,36,25,17,10,2;Corinthians,38,2.39,33,28,18,9,3;RB Bragantino|Red Bull Bragantino,38,2.39,37,29,16,4,3;Sao Paulo,38,2.29,37,28,14,5,3
-L42=CRB|Regatas Brasil,38,2.89,37,30,24,12,5;Londrina,38,2.79,34,29,25,12,5;Ponte Preta,38,2.68,37,32,15,8,6;Operario Ferroviario|Operario PR,38,2.66,34,28,23,8,4;Novorizontino,38,2.61,34,27,22,10,4;Sao Bernardo,38,2.58,36,28,20,9,3;Sport Recife,38,2.50,35,31,20,6,2;Athletic Club MG,38,2.42,34,29,17,8,4;Nautico Recife|Nautico,38,2.42,35,25,16,7,3;Vila Nova,38,2.42,36,25,14,8,5;Ceara,38,2.29,36,27,14,5,2;Botafogo SP,38,2.26,36,24,15,7,2;America Mineiro,38,2.21,37,25,17,5,0;Avai,38,2.21,35,25,16,5,2;Goias,38,2.18,37,25,14,6,1;Atletico Goianiense,38,2.13,34,24,14,6,2;Fortaleza,38,2.05,33,23,14,6,2;Juventude,38,2.03,32,23,14,6,1;Criciuma,38,1.84,36,22,8,3,1;Cuiaba,38,1.76,32,22,10,3,0
-L43=Primavera,8,3.62,8,7,6,3,2;Sao Paulo,10,2.90,10,9,7,2,1;Novorizontino,12,2.83,12,10,7,2,1;Noroeste,8,2.75,8,7,3,2,1;Santos,9,2.44,8,7,4,1,1;Capivariano,9,2.33,9,6,4,2,0;Mirassol,8,2.25,7,5,4,2,0;Sao Bernardo,8,2.25,8,5,3,2,0;Portuguesa,9,2.22,9,6,3,1,1;Palmeiras,12,2.17,12,6,5,3,0;Ponte Preta,8,2.12,8,5,3,1,0;RB Bragantino,9,2.11,7,6,4,1,1;Corinthians,10,1.90,10,6,3,0,0;Velo Clube,8,1.88,7,4,1,1,1;Botafogo SP,8,1.75,7,4,1,1,1;Guarani SP,8,1.62,8,5,0,0,0
-L44=Vitoria Women,17,3.53,16,15,13,9,3;RB Bragantino Women,17,3.29,17,15,11,5,3;Corinthians Women,23,3.13,23,17,14,12,5;Cruzeiro Women,19,2.84,17,16,11,8,2;Botafogo Women,17,2.82,17,15,11,3,1;Flamengo Women,21,2.81,21,15,10,9,3;Bahia Women,21,2.71,20,17,11,6,2;Santos Women,17,2.65,16,14,9,4,2;America Mineiro Women,17,2.53,15,12,8,6,2;Atletico Mineiro Women,17,2.47,15,13,7,4,3;Fluminense Women,17,2.47,16,11,7,4,3;Palmeiras Women,19,2.47,14,14,11,4,3;Sao Paulo Women,23,2.35,20,15,13,4,1;Internacional Women,17,2.24,16,11,9,2,0;Ferroviaria Women,19,2.21,16,13,7,4,2;Mixto Women,17,2.18,14,11,8,3,1;Gremio Women,19,2.16,17,14,8,2,0;Juventude Women,17,1.82,14,8,6,3,0
-L45=Utrecht,15,4.73,15,15,14,11,9;PSV Eindhoven|PSV,15,4.47,15,15,13,10,7;Groningen,15,4.33,15,15,12,10,7;Cambuur,15,4.27,15,14,13,11,5;Sparta Rotterdam,15,4.20,15,14,14,11,6;Feyenoord,15,4.07,15,13,9,9,6;Go Ahead Eagles,15,4.07,15,13,11,11,7;Willem II,15,3.80,15,13,10,8,6;Ajax,15,3.73,15,14,11,9,3;Den Haag|ADO Den Haag,14,3.64,14,13,10,8,4;Excelsior,14,3.64,14,11,11,7,3;AZ Alkmaar|AZ,15,3.40,15,13,7,6,5;Twente,15,3.40,15,12,9,7,4;Heerenveen,15,3.33,14,12,10,8,3;NEC Nijmegen|NEC,15,3.33,15,13,11,8,3;Telstar,15,3.33,14,11,10,9,3;Fortuna Sittard,15,2.93,14,11,8,7,3;Zwolle|PEC Zwolle,15,2.87,14,12,7,6,2
-L46=Heracles|Heracles Almelo,18,4.44,18,17,14,11,9;Jong AZ Alkmaar|Jong AZ,17,4.35,17,15,14,9,6;Helmond|Helmond Sport,17,4.29,17,17,13,11,7;Venlo|VVV Venlo,17,4.00,17,16,13,9,6;Jong Utrecht,17,3.94,16,15,14,9,6;Jong Ajax,18,3.89,17,16,13,7,6;Emmen,17,3.88,17,14,11,8,5;Volendam,17,3.82,17,14,11,8,7;Dordrecht,17,3.71,16,14,12,7,6;NAC|NAC Breda,18,3.61,17,15,11,9,7;Den Bosch,18,3.50,18,15,11,9,5;Almere City,17,3.41,17,14,12,8,5;FC Eindhoven|Eindhoven,17,3.41,16,13,13,8,5;Maastricht|MVV Maastricht,18,3.39,18,16,12,7,5;RKC Waalwijk|Waalwijk,17,3.29,17,17,9,7,3;De Graafschap,17,3.18,17,15,13,4,3;Jong PSV Eindhoven|Jong PSV,17,3.12,17,15,10,8,3;Oss|TOP Oss,17,2.88,17,14,11,4,2;Vitesse,17,2.76,17,14,9,5,2;Roda|Roda JC,18,2.44,17,12,8,4,2
-L47=Benfica,13,3.69,13,12,11,8,2;Amadora|Estrela Amadora,13,3.23,13,11,8,6,3;Sporting|Sporting CP|Sporting Lisbon,13,3.23,13,12,8,7,2;Maritimo,12,3.17,12,11,9,4,2;Porto,13,2.92,13,12,8,4,1;Famalicao,13,2.85,12,10,8,6,1;Nacional|CD Nacional,13,2.85,13,9,7,6,2;Rio Ave,13,2.85,12,9,7,6,2;Moreirense,12,2.75,12,9,7,5,0;Viseu|Academico Viseu,13,2.69,13,10,9,3,0;Alverca,12,2.67,12,9,6,4,1;Casa Pia AC|Casa Pia,13,2.46,12,9,4,3,2;Estoril|Estoril Praia,12,2.42,10,9,6,3,1;Braga|Sporting Braga,13,2.38,12,8,7,3,1;Santa Clara,13,2.31,12,9,6,3,0;Arouca,13,2.00,11,6,5,3,1;Guimaraes|Vitoria Guimaraes,13,1.92,10,7,4,2,2;Gil Vicente,13,1.85,11,6,4,2,1
-L48=Hearts|Heart of Midlothian,16,4.38,16,16,14,10,6;St. Johnstone|St Johnstone,17,3.53,17,14,11,7,4;Celtic,17,3.35,17,13,11,7,4;Kilmarnock,17,3.35,16,12,11,9,5;Dundee Utd|Dundee United,16,3.31,16,15,10,6,2;St. Mirren|St Mirren,17,3.18,17,13,10,7,6;Aberdeen,17,3.00,16,13,10,7,4;Dundee,17,3.00,17,15,11,4,1;Hibernian|Hibs,16,2.81,16,14,12,3,0;Rangers|Glasgow Rangers,16,2.75,16,12,10,5,1;Motherwell,17,2.65,16,13,9,4,2;Falkirk,17,2.53,16,14,9,1,1
-L49=Westerlo,13,4.54,13,12,10,10,7;Sint Truiden|Sint Truidense,13,4.15,13,13,10,8,6;Antwerp|Royal Antwerp,13,3.62,13,11,10,6,3;Bruges|Club Brugge,13,3.54,13,11,10,6,4;Charleroi|Sporting Charleroi,13,3.31,12,9,8,7,4;KV Mechelen|Mechelen,13,3.31,12,10,7,7,3;Genk|KRC Genk,13,3.23,12,10,9,4,3;La Louviere,13,3.23,13,12,9,4,2;Union Saint Gilloise|Union SG,13,3.23,12,10,8,5,4;Cercle Bruges|Cercle Brugge,13,3.15,13,9,8,5,3;Standard|Standard Liege,13,3.15,13,11,9,4,2;Zulte Waregem,13,2.92,12,10,8,5,2;SK Beveren|Waasland Beveren,13,2.85,12,9,8,4,1;OH Leuven|Oud Heverlee Leuven,13,2.62,13,11,7,3,0;KV Kortrijk|Kortrijk,13,2.46,13,9,7,3,0;Lommel SK|Lommel,13,2.46,12,8,6,5,1;AA Gent|Gent,13,2.38,13,10,6,2,0;Anderlecht,13,2.15,12,7,6,2,1
-L50=Universidad Catolica,30,3.40,30,26,22,11,7;Cobresal,30,3.23,30,24,17,12,9;Colo Colo,30,3.23,29,22,18,11,6;Deportes Limache|Limache,30,3.20,30,25,21,14,4;La Serena|Deportes La Serena,30,2.97,27,21,17,12,7;Everton VM|Everton Vina del Mar,30,2.93,28,24,18,11,5;Coquimbo Unido,30,2.83,29,21,17,10,5;Palestino,30,2.80,28,20,16,8,6;O'Higgins,30,2.73,29,21,15,9,6;Universidad Concepcion,30,2.73,29,21,16,7,5;Deportivo Nublense|Nublense,30,2.70,29,23,14,8,3;Huachipato,30,2.70,26,23,15,9,5;Universidad Chile,30,2.57,27,19,16,8,4;Audax Italiano,30,2.40,26,19,14,6,4;Union La Calera,30,2.40,28,19,17,6,1;Deportes Concepcion,30,2.23,29,20,9,4,3
-L51=Deportes Santa Cruz,2,3.50,2,2,2,1,0;Iquique|Deportes Iquique,2,3.50,2,2,1,1,1;O'Higgins,5,3.40,5,4,3,2,1;Antofagasta,4,3.25,4,4,2,2,1;Cobreloa,2,3.00,2,2,2,0,0;Curico Unido,2,3.00,2,2,1,1,0;Deportivo Nublense,2,2.50,2,2,1,0,0;Colo Colo,5,2.40,4,2,2,1,1;Coquimbo Unido,5,2.40,5,5,2,0,0;Deportes Concepcion,4,2.25,4,3,1,1,0;Puerto Montt,4,2.25,4,3,2,0,0;Universidad Chile,5,2.20,5,4,1,1,0;Everton VM,2,1.50,2,1,0,0,0;Union La Calera,4,1.50,3,3,0,0,0;Universidad Catolica,2,1.00,1,1,0,0,0;Audax Italiano,2,0.50,1,0,0,0,0
-L52=Montevideo City Torque|Torque,37,2.86,36,29,21,13,5;Montevideo Nacional|Club Nacional,37,2.68,36,28,20,9,5;Albion FC,37,2.57,34,24,20,11,4;Montevideo Wanderers,38,2.55,35,30,18,6,4;Deportivo Maldonado,37,2.38,33,26,11,15,7,4;Penarol,40,2.35,38,29,17,7,2;CA Progresso|Progreso,37,2.32,37,25,15,6,2;CA Cerro|Cerro,37,2.30,36,24,15,8,2;Central Espanol,37,2.30,33,21,18,7,3;Juventud Las Piedras|Juventud,37,2.27,33,24,15,8,2;Montevideo Liverpool|Liverpool Montevideo,40,2.25,35,26,16,8,3;Boston River,37,2.24,33,23,16,6,5;Racing Club Montevideo|Racing Montevideo,38,2.24,34,23,14,9,3;Cerro Largo,37,2.19,35,26,13,6,1;Defensor Sporting,37,2.19,34,24,12,6,4;Danubio,37,2.14,32,24,15,7,1
-L53=Austria Lustenau,15,3.80,15,14,11,7,5;Rapid Vienna|Rapid Wien,15,3.80,15,13,11,7,5;Ried|SV Ried,15,3.47,14,13,10,7,6;Salzburg|RB Salzburg|Red Bull Salzburg,15,3.47,14,12,9,6,5;LASK Linz|LASK,15,3.40,15,14,11,6,3;Grazer AK|GAK,15,3.27,13,12,11,5,3;Hartberg,15,3.20,14,12,10,6,3;Wolfsberger AC|WAC,15,3.20,14,13,10,5,4;Rheindorf Altach|Altach,15,2.93,15,12,10,3,2;Sturm Graz,15,2.93,15,12,7,4,2;Tirol|WSG Tirol,15,2.87,15,13,9,4,1;Austria Vienna|Austria Wien,15,2.73,15,12,7,4,3
-L54=Thun,15,4.73,14,13,12,11,10;Young Boys Bern|Young Boys,16,4.56,16,14,12,12,10;Vaduz,16,3.88,16,15,15,9,4;Zurich|FC Zurich,16,3.81,15,15,13,8,5;Lugano,16,3.75,16,15,14,10,5;Luzern,15,3.67,15,14,11,8,4;St. Gallen|St Gallen,16,3.50,16,15,11,8,4;Grasshoppers|Grasshopper Zurich,16,3.44,15,14,10,7,4;Sion,16,3.38,16,14,11,6,4;Basel|FC Basel,16,3.31,15,13,11,6,4;Lausanne|Lausanne Sport,16,2.69,14,9,7,7,2;Servette,16,2.31,14,11,7,2,2
-L55=Sonderjyske,16,3.56,15,14,11,8,5;Lyngby,17,3.35,16,15,10,7,5;Horsens,17,3.24,16,14,10,7,4;Silkeborg IF|Silkeborg,17,3.12,17,14,10,9,2;Brondby,17,3.06,17,14,9,7,3;Midtjylland,17,3.06,16,15,10,7,4;Nordsjaelland,17,3.06,15,13,9,7,5;AGF Aarhus|Aarhus,17,2.94,17,17,11,5,0;Copenhagen|FC Kobenhavn,17,2.94,16,14,9,8,3;Randers,17,2.71,15,12,9,5,2;Odense|Odense BK,17,2.65,16,13,10,4,2;Viborg,16,2.56,14,11,8,4,3
-L56=ENPPI SC,9,3.11,8,7,7,4,2;Petrojet FC,9,2.89,9,9,5,2,1;El Qanah,9,2.78,8,8,5,2,1;Pyramids FC,9,2.78,9,7,5,2,2;Ceramica Cleopatra,9,2.67,9,8,4,2,1;Al Ahly|Al Ahly Cairo,9,2.56,9,7,2,2,2;Al Mokawloon Al Arab|Arab Contractors,9,2.44,9,7,4,1,1;Modern Sport FC|Modern Future,9,2.44,8,7,3,2,2;Al Masry,9,2.22,9,7,2,1,1;National Bank of Egypt|Bank El Ahly,9,2.22,9,7,3,1,0;Wadi Degla,9,2.22,7,7,4,2,0;El Gouna,9,2.11,9,7,3,0,0;ZED FC,9,2.11,7,6,4,1,1;Tala'ea El Gaish|El Gaish,9,2.00,7,4,3,2,2;Zamalek,9,2.00,8,6,4,0,0;Al Ittihad Alexandria,9,1.89,7,6,3,1,0;Ghazl El Mahalla,9,1.89,8,5,3,1,0;Abu Qir Fertilizers,9,1.67,8,6,1,0,0;Asyut Petroleum,9,1.56,8,5,1,0,0;Smouha,9,1.33,8,4,0,0,0
-L57=Mamelodi Sundowns|Sundowns,12,3.75,12,12,8,5,5;Richards Bay,11,3.36,11,10,7,5,3;Kruger Utd|Kruger United,11,2.64,10,7,6,4,1;Kaizer Chiefs|Amakhosi,11,2.55,10,9,5,3,1;Marumo Gallants,11,2.55,10,7,5,4,2;Orlando Pirates,10,2.50,10,10,4,1,0;Siwelele|SuperSport United,10,2.50,9,7,4,3,2;Polokwane City,11,2.36,9,7,5,3,1;AmaZulu,10,2.30,10,6,3,1,1;Durban City|Maritzburg United,10,2.10,8,7,3,2,1;Stellenbosch,10,2.00,9,5,2,2,1;TS Galaxy,11,2.00,8,5,4,3,2;Milford,11,1.91,9,6,3,1,1;Sekhukhune Utd|Sekhukhune United,11,1.82,9,7,2,1,1;Chippa Utd|Chippa United,11,1.36,9,5,1,0,0;Golden Arrows,11,1.18,7,4,2,0,0
-`;
-
-const NOISE = new Set(Array.of("fc","sc","cf","afc","ac","as","fk","sk","bk","ik","cd","ud","sd","sv","vfb","vfl","sg","club","de","ca","cs"));
-const FAKE_RE = /\b(?:esoccer|e-soccer|esports|e-sports|cyber|virtual|simulated|srl|volta|gt league|battle|live arena|2x4|2x5|2x6|2x8|8 mins|10 mins|12 mins|corners|bookings|cards|throw-ins|shots on target|offsides|1st half|first half|2nd half|u17|u18|u19|u20|u21|u23|reserves|friendly)\b/i;
-const GAMER_PARENTHESES_RE = /\((?!w\)|women\))[^)]+\)/i;
-const INTL_CUP_RE = /\b(?:uefa|champions league|europa|conference league|libertadores|sudamericana|world cup|international|fa cup|efl cup|carabao|copa del rey|coppa italia|dfb pokal|coupe de france)\b/i;
-const API_KEY_STORE = "hilo_odds_api_key_v44";
-const PINNED_LINES_STORE = "hilo_pinned_lines_v44";
-const CUSTOM_MATCHES_STORE = "hilo_custom_matches_v44";
-
-const lgMap = new Map();
-for (const r of LEAGUES_57) {
-  lgMap.set(r.at(0), {
-    id:r.at(0), name:r.at(1), trunc:r.at(2), mu:r.at(3), minMu:r.at(4),
-    surv:Array.of(r.at(5),r.at(6),r.at(7),r.at(8),r.at(9)),
-    espn:r.at(10), oddsKey:r.at(11), cPats:r.at(12), lPats:r.at(13), exPats:r.at(14)
-  });
-}
-
-const clubRegistry = new Map();
-const clubsByLeague = new Map();
-const evalByKey = new Map();
-let liveStandings = new Map();
-let allMatches = Array.of();
-
-function isFakeOrEsports(home, away, lgTxt = "") {
-  if (GAMER_PARENTHESES_RE.test(String(home || "")) || GAMER_PARENTHESES_RE.test(String(away || ""))) return true;
-  return FAKE_RE.test(`${home} ${away} ${lgTxt}`);
-}
-
-// STRICT NON-INTEGER GOAL LINE FILTER: 2.25, 2.5, 2.75, 3.25, 3.5, 3.75, 4.25, 4.5 ONLY (NO 2.0, 3.0, 4.0)
-function validGoalLine(rawVal) {
-  const s = String(rawVal ?? "").trim();
-  if (!s) return null;
-  let num = NaN;
-  if (s.includes("/")) {
-    const parts = s.split("/").map(Number).filter(Number.isFinite);
-    if (parts.length === 2) num = 0.5 * (parts.at(0) + parts.at(1));
-  } else {
-    num = parseFloat(s);
-  }
-  if (!Number.isFinite(num)) return null;
-  const q = Math.round(num * 4) / 4;
-  if (Math.abs(num - q) > 0.02 || !ALLOWED_SET.has(q)) return null;
-  return (q * 2) % 1 === 0 ? q.toFixed(1) : q.toFixed(2);
-}
-
-function normTeam(s) {
-  const clean = String(s || "").toLowerCase()
-    .replace(/\((?:w|women)\)/g, " women ")
-    .replace(/\butd\b/g, "united")
-    .replace(/\bpathumthani\b/g, "pathum")
-    .replace(/\b(?:qadsiah|qadisiyah)\b/g, "qadisiya")
-    .replace(/\bkrylya\b/g, "krylia")
-    .replace(/\W+/g, " ")
-    .trim();
-  const toks = clean.split(/\s+/).filter(w => w && !NOISE.has(w) && w.length >= 2);
-  return toks.length ? toks.join(" ") : clean;
-}
-
-function matchStoreKey(lid, home, away) {
-  return `${lid}::${normTeam(home)}::${normTeam(away)}`;
-}
-
-function getPinnedLinesMap() {
-  try { return JSON.parse(localStorage.getItem(PINNED_LINES_STORE) || "{}") || {}; }
-  catch (_) { return {}; }
-}
-function getCustomMatches() {
-  try {
-    const arr = JSON.parse(localStorage.getItem(CUSTOM_MATCHES_STORE) || "null") || Array.of();
-    return arr.filter(m => Date.parse(m.kickoff || "") > Date.now() - 7200000);
-  } catch (_) { return Array.of(); }
-}
-
-function teamSim(a, b) {
-  const la = String(a || "").toLowerCase(), lb = String(b || "").toLowerCase();
-  if (/\bwomen\b|femenin|feminino|ladies|dam\b/.test(la) !== /\bwomen\b|femenin|feminino|ladies|dam\b/.test(lb)) return 0;
-  const na = normTeam(a), nb = normTeam(b);
-  if (!na || !nb) return 0;
-  if (na === nb) return 1;
-  const sa = na.split(" "), sb = nb.split(" ");
-  let hits = 0;
-  for (const wa of sa) {
-    if (sb.some(wb => wa === wb || (Math.min(wa.length, wb.length) >= 6 && (wa.startsWith(wb) || wb.startsWith(wa))))) hits++;
-  }
-  if (!hits) return 0;
-  const minC = hits / Math.min(sa.length, sb.length);
-  return minC >= 1 ? 0.90 : 0.55 * minC + 0.45 * (hits / Math.max(sa.length, sb.length));
-}
-
-function compileEmbeddedTeams() {
-  for (const rawLine of TEAM_DB_RAW.trim().split("\n")) {
-    const line = rawLine.trim();
-    if (!line.includes("=")) continue;
-    const eqIdx = line.indexOf("=");
-    const lid = line.slice(0, eqIdx).trim();
-    const list = clubsByLeague.get(lid) || Array.of();
-    for (const ent of line.slice(eqIdx + 1).split(";")) {
-      const cols = ent.split(",").map(x => x.trim());
-      if (cols.length < 3) continue;
-      const names = cols.at(0).split("|").map(x => x.trim()).filter(Boolean);
-      const P = Number(cols.at(1)), avg = Number(cols.at(2));
-      const hi = cols.length >= 8 ? Array.of(Number(cols.at(3)), Number(cols.at(4)), Number(cols.at(5)), Number(cols.at(6)), Number(cols.at(7))) : null;
-      const rec = { lid, team:names.at(0), names, P, avg, hi };
-      list.push(rec);
-      for (const nm of names) {
-        const k = normTeam(nm);
-        if (k) clubRegistry.set(`${lid}:${k}`, rec);
-      }
-    }
-    clubsByLeague.set(lid, list);
-  }
-}
-
-function findClubInLeague(name, lid) {
-  const k = normTeam(name);
-  if (clubRegistry.has(`${lid}:${k}`)) return clubRegistry.get(`${lid}:${k}`);
-  let best = null, bestSc = 0;
-  for (const c of (clubsByLeague.get(lid) || Array.of())) {
-    for (const nm of c.names) {
-      const sc = teamSim(name, nm);
-      if (sc >= 0.74 && sc > bestSc) { best = c; bestSc = sc; }
-    }
-  }
-  return best;
-}
-
-function strictResolveLeague(countryTxt, leagueTxt, home, away) {
-  if (isFakeOrEsports(home, away, `${countryTxt} ${leagueTxt}`)) return null;
-  const cLow = String(countryTxt || "").toLowerCase().trim();
-  const lLow = String(leagueTxt || "").toLowerCase().trim();
-  const full = `${cLow} ${lLow}`.trim();
-  if (INTL_CUP_RE.test(full)) return null;
-
-  for (const lg of lgMap.values()) {
-    const cOk = lg.cPats.split("|").some(cp => cp && (cLow.includes(cp) || full.includes(cp)));
-    if (!cOk) continue;
-    const exHit = lg.exPats && lg.exPats.split("|").some(ep => ep && new RegExp(`\\b${ep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(lLow));
-    if (exHit) continue;
-    const lOk = lg.lPats.split("|").some(lp => lp && lLow.includes(lp));
-    if (!lOk) continue;
-    const hKnown = Boolean(findClubInLeague(home, lg.id));
-    const aKnown = Boolean(findClubInLeague(away, lg.id));
-    if (hKnown || aKnown || lg.trunc) return lg.id;
-  }
-  for (const lg of lgMap.values()) {
-    if (findClubInLeague(home, lg.id) && findClubInLeague(away, lg.id)) return lg.id;
-  }
-  return null;
-}
-
-async function fetchWithTimeout(url, ms = 4500, opts = {}) {
-  const ctrl = new AbortController();
-  const tid = setTimeout(() => ctrl.abort(), ms);
-  try { return await fetch(url, { ...opts, signal:ctrl.signal }); }
-  finally { clearTimeout(tid); }
-}
-
-function lookupTeamProfile(name, lid) {
-  const lg = lgMap.get(lid) || lgMap.get("L01");
-  const hit = findClubInLeague(name, lid);
-  const k = `${lid}:${normTeam(name)}`;
-  const live = liveStandings.get(k);
-  const kappa = 8;
-  if (hit && hit.P > 0) {
-    let baseAvg = hit.avg, baseP = hit.P;
-    if (live && live.gp > hit.P) { baseAvg = 0.65 * live.avg + 0.35 * hit.avg; baseP = live.gp; }
-    const lam = (baseP * baseAvg + kappa * lg.mu) / (baseP + kappa);
-    const surv = hit.hi ? hit.hi.map((hv, idx) => (hv + kappa * lg.surv.at(idx)) / (hit.P + kappa)) : lg.surv.slice();
-    const p0 = Math.max(0, 1 - surv.at(0)), p1 = Math.max(0, surv.at(0) - surv.at(1));
-    const p2 = Math.max(0, surv.at(1) - surv.at(2)), p3 = Math.max(0, surv.at(2) - surv.at(3));
-    const p4 = Math.max(0, surv.at(3) - surv.at(4)), p5 = Math.max(0, surv.at(4));
-    const ps = Array.of(p0, p1, p2, p3, p4, p5), vs = Array.of(0, 1, 2, 3, 4, 5.4);
-    let m1 = 0, m2 = 0;
-    for (let i = 0; i < 6; i++) { m1 += ps.at(i) * vs.at(i); m2 += ps.at(i) * vs.at(i) * vs.at(i); }
-    const disp = Math.max(0.48, Math.min(1.55, Math.max(0.35 * m1, m2 - m1 * m1) / Math.max(0.8, m1)));
-    const o25Txt = hit.hi ? `${hit.hi.at(2)}/${hit.P}` : `${baseP}g`;
-    return { lam, surv, disp, P:baseP, tag:`${hit.team} (${o25Txt} O2.5)`, imputed:false };
-  }
-  const fallbackBase = lg.trunc ? 0.89 * lg.minMu : 0.96 * lg.mu;
-  const lam = (live && live.gp >= 3) ? (live.gp * live.avg + 8 * fallbackBase) / (live.gp + 8) : fallbackBase;
-  const ratio = lam / Math.max(1.2, lg.mu);
-  const surv = lg.surv.map(s => Math.max(0.02, Math.min(0.98, Math.pow(s, 1 / Math.max(0.65, Math.min(1.45, ratio))))));
-  return { lam, surv, disp:1.04, P:live ? live.gp : 0, tag:live ? `Live Standings (${live.gp}g)` : (lg.trunc ? "Below-Top20 Imputed" : "Promoted/Relegated Imputed"), imputed:true };
-}
-
-function generalizedGoalPmf(lam, disp) {
-  const mu = Math.max(0.55, Math.min(6.0, lam));
-  const out = new Float64Array(19);
-  if (disp < 0.97) {
-    const nu = Math.min(2.15, 1 / Math.max(0.48, disp));
-    const logZ = nu * Math.log(mu);
-    let sum = 0, lf = 0;
-    for (let k = 0; k <= 18; k++) { if (k > 0) lf += Math.log(k); const v = Math.exp(k * logZ - nu * lf); out.set(Array.of(v), k); sum += v; }
-    for (let k = 0; k <= 18; k++) out.set(Array.of(out.at(k) / sum), k);
-    return out;
-  }
-  const alpha = Math.max(0.015, (disp - 1) / mu + 0.03);
-  const r = 1 / alpha, p = r / (r + mu);
-  out.set(Array.of(Math.pow(p, r)), 0);
-  let sum = out.at(0);
-  for (let k = 1; k <= 18; k++) { const nv = out.at(k - 1) * ((k - 1 + r) / k) * (1 - p); out.set(Array.of(nv), k); sum += nv; }
-  for (let k = 0; k <= 18; k++) out.set(Array.of(out.at(k) / sum), k);
-  return out;
-}
-
-function teamCalibratedPmf(lam, disp, hp, ap, lg) {
-  const param = generalizedGoalPmf(lam, disp);
-  const effN = Math.min(hp.P, ap.P);
-  const empW = Math.min(0.45, effN / (effN + 16));
-  if (empW < 0.05) return param;
-  const pSurv = Array.of(0, 1, 2, 3, 4).map(k => {
-    let s = 0; for (let g = k + 1; g < param.length; g++) s += param.at(g);
-    return Math.max(0.005, Math.min(0.995, s));
-  });
-  const logit = p => Math.log(Math.max(1e-4, Math.min(0.9999, p)) / (1 - Math.max(1e-4, Math.min(0.9999, p))));
-  const invL = x => 1 / (1 + Math.exp(-x));
-  const tSurv = pSurv.map((ps, idx) => (1 - empW) * ps + empW * invL(logit(hp.surv.at(idx)) + logit(ap.surv.at(idx)) - logit(lg.surv.at(idx))));
-  for (let i = 1; i < 5; i++) {
-    if (tSurv.at(i) > tSurv.at(i - 1) - 0.01) tSurv.splice(i, 1, Math.max(0.002, tSurv.at(i - 1) - 0.01));
-  }
-  const out = new Float64Array(19);
-  out.set(Array.of(Math.max(0, 1 - tSurv.at(0))), 0);
-  out.set(Array.of(Math.max(0, tSurv.at(0) - tSurv.at(1))), 1);
-  out.set(Array.of(Math.max(0, tSurv.at(1) - tSurv.at(2))), 2);
-  out.set(Array.of(Math.max(0, tSurv.at(2) - tSurv.at(3))), 3);
-  out.set(Array.of(Math.max(0, tSurv.at(3) - tSurv.at(4))), 4);
-  let tail = 0; for (let g = 5; g <= 18; g++) tail += param.at(g);
-  for (let g = 5; g <= 18; g++) out.set(Array.of(tail > 1e-6 ? tSurv.at(4) * (param.at(g) / tail) : 0), g);
-  return out;
-}
-
-function shinDevig(o1, o2) {
-  const q1 = 1 / o1, q2 = 1 / o2, s = q1 + q2;
-  if (s <= 1.0001) return { pOver:q1 / s, pUnder:q2 / s };
-  const z = (s - 1) / (s + 1);
-  const pOver = (Math.sqrt(z * z + 4 * (1 - z) * (q1 * q1 / s)) - z) / (2 * (1 - z));
-  return { pOver, pUnder:1 - pOver };
-}
-
-function parseLegs(cond) {
-  const v = parseFloat(cond), rem = Math.round((v % 1) * 100);
-  return (rem === 25 || rem === 75) ? Array.of(v - 0.25, v + 0.25) : Array.of(v, v);
-}
-
-function scoreSingleSide(cond, pmf, side, odds) {
-  const legs = parseLegs(cond);
-  let ev = 0, w = 0, l = 0;
-  for (let g = 0; g < pmf.length; g++) {
-    const pr = pmf.at(g); let sub = 0;
-    for (const L of legs) {
-      if (Math.abs(g - L) < 1e-6) continue;
-      const win = side === "OVER" ? g > L : g < L;
-      sub += win ? (odds - 1) : -1;
-      if (win) w += 0.5 * pr; else l += 0.5 * pr;
-    }
-    ev += pr * 0.5 * sub;
-  }
-  const winProb = w / Math.max(0.01, w + l);
-  const units = ev > 0 ? Math.min(2.5, Math.max(0.5, Number(((ev / Math.max(0.12, odds - 1)) * 22).toFixed(1)))) : 0;
-  return { ev, winProb, fair:winProb > 0.02 ? 1 / winProb : 99, units };
-}
-
-function scoreLine(cond, pmf, oOver, oUnder) {
-  return {
-    ov:scoreSingleSide(cond, pmf, "OVER", oOver || 2.0),
-    un:scoreSingleSide(cond, pmf, "UNDER", oUnder || 2.0)
-  };
-}
-
-function invertMarketLam(cond, oO, oU, disp) {
-  const dv = shinDevig(oO, oU);
-  let lo = 0.90, hi = 5.50;
-  for (let i = 0; i < 16; i++) {
-    const mid = 0.5 * (lo + hi);
-    if (scoreLine(cond, generalizedGoalPmf(mid, disp), 2.0, 2.0).ov.winProb < dv.pOver) lo = mid; else hi = mid;
-  }
-  return 0.5 * (lo + hi);
-}
-
-function evaluateMatch(m) {
-  const lg = lgMap.get(m.leagueId) || lgMap.get("L01");
-  const hp = lookupTeamProfile(m.home, lg.id);
-  const ap = lookupTeamProfile(m.away, lg.id);
-  const disp = 0.5 * (hp.disp + ap.disp);
-  let teamLam = Math.max(1.15, Math.min(5.10, (hp.lam * ap.lam) / Math.max(1.2, lg.mu)));
-
-  if (m.hadHome > 1.04 && m.hadDraw > 1.8 && m.hadAway > 1.04) {
-    const inv = 1 / m.hadHome + 1 / m.hadDraw + 1 / m.hadAway;
-    teamLam = Math.max(1.15, Math.min(5.15, teamLam + (0.265 - (1 / m.hadDraw) / inv) * 1.20));
-  }
-
-  const sKey = matchStoreKey(lg.id, m.home, m.away);
-  const pinnedMap = getPinnedLinesMap();
-  const userLines = pinnedMap[sKey] || Array.of();
-
-  const mergedLineMap = new Map();
-  for (const l of (m.lines || Array.of())) {
-    const cl = validGoalLine(l.line);
-    if (cl && Number(l.over) >= 1.15 && Number(l.under) >= 1.15) {
-      mergedLineMap.set(cl, { line:cl, over:Number(l.over), under:Number(l.under), book:l.book || m.book || "Book", isUser:false });
-    }
-  }
-  for (const ul of userLines) {
-    const cl = validGoalLine(ul.line);
-    if (cl && Number(ul.over) >= 1.05 && Number(ul.under) >= 1.05) {
-      mergedLineMap.set(cl, { line:cl, over:Number(ul.over), under:Number(ul.under), book:"MY ODDS", isUser:true });
-    }
-  }
-  const validLines = Array.from(mergedLineMap.values()).sort((a, b) => parseFloat(a.line) - parseFloat(b.line));
-
-  let mktLam = null;
-  const feedLines = validLines.filter(l => !l.isUser);
-  if (feedLines.length > 0) {
-    let wS = 0, lS = 0;
-    for (const ln of feedLines) {
-      const vig = Math.max(0.02, (1 / ln.over + 1 / ln.under) - 1);
-      const w = 1 / (vig * vig);
-      lS += w * invertMarketLam(ln.line, ln.over, ln.under, disp); wS += w;
-    }
-    mktLam = lS / wS;
-  }
-
-  const finalLam = mktLam !== null ? (0.68 * teamLam + 0.32 * mktLam) : teamLam;
-  const pmf = teamCalibratedPmf(finalLam, disp, hp, ap, lg);
-  const p25 = scoreSingleSide("2.5", pmf, "OVER", 2.0).winProb * 100;
-
-  let best = null;
-  const rows = validLines.map(ln => {
-    const ov = Number(ln.over), un = Number(ln.under);
-    const dv = shinDevig(ov, un);
-    const sc = scoreLine(ln.line, pmf, ov, un);
-    const useOv = sc.ov.ev >= sc.un.ev;
-    for (const c of Array.of(
-      { side:"OVER", line:ln.line, odds:ov, evPct:sc.ov.ev * 100, edgePct:(sc.ov.winProb - dv.pOver) * 100, fair:sc.ov.fair, units:sc.ov.units, isUser:ln.isUser },
-      { side:"UNDER", line:ln.line, odds:un, evPct:sc.un.ev * 100, edgePct:(sc.un.winProb - dv.pUnder) * 100, fair:sc.un.fair, units:sc.un.units, isUser:ln.isUser }
-    )) {
-      const oddsGate = ln.isUser ? (c.odds >= 1.35 && c.odds <= 3.40) : (c.odds >= 1.54 && c.odds <= 2.48 && c.evPct <= 24.0);
-      if (oddsGate) {
-        if (!best || c.evPct > best.evPct) best = c;
-      }
-    }
-    return { line:ln.line, over:ov, under:un, isUser:ln.isUser, winOv:sc.ov.winProb * 100, winUn:sc.un.winProb * 100, bestSide:useOv ? "OVER" : "UNDER", bestEv:(useOv ? sc.ov.ev : sc.un.ev) * 100 };
-  });
-
-  const bothImputed = hp.imputed && ap.imputed;
-  const divergenceVeto = mktLam !== null && Math.abs(teamLam - mktLam) > 1.05 && !(best && best.isUser);
-  let tier = "pass", label = rows.length ? "PASS (No +EV Edge)" : (p25 >= 57.5 ? "MODEL LEAN: OVER 2.5" : (p25 <= 42.5 ? "MODEL LEAN: UNDER 2.5" : "BALANCED PROJECTION"));
-  if (best && !divergenceVeto && !bothImputed) {
-    if (best.evPct >= 2.0 && (best.edgePct >= 2.2 || best.isUser)) { tier = "bet"; label = best.evPct >= 3.8 ? "A+ WORTH BETTING" : "A WORTH BETTING"; }
-    else if (best.evPct >= 0.8) { tier = "lean"; label = "B MARGINAL LEAN"; }
-  } else if (best && !divergenceVeto && bothImputed && best.evPct >= 2.5) {
-    tier = "lean"; label = "B IMPUTED LEAN";
-  }
-
-  const outObj = { ...m, sKey, hasPinned:userLines.length > 0, lg, hp, ap, disp, teamLam, mktLam, finalLam, pmf, p25, rows, best, tier, label };
-  evalByKey.set(sKey, outObj);
-  return outObj;
-}
-
-// INSTANT SINGLE-SIDE OR TWO-SIDED LIVE ODDS VERDICT FORMATTER
-function formatInstantVerdictHtml(pmf, lineStr, overVal, underVal) {
-  const cleanL = validGoalLine(lineStr);
-  if (!cleanL) return `<span style="color:var(--red)">Integer lines (2, 3, 4) are disabled. Select a non-integer line (2.25–4.5).</span>`;
-  const oNum = parseFloat(overVal), uNum = parseFloat(underVal);
-  const oValid = Number.isFinite(oNum) && oNum > 1.02;
-  const uValid = Number.isFinite(uNum) && uNum > 1.02;
-  const baseOv = scoreSingleSide(cleanL, pmf, "OVER", oValid ? oNum : 2.0);
-  const baseUn = scoreSingleSide(cleanL, pmf, "UNDER", uValid ? uNum : 2.0);
-
-  if (!oValid && !uValid) {
-    return `<b>Line ${cleanL} Model Fair Odds:</b> Over <b>${baseOv.fair.toFixed(2)}</b> (${(baseOv.winProb * 100).toFixed(1)}%) · Under <b>${baseUn.fair.toFixed(2)}</b> (${(baseUn.winProb * 100).toFixed(1)}%)<br/><span style="color:var(--mut)">Type your live Over and/or Under odds above to see instant EV% &amp; bet verdict.</span>`;
-  }
-
-  const parts = Array.of();
-  if (oValid) {
-    const evP = baseOv.ev * 100;
-    const badge = evP >= 2.0
-      ? `<b style="color:var(--grn)">&#9989; WORTH BETTING (${baseOv.units}u)</b>`
-      : (evP >= 0.5 ? `<b style="color:var(--amb)">&#9888; MARGINAL LEAN</b>` : `<b style="color:var(--red)">&#10060; DO NOT BET</b>`);
-    parts.push(`<div><b>OVER ${cleanL} @ ${oNum.toFixed(2)}:</b> EV <b>${evP >= 0 ? "+" : ""}${evP.toFixed(1)}%</b> · Win ${(baseOv.winProb * 100).toFixed(1)}% (Min Fair &ge; ${baseOv.fair.toFixed(2)}) &rarr; ${badge}</div>`);
-  }
-  if (uValid) {
-    const evP = baseUn.ev * 100;
-    const badge = evP >= 2.0
-      ? `<b style="color:var(--grn)">&#9989; WORTH BETTING (${baseUn.units}u)</b>`
-      : (evP >= 0.5 ? `<b style="color:var(--amb)">&#9888; MARGINAL LEAN</b>` : `<b style="color:var(--red)">&#10060; DO NOT BET</b>`);
-    parts.push(`<div><b>UNDER ${cleanL} @ ${uNum.toFixed(2)}:</b> EV <b>${evP >= 0 ? "+" : ""}${evP.toFixed(1)}%</b> · Win ${(baseUn.winProb * 100).toFixed(1)}% (Min Fair &ge; ${baseUn.fair.toFixed(2)}) &rarr; ${badge}</div>`);
-  }
-  return parts.join("");
-}
-
-function toggleCardCalc(encKey) {
-  const el = document.getElementById(`calc-${encKey}`);
-  if (!el) return;
-  el.classList.toggle("open");
-  if (el.classList.contains("open")) runCardCalc(encKey);
-}
-
-function runCardCalc(encKey) {
-  const sKey = decodeURIComponent(encKey);
-  const m = evalByKey.get(sKey);
-  if (!m) return;
-  const ln = document.getElementById(`cln-${encKey}`).value;
-  const ov = document.getElementById(`cov-${encKey}`).value;
-  const un = document.getElementById(`cun-${encKey}`).value;
-  document.getElementById(`cres-${encKey}`).innerHTML = formatInstantVerdictHtml(m.pmf, ln, ov, un);
-}
-
-function pinCardOdds(encKey) {
-  const sKey = decodeURIComponent(encKey);
-  const m = evalByKey.get(sKey);
-  if (!m) return;
-  const ln = validGoalLine(document.getElementById(`cln-${encKey}`).value);
-  let ov = parseFloat(document.getElementById(`cov-${encKey}`).value);
-  let un = parseFloat(document.getElementById(`cun-${encKey}`).value);
-  if (!ln || (!(ov > 1.02) && !(un > 1.02))) {
-    alert("Please enter at least one valid Over or Under decimal price (> 1.02) on a non-integer line.");
-    return;
-  }
-  // If user only typed one side on their betting app, pair with implied 5% vig counterpart so table renders cleanly
-  if (!(ov > 1.02)) ov = Number((1 / Math.max(0.06, 1.05 - 1 / un)).toFixed(2));
-  if (!(un > 1.02)) un = Number((1 / Math.max(0.06, 1.05 - 1 / ov)).toFixed(2));
-
-  const store = getPinnedLinesMap();
-  const list = (store[sKey] || Array.of()).filter(x => x.line !== ln);
-  list.push({ line:ln, over:ov, under:un });
-  store[sKey] = list;
-  localStorage.setItem(PINNED_LINES_STORE, JSON.stringify(store));
-  renderBoard();
-}
-
-function clearCardOdds(encKey) {
-  const sKey = decodeURIComponent(encKey);
-  const store = getPinnedLinesMap();
-  delete store[sKey];
-  localStorage.setItem(PINNED_LINES_STORE, JSON.stringify(store));
-  const customs = getCustomMatches().filter(c => matchStoreKey(c.leagueId, c.home, c.away) !== sKey);
-  localStorage.setItem(CUSTOM_MATCHES_STORE, JSON.stringify(customs));
-  renderBoard();
-}
-
-function openCustomCalcModal() {
-  const sel = document.getElementById("cmLg");
-  if (!sel.options.length) {
-    sel.innerHTML = LEAGUES_57.map(r => `<option value="${r.at(0)}">${r.at(0)} · ${r.at(1)}</option>`).join("");
-  }
-  refreshClubDatalist();
-  updateCustomPreview();
-  document.getElementById("customModal").showModal();
-}
-
-function refreshClubDatalist() {
-  const lid = document.getElementById("cmLg").value || "L01";
-  const clubs = clubsByLeague.get(lid) || Array.of();
-  document.getElementById("clubSuggestions").innerHTML = clubs.map(c => `<option value="${c.team}"></option>`).join("");
-}
-
-function buildCustomTempEval() {
-  const lid = document.getElementById("cmLg").value || "L01";
-  const home = document.getElementById("cmHome").value.trim();
-  const away = document.getElementById("cmAway").value.trim();
-  if (!home || !away) return null;
-  const h1 = parseFloat(document.getElementById("cmH1").value) || null;
-  const hd = parseFloat(document.getElementById("cmHd").value) || null;
-  const h2 = parseFloat(document.getElementById("cmH2").value) || null;
-  return evaluateMatch({
-    id:`CUST-${Date.now()}`, leagueId:lid, league:(lgMap.get(lid) || {name:"Football"}).name,
-    home, away, kickoff:new Date(Date.now() + 3600000).toISOString(),
-    book:"MY ODDS", hadHome:h1, hadDraw:hd, hadAway:h2, lines:Array.of()
-  });
-}
-
-function updateCustomPreview() {
-  const resEl = document.getElementById("cmResult");
-  const evObj = buildCustomTempEval();
-  if (!evObj) {
-    resEl.innerHTML = "Enter Home &amp; Away teams above to run the 945-team model.";
-    return;
-  }
-  const ln = document.getElementById("cmLine").value;
-  const ov = document.getElementById("cmOver").value;
-  const un = document.getElementById("cmUnder").value;
-  resEl.innerHTML = `<div style="margin-bottom:4px;color:var(--acc);"><b>Model &lambda;: ${evObj.finalLam.toFixed(2)}g</b> · Disp D: ${evObj.disp.toFixed(2)} | H: ${evObj.hp.tag} · A: ${evObj.ap.tag}</div>` +
-    formatInstantVerdictHtml(evObj.pmf, ln, ov, un);
-}
-
-function pinCustomMatchToBoard() {
-  const lid = document.getElementById("cmLg").value || "L01";
-  const home = document.getElementById("cmHome").value.trim();
-  const away = document.getElementById("cmAway").value.trim();
-  const ln = validGoalLine(document.getElementById("cmLine").value);
-  let ov = parseFloat(document.getElementById("cmOver").value);
-  let un = parseFloat(document.getElementById("cmUnder").value);
-  if (!home || !away || !ln || (!(ov > 1.02) && !(un > 1.02))) {
-    alert("Please enter Home Team, Away Team, and at least one Over or Under decimal price (> 1.02).");
-    return;
-  }
-  if (!(ov > 1.02)) ov = Number((1 / Math.max(0.06, 1.05 - 1 / un)).toFixed(2));
-  if (!(un > 1.02)) un = Number((1 / Math.max(0.06, 1.05 - 1 / ov)).toFixed(2));
-
-  const sKey = matchStoreKey(lid, home, away);
-  const store = getPinnedLinesMap();
-  const lList = (store[sKey] || Array.of()).filter(x => x.line !== ln);
-  lList.push({ line:ln, over:ov, under:un });
-  store[sKey] = lList;
-  localStorage.setItem(PINNED_LINES_STORE, JSON.stringify(store));
-
-  const existsOnFeed = allMatches.some(x => matchStoreKey(x.leagueId, x.home, x.away) === sKey);
-  if (!existsOnFeed) {
-    const customs = getCustomMatches().filter(x => matchStoreKey(x.leagueId, x.home, x.away) !== sKey);
-    customs.unshift({
-      id:`CUST-${Date.now()}`, leagueId:lid, league:(lgMap.get(lid) || {name:"Football"}).name,
-      home, away, kickoff:new Date(Date.now() + 3600000).toISOString(),
-      book:"MY ODDS",
-      hadHome:parseFloat(document.getElementById("cmH1").value) || null,
-      hadDraw:parseFloat(document.getElementById("cmHd").value) || null,
-      hadAway:parseFloat(document.getElementById("cmH2").value) || null,
-      lines:Array.of({ line:ln, over:ov, under:un, book:"MY ODDS" })
-    });
-    localStorage.setItem(CUSTOM_MATCHES_STORE, JSON.stringify(customs));
-  }
-  document.getElementById("customModal").close();
-  populateFilters();
-  renderBoard();
-}
-
-function clearAllManualData() {
-  localStorage.removeItem(PINNED_LINES_STORE);
-  localStorage.removeItem(CUSTOM_MATCHES_STORE);
-  document.getElementById("customModal").close();
-  renderBoard();
-}
-
-function amToDec(v) {
-  const n = parseFloat(String(v || "").replace("+", ""));
-  if (!Number.isFinite(n) || n === 0) return null;
-  const d = n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n);
-  return d >= 1.20 && d <= 6.80 ? Number(d.toFixed(2)) : null;
-}
-
-function detectRepo() {
-  if (!location.hostname.endsWith(".github.io")) return null;
-  const owner = location.hostname.replace(".github.io", "");
-  const seg = location.pathname.split("/").filter(Boolean);
-  return { owner, repo:seg.length ? seg.at(0) : `${owner}.github.io` };
-}
-
-function openApiKeyModal() {
-  document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
-  document.getElementById("apiModal").showModal();
-}
-
-function saveApiKey() {
-  localStorage.setItem(API_KEY_STORE, document.getElementById("apiKeyInput").value.trim());
-  document.getElementById("apiModal").close();
-  syncAll();
-}
-
-async function syncAll() {
-  const stBar = document.getElementById("statusBar");
-  stBar.textContent = "Syncing verified real-football fixtures & non-integer 2.25–4.5 lines across L01–L57...";
-  const merged = Array.of();
-
-  const normalizeAndMerge = (raw, trustedLid = null) => {
-    if (!raw) return;
-    const home = String(raw.homeEn || raw.home || "").trim();
-    const away = String(raw.awayEn || raw.away || "").trim();
-    const lgHint = String(raw.leagueEn || raw.league || "");
-    if (!home || !away || isFakeOrEsports(home, away, lgHint)) return;
-
-    let lid = trustedLid;
-    if (!lid) {
-      if (raw.leagueId && lgMap.has(raw.leagueId)) {
-        const refLg = lgMap.get(raw.leagueId);
-        if (findClubInLeague(home, refLg.id) || findClubInLeague(away, refLg.id)) lid = refLg.id;
-      } else {
-        lid = strictResolveLeague(raw.country || "", lgHint, home, away);
-      }
-    }
-    if (!lid || !lgMap.has(lid)) return;
-
-    const cMs = Date.parse(raw.kickoff || "");
-    if (!Number.isFinite(cMs) || cMs <= Date.now()) return;
-
-    const cleanLines = Array.of();
-    const seenL = new Set();
-    for (const l of (raw.lines || Array.of())) {
-      const ls = validGoalLine(l.line);
-      const ov = Number(l.over ?? l.high ?? l.oddsHigh), un = Number(l.under ?? l.low ?? l.oddsLow);
-      if (ls && !seenL.has(ls) && ov >= 1.20 && ov <= 6.80 && un >= 1.20 && un <= 6.80) {
-        seenL.add(ls);
-        cleanLines.push({ line:ls, over:ov, under:un, book:l.book || raw.book || "Sportsbook" });
-      }
-    }
-    cleanLines.sort((a, b) => parseFloat(a.line) - parseFloat(b.line));
-
-    const cand = {
-      id:String(raw.id || `${lid}-${cMs}`), leagueId:lid, league:lgMap.get(lid).name,
-      home, away, kickoff:new Date(cMs).toISOString(),
-      book:cleanLines.length ? String(raw.book || cleanLines.at(0).book || "Sportsbook") : "Verified Schedule",
-      hadHome:Number(raw.hadHome) || null, hadDraw:Number(raw.hadDraw) || null, hadAway:Number(raw.hadAway) || null,
-      lines:cleanLines
+    const LEAGUE_PRIORS = {
+      "german": 3.05, "bundesliga": 3.08, "dutch": 3.05, "eredivisie": 3.05,
+      "swiss": 2.95, "norwegian": 2.95, "eng premier": 2.92, "premier league": 2.92,
+      "champions": 2.92, "mls": 2.90, "australian": 2.90, "belgian": 2.82,
+      "french": 2.72, "ligue 1": 2.72, "italian": 2.66, "serie a": 2.66,
+      "spanish": 2.58, "laliga": 2.58, "la liga": 2.58, "scottish": 2.72,
+      "portuguese": 2.62, "japanese": 2.62, "russian": 2.48, "argentina": 2.28,
+      "brazil": 2.45, "serie b": 2.38, "spanish division 2": 2.28
     };
-    const hit = merged.find(x => x.leagueId === lid && Math.abs(Date.parse(x.kickoff) - cMs) <= 43200000 && teamSim(x.home, home) >= 0.70 && teamSim(x.away, away) >= 0.70);
-    if (!hit) { merged.push(cand); return; }
-    const mp = new Map(hit.lines.map(l => Array.of(l.line, l)));
-    for (const ln of cleanLines) { if (!mp.has(ln.line)) mp.set(ln.line, ln); }
-    hit.lines = Array.from(mp.values()).sort((a, b) => parseFloat(a.line) - parseFloat(b.line));
-    if (!hit.hadHome && cand.hadHome) { hit.hadHome = cand.hadHome; hit.hadDraw = cand.hadDraw; hit.hadAway = cand.hadAway; }
-    if (hit.book === "Verified Schedule" && cleanLines.length) hit.book = cand.book;
-  };
 
-  const refreshView = note => {
-    merged.sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff));
-    allMatches = merged.slice();
-    populateFilters();
-    renderBoard();
-    stBar.textContent = `v44.0 Active | ${allMatches.length} Verified Matches | Non-Integer Lines Only (2.25, 2.5, 2.75, 3.25, 3.5, 3.75, 4.25, 4.5) ${note || ""}`;
-  };
+    let allEvaluated = Array.of();
+    const clubRatings = new Map();
 
-  const espnLeagues = LEAGUES_57.filter(r => r.at(10));
-  await Promise.all(espnLeagues.map(async r => {
-    const lid = r.at(0), slug = r.at(10);
-    try {
-      const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard`, 4500);
-      if (!res.ok) return;
-      const sb = await res.json();
-      for (const ev of (sb.events || Array.of())) {
-        const comp = (ev.competitions || Array.of()).at(0);
-        if (!comp) continue;
-        const st = (((comp.status || {}).type || {}).state || "").toLowerCase();
-        if (st === "in" || st === "post") continue;
-        const cs = comp.competitors || Array.of();
-        const hc = cs.find(c => c.homeAway === "home") || cs.at(0), ac = cs.find(c => c.homeAway === "away") || cs.at(1);
-        if (!hc || !ac) continue;
-        const od = (comp.odds || Array.of()).at(0) || {}, tot = od.total || {}, ml = od.moneyline || {};
-        const oD = amToDec(((tot.over || {}).close || {}).odds || od.overOdds);
-        const uD = amToDec(((tot.under || {}).close || {}).odds || od.underOdds);
-        const h1 = amToDec(((ml.home || {}).close || {}).odds || (od.homeTeamOdds || {}).moneyLine);
-        const h2 = amToDec(((ml.away || {}).close || {}).odds || (od.awayTeamOdds || {}).moneyLine);
-        const hd = amToDec(((ml.draw || {}).close || {}).odds || od.drawOdds);
-        const ls = validGoalLine(od.overUnder);
-        const lines = (ls && oD && uD) ? Array.of({ line:ls, over:oD, under:uD, book:"DraftKings" }) : Array.of();
-        normalizeAndMerge({ id:`E-${ev.id}`, home:hc.team.displayName, away:ac.team.displayName, kickoff:ev.date, book:lines.length ? "DraftKings" : "Verified Schedule", hadHome:h1, hadDraw:hd, hadAway:h2, lines }, lid);
-      }
-    } catch (_) {}
-  }));
-  refreshView("| Overlaying Unibet & Pinnacle Lines...");
-
-  for (const brand of Array.of("ubca", "pafse")) {
-    try {
-      const kr = await fetchWithTimeout(`https://eu-offering-api.kambicdn.com/offering/v2018/${brand}/listView/football/all/all/all/matches.json?lang=en_GB&market=ZZ&useCombined=true`, 5000);
-      if (kr.ok) {
-        const kd = await kr.json();
-        for (const it of (kd.events || Array.of())) {
-          const ev = it.event || {};
-          if (String(ev.state || "").toUpperCase() === "STARTED") continue;
-          const path = ev.path || Array.of();
-          if (path.length < 3) continue;
-          if (String((path.at(0) || {}).englishName || "").toLowerCase() !== "football") continue;
-          const countryNm = String((path.at(1) || {}).englishName || "");
-          const leagueNm = path.slice(2).map(p => p.englishName || p.name).join(" ");
-          const lid = strictResolveLeague(countryNm, leagueNm, ev.homeName, ev.awayName);
-          if (!lid) continue;
-
-          const lines = Array.of(); let h1 = null, hd = null, h2 = null;
-          for (const bo of (it.betOffers || Array.of())) {
-            const bt = String((bo.betOfferType || {}).englishName || "").toLowerCase();
-            const cr = String((bo.criterion || {}).englishLabel || "").toLowerCase().trim();
-            if (bt === "over/under" && (cr === "total goals" || cr === "total goals - regular time")) {
-              let oO = null, uO = null, ls = null;
-              for (const oc of (bo.outcomes || Array.of())) {
-                const lb = String(oc.englishLabel || oc.label || "").toUpperCase();
-                if (oc.odds && oc.line !== undefined) {
-                  ls = validGoalLine(oc.line / 1000);
-                  const dec = Number((oc.odds / 1000).toFixed(2));
-                  if (lb.startsWith("OVER")) oO = dec;
-                  if (lb.startsWith("UNDER")) uO = dec;
-                }
-              }
-              if (oO && uO && ls) lines.push({ line:ls, over:oO, under:uO, book:"Unibet" });
-            } else if (bt === "match" && (cr === "full time" || cr === "regular time" || cr === "1x2")) {
-              for (const oc of (bo.outcomes || Array.of())) {
-                if (!oc.odds) continue;
-                const d = Number((oc.odds / 1000).toFixed(2));
-                if (oc.type === "OT_ONE") h1 = d; else if (oc.type === "OT_CROSS") hd = d; else if (oc.type === "OT_TWO") h2 = d;
-              }
-            }
-          }
-          normalizeAndMerge({ id:`K-${ev.id}`, home:ev.homeName, away:ev.awayName, kickoff:ev.start, book:lines.length ? "Unibet" : "Verified Schedule", hadHome:h1, hadDraw:hd, hadAway:h2, lines }, lid);
-        }
-        break;
-      }
-    } catch (_) {}
-  }
-
-  const urls = Array.of(`./data/hkjc_hilo.json?t=${Date.now()}`);
-  const gh = detectRepo();
-  if (gh) urls.unshift(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/data/hkjc_hilo.json?t=${Date.now()}`);
-  for (const u of urls) {
-    try {
-      const r = await fetchWithTimeout(u, 4000, { cache:"no-store" });
-      if (r.ok) {
-        const d = await r.json();
-        if (d.liveStandings) { for (const e of Object.entries(d.liveStandings)) liveStandings.set(e.at(0), e.at(1)); }
-        const isTrustedVer = String(d.version || "").startsWith("43.") || String(d.version || "").startsWith("44.");
-        if (Array.isArray(d.matches)) d.matches.forEach(m => normalizeAndMerge(m, isTrustedVer ? m.leagueId : null));
-        break;
-      }
-    } catch (_) {}
-  }
-
-  const userKey = localStorage.getItem(API_KEY_STORE) || "";
-  if (userKey) {
-    for (const r of LEAGUES_57.filter(x => x.at(11)).slice(0, 12)) {
-      try {
-        const res = await fetchWithTimeout(`https://api.the-odds-api.com/v4/sports/${r.at(11)}/odds/?apiKey=${userKey}&regions=eu&markets=totals&oddsFormat=decimal`, 4500);
-        if (res.status === 401) break;
-        if (!res.ok) continue;
-        for (const ev of await res.json()) {
-          const bm = (ev.bookmakers || Array.of()).find(b => b.key === "pinnacle") || (ev.bookmakers || Array.of()).at(0);
-          if (!bm) continue;
-          const lines = Array.of();
-          for (const mk of (bm.markets || Array.of())) {
-            if (mk.key === "totals") {
-              const ov = mk.outcomes.find(o => o.name === "Over"), un = mk.outcomes.find(o => o.name === "Under");
-              const ls = ov ? validGoalLine(ov.point) : null;
-              if (ls && ov && un) lines.push({ line:ls, over:ov.price, under:un.price, book:bm.title });
-            }
-          }
-          if (lines.length) normalizeAndMerge({ id:`P-${ev.id}`, home:ev.home_team, away:ev.away_team, kickoff:ev.commence_time, book:bm.title, lines }, r.at(0));
-        }
-      } catch (_) {}
+    function normTeam(s) {
+      return String(s || "").toLowerCase()
+        .replace(/\b(?:fc|sc|cf|afc|fk|sk|bk|cd|ud|sd|sv|vfb)\b/g, " ")
+        .replace(/\W+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
     }
-  }
-  refreshView("");
-}
 
-function fmtHkt(iso) {
-  return new Date(iso).toLocaleString("en-GB", { timeZone:"Asia/Hong_Kong", weekday:"short", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit", hour12:false });
-}
-function hktDay(iso) { return new Date(iso).toLocaleDateString("en-CA", { timeZone:"Asia/Hong_Kong" }); }
+    function teamSim(a, b) {
+      const na = normTeam(a), nb = normTeam(b);
+      if (!na || !nb) return 0;
+      if (na === nb) return 1;
+      const sa = na.split(" "), sb = nb.split(" ");
+      const inter = sa.filter(w => sb.includes(w)).length;
+      const ov = inter / Math.max(sa.length, sb.length);
+      if ((na.includes(nb) || nb.includes(na)) && ov >= 0.5) return 0.88;
+      return ov;
+    }
 
-function combinedMatchPool() {
-  const customs = getCustomMatches();
-  const seen = new Set(allMatches.map(m => matchStoreKey(m.leagueId, m.home, m.away)));
-  return Array.of(...customs.filter(c => !seen.has(matchStoreKey(c.leagueId, c.home, c.away))), ...allMatches);
-}
+    function leaguePrior(lg) {
+      const s = String(lg || "").toLowerCase();
+      for (const entry of Object.entries(LEAGUE_PRIORS)) {
+        if (s.includes(entry.at(0))) return entry.at(1);
+      }
+      return 2.66;
+    }
 
-function populateFilters() {
-  const pool = combinedMatchPool();
-  const lgSel = document.getElementById("lgFilter"), daySel = document.getElementById("dayFilter");
-  const pLg = lgSel.value, pDay = daySel.value;
-  const lgCnt = new Map(), dayCnt = new Map();
-  for (const m of pool) {
-    if (!lgMap.has(m.leagueId)) continue;
-    lgCnt.set(m.leagueId, (lgCnt.get(m.leagueId) || 0) + 1);
-    const dk = hktDay(m.kickoff); dayCnt.set(dk, (dayCnt.get(dk) || 0) + 1);
-  }
-  lgSel.innerHTML = `<option value="ALL">All Verified Competitions (${pool.length})</option>` +
-    Array.from(lgCnt.entries()).sort().map(e => `<option value="${e.at(0)}">${e.at(0)} · ${(lgMap.get(e.at(0)) || {name:"Football"}).name} (${e.at(1)})</option>`).join("");
-  daySel.innerHTML = `<option value="ALL">All Upcoming Dates</option>` +
-    Array.from(dayCnt.entries()).sort().map(e => `<option value="${e.at(0)}">${e.at(0)} HKT (${e.at(1)} matches)</option>`).join("");
-  if (lgCnt.has(pLg)) lgSel.value = pLg;
-  if (dayCnt.has(pDay)) daySel.value = pDay;
-}
+    function amToDec(amRaw) {
+      const am = parseFloat(String(amRaw || "").replace("+", ""));
+      if (!Number.isFinite(am) || am === 0) return null;
+      const d = am > 0 ? 1 + am / 100 : 1 + 100 / Math.abs(am);
+      return d >= 1.20 && d <= 4.80 ? Number(d.toFixed(2)) : null;
+    }
 
-function renderBoard() {
-  evalByKey.clear();
-  const evaluated = combinedMatchPool().map(evaluateMatch);
-  const lgF = document.getElementById("lgFilter").value;
-  const dayF = document.getElementById("dayFilter").value;
-  const pickF = document.getElementById("pickFilter").value;
-  const sortF = document.getElementById("sortFilter").value;
-  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+    function parseLineParts(cond) {
+      const parts = String(cond || "2.5").split("/").map(x => parseFloat(x.trim())).filter(Number.isFinite);
+      if (parts.length === 0) return Array.of(2.5);
+      if (parts.length === 1) {
+        const v = parts.at(0);
+        const rem = Math.round((v % 1) * 100);
+        if (rem === 25 || rem === 75) return Array.of(v - 0.25, v + 0.25);
+        return Array.of(v);
+      }
+      return Array.of(parts.at(0), parts.at(1));
+    }
 
-  const filtered = evaluated.filter(m => {
-    if (lgF !== "ALL" && m.leagueId !== lgF) return false;
-    if (dayF !== "ALL" && hktDay(m.kickoff) !== dayF) return false;
-    if (pickF === "ODDS" && m.rows.length === 0) return false;
-    if (pickF === "ACTION" && m.tier !== "bet" && m.tier !== "lean") return false;
-    if (pickF === "BET" && m.tier !== "bet") return false;
-    if (q && !`${m.leagueId} ${m.league} ${m.home} ${m.away}`.toLowerCase().includes(q)) return false;
-    return true;
-  }).sort((a, b) => {
-    if (a.hasPinned !== b.hasPinned && sortF === "TIME") return a.hasPinned ? -1 : 1;
-    if (sortF === "EV") return (b.best ? b.best.evPct : -99) - (a.best ? a.best.evPct : -99);
-    if (sortF === "PROB") return b.p25 - a.p25;
-    return Date.parse(a.kickoff) - Date.parse(b.kickoff);
-  });
+    function shinDevig2Way(oOver, oUnder) {
+      const q1 = 1 / oOver, q2 = 1 / oUnder;
+      const s = q1 + q2;
+      if (s <= 1.0001) return { pOver: q1 / s, pUnder: q2 / s, vig: 0 };
+      let z = Math.min(0.25, Math.max(0.001, (s - 1) / 2));
+      for (let i = 0; i < 12; i++) {
+        const c1 = (Math.sqrt(z * z + 4 * (1 - z) * q1 * q1 / s) - z) / (2 * (1 - z));
+        const c2 = (Math.sqrt(z * z + 4 * (1 - z) * q2 / s) - z) / (2 * (1 - z));
+        const diff = c1 + c2 - 1;
+        if (Math.abs(diff) < 1e-7) break;
+        z = Math.min(0.35, Math.max(1e-5, z + diff * 0.4));
+      }
+      const p1 = (Math.sqrt(z * z + 4 * (1 - z) * q1 * q1 / s) - z) / (2 * (1 - z));
+      const p2 = (Math.sqrt(z * z + 4 * (1 - z) * q2 * q2 / s) - z) / (2 * (1 - z));
+      return { pOver: p1 / (p1 + p2), pUnder: p2 / (p1 + p2), vig: s - 1 };
+    }
 
-  const withOdds = evaluated.filter(m => m.rows.length > 0).length;
-  const bets = evaluated.filter(m => m.tier === "bet").length;
-  const leans = evaluated.filter(m => m.tier === "lean").length;
-  const pinnedCnt = evaluated.filter(m => m.hasPinned).length;
+    function goalPmfMixture(lamHome, lamAway, rho = -0.10, alpha = 0.11) {
+      const maxG = 11;
+      const totPmf = new Float64Array(maxG * 2 + 1);
+      const pH = new Float64Array(maxG + 1);
+      const pA = new Float64Array(maxG + 1);
+      pH.set(Array.of(Math.exp(-lamHome)), 0);
+      pA.set(Array.of(Math.exp(-lamAway)), 0);
+      for (let k = 1; k <= maxG; k++) {
+        pH.set(Array.of(pH.at(k - 1) * lamHome / k), k);
+        pA.set(Array.of(pA.at(k - 1) * lamAway / k), k);
+      }
+      let dcSum = 0;
+      const dcTot = new Float64Array(maxG * 2 + 1);
+      for (let x = 0; x <= maxG; x++) {
+        for (let y = 0; y <= maxG; y++) {
+          let tau = 1.0;
+          if (x === 0 && y === 0) tau = 1 - lamHome * lamAway * rho;
+          else if (x === 0 && y === 1) tau = 1 + lamHome * rho;
+          else if (x === 1 && y === 0) tau = 1 + lamAway * rho;
+          else if (x === 1 && y === 1) tau = 1 - rho;
+          tau = Math.max(0.15, tau);
+          const p = pH.at(x) * pA.at(y) * tau;
+          dcTot.set(Array.of(dcTot.at(x + y) + p), x + y);
+          dcSum += p;
+        }
+      }
+      const mu = lamHome + lamAway;
+      const r = 1 / alpha;
+      const pNb = r / (r + mu);
+      const nbTot = new Float64Array(maxG * 2 + 1);
+      nbTot.set(Array.of(Math.pow(pNb, r)), 0);
+      let nbSum = nbTot.at(0);
+      for (let k = 1; k <= maxG * 2; k++) {
+        const nextVal = nbTot.at(k - 1) * ((k + r - 1) / k) * (1 - pNb);
+        nbTot.set(Array.of(nextVal), k);
+        nbSum += nextVal;
+      }
+      for (let k = 0; k <= maxG * 2; k++) {
+        totPmf.set(Array.of(0.58 * (dcTot.at(k) / dcSum) + 0.42 * (nbTot.at(k) / nbSum)), k);
+      }
+      return totPmf;
+    }
 
-  document.getElementById("kpiBar").innerHTML = `
-    <div class="kpi"><div class="l">Verified Matches</div><div class="v">${evaluated.length}</div></div>
-    <div class="kpi"><div class="l">Non-Integer 2.25–4.5 Odds</div><div class="v" style="color:var(--acc)">${withOdds}</div></div>
-    <div class="kpi"><div class="l">+EV Worth Betting</div><div class="v" style="color:var(--grn)">${bets} <span style="font-size:0.75rem;color:var(--mut)">(+${leans} Leans)</span></div></div>
-    <div class="kpi"><div class="l">Pinned Manual Live Odds</div><div class="v" style="color:#fcd34d">${pinnedCnt} Active</div></div>
-  `;
+    function evalSingleSubLine(pmf, L, side, odds) {
+      let pWin = 0, pPush = 0, pLose = 0;
+      for (let g = 0; g < pmf.length; g++) {
+        const pr = pmf.at(g);
+        if (side === "OVER") {
+          if (g > L + 1e-6) pWin += pr;
+          else if (Math.abs(g - L) <= 1e-6) pPush += pr;
+          else pLose += pr;
+        } else {
+          if (g < L - 1e-6) pWin += pr;
+          else if (Math.abs(g - L) <= 1e-6) pPush += pr;
+          else pLose += pr;
+        }
+      }
+      const ev = pWin * (odds - 1) - pLose;
+      return { pWin, pPush, pLose, ev };
+    }
 
-  if (!filtered.length) {
-    document.getElementById("boardGrid").innerHTML = `<div class="card">No verified matches match the current filter.</div>`;
-    return;
-  }
+    function evalAsianLine(pmf, condStr, side, odds) {
+      const parts = parseLineParts(condStr);
+      if (parts.length === 1) {
+        const r = evalSingleSubLine(pmf, parts.at(0), side, odds);
+        const effWinProb = r.pWin / Math.max(0.05, 1 - r.pPush);
+        const kelly = Math.max(0, r.ev / Math.max(0.1, odds - 1));
+        return { ev: r.ev, pWinEff: effWinProb, kelly };
+      }
+      const rA = evalSingleSubLine(pmf, parts.at(0), side, odds);
+      const rB = evalSingleSubLine(pmf, parts.at(1), side, odds);
+      const ev = 0.5 * (rA.ev + rB.ev);
+      const pWinEff = 0.5 * (rA.pWin / Math.max(0.05, 1 - rA.pPush) + rB.pWin / Math.max(0.05, 1 - rB.pPush));
+      const kelly = Math.max(0, ev / Math.max(0.1, odds - 1));
+      return { ev, pWinEff, kelly };
+    }
 
-  document.getElementById("boardGrid").innerHTML = filtered.map(m => {
-    const encKey = encodeURIComponent(m.sKey);
-    const isPin = String(m.book || "").toLowerCase().includes("pinnacle");
-    const tagCls = m.hasPinned ? "usr" : (isPin ? "pin" : "");
-    const bookBadge = m.hasPinned ? `${m.leagueId} · MY ODDS` : `${m.leagueId} · ${m.book}`;
-    const hadStr = (m.hadHome && m.hadDraw && m.hadAway) ? `1X2: ${m.hadHome.toFixed(2)} / ${m.hadDraw.toFixed(2)} / ${m.hadAway.toFixed(2)}` : "1X2: -";
-    const defLine = (m.best && m.best.line) || (m.rows.at(0) && m.rows.at(0).line) || "2.5";
+    function invertHkjcLambda(condStr, oOver, oUnder) {
+      const dv = shinDevig2Way(oOver, oUnder);
+      let lo = 1.10, hi = 4.90;
+      for (let i = 0; i < 18; i++) {
+        const mid = 0.5 * (lo + hi);
+        const pmf = goalPmfMixture(0.54 * mid, 0.46 * mid);
+        const parts = parseLineParts(condStr);
+        let pOv = 0;
+        for (const subL of parts) {
+          const r = evalSingleSubLine(pmf, subL, "OVER", 2.0);
+          pOv += (r.pWin + 0.5 * r.pPush) / parts.length;
+        }
+        if (pOv < dv.pOver) lo = mid; else hi = mid;
+      }
+      return 0.5 * (lo + hi);
+    }
 
-    const lineOptsHtml = NON_INT_LINES.map(o => `<option value="${o.val}" ${o.val === defLine ? "selected" : ""}>${o.label}</option>`).join("");
+    function invertHadToTotalGoals(hOdd, dOdd, aOdd, priorGoals) {
+      if (!hOdd || !dOdd || !aOdd) return null;
+      const invS = 1 / hOdd + 1 / dOdd + 1 / aOdd;
+      const pH = (1 / hOdd) / invS, pD = (1 / dOdd) / invS, pA = (1 / aOdd) / invS;
+      let bestLam = priorGoals, bestErr = 999;
+      const diffRatio = Math.max(-0.58, Math.min(0.58, (pH - pA) * 0.85));
+      for (let tot = 1.45; tot <= 4.35; tot += 0.06) {
+        const lh = tot * (0.5 + 0.5 * diffRatio);
+        const la = tot * (0.5 - 0.5 * diffRatio);
+        let simD = 0;
+        let curH = Math.exp(-lh), curA = Math.exp(-la);
+        for (let k = 0; k <= 7; k++) {
+          if (k > 0) { curH *= lh / k; curA *= la / k; }
+          let tau = 1.0;
+          if (k === 0) tau = 1 + 0.10 * lh * la;
+          if (k === 1) tau = 1.10;
+          simD += curH * curA * tau;
+        }
+        const err = Math.abs(simD - pD);
+        if (err < bestErr) { bestErr = err; bestLam = tot; }
+      }
+      return { total: bestLam, diffRatio };
+    }
 
-    const tbl = m.rows.length
-      ? `<table><thead><tr><th>Line (No Int)</th><th>Over</th><th>Under</th><th>Model O/U%</th><th>Best EV</th></tr></thead><tbody>${
-          m.rows.map(r => `<tr class="${m.best && r.line === m.best.line ? 'best' : ''}"><td><b>${r.line}</b>${r.isUser ? ' <span style="color:#fcd34d;font-size:0.65rem;">[MY]</span>' : ''}</td><td>O <b>${r.over.toFixed(2)}</b></td><td>U <b>${r.under.toFixed(2)}</b></td><td>${r.winOv.toFixed(1)}% / ${r.winUn.toFixed(1)}%</td><td>${r.bestSide} (${r.bestEv >= 0 ? '+' : ''}${r.bestEv.toFixed(1)}%)</td></tr>`).join("")
-        }</tbody></table>`
-      : `<div class="fbox">No non-integer feed line yet · Model 2.5 Prob: <b>Over ${m.p25.toFixed(1)}% / Under ${(100 - m.p25).toFixed(1)}%</b> (Fair O ${(100 / Math.max(5, m.p25)).toFixed(2)} · Fair U ${(100 / Math.max(5, 100 - m.p25)).toFixed(2)})</div>`;
+    function findClubRating(teamName) {
+      const k = normTeam(teamName);
+      if (clubRatings.has(k)) return clubRatings.get(k);
+      let best = null, bestSc = 0;
+      for (const r of clubRatings.values()) {
+        const sc = teamSim(teamName, r.raw);
+        if (sc >= 0.72 && sc > bestSc) { best = r; bestSc = sc; }
+      }
+      return best;
+    }
 
-    const recBar = (m.tier === "bet" || m.tier === "lean") && m.best
-      ? `<div class="rec ${m.tier}"><span>${m.label}: ${m.best.side} ${m.best.line} @ ${m.best.odds.toFixed(2)} (${m.best.units}u)</span><span>EV +${m.best.evPct.toFixed(1)}% · Fair ${m.best.fair.toFixed(2)}</span></div>`
-      : `<div class="rec pass"><span>${m.label}</span><span>${m.best ? `Best EV: ${m.best.evPct >= 0 ? '+' : ''}${m.best.evPct.toFixed(1)}%` : `O2.5: ${m.p25.toFixed(1)}%`}</span></div>`;
+    function normalizeLines(m) {
+      const rawLines = Array.isArray(m.lines) ? m.lines : Array.of();
+      const out = Array.of();
+      for (const l of rawLines) {
+        const ov = parseFloat(l.over ?? l.high ?? l.oddsHigh);
+        const un = parseFloat(l.under ?? l.low ?? l.oddsLow);
+        if (Number.isFinite(ov) && Number.isFinite(un) && ov > 1.01 && un > 1.01) {
+          out.push({ line: String(l.line || "2.5"), over: ov, under: un, isMain: Boolean(l.isMain) });
+        }
+      }
+      if (out.length === 0) {
+        const ov = parseFloat(m.oddsHigh ?? m.over);
+        const un = parseFloat(m.oddsLow ?? m.under);
+        if (Number.isFinite(ov) && Number.isFinite(un)) {
+          out.push({ line: String(m.line || "2.5"), over: ov, under: un, isMain: true });
+        }
+      }
+      return out;
+    }
 
-    return `
-      <div class="card ${m.tier}">
-        <div class="row">
-          <div style="display:flex;gap:6px;align-items:center;overflow:hidden;">
-            <span class="tag ${tagCls}">${bookBadge}</span>
-            <span style="font-size:0.75rem;color:var(--acc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.league}</span>
-          </div>
-          <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
-            <button class="sec sm" onclick="toggleCardCalc('${encKey}')">&#9889; Live Odds</button>
-            <span class="ko">${fmtHkt(m.kickoff)} HKT</span>
-          </div>
-        </div>
-        <div class="tms">${m.home} <span style="color:var(--mut);font-weight:400">vs</span> ${m.away}</div>
-        <div class="meta"><span>${hadStr}</span><span>Team &lambda;: <b style="color:var(--grn)">${m.finalLam.toFixed(2)}g</b> · Disp D: <b>${m.disp.toFixed(2)}</b></span></div>
-        ${tbl}
-        <div class="calc-box" id="calc-${encKey}">
-          <div class="calc-inputs">
-            <select id="cln-${encKey}" onchange="runCardCalc('${encKey}')">${lineOptsHtml}</select>
-            <input id="cov-${encKey}" type="number" step="0.01" placeholder="Over Odds" oninput="runCardCalc('${encKey}')" />
-            <input id="cun-${encKey}" type="number" step="0.01" placeholder="Under Odds" oninput="runCardCalc('${encKey}')" />
-            <button class="grn sm" onclick="pinCardOdds('${encKey}')">Pin Odds</button>
-            ${m.hasPinned ? `<button class="sec sm" onclick="clearCardOdds('${encKey}')">Clear</button>` : ""}
-          </div>
-          <div class="verdict" id="cres-${encKey}"></div>
-        </div>
-        <div class="fbox"><b>H:</b> ${m.hp.lam.toFixed(2)}g · ${m.hp.tag}<br/><b>A:</b> ${m.ap.lam.toFixed(2)}g · ${m.ap.tag}</div>
-        ${recBar}
-      </div>`;
-  }).join("");
-}
+    function evaluateMatch(m) {
+      const lines = normalizeLines(m);
+      const lgName = m.leagueEn || m.league || "Football";
+      const prior = leaguePrior(lgName);
+      const mainLn = lines.at(0) || null;
+      const hkjcLam = mainLn ? invertHkjcLambda(mainLn.line, mainLn.over, mainLn.under) : prior;
 
-compileEmbeddedTeams();
-syncAll();
-setInterval(() => {
-  // Pause background DOM re-render if user is actively typing inside an open card calculator
-  if (document.querySelector(".calc-box.open")) return;
-  syncAll();
-}, 90000);
-</script>
+      let clubLam = parseFloat(m.formGoals ?? m.xgTotal);
+      if (!Number.isFinite(clubLam)) {
+        const rh = findClubRating(m.homeEn || m.home);
+        const ra = findClubRating(m.awayEn || m.away);
+        if (rh && ra) {
+          const lgAvg = 0.5 * (rh.lgAvg + ra.lgAvg);
+          clubLam = 1.07 * (rh.gf * ra.ga) / Math.max(0.6, lgAvg) + 0.93 * (ra.gf * rh.ga) / Math.max(0.6, lgAvg);
+          clubLam = Math.max(1.20, Math.min(4.65, clubLam));
+        }
+      }
+
+      const hadInv = invertHadToTotalGoals(m.hadHome, m.hadDraw, m.hadAway, prior);
+      const sharpQ = Array.isArray(m.sharpQuotes) && m.sharpQuotes.length > 0 ? m.sharpQuotes.at(0) : null;
+      const sharpLam = sharpQ && sharpQ.over && sharpQ.under ? invertHkjcLambda(String(sharpQ.line || "2.5"), sharpQ.over, sharpQ.under) : null;
+
+      let wSum = 0, lamSum = 0;
+      const signals = Array.of();
+      if (Number.isFinite(clubLam)) {
+        lamSum += 0.42 * clubLam; wSum += 0.42;
+        signals.push(`GF×GA ${clubLam.toFixed(2)}`);
+      }
+      if (hadInv) {
+        lamSum += 0.28 * hadInv.total; wSum += 0.28;
+        signals.push(`1X2-Inv ${hadInv.total.toFixed(2)}`);
+      }
+      if (sharpLam) {
+        lamSum += 0.20 * sharpLam; wSum += 0.20;
+        signals.push(`Mkt ${sharpLam.toFixed(2)}`);
+      }
+      const priorWeight = wSum > 0 ? 0.15 : 0.45;
+      lamSum += priorWeight * prior; wSum += priorWeight;
+      if (mainLn) {
+        const anchorW = signals.length >= 2 ? 0.15 : 0.40;
+        lamSum += anchorW * hkjcLam; wSum += anchorW;
+      }
+      const modelLam = lamSum / Math.max(0.01, wSum);
+      const diffR = hadInv ? hadInv.diffRatio : 0.08;
+      const pmf = goalPmfMixture(modelLam * (0.5 + 0.5 * diffR), modelLam * (0.5 - 0.5 * diffR));
+
+      let bestPick = null;
+      const evaluatedLines = lines.map(ln => {
+        const ovRes = evalAsianLine(pmf, ln.line, "OVER", ln.over);
+        const unRes = evalAsianLine(pmf, ln.line, "UNDER", ln.under);
+        for (const cand of Array.of(
+          { side: "OVER", line: ln.line, odds: ln.over, ev: ovRes.ev, prob: ovRes.pWinEff, kelly: ovRes.kelly },
+          { side: "UNDER", line: ln.line, odds: ln.under, ev: unRes.ev, prob: unRes.pWinEff, kelly: unRes.kelly }
+        )) {
+          if (cand.odds >= 1.52 && cand.odds <= 2.65) {
+            if (!bestPick || cand.ev > bestPick.ev) bestPick = cand;
+          }
+        }
+        return { ...ln, evOver: ovRes.ev, evUnder: unRes.ev };
+      });
+
+      const hasIndependentSignal = signals.length >= 1;
+      const isRecommended = Boolean(bestPick && hasIndependentSignal && bestPick.ev >= 0.022);
+      const units = isRecommended ? Math.min(2.5, Math.max(0.5, Number((bestPick.kelly * 28).toFixed(1)))) : 0;
+
+      return { ...m, lines: evaluatedLines, modelLam, hkjcLam, signals, bestPick, isRecommended, units };
+    }
+
+    function detectGitHubRepo() {
+      const host = location.hostname;
+      if (!host.endsWith(".github.io")) return null;
+      const owner = host.replace(".github.io", "");
+      const segs = location.pathname.split("/").filter(Boolean);
+      const repo = segs.length > 0 ? segs.at(0) : `${owner}.github.io`;
+      return { owner, repo };
+    }
+
+    async function loadBestHkjcJson() {
+      const candidates = Array.of(`./data/hkjc_hilo.json?t=${Date.now()}`);
+      const gh = detectGitHubRepo();
+      if (gh) {
+        candidates.unshift(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/data/hkjc_hilo.json?t=${Date.now()}`);
+        candidates.unshift(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/data/hkjc_hilo.json?t=${Date.now()}`);
+      }
+      let best = null;
+      await Promise.all(candidates.map(async url => {
+        try {
+          const headers = url.includes("api.github.com") ? { "Accept": "application/vnd.github.raw+json" } : {};
+          const r = await fetch(url, { headers, cache: "no-store" });
+          if (!r.ok) return;
+          const d = await r.json();
+          if (d && Array.isArray(d.matches)) {
+            if (!best || String(d.updatedAt || "") > String(best.updatedAt || "") || d.matches.length > best.matches.length) {
+              best = d;
+            }
+          }
+        } catch (_) {}
+      }));
+      return best || { updatedAt: null, matches: Array.of() };
+    }
+
+    function fmtYmd(dt) {
+      const y = dt.getUTCFullYear();
+      const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(dt.getUTCDate()).padStart(2, "0");
+      return `${y}${m}${d}`;
+    }
+
+    async function loadLiveBrowserDataAndBackfill(hkjcMatches) {
+      const nowMs = Date.now();
+      const singleDates = Array.of(-1, 0, 1, 2, 3).map(offset => fmtYmd(new Date(nowMs + offset * 86400000)));
+      const liveFixtures = Array.of();
+      const seenIds = new Set();
+
+      await Promise.all(LIVE_LEAGUES.map(async lg => {
+        try {
+          const stRes = await fetch(`https://site.web.api.espn.com/apis/v2/sports/soccer/${lg}/standings`);
+          if (stRes.ok) {
+            const st = await stRes.json();
+            const children = st.children || Array.of(st);
+            let lgGf = 0, lgGp = 0;
+            const rows = Array.of();
+            for (const ch of children) {
+              const entries = (ch.standings && ch.standings.entries) || Array.of();
+              for (const ent of entries) {
+                const name = ent.team && ent.team.displayName;
+                const sMap = new Map();
+                for (const s of (ent.stats || Array.of())) sMap.set(s.name, s.value);
+                const gp = Number(sMap.get("gamesPlayed") || 0);
+                const gf = Number(sMap.get("pointsFor") || 0);
+                const ga = Number(sMap.get("pointsAgainst") || 0);
+                if (name && gp >= 3) { lgGf += gf; lgGp += gp; rows.push({ name, gp, gf, ga }); }
+              }
+            }
+            const avg = lgGp > 0 ? lgGf / lgGp : 1.35;
+            for (const r of rows) {
+              clubRatings.set(normTeam(r.name), {
+                raw: r.name,
+                gf: (r.gp * (r.gf / r.gp) + 6 * avg) / (r.gp + 6),
+                ga: (r.gp * (r.ga / r.gp) + 6 * avg) / (r.gp + 6),
+                lgAvg: avg
+              });
+            }
+          }
+        } catch (_) {}
+
+        await Promise.all(singleDates.map(async ymd => {
+          try {
+            const sbRes = await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${ymd}`);
+            if (!sbRes.ok) return;
+            const sb = await sbRes.json();
+            const lgTitle = (sb.leagues && sb.leagues.at(0) && sb.leagues.at(0).name) || lg.toUpperCase();
+            for (const ev of (sb.events || Array.of())) {
+              const evId = String(ev.id || "");
+              if (!evId || seenIds.has(evId)) continue;
+              const comp = (ev.competitions || Array.of()).at(0);
+              if (!comp) continue;
+              const stName = (((comp.status || {}).type || {}).state || "").toLowerCase();
+              if (stName === "post" || stName === "in") continue;
+              const comps = comp.competitors || Array.of();
+              const hc = comps.find(c => c.homeAway === "home") || comps.at(0);
+              const ac = comps.find(c => c.homeAway === "away") || comps.at(1);
+              if (!hc || !ac) continue;
+              const ko = ev.date;
+              if (new Date(ko).getTime() <= Date.now()) continue;
+
+              seenIds.add(evId);
+              const home = hc.team.displayName, away = ac.team.displayName;
+              const oddsObj = (comp.odds || Array.of()).at(0) || {};
+              const tot = oddsObj.total || {};
+              const lineNum = Number(oddsObj.overUnder || 2.5);
+              const oDec = amToDec(((tot.over || {}).close || {}).odds || oddsObj.overOdds) || 1.88;
+              const uDec = amToDec(((tot.under || {}).close || {}).odds || oddsObj.underOdds) || 1.88;
+              const ml = oddsObj.moneyline || {};
+              const hHad = amToDec(((ml.home || {}).close || {}).odds || (oddsObj.homeTeamOdds || {}).moneyLine);
+              const aHad = amToDec(((ml.away || {}).close || {}).odds || (oddsObj.awayTeamOdds || {}).moneyLine);
+              const dHad = amToDec(((ml.draw || {}).close || {}).odds || oddsObj.drawOdds);
+
+              liveFixtures.push({
+                id: `LIVE-${evId}`,
+                code: `GLB-${evId.slice(-4)}`,
+                isLiveBackfill: true,
+                league: lgTitle,
+                leagueEn: lgTitle,
+                home, homeEn: home,
+                away, awayEn: away,
+                kickoff: ko,
+                hadHome: hHad, hadDraw: dHad, hadAway: aHad,
+                lines: Array.of({ line: String(lineNum), over: oDec, under: uDec, isMain: true }),
+                sharpQuotes: Array.of({ book: "Global Feed", line: lineNum, over: oDec, under: uDec })
+              });
+            }
+          } catch (_) {}
+        }));
+      }));
+
+      const merged = hkjcMatches.filter(m => !m.kickoff || new Date(m.kickoff).getTime() > Date.now() - 120000);
+      for (const lf of liveFixtures) {
+        const lfTs = new Date(lf.kickoff).getTime();
+        const existing = merged.find(hm => {
+          const hmTs = hm.kickoff ? new Date(hm.kickoff).getTime() : 0;
+          return Math.abs(hmTs - lfTs) < 43200000 &&
+                 teamSim(hm.homeEn || hm.home, lf.home) >= 0.68 &&
+                 teamSim(hm.awayEn || hm.away, lf.away) >= 0.68;
+        });
+        if (existing) {
+          if (!existing.sharpQuotes || existing.sharpQuotes.length === 0) {
+            existing.sharpQuotes = lf.sharpQuotes;
+          }
+          if (!existing.hadHome && lf.hadHome) {
+            existing.hadHome = lf.hadHome; existing.hadDraw = lf.hadDraw; existing.hadAway = lf.hadAway;
+          }
+        } else {
+          merged.push(lf);
+        }
+      }
+      merged.sort((a, b) => new Date(a.kickoff || 0) - new Date(b.kickoff || 0));
+      return merged;
+    }
+
+    function fmtHkt(iso) {
+      if (!iso) return "TBD";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString("en-GB", {
+        timeZone: "Asia/Hong_Kong",
+        weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false
+      });
+    }
+
+    function hktDateKey(iso) {
+      if (!iso) return "TBD";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "TBD";
+      return d.toLocaleDateString("en-CA", { timeZone: "Asia/Hong_Kong" });
+    }
+
+    function populateDayDropdown(items) {
+      const sel = document.getElementById("dayFilter");
+      const prev = sel.value;
+      const counts = new Map();
+      for (const m of items) {
+        const k = hktDateKey(m.kickoff);
+        counts.set(k, (counts.get(k) || 0) + 1);
+      }
+      sel.innerHTML = `<option value="ALL">All Dates (${items.length} Matches)</option>`;
+      for (const entry of counts.entries()) {
+        const k = entry.at(0), cnt = entry.at(1);
+        sel.innerHTML += `<option value="${k}">${k} HKT (${cnt} matches)</option>`;
+      }
+      if (Array.from(counts.keys()).includes(prev)) sel.value = prev;
+    }
+
+    function renderMatches() {
+      const dayVal = document.getElementById("dayFilter").value;
+      const recVal = document.getElementById("recFilter").value;
+      const grid = document.getElementById("matchGrid");
+
+      const filtered = allEvaluated.filter(m => {
+        if (dayVal !== "ALL" && hktDateKey(m.kickoff) !== dayVal) return false;
+        if (recVal === "REC" && !m.isRecommended) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 text-center py-12 text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">No matches match the current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => {
+        const recBanner = m.isRecommended && m.bestPick
+          ? `<div class="mt-3 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between">
+               <div>
+                 <span class="text-xs font-bold uppercase text-emerald-400">Recommended Bet</span>
+                 <div class="text-sm font-bold text-white mt-0.5">${m.bestPick.side} ${m.bestPick.line} @ ${m.bestPick.odds.toFixed(2)}</div>
+               </div>
+               <div class="text-right">
+                 <div class="text-xs font-bold text-emerald-300">EV +${(m.bestPick.ev * 100).toFixed(1)}%</div>
+                 <div class="text-xs text-slate-300">Win ${(m.bestPick.prob * 100).toFixed(1)}% · ${m.units}u</div>
+               </div>
+             </div>`
+          : `<div class="mt-3 px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+               <span>Pass / No Edge</span>
+               <span>Best EV: ${m.bestPick ? (m.bestPick.ev * 100).toFixed(1) + "%" : "N/A"}</span>
+             </div>`;
+
+        const linesHtml = m.lines.length > 0
+          ? m.lines.map(ln => `
+              <div class="flex items-center justify-between text-xs py-1.5 px-2.5 rounded-lg bg-slate-950/80 border border-slate-800/70">
+                <span class="font-semibold text-slate-300">Line ${ln.line} ${ln.isMain ? '<span class="text-emerald-400">(Main)</span>' : ''}</span>
+                <div class="flex gap-3 font-mono">
+                  <span class="text-amber-300">O ${ln.over.toFixed(2)}</span>
+                  <span class="text-sky-300">U ${ln.under.toFixed(2)}</span>
+                </div>
+              </div>`).join("")
+          : `<div class="text-xs text-slate-500 italic">HiLo pool pending · 1X2 open</div>`;
+
+        const hadHtml = m.hadHome && m.hadDraw && m.hadAway
+          ? `<span class="text-xs font-mono text-slate-400">1X2: ${Number(m.hadHome).toFixed(2)} / ${Number(m.hadDraw).toFixed(2)} / ${Number(m.hadAway).toFixed(2)}</span>`
+          : `<span class="text-xs text-slate-500">1X2: -</span>`;
+
+        const badgeLabel = (m.isLiveBackfill || m.isGlobalBackfill) ? "LIVE FEED" : (m.code || "HKJC");
+        const badgeStyle = (m.isLiveBackfill || m.isGlobalBackfill)
+          ? "bg-sky-500/20 text-sky-300 border-sky-500/30"
+          : "bg-amber-500/20 text-amber-300 border-amber-500/30";
+
+        return `
+          <div class="bg-slate-900 border ${m.isRecommended ? 'border-emerald-500/50' : 'border-slate-800'} rounded-2xl p-4 shadow">
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-400">
+              <div class="flex items-center gap-2 truncate">
+                <span class="px-2 py-0.5 text-xs rounded border ${badgeStyle}">${badgeLabel}</span>
+                <span class="truncate font-medium text-slate-300">${m.leagueEn || m.league}</span>
+              </div>
+              <span class="font-mono text-slate-200 shrink-0">${fmtHkt(m.kickoff)} HKT</span>
+            </div>
+            <div class="text-base font-bold text-white mt-2">${m.homeEn || m.home} <span class="text-slate-500 font-normal">vs</span> ${m.awayEn || m.away}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2 pb-2 border-b border-slate-800/80">
+              <span class="text-xs text-slate-300">Math λ: <strong class="text-emerald-400">${m.modelLam.toFixed(2)}</strong> vs Mkt λ: <strong>${m.hkjcLam.toFixed(2)}</strong></span>
+              ${hadHtml}
+            </div>
+            <div class="space-y-1.5 mt-2.5">${linesHtml}</div>
+            ${recBanner}
+          </div>`;
+      }).join("");
+    }
+
+    async function initApp() {
+      document.getElementById("syncBadge").textContent = "Syncing HKJC + Single-Day Feeds...";
+      const cloud = await loadBestHkjcJson();
+      const mergedRaw = await loadLiveBrowserDataAndBackfill(cloud.matches || Array.of());
+      allEvaluated = mergedRaw.map(evaluateMatch);
+
+      const todayKey = hktDateKey(new Date().toISOString());
+      const after20Count = allEvaluated.filter(m => {
+        if (!m.kickoff) return false;
+        const dKey = hktDateKey(m.kickoff);
+        const hr = Number(new Date(m.kickoff).toLocaleString("en-GB", { timeZone: "Asia/Hong_Kong", hour: "2-digit", hour12: false }));
+        return dKey > todayKey || (dKey === todayKey && hr >= 20);
+      }).length;
+
+      const recCount = allEvaluated.filter(m => m.isRecommended).length;
+      const lastItem = allEvaluated.at(-1);
+
+      document.getElementById("statTotal").textContent = allEvaluated.length;
+      document.getElementById("statLate").textContent = after20Count;
+      document.getElementById("statRec").textContent = recCount;
+      document.getElementById("statLatestKo").textContent = lastItem ? fmtHkt(lastItem.kickoff) : "-";
+      document.getElementById("syncBadge").textContent = cloud.updatedAt
+        ? `Cloud JSON: ${fmtHkt(cloud.updatedAt)} HKT`
+        : "Live Feed Active";
+
+      populateDayDropdown(allEvaluated);
+      renderMatches();
+    }
+
+    document.getElementById("dayFilter").addEventListener("change", renderMatches);
+    document.getElementById("recFilter").addEventListener("change", renderMatches);
+    document.getElementById("refreshBtn").addEventListener("click", initApp);
+    initApp();
+  </script>
 </body>
 </html>
