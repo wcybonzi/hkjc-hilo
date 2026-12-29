@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>945-Team Over/Under Quant Advisor v45.0</title>
+  <title>1,091-Team Over/Under Quant Advisor v45.0</title>
   <style>
     :root { --bg:#080f1d; --card:#111b2e; --in:#0b1322; --bd:#233453; --txt:#f8fafc; --mut:#94a3b8; --acc:#38bdf8; --grn:#22c55e; --amb:#f59e0b; --red:#f87171; }
     * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
@@ -23,15 +23,15 @@
     .kpi { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:9px 12px; }
     .kpi .l { font-size:0.7rem; color:var(--mut); }
     .kpi .v { font-size:1.05rem; font-weight:700; margin-top:2px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(370px,1fr)); gap:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(375px,1fr)); gap:12px; }
     .card { background:var(--card); border:1px solid var(--bd); border-radius:11px; padding:13px; display:flex; flex-direction:column; gap:8px; }
     .card.bet { border-color:var(--grn); box-shadow:0 0 0 1px rgba(34,197,94,0.3); }
     .card.lean { border-color:var(--amb); }
     .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .tag { font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(56,189,248,0.16); color:#7dd3fc; }
+    .tag { font-size:0.67rem; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(56,189,248,0.16); color:#7dd3fc; }
     .tag.pin { background:rgba(34,197,94,0.18); color:#86efac; }
     .tag.usr { background:rgba(245,158,11,0.2); color:#fcd34d; }
-    .tag.warn { background:rgba(248,113,113,0.18); color:#fca5a5; }
+    .tag.veto { background:rgba(248,113,113,0.18); color:#fca5a5; }
     .ko { font-size:0.72rem; color:#e2e8f0; background:var(--in); padding:2px 7px; border-radius:4px; font-family:monospace; }
     .tms { font-size:0.98rem; font-weight:700; }
     .meta { font-size:0.72rem; color:var(--mut); display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
@@ -46,11 +46,11 @@
     .calc-inputs select { padding:4px 6px; font-size:0.73rem; }
     .calc-inputs input { width:76px; padding:4px 6px; font-size:0.74rem; }
     .verdict { font-size:0.72rem; padding:6px 8px; border-radius:6px; background:var(--in); border:1px solid var(--bd); line-height:1.45; }
-    .rec { padding:7px 10px; border-radius:7px; font-size:0.75rem; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
+    .rec { padding:7px 10px; border-radius:7px; font-size:0.74rem; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:6px; }
     .rec.bet { background:rgba(34,197,94,0.18); color:#4ade80; border:1px solid rgba(34,197,94,0.4); }
     .rec.lean { background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); }
     .rec.pass { background:rgba(148,163,184,0.1); color:var(--mut); font-weight:500; }
-    dialog { background:var(--card); color:var(--txt); border:1px solid #475569; border-radius:11px; max-width:490px; width:94%; padding:16px; }
+    dialog { background:var(--card); color:var(--txt); border:1px solid #475569; border-radius:11px; max-width:480px; width:94%; padding:16px; }
     dialog::backdrop { background:rgba(0,0,0,0.74); }
   </style>
 </head>
@@ -58,8 +58,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>945-Team Verified Over/Under Advisor <span class="ver">v45.0 CALIBRATED · RETAIL-SAFE QUANT ENGINE</span></h1>
-      <div class="sub" id="statusBar">Loading v45.0 calibrated fixtures &amp; non-integer 2.25–4.5 lines across L01–L57...</div>
+      <h1>1,091-Team Verified Over/Under Advisor <span class="ver">v45.0 CALIBRATED · 67 LEAGUES (29 DEC DB)</span></h1>
+      <div class="sub" id="statusBar">Loading unified real-football fixtures &amp; calibrated non-integer 2.25–4.5 lines across L01–L67...</div>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button class="grn" onclick="openCustomCalcModal()">&#9889; Custom Match Calculator</button>
@@ -69,20 +69,20 @@
   </header>
 
   <div class="bar">
-    <select id="lgFilter" onchange="renderBoard()"><option value="ALL">All Verified Competitions (L01–L57)</option></select>
+    <select id="lgFilter" onchange="renderBoard()"><option value="ALL">All Verified Competitions (L01–L67)</option></select>
     <select id="dayFilter" onchange="renderBoard()"><option value="ALL">All Upcoming Dates</option></select>
     <select id="pickFilter" onchange="renderBoard()">
       <option value="ALL">Show All Verified Matches</option>
       <option value="ODDS">Matches With Live Non-Integer Odds</option>
-      <option value="ACTION">Recommended + Sharp Leans (A+ / A / B)</option>
-      <option value="BET">Retail-Safe High-Conviction Only (A+ / A, EV &ge; +4.0%)</option>
+      <option value="ACTION">Recommended + Value Leans (A+ / A / B)</option>
+      <option value="BET">High-Conviction +EV Bets Only (A+ / A)</option>
     </select>
     <select id="sortFilter" onchange="renderBoard()">
       <option value="TIME">Sort: Kickoff Time</option>
       <option value="EV">Sort: Highest Qualified EV%</option>
       <option value="PROB">Sort: Highest Over 2.5 Prob%</option>
     </select>
-    <input id="searchBox" placeholder="Search team, alias, league (L01–L57)..." oninput="renderBoard()" style="flex:1; min-width:180px;" />
+    <input id="searchBox" placeholder="Search team, alias, league (L01–L67)..." oninput="renderBoard()" style="flex:1; min-width:180px;" />
   </div>
 
   <div class="kpis" id="kpiBar"></div>
@@ -90,8 +90,8 @@
 </div>
 
 <dialog id="customModal">
-  <h3 style="margin:0 0 8px 0; color:var(--acc);">&#9889; v45.0 Instant Match &amp; Retail Odds Calculator</h3>
-  <p style="margin:0 0 10px 0; font-size:0.74rem; color:var(--mut);">Select any L01–L57 competition, teams, and optional 1X2 prices (triggers heavy-favorite UNDER veto at &le;1.48 or Draw &ge;4.45). Enforces 1.68–2.25 odds &amp; +4.0% retail EV gates.</p>
+  <h3 style="margin:0 0 8px 0; color:var(--acc);">&#9889; Instant Match &amp; Retail/Sharp Odds Calculator</h3>
+  <p style="margin:0 0 10px 0; font-size:0.74rem; color:var(--mut);">Select any L01–L67 competition and clubs, then enter your live HKJC/retail or sharp odds for instant v45.0 EV% &amp; Fair Odds (integers 2, 3, 4 disabled).</p>
   <div style="display:flex; flex-direction:column; gap:8px;">
     <select id="cmLg" onchange="refreshClubDatalist(); updateCustomPreview();"></select>
     <datalist id="clubSuggestions"></datalist>
@@ -114,11 +114,11 @@
       <input id="cmUnder" type="number" step="0.01" placeholder="Under Odds" oninput="updateCustomPreview()" style="flex:1;" />
     </div>
     <div style="display:flex; gap:6px;">
-      <input id="cmH1" type="number" step="0.01" placeholder="1X2 H (rec)" oninput="updateCustomPreview()" style="flex:1;" />
-      <input id="cmHd" type="number" step="0.01" placeholder="1X2 D (rec)" oninput="updateCustomPreview()" style="flex:1;" />
-      <input id="cmH2" type="number" step="0.01" placeholder="1X2 A (rec)" oninput="updateCustomPreview()" style="flex:1;" />
+      <input id="cmH1" type="number" step="0.01" placeholder="1X2 H (opt)" oninput="updateCustomPreview()" style="flex:1;" />
+      <input id="cmHd" type="number" step="0.01" placeholder="1X2 D (opt)" oninput="updateCustomPreview()" style="flex:1;" />
+      <input id="cmH2" type="number" step="0.01" placeholder="1X2 A (opt)" oninput="updateCustomPreview()" style="flex:1;" />
     </div>
-    <div class="verdict" id="cmResult">Enter Home &amp; Away teams above to run the v45.0 calibrated 945-team model.</div>
+    <div class="verdict" id="cmResult">Enter Home &amp; Away teams above to run the 1,091-team v45.0 model.</div>
     <div style="display:flex; justify-content:space-between; gap:8px; margin-top:4px;">
       <button class="sec sm" onclick="clearAllManualData()">Clear All Pinned Odds</button>
       <div style="display:flex; gap:6px;">
@@ -148,169 +148,192 @@ const NON_INT_LINES = Array.of(
   { val:"4.25", label:"4.25 (4/4.5)" }, { val:"4.5",  label:"4.5" }
 );
 const ALLOWED_SET = new Set(NON_INT_LINES.map(x => Number(x.val)));
-const WOMEN_LIDS = new Set(Array.of("L05", "L07", "L13", "L18", "L37", "L40", "L44"));
-const WOMEN_TAG_RE = /\b(?:women|woman|w-league|wsl|liga f|we league|damallsvenskan|femenina|femenino|feminino|femminile|frauen|ladies|dam|vrouwen)\b|\(\s*w\s*\)|\ba-league\s+w\b/i;
-
-// v45.0 Global Calibration Constants
 const GLOBAL_MEAN_GOALS = 2.72;
-const TRUNC_MU_SCALE = 0.905;
 const TRUNC_SURV_SCALE = Array.of(0.98, 0.94, 0.87, 0.84, 0.80);
-const RETAIL_MIN_ODDS = 1.68;
-const RETAIL_MAX_ODDS = 2.25;
-const HIGH_LINE_CAP_ODDS = 2.15;
-const RETAIL_A_EV_PCT = 4.0;
-const RETAIL_APLUS_EV_PCT = 5.8;
 
-const LEAGUES_57 = Array.of(
-  Array.of("L01","English Premier League",false,2.75,2.07,0.93,0.77,0.50,0.33,0.16,"eng.1","soccer_epl","england|english","premier league|epl","2|u18|u21|u23|women|wsl|national|northern|southern|isthmian|cup|trophy"),
-  Array.of("L02","EFL Championship",true,2.82,2.53,0.94,0.77,0.56,0.34,0.15,"eng.2","soccer_efl_champ","england|english","championship","u21|u23|women|scottish|usl|cup|trophy"),
-  Array.of("L03","EFL League One",true,2.80,2.39,0.93,0.81,0.55,0.31,0.15,"eng.3","soccer_england_league1","england|english","league one|league 1","u21|women|scottish|china|thai|french|cup|trophy"),
-  Array.of("L04","EFL League Two",true,2.74,2.44,0.92,0.79,0.51,0.31,0.16,"eng.4","soccer_england_league2","england|english","league two|league 2","u21|women|scottish|greek|greece|french|cup|trophy"),
+const WOMEN_LIDS = new Set(Array.of(
+  "L05", "L07", "L13", "L18", "L37", "L40", "L44",
+  "L58", "L59", "L60", "L61", "L62", "L63", "L64", "L65", "L66", "L67"
+));
+const WOMEN_TAG_RE = /\b(?:women|woman|w-league|wsl|liga f|we league|wk league|damallsvenskan|toppserien|premiere ligue|arkema|swpl|femenina|femenino|femenil|feminino|femminile|frauen|frauen-bundesliga|ladies|dam|vrouwen|kvinner)\b|$\s*w\s*$|\ba-league\s+w\b|\s+w$/i;
+
+const RESERVE_WHITELIST_RE = /\bwillem\s+ii\b/i;
+const RESERVE_TEAM_RE = /^(?:jong|young)\s+|\s+(?:ii|b|u19|u20|u21|u23|youth|reserves)$/i;
+const PLAYOFF_RE = /\b(?:playoff|play-off|playoffs|relegation|promotion|barrage)\b/i;
+
+const LEAGUE_META_RAW = Array.of(
+  Array.of("L01","English Premier League",false,2.79,2.06,0.94,0.81,0.51,0.32,0.15,"eng.1","soccer_epl","england|english","premier league|epl","2|u18|u21|u23|women|wsl|national|northern|southern|isthmian|cup|trophy"),
+  Array.of("L02","EFL Championship",false,2.83,2.30,0.95,0.77,0.55,0.33,0.15,"eng.2","soccer_efl_champ","england|english","championship","u21|u23|women|scottish|usl|cup|trophy"),
+  Array.of("L03","EFL League One",false,2.75,1.85,0.93,0.79,0.50,0.28,0.14,"eng.3","soccer_england_league1","england|english","league one|league 1","u21|women|scottish|china|thai|french|cup|trophy"),
+  Array.of("L04","EFL League Two",false,2.71,1.67,0.93,0.77,0.49,0.30,0.15,"eng.4","soccer_england_league2","england|english","league two|league 2","u21|women|scottish|greek|greece|french|cup|trophy"),
   Array.of("L05","Women's Super League",false,3.07,1.73,0.92,0.75,0.56,0.36,0.25,"eng.w.1","","england|english","super league|wsl","men|amateur|championship|cup"),
-  Array.of("L06","A-League Men",false,2.76,2.00,0.85,0.82,0.61,0.27,0.12,"aus.1","soccer_australia_aleague","australia|australian","a-league|a league","women|w-league|youth|npl"),
-  Array.of("L07","A-League Women",false,2.27,0.83,0.93,0.64,0.32,0.25,0.13,"aus.w.1","","australia|australian","a-league|w-league|ninja","youth|npl"),
+  Array.of("L06","A-League Men",false,2.75,1.86,0.88,0.76,0.58,0.26,0.14,"aus.1","soccer_australia_aleague","australia|australian","a-league|a league","women|w-league|youth|npl"),
+  Array.of("L07","A-League Women",false,2.36,1.00,0.93,0.63,0.39,0.24,0.12,"aus.w.1","","australia|australian","a-league|w-league|ninja","youth|npl"),
   Array.of("L08","NPL New South Wales",false,2.83,2.34,0.93,0.76,0.55,0.32,0.17,"","","australia|australian","npl new south wales|new south wales npl|nsw npl|npl nsw","women|u20|2"),
   Array.of("L09","NPL Victoria",false,2.97,2.30,0.92,0.78,0.56,0.35,0.20,"","","australia|australian","npl victoria|victoria npl|npl vic","women|u20|2"),
   Array.of("L10","NPL Queensland",false,3.66,2.95,0.96,0.89,0.76,0.53,0.27,"","","australia|australian","npl queensland|queensland npl|npl qld","women|u20|2"),
-  Array.of("L11","J1 League",false,2.80,2.28,0.92,0.76,0.54,0.34,0.16,"jpn.1","soccer_japan_j_league","japan|japanese","j1 league|j.league|j-league|j league 1","j2|j3|women|we league|cup"),
-  Array.of("L12","J2 League",false,2.60,2.00,0.94,0.73,0.50,0.26,0.12,"jpn.2","","japan|japanese","j2 league|j.league 2|j league 2","j1|j3|women|cup"),
-  Array.of("L13","WE League",false,2.66,1.90,0.93,0.70,0.51,0.29,0.17,"","","japan|japanese","we league","cup"),
-  Array.of("L14","K League 1",false,2.55,2.24,0.90,0.73,0.48,0.25,0.13,"kor.1","soccer_korea_kleague1","korea|south korea","k league 1|k-league 1","k league 2|k-league 2|women|cup"),
-  Array.of("L15","K League 2",false,2.73,2.25,0.92,0.75,0.52,0.33,0.15,"","","korea|south korea","k league 2|k-league 2","women|cup"),
-  Array.of("L16","La Liga",false,3.01,2.07,0.90,0.78,0.58,0.35,0.22,"esp.1","soccer_spain_la_liga","spain|spanish","la liga|laliga|primera division","2|segunda|hypermotion|women|femenina|liga f|rfef|cup"),
-  Array.of("L17","Segunda Division",true,2.68,2.06,0.93,0.76,0.50,0.31,0.15,"esp.2","soccer_spain_segunda_division","spain|spanish","segunda division|laliga 2|la liga 2|hypermotion","rfef|federacion|women|b"),
-  Array.of("L18","Liga F",false,3.03,2.36,0.93,0.75,0.58,0.41,0.21,"esp.w.1","","spain|spanish","liga f|primera division femenina|femenina","2|cup"),
-  Array.of("L19","Serie A",false,3.13,2.15,0.96,0.82,0.59,0.35,0.19,"ita.1","soccer_italy_serie_a","italy|italian","serie a","serie b|serie c|women|femminile|primavera|cup|coppa"),
-  Array.of("L20","Bundesliga",false,3.49,2.17,0.92,0.81,0.69,0.50,0.28,"ger.1","soccer_germany_bundesliga","germany|german","bundesliga|1. bundesliga","2. bundesliga|bundesliga 2|3. liga|women|frauen|junior|u19|austria"),
-  Array.of("L21","2. Bundesliga",false,2.94,2.07,0.93,0.77,0.59,0.33,0.15,"ger.2","soccer_germany_bundesliga2","germany|german","2. bundesliga|bundesliga 2","women|frauen|austria"),
-  Array.of("L22","Ligue 1",false,2.96,1.77,0.93,0.80,0.56,0.35,0.17,"fra.1","soccer_france_ligue_one","france|french","ligue 1","ligue 2|feminine|women|u19|cup|coupe"),
-  Array.of("L23","Ligue 2",false,2.73,1.93,0.91,0.71,0.49,0.30,0.19,"fra.2","soccer_france_ligue_two","france|french","ligue 2","women|feminine|cup|coupe"),
-  Array.of("L24","Liga MX",false,2.97,2.50,0.95,0.81,0.53,0.33,0.21,"mex.1","soccer_mexico_ligamx","mexico|mexican","liga mx|primera division","expansion|femenil|women|u23|u20|cup"),
+  Array.of("L11","J1 League",false,2.77,2.25,0.92,0.74,0.54,0.33,0.15,"jpn.1","soccer_japan_j_league","japan|japanese","j1 league|j.league|j-league|j league 1","j2|j3|women|we league|cup"),
+  Array.of("L12","J2 League",false,2.62,2.05,0.95,0.73,0.49,0.26,0.12,"jpn.2","","japan|japanese","j2 league|j.league 2|j league 2","j1|j3|women|cup"),
+  Array.of("L13","WE League",false,2.64,1.82,0.94,0.68,0.50,0.29,0.17,"","","japan|japanese","we league|japanese division 1","cup"),
+  Array.of("L14","K League 1",false,2.55,2.24,0.90,0.73,0.48,0.25,0.13,"kor.1","soccer_korea_kleague1","korea|south korea|korean","k league 1|k-league 1|korean division 1","k league 2|k-league 2|women|wk|playoff|cup"),
+  Array.of("L15","K League 2",false,2.73,2.25,0.92,0.75,0.52,0.33,0.15,"","","korea|south korea|korean","k league 2|k-league 2|korean division 2","women|wk|playoff|cup"),
+  Array.of("L16","La Liga",false,3.04,2.06,0.92,0.79,0.58,0.35,0.22,"esp.1","soccer_spain_la_liga","spain|spanish","la liga|laliga|primera division","2|segunda|hypermotion|women|femenina|liga f|rfef|cup"),
+  Array.of("L17","Segunda Division",false,2.67,1.74,0.91,0.74,0.50,0.32,0.15,"esp.2","soccer_spain_segunda_division","spain|spanish","segunda division|laliga 2|la liga 2|hypermotion","rfef|federacion|women|b|cup"),
+  Array.of("L18","Liga F",false,3.00,2.21,0.93,0.73,0.57,0.41,0.21,"esp.w.1","","spain|spanish","liga f|primera division femenina|femenina","2|cup"),
+  Array.of("L19","Serie A",false,3.11,2.06,0.97,0.83,0.61,0.33,0.19,"ita.1","soccer_italy_serie_a","italy|italian","serie a","serie b|serie c|women|femminile|primavera|cup|coppa"),
+  Array.of("L20","Bundesliga",false,3.50,2.36,0.94,0.83,0.71,0.52,0.29,"ger.1","soccer_germany_bundesliga","germany|german","bundesliga|1. bundesliga","2. bundesliga|bundesliga 2|3. liga|women|frauen|junior|u19|austria"),
+  Array.of("L21","2. Bundesliga",false,3.01,2.31,0.93,0.78,0.60,0.34,0.16,"ger.2","soccer_germany_bundesliga2","germany|german","2. bundesliga|bundesliga 2","women|frauen|austria"),
+  Array.of("L22","Ligue 1",false,2.92,1.79,0.94,0.79,0.53,0.33,0.16,"fra.1","soccer_france_ligue_one","france|french","ligue 1","ligue 2|feminine|premiere|arkema|women|u19|cup|coupe"),
+  Array.of("L23","Ligue 2",false,2.73,1.87,0.92,0.70,0.50,0.30,0.20,"fra.2","soccer_france_ligue_two","france|french","ligue 2","women|feminine|cup|coupe"),
+  Array.of("L24","Liga MX",false,2.95,2.43,0.94,0.78,0.51,0.33,0.20,"mex.1","soccer_mexico_ligamx","mexico|mexican","liga mx|primera division|mexican premier","expansion|femenil|women|u23|u20|cup"),
   Array.of("L25","Liga de Expansion MX",false,3.14,2.35,0.93,0.83,0.60,0.42,0.22,"mex.2","","mexico|mexican","expansion mx|liga de expansion","women|femenil"),
-  Array.of("L26","Major League Soccer",true,3.16,3.08,0.95,0.86,0.67,0.44,0.26,"usa.1","soccer_usa_mls","usa|united states","major league soccer|mls","next pro|usl|women|nwsl|cup"),
-  Array.of("L27","USL Championship",true,2.80,2.41,0.92,0.77,0.53,0.35,0.19,"usa.usl.1","","usa|united states","usl championship","league one|league two|women|super league"),
-  Array.of("L28","Thai League 1",false,3.11,1.89,0.94,0.82,0.65,0.36,0.24,"tha.1","","thailand|thai","thai league 1|thai league","2|3|cup|women"),
+  Array.of("L26","Major League Soccer",false,3.23,2.63,0.95,0.83,0.63,0.41,0.23,"usa.1","soccer_usa_mls","usa|united states","major league soccer|mls","next pro|usl|women|nwsl|cup"),
+  Array.of("L27","USL Championship",false,2.75,1.87,0.90,0.74,0.50,0.32,0.18,"usa.usl.1","","usa|united states","usl championship","league one|league two|women|super league"),
+  Array.of("L28","Thai League 1",false,2.94,2.17,0.93,0.79,0.56,0.34,0.21,"tha.1","","thailand|thai","thai league 1|thai league","2|3|cup|women"),
   Array.of("L29","Qatar Stars League",false,3.56,2.83,0.90,0.85,0.72,0.53,0.32,"","","qatar|qatari","stars league","cup|2|reserve"),
-  Array.of("L30","QSL Cup",false,2.31,1.50,0.86,0.68,0.45,0.26,0.12,"","","qatar|qatari","stars cup|qsl cup|ooredoo cup","league"),
-  Array.of("L31","Saudi Pro League",false,3.02,2.14,0.91,0.77,0.57,0.38,0.23,"ksa.1","soccer_saudi_arabia_pro_league","saudi","pro league|professional league|roshan","division 1|first division|women|youth|cup"),
-  Array.of("L32","UAE Pro League",false,3.18,2.33,0.95,0.85,0.60,0.35,0.22,"","","uae|united arab emirates","pro league|arabian gulf league|adnoc","cup|division 1|u21|u23"),
+  Array.of("L30","QSL Cup",false,2.97,1.67,0.97,0.72,0.47,0.36,0.17,"","","qatar|qatari","stars cup|qsl cup|ooredoo cup","league"),
+  Array.of("L31","Saudi Pro League",false,3.08,2.06,0.92,0.78,0.58,0.40,0.23,"ksa.1","soccer_saudi_arabia_pro_league","saudi","pro league|professional league|roshan","division 1|first division|women|youth|cup"),
+  Array.of("L32","UAE Pro League",false,3.16,2.36,0.97,0.85,0.59,0.36,0.19,"","","uae|united arab emirates","pro league|arabian gulf league|adnoc","cup|division 1|u21|u23"),
   Array.of("L33","UAE League Cup",false,2.78,1.50,0.90,0.74,0.53,0.32,0.17,"","","uae|united arab emirates","league cup|adib cup|arabian gulf cup","pro league"),
   Array.of("L34","Veikkausliiga",false,2.61,2.19,0.92,0.73,0.45,0.26,0.15,"fin.1","soccer_finland_veikkausliiga","finland|finnish","veikkausliiga","ykkonen|ykkosliiga|women|cup"),
-  Array.of("L35","Eliteserien",false,3.44,2.83,0.96,0.88,0.66,0.42,0.25,"nor.1","soccer_norway_eliteserien","norway|norwegian","eliteserien","obos|1. divisjon|toppserien|women|cup"),
+  Array.of("L35","Eliteserien",false,3.43,2.83,0.97,0.88,0.66,0.42,0.25,"nor.1","soccer_norway_eliteserien","norway|norwegian","eliteserien","obos|1. divisjon|toppserien|women|cup"),
   Array.of("L36","Allsvenskan",false,2.81,2.33,0.93,0.78,0.53,0.28,0.15,"swe.1","soccer_sweden_allsvenskan","sweden|swedish","allsvenskan","superettan|damallsvenskan|women|u21|cup"),
   Array.of("L37","Damallsvenskan",false,2.98,2.15,0.97,0.80,0.55,0.28,0.19,"","","sweden|swedish","damallsvenskan","elitettan|cup"),
   Array.of("L38","Russian Premier League",false,2.71,2.06,0.92,0.79,0.53,0.28,0.13,"rus.1","","russia|russian","premier league|premier liga","first league|fnl|youth|women|cup"),
-  Array.of("L39","Argentine Primera",true,2.19,2.09,0.90,0.70,0.41,0.20,0.07,"arg.1","soccer_argentina_primera_division","argentina|argentine","liga profesional|primera division","nacional|metro|b|c|reserve|women|femenino|cup|copa"),
-  Array.of("L40","Argentina Femenino",false,2.45,1.90,0.90,0.67,0.43,0.25,0.12,"","","argentina|argentine","femenino|primera a","reserve|b"),
+  Array.of("L39","Argentine Primera",true,2.31,2.08,0.90,0.70,0.41,0.20,0.07,"arg.1","soccer_argentina_primera_division","argentina|argentine","liga profesional|primera division","nacional|metro|b|c|reserve|women|femenino|cup|copa"),
+  Array.of("L40","Argentina Femenino",false,2.48,2.00,0.90,0.68,0.44,0.26,0.14,"","","argentina|argentine","femenino|primera a","reserve|b"),
   Array.of("L41","Brasileirao Serie A",false,2.66,2.29,0.94,0.77,0.52,0.25,0.13,"bra.1","soccer_brazil_campeonato","brazil|brazilian","serie a|brasileirao","serie b|serie c|serie d|paulista|carioca|gaucho|mineiro|women|feminino|u20|cup|copa"),
   Array.of("L42","Brasileirao Serie B",false,2.34,1.76,0.92,0.70,0.44,0.18,0.07,"bra.2","soccer_brazil_serie_b","brazil|brazilian","serie b","paulista|carioca|women|u20"),
   Array.of("L43","Campeonato Paulista",false,2.33,1.62,0.94,0.68,0.40,0.17,0.07,"bra.camp.paulista","","brazil|brazilian","paulista","a2|a3|women|feminino|u20|cup"),
   Array.of("L44","Brasileirao Feminino",false,2.56,1.82,0.90,0.74,0.50,0.26,0.11,"","","brazil|brazilian","brasileiro feminino|serie a1|feminino","a2|a3|paulista|u20"),
-  Array.of("L45","Eredivisie",false,3.75,2.87,0.98,0.87,0.70,0.56,0.34,"ned.1","soccer_netherlands_eredivisie","netherlands|dutch|holland","eredivisie","eerste|women|vrouwen|cup|beker"),
-  Array.of("L46","Eerste Divisie",false,3.58,2.44,0.98,0.87,0.68,0.44,0.29,"ned.2","","netherlands|dutch|holland","eerste divisie|keuken kampioen","women|cup"),
-  Array.of("L47","Primeira Liga",false,2.68,1.85,0.93,0.74,0.54,0.34,0.10,"por.1","soccer_portugal_primeira_liga","portugal|portuguese","primeira liga|liga portugal","2|segunda|liga 3|revelacao|u23|women|cup|taca"),
-  Array.of("L48","Scottish Premiership",false,3.15,2.53,0.97,0.81,0.64,0.35,0.18,"sco.1","soccer_spl","scotland|scottish","premiership|premier league","championship|league one|league two|women|cup"),
-  Array.of("L49","Belgian Pro League",false,3.13,2.15,0.95,0.78,0.62,0.38,0.20,"bel.1","soccer_belgium_first_div","belgium|belgian","pro league|first division a|jupiler","challenger|1b|women|u21|cup"),
+  Array.of("L45","Eredivisie",false,3.64,2.71,0.97,0.85,0.69,0.54,0.30,"ned.1","soccer_netherlands_eredivisie","netherlands|dutch|holland","eredivisie","eerste|women|vrouwen|cup|beker"),
+  Array.of("L46","Eerste Divisie",false,3.58,2.45,0.99,0.87,0.69,0.45,0.29,"ned.2","","netherlands|dutch|holland","eerste divisie|keuken kampioen","women|vrouwen|cup"),
+  Array.of("L47","Primeira Liga",false,2.81,1.94,0.95,0.76,0.54,0.36,0.13,"por.1","soccer_portugal_primeira_liga","portugal|portuguese","primeira liga|liga portugal","2|segunda|liga 3|revelacao|u23|women|cup|taca"),
+  Array.of("L48","Scottish Premiership",false,3.12,2.40,0.97,0.81,0.63,0.36,0.19,"sco.1","soccer_spl","scotland|scottish","premiership|premier league","championship|league one|league two|women|swpl|cup"),
+  Array.of("L49","Belgian Pro League",false,3.15,2.31,0.97,0.78,0.63,0.40,0.20,"bel.1","soccer_belgium_first_div","belgium|belgian","pro league|first division a|jupiler","challenger|1b|women|u21|cup"),
   Array.of("L50","Chilean Primera",false,2.82,2.23,0.94,0.73,0.55,0.30,0.17,"chi.1","soccer_chile_campeonato","chile|chilean","primera division|liga de primera","primera b|segunda|cup|copa|women"),
   Array.of("L51","Copa Chile",false,2.40,0.50,0.90,0.75,0.35,0.21,0.08,"","","chile|chilean","copa chile","primera division"),
   Array.of("L52","Uruguayan Primera",false,2.36,2.14,0.92,0.69,0.43,0.21,0.08,"uru.1","","uruguay|uruguayan","primera division|liga auf","segunda|reserve|women|cup"),
-  Array.of("L53","Austrian Bundesliga",false,3.26,2.73,0.96,0.84,0.64,0.36,0.23,"aut.1","soccer_austria_bundesliga","austria|austrian","bundesliga","2. liga|erste|women|cup"),
-  Array.of("L54","Swiss Super League",false,3.59,2.31,0.94,0.86,0.70,0.49,0.30,"sui.1","soccer_switzerland_superleague","switzerland|swiss","super league","challenge|women|cup"),
-  Array.of("L55","Danish Superliga",false,3.02,2.56,0.93,0.82,0.57,0.38,0.19,"den.1","soccer_denmark_superliga","denmark|danish","superliga|superligaen","1st division|1. division|women|cup"),
-  Array.of("L56","Egyptian Premier League",false,2.20,1.33,0.90,0.72,0.36,0.13,0.08,"","","egypt|egyptian","premier league","second|2|cup|women"),
-  Array.of("L57","South African Premiership",false,2.25,1.18,0.87,0.67,0.38,0.22,0.12,"rsa.1","","south africa|south african","premiership|premier soccer league|psl|betway","first division|motsepe|diski|cup|women")
+  Array.of("L53","Austrian Bundesliga",false,3.31,2.88,0.97,0.85,0.67,0.39,0.24,"aut.1","soccer_austria_bundesliga","austria|austrian","bundesliga","2. liga|erste|women|cup"),
+  Array.of("L54","Swiss Super League",false,3.64,2.56,0.96,0.86,0.73,0.51,0.32,"sui.1","soccer_switzerland_superleague","switzerland|swiss","super league","challenge|women|cup"),
+  Array.of("L55","Danish Superliga",false,3.01,2.53,0.94,0.82,0.57,0.38,0.19,"den.1","soccer_denmark_superliga","denmark|danish","superliga|superligaen","1st division|1. division|women|cup"),
+  Array.of("L56","Egyptian Premier League",false,2.24,1.17,0.90,0.69,0.36,0.17,0.09,"","","egypt|egyptian","premier league","second|2|cup|women"),
+  Array.of("L57","South African Premiership",false,2.16,1.23,0.86,0.63,0.32,0.19,0.11,"rsa.1","","south africa|south african","premiership|premier soccer league|psl|betway","first division|motsepe|diski|cup|women"),
+  Array.of("L58","WK League Women",false,2.39,1.93,0.91,0.67,0.43,0.22,0.10,"","","korea|south korea|korean","wk league|korean division 1|wk","cup"),
+  Array.of("L59","Serie A Women",false,3.20,1.89,0.89,0.83,0.65,0.37,0.20,"ita.w.1","","italy|italian","serie a|femminile|italian division 1","serie b|cup|coppa"),
+  Array.of("L60","Frauen-Bundesliga",false,3.39,2.77,0.99,0.87,0.65,0.40,0.27,"ger.w.1","","germany|german","frauen-bundesliga|bundesliga|german division 1","2. frauen|2|cup|pokal"),
+  Array.of("L61","Premiere Ligue Women",false,3.39,2.08,0.94,0.79,0.52,0.42,0.30,"fra.w.1","","france|french","premiere ligue|division 1|arkema|feminine","2|seconde|cup|coupe"),
+  Array.of("L62","Liga MX Femenil",false,3.62,2.19,0.98,0.81,0.65,0.47,0.31,"mex.w.1","","mexico|mexican","liga mx femenil|femenil|mexican premier","u19|cup"),
+  Array.of("L63","Toppserien Women",false,3.23,2.36,0.95,0.80,0.62,0.36,0.24,"","","norway|norwegian","toppserien|norwegian division 1","1. divisjon|cup"),
+  Array.of("L64","Russian Women's Premier",false,2.62,2.12,0.91,0.76,0.49,0.30,0.13,"","","russia|russian","premier|superleague|supreme division","youth|cup"),
+  Array.of("L65","Paulista Feminino",false,2.54,1.71,0.94,0.62,0.41,0.26,0.18,"","","brazil|brazilian","paulista feminino|paulista","brasileiro|serie a1|u20|cup"),
+  Array.of("L66","Eredivisie Vrouwen",false,3.35,2.75,0.98,0.77,0.58,0.45,0.32,"ned.w.1","","netherlands|dutch|holland","eredivisie vrouwen|eredivisie|dutch division 1","eerste|cup|beker"),
+  Array.of("L67","Scottish Women's Premier",false,3.96,3.00,0.99,0.88,0.74,0.54,0.34,"","","scotland|scottish","swpl|scottish premier|premier league","swpl 2|2|cup")
 );
+const LEAGUES_57 = LEAGUE_META_RAW;
 
 const TEAM_DB_RAW = `
-L01=Crystal Palace|Palace,14,3.79,13,13,10,9,7;Chelsea,14,3.64,14,13,10,6,5;Manchester Utd|Man United,14,3.43,14,13,8,6,2;Ipswich|Ipswich Town,14,3.29,14,13,9,5,3;Aston Villa|Villa,14,3.14,12,10,9,6,3;Manchester City|Man City,14,3.14,14,11,8,5,3;Coventry|Coventry City,14,3.07,14,10,9,7,3;Brentford,14,2.79,14,14,7,4,0;Newcastle|Newcastle United,14,2.71,14,10,7,5,2;Bournemouth,14,2.64,13,12,7,3,1;Brighton|Brighton Hove Albion,14,2.57,12,10,5,4,3;Liverpool,14,2.57,13,11,8,4,0;Everton,14,2.50,13,11,6,5,0;Fulham,14,2.36,13,10,5,3,2;Hull City|Hull,14,2.36,13,10,5,4,1;Arsenal,14,2.29,14,10,6,2,0;Leeds|Leeds United,14,2.21,12,10,5,2,2;Nottingham Forest|Nottm Forest,14,2.21,12,9,5,4,1;Sunderland,14,2.21,12,9,4,2,1;Tottenham|Tottenham Hotspur|Spurs,14,2.07,12,11,3,2,1
-L02=Cardiff|Cardiff City,19,3.63,19,17,14,9,4;West Ham|West Ham United,19,3.47,19,16,12,9,6;Bolton|Bolton Wanderers,19,3.42,17,14,13,11,6;Norwich|Norwich City,19,3.42,19,16,13,8,5;Burnley,19,3.26,18,17,11,9,3;Middlesbrough|Boro,19,3.05,18,16,11,7,3;Millwall,19,3.05,19,15,14,7,2;Swansea|Swansea City,19,2.95,17,15,14,7,2;Blackburn|Blackburn Rovers,19,2.89,18,15,14,7,1;Southampton,19,2.89,18,15,9,7,5;Wolves|Wolverhampton Wanderers,19,2.89,18,14,12,7,3;Birmingham|Birmingham City,19,2.84,18,15,13,6,1;Preston|Preston North End,19,2.79,19,15,10,7,2;Bristol City,19,2.68,18,13,9,6,4;Derby|Derby County,19,2.68,18,16,10,5,2;Lincoln City|Lincoln,19,2.68,17,12,11,7,3;Sheff Utd|Sheffield United,19,2.63,17,14,10,6,3;West Bromwich|West Brom|West Bromwich Albion,19,2.58,19,14,9,6,1;QPR|Queens Park Rangers,19,2.53,17,14,9,5,3;Stoke|Stoke City,19,2.53,18,13,11,4,2
-L03=Wycombe|Wycombe Wanderers,17,3.59,17,16,10,9,5;Luton|Luton Town,17,3.35,17,16,11,6,3;Bromley,17,3.29,17,14,10,7,4;Milton Keynes Dons|MK Dons,17,3.18,14,13,8,7,5;Burton Albion|Burton,18,3.06,17,15,12,6,2;Cambridge Utd|Cambridge United,17,3.00,17,16,12,4,2;Doncaster|Doncaster Rovers,16,3.00,15,13,9,6,3;Reading,18,2.94,16,13,10,7,4;Stockport|Stockport County,18,2.89,17,14,10,6,2;Barnsley,17,2.88,16,15,12,4,1;Oxford Utd|Oxford United,17,2.88,16,15,10,5,1;Plymouth|Plymouth Argyle,18,2.83,17,16,9,5,3;Leicester|Leicester City,17,2.82,16,14,10,5,1;Sheff Wednesday|Sheffield Wednesday,18,2.78,15,14,10,4,3;Huddersfield|Huddersfield Town,17,2.76,16,14,10,5,2;Leyton Orient|Orient,16,2.75,15,13,9,4,3;Blackpool,17,2.71,16,14,8,5,2;Mansfield|Mansfield Town,16,2.69,14,12,8,4,3;Peterborough|Peterborough United,17,2.59,16,15,8,4,1;Wigan|Wigan Athletic,18,2.39,16,12,9,4,2
-L04=Cheltenham|Cheltenham Town,18,3.28,18,16,13,8,3;Barnet,17,3.24,16,16,13,8,1;Shrewsbury|Shrewsbury Town,18,3.11,18,15,11,7,4;Chesterfield,18,3.06,18,14,9,6,5;Grimsby|Grimsby Town,18,3.06,16,14,11,8,4;Rochdale,18,3.06,17,14,12,6,5;Rotherham|Rotherham United,17,3.00,16,13,10,6,4;York City|York,18,3.00,17,16,9,6,4;Accrington Stanley|Accrington,18,2.89,16,16,8,7,4;Newport County|Newport,18,2.89,16,13,10,7,3;Crewe|Crewe Alexandra,18,2.83,17,14,7,7,4;Gillingham,18,2.83,16,15,10,5,4;Salford City|Salford,18,2.78,18,13,10,4,3;Bristol Rovers,18,2.72,16,13,9,6,2;Tranmere|Tranmere Rovers,18,2.61,17,15,8,5,1;Port Vale,17,2.53,16,12,6,4,3;Colchester|Colchester United,17,2.47,16,14,8,4,0;Crawley Town|Crawley,17,2.47,15,13,8,4,2;Walsall,17,2.47,13,13,8,5,2;Oldham|Oldham Athletic,18,2.44,16,14,8,3,3
+L01=Chelsea,17,3.71,17,16,12,8,6;Crystal Palace|Palace,17,3.65,16,16,12,10,7;Manchester Utd|Man United|Manchester United,17,3.41,17,16,10,7,3;Manchester City|Man City,17,3.29,17,14,11,6,4;Coventry|Coventry City,17,3.24,17,13,11,9,4;Aston Villa|Villa,17,3.18,15,13,10,7,4;Ipswich|Ipswich Town,17,3.12,16,15,11,6,3;Newcastle|Newcastle United,17,2.88,17,13,10,6,3;Brighton|Brighton Hove Albion,17,2.76,15,13,8,6,3;Brentford,17,2.71,16,16,8,5,1;Bournemouth,17,2.65,16,14,8,4,2;Arsenal,17,2.59,17,13,8,4,2;Everton,17,2.53,16,14,8,5,0;Fulham,17,2.47,16,13,7,4,2;Liverpool,17,2.41,15,13,9,4,0;Sunderland,17,2.41,15,12,6,4,1;Hull City|Hull,17,2.35,16,13,6,4,1;Nottingham Forest|Nottm Forest,17,2.35,15,12,7,5,1;Leeds|Leeds United,17,2.12,14,12,6,2,2;Tottenham|Tottenham Hotspur|Spurs,17,2.06,15,13,4,2,1
+L02=Cardiff|Cardiff City,23,3.57,23,20,16,11,6;Norwich|Norwich City,23,3.43,23,20,16,11,5;Bolton|Bolton Wanderers,23,3.35,21,17,16,12,7;Burnley,23,3.30,22,21,14,10,4;West Ham|West Ham United,23,3.22,23,20,12,9,6;Southampton,23,3.04,22,19,12,9,7;Watford,23,2.96,21,16,12,8,6;Blackburn|Blackburn Rovers,23,2.91,22,18,16,9,2;Millwall,23,2.91,23,18,15,8,2;Swansea|Swansea City,23,2.91,21,19,16,8,2;Middlesbrough|Boro,23,2.87,22,18,12,8,3;Wolves|Wolverhampton Wanderers,23,2.87,22,17,14,9,3;Birmingham|Birmingham City,23,2.83,22,18,14,7,2;Bristol City,23,2.74,22,17,11,7,5;Preston|Preston North End,23,2.70,23,18,11,8,2;Sheff Utd|Sheffield United,23,2.61,21,17,12,7,3;Stoke|Stoke City,23,2.61,22,16,13,5,3;Derby|Derby County,23,2.57,22,19,11,5,2;Lincoln City|Lincoln,23,2.57,20,15,12,8,3;QPR|Queens Park Rangers,23,2.57,21,17,11,6,4;Charlton|Charlton Athletic,23,2.43,21,18,12,5,0;Portsmouth|Pompey,23,2.39,21,14,9,6,2;West Bromwich|West Brom|West Bromwich Albion,23,2.35,22,16,9,6,1;Wrexham,23,2.30,22,18,8,2,2
+L03=Luton|Luton Town,20,3.40,20,19,13,8,4;Wycombe|Wycombe Wanderers,20,3.30,20,17,11,9,5;Bromley,20,3.20,20,16,11,8,5;Milton Keynes Dons|MK Dons,21,3.19,18,17,10,9,6;Reading,21,3.14,19,16,13,8,5;Burton Albion|Burton,21,3.10,20,17,13,7,3;Barnsley,21,2.95,19,18,14,6,2;Cambridge Utd|Cambridge United,20,2.95,20,18,13,5,3;Leicester|Leicester City,20,2.90,19,17,12,6,2;Huddersfield|Huddersfield Town,20,2.85,19,16,11,6,3;Plymouth|Plymouth Argyle,21,2.76,20,18,10,6,3;Stockport|Stockport County,21,2.76,20,17,10,6,2;Oxford Utd|Oxford United,21,2.71,20,17,11,6,1;Doncaster|Doncaster Rovers,20,2.70,19,15,9,6,3;Mansfield|Mansfield Town,20,2.70,18,15,10,6,3;Sheff Wednesday|Sheffield Wednesday,21,2.67,18,17,10,4,3;Blackpool,20,2.65,19,16,9,6,2;Leyton Orient|Orient,20,2.60,19,15,10,5,3;Peterborough|Peterborough United,21,2.57,19,18,10,5,2;AFC Wimbledon|Wimbledon,20,2.45,18,14,9,4,4;Wigan|Wigan Athletic,21,2.43,19,15,10,5,2;Notts County,19,2.05,18,14,4,2,1;Stevenage,19,2.00,16,10,7,3,1;Bradford|Bradford City,20,1.85,17,12,6,2,0
+L04=York City|York,21,3.29,20,19,12,9,6;Cheltenham|Cheltenham Town,21,3.24,21,18,14,9,4;Rochdale,21,3.14,20,16,14,8,7;Rotherham|Rotherham United,20,3.10,19,16,12,8,5;Shrewsbury|Shrewsbury Town,21,3.10,21,17,13,8,5;Barnet,20,3.00,19,18,13,8,1;Chesterfield,21,3.00,21,16,11,7,5;Accrington Stanley|Accrington,21,2.90,19,19,10,8,4;Crewe|Crewe Alexandra,21,2.90,20,17,8,8,5;Gillingham,21,2.86,19,17,12,7,4;Grimsby|Grimsby Town,21,2.86,19,16,11,8,4;Newport County|Newport,21,2.76,18,15,11,8,3;Crawley Town|Crawley,20,2.75,18,16,11,7,3;Port Vale,21,2.71,20,16,9,6,4;Tranmere|Tranmere Rovers,21,2.67,20,18,10,6,1;Bristol Rovers,21,2.62,19,15,10,6,2;Salford City|Salford,21,2.62,21,15,10,4,3;Oldham|Oldham Athletic,21,2.57,18,16,10,5,4;Walsall,20,2.50,16,16,10,5,2;Colchester|Colchester United,21,2.33,20,16,9,4,0;Fleetwood|Fleetwood Town,21,2.29,20,15,7,4,1;Swindon|Swindon Town,21,2.24,19,14,8,5,1;Northampton|Northampton Town,21,1.90,20,13,4,2,1;Exeter City|Exeter,21,1.67,17,10,5,2,1
 L05=Tottenham Women|Spurs Women,11,4.27,10,10,9,7,4;London City Lionesses Women|London City Lionesses,11,4.09,11,11,9,5,4;Manchester City Women|Man City Women,11,3.82,11,9,8,7,5;Crystal Palace Women,11,3.55,10,8,6,5,4;Charlton Women|Charlton Athletic Women,11,3.36,11,8,6,6,4;Birmingham Women|Birmingham City Women,11,3.27,11,9,7,5,3;Chelsea Women,11,3.09,10,8,5,4,3;Brighton Women,11,3.00,11,9,7,3,2;Liverpool Women,11,3.00,10,9,7,4,2;West Ham Women,11,2.73,10,8,7,3,2;Aston Villa Women,11,2.64,11,9,4,3,2;Manchester Utd Women|Manchester United Women,11,2.36,10,8,5,2,1;Arsenal Women,11,2.00,9,7,3,1,1;Everton Women,11,1.73,9,5,3,1,1
-L06=Adelaide Utd|Adelaide United,5,4.00,5,5,5,3,1;Auckland FC|Auckland,6,3.33,5,5,3,3,2;Central Coast Mariners|CC Mariners,6,3.00,5,5,3,3,2;Newcastle Jets,4,3.00,4,4,3,1,0;Melbourne Victory,6,2.83,6,6,3,2,0;Western Sydney Wanderers|WS Wanderers,6,2.83,4,3,3,2,2;Melbourne City,5,2.80,5,5,3,1,0;Sydney FC,6,2.50,4,4,4,2,1;Perth Glory,6,2.33,5,4,4,1,0;Wellington Phoenix,6,2.33,5,5,4,0,0;Macarthur FC|Macarthur,6,2.17,5,5,3,0,0;Brisbane Roar,4,2.00,3,3,2,0,0
-L07=Sydney FC Women,5,3.60,5,4,4,4,1;Central Coast Mariners Women,5,3.40,5,4,2,2,2;Canberra Utd Women|Canberra United Women,5,2.80,5,3,2,2,1;Melbourne City Women,4,2.75,4,3,2,1,1;Brisbane Roar Women,6,2.50,6,3,2,2,1;Wellington Phoenix Women,6,2.50,6,6,2,1,0;Western Sydney Wanderers Women,4,2.25,4,3,1,1,0;Adelaide Utd Women|Adelaide United Women,5,2.00,4,4,1,1,0;Newcastle Jets Women,4,1.50,4,2,0,0,0;Melbourne Victory Women,6,1.33,5,3,0,0,0;Perth Glory Women,6,0.83,4,1,0,0,0
+L06=Western Sydney Wanderers|WS Wanderers,9,3.67,7,6,6,4,4;Newcastle Jets,7,3.29,7,7,5,2,1;Wellington Phoenix,8,3.12,7,7,6,2,1;Auckland FC|Auckland,9,3.11,8,7,5,4,2;Adelaide Utd|Adelaide United,9,3.00,9,7,6,3,1;Central Coast Mariners|CC Mariners,9,3.00,8,7,5,4,3;Melbourne Victory,8,2.50,7,7,4,2,0;Macarthur FC|Macarthur,9,2.33,8,7,4,1,1;Sydney FC,9,2.33,7,6,5,2,1;Melbourne City,8,2.25,7,6,4,1,0;Perth Glory,8,2.25,7,5,5,1,0;Brisbane Roar,7,1.86,6,4,3,0,0
+L07=Sydney FC Women,8,3.38,8,6,6,5,2;Central Coast Mariners Women,8,3.25,8,6,4,3,3;Brisbane Roar Women,8,3.00,8,5,4,4,2;Western Sydney Wanderers Women,7,2.57,7,6,4,1,0;Wellington Phoenix Women,8,2.50,8,7,3,2,0;Melbourne City Women,7,2.43,6,4,3,2,2;Canberra Utd Women|Canberra United Women,8,2.38,8,4,3,2,1;Adelaide Utd Women|Adelaide United Women,7,2.29,6,6,3,1,0;Newcastle Jets Women,6,1.67,6,3,1,0,0;Melbourne Victory Women,7,1.29,6,3,0,0,0;Perth Glory Women,8,1.00,5,2,1,0,0
 L08=Western Sydney Wanderers B|WSW Youth,30,3.47,29,26,22,13,8;Wests APIA FC|APIA Leichhardt,32,3.38,30,29,22,14,9;Sydney Olympic,30,3.13,30,28,20,11,4;Southern Districts Raiders|SD Raiders,30,3.10,29,22,18,12,7;Rockdale Ilinden,30,2.90,29,24,16,10,6;UNSW FC,30,2.90,29,26,15,10,5;Blacktown City,30,2.87,25,22,18,14,5;St George FC|St George Saints,30,2.77,27,22,17,8,5;Sutherland Sharks,31,2.77,30,23,20,8,4;Sydney FC B|Sydney FC Youth,30,2.70,26,21,14,10,7;Wollongong Wolves,30,2.60,28,22,16,7,4;NWS Spirit|Spirit FC,32,2.56,30,24,17,9,2;St George City,30,2.53,28,18,13,8,5;Manly Utd|Manly United,32,2.50,29,23,14,10,3;Marconi Stallions,31,2.45,30,19,13,7,4;Sydney Utd|Sydney United 58,32,2.34,29,19,13,7,4
 L09=Avondale,29,3.66,28,27,18,14,10;Hume City,27,3.41,26,21,17,13,9;Dandenong Thunder,26,3.38,26,21,16,10,6;Melbourne City B|Melbourne City Youth,26,3.23,26,22,15,10,5;St Albans Dinamo|St Albans Saints,26,3.04,25,21,16,10,5;Bentleigh Greens,26,3.00,23,19,14,9,5;Oakleigh Cannons,28,2.96,26,23,16,12,6;Heidelberg Utd|Heidelberg United,27,2.93,25,20,17,8,4;South Melbourne,28,2.89,27,23,19,7,3;Green Gully,26,2.88,24,21,16,10,4;Altona Magic,26,2.69,25,21,11,8,3;Caroline Springs George Cross|George Cross,26,2.65,21,19,12,8,6;Dandenong City,26,2.54,21,17,13,7,6;Preston Lions,27,2.30,25,17,12,6,2
 L10=Brisbane City,22,4.32,21,21,18,16,8;Magic Utd|Magic United,22,4.18,22,21,19,13,7;Moreton City Excelsior|Moreton Bay United,23,3.96,22,21,18,12,9;Rochedale Rovers,22,3.91,22,21,18,13,6;Brisbane Roar B|Brisbane Roar Youth,22,3.82,22,20,18,13,8;Olympic FC|Brisbane Olympic,22,3.73,22,21,17,9,5;Gold Coast Knights,22,3.55,21,19,16,10,7;Lions FC|Queensland Lions,23,3.48,23,18,15,12,5;Wynnum Wolves,22,3.45,20,20,18,9,4;Peninsula Power,24,3.42,23,20,17,15,6;Eastern Suburbs FC|Eastern Suburbs Brisbane,22,3.14,20,18,16,9,4;Gold Coast Utd|Gold Coast United,22,2.95,22,18,12,7,3
-L11=Kashima Antlers,17,3.65,17,16,10,8,7;Kashiwa Reysol,17,3.35,16,13,11,9,5;Kawasaki Frontale,18,3.33,18,15,13,6,4;Urawa Reds|Urawa Red Diamonds,18,3.33,17,13,13,10,5;Cerezo Osaka,18,3.06,16,14,10,7,5;Sanfrecce Hiroshima,18,3.06,16,14,12,8,3;Kyoto Sanga,17,3.00,17,15,11,6,2;JEF United Chiba,18,2.94,17,15,11,6,3;FC Tokyo|Tokyo,18,2.83,17,15,9,6,2;Machida Zelvia,17,2.76,13,12,9,7,4;Vissel Kobe,17,2.65,16,11,10,6,1;V-Varen Nagasaki,18,2.61,17,14,9,5,1;Gamba Osaka,17,2.59,14,12,8,6,2;Avispa Fukuoka,18,2.50,18,12,10,3,2;Fagiano Okayama,18,2.50,17,15,10,2,1;Mito Hollyhock,18,2.50,18,13,7,3,2;Yokohama F.Marinos|Yokohama Marinos,18,2.50,15,13,6,5,3;Nagoya Grampus,18,2.33,16,13,9,4,0;Shimizu S-Pulse,18,2.33,18,11,7,5,1;Tokyo Verdy,18,2.28,15,12,7,6,1
-L12=RB Omiya Ardija|Omiya Ardija,21,3.19,19,18,15,8,5;Iwaki FC,21,3.10,21,18,12,9,4;Albirex Niigata,21,3.05,21,14,13,7,5;Tochigi City,21,3.05,19,17,15,8,3;FC Imabari,20,2.95,20,16,13,6,3;FC Yokohama|Yokohama FC,21,2.95,21,19,12,7,2;Ventforet Kofu,21,2.95,21,16,11,5,4;Kataller Toyama,21,2.81,20,15,10,7,5;Vegalta Sendai,21,2.81,19,17,12,7,2;Tegevajaro Miyazaki,21,2.67,20,18,10,4,3;Hokkaido Consadole Sapporo|Consadole Sapporo,21,2.57,21,15,10,5,3;Oita Trinita,20,2.45,17,14,8,4,3;Sagan Tosu,21,2.43,20,16,10,5,0;Vanraure Hachinohe,21,2.33,20,13,8,5,2;Blaublitz Akita,21,2.24,19,13,9,5,1;Montedio Yamagata,21,2.24,20,15,8,2,1;Fujieda MYFC,21,2.14,19,12,7,5,2;Tokushima Vortis,21,2.14,19,12,10,2,2;Jubilo Iwata,21,2.10,20,15,7,2,0;Shonan Bellmare,21,2.00,20,13,6,3,0
-L13=Kobe Leonessa Women|INAC Kobe,10,4.00,10,10,8,5,4;Tokyo Verdy Women|NTV Beleza,11,3.91,11,10,10,6,5;Cerezo Osaka Women,11,3.18,11,10,8,6,0;Mynavi Sendai Women,11,3.09,10,8,7,4,3;Sanfrecce Hiroshima Women|Hiroshima Regina,11,2.55,11,8,5,2,2;Urawa Reds Women,11,2.55,11,8,4,3,1;Elfen Saitama Women,11,2.36,10,6,5,3,2;RB Omiya Ardija Women|Omiya Ardija Ventus,11,2.27,11,8,4,1,1;JEF United Chiba Women,11,2.09,10,7,5,1,0;Nojima Stella Sagamihara Women,11,2.09,9,5,3,3,2;Nagano Parceiro Women,11,2.00,9,5,4,3,1;Albirex Niigata Women,10,1.90,9,5,3,1,1
+L11=Kashima Antlers,20,3.50,20,18,12,9,7;Kawasaki Frontale,20,3.35,20,17,15,7,4;Urawa Reds|Urawa Red Diamonds,20,3.25,19,15,14,10,5;Kyoto Sanga,19,3.21,19,17,13,8,3;Sanfrecce Hiroshima,20,3.15,18,16,14,10,3;Kashiwa Reysol,20,3.10,18,14,12,10,5;Cerezo Osaka,20,2.95,18,15,11,7,5;JEF United Chiba,20,2.90,19,16,12,7,3;Vissel Kobe,19,2.79,18,13,12,7,2;FC Tokyo|Tokyo,20,2.75,18,16,10,7,2;Machida Zelvia,20,2.60,16,13,10,7,4;Avispa Fukuoka,20,2.55,20,14,11,4,2;Fagiano Okayama,20,2.55,18,16,11,3,2;V-Varen Nagasaki,20,2.50,19,15,9,5,1;Shimizu S-Pulse,20,2.45,20,13,8,6,2;Yokohama F.Marinos|Yokohama Marinos,20,2.45,17,14,7,5,3;Nagoya Grampus,20,2.40,18,15,10,5,0;Gamba Osaka,20,2.35,17,12,8,6,2;Mito Hollyhock,20,2.35,19,14,7,3,2;Tokyo Verdy,20,2.25,17,13,8,6,1
+L12=RB Omiya Ardija|Omiya Ardija,22,3.23,20,19,16,9,5;Albirex Niigata,22,3.18,22,15,14,8,6;Ventforet Kofu,22,3.09,22,17,12,6,5;FC Yokohama|Yokohama FC,22,3.00,22,20,13,8,2;FC Imabari,21,2.95,21,17,14,6,3;Iwaki FC,22,2.95,21,18,12,9,4;Tochigi City,22,2.95,20,17,15,8,3;Vegalta Sendai,22,2.86,20,18,13,8,2;Kataller Toyama,22,2.73,21,15,10,7,5;Tegevajaro Miyazaki,22,2.64,21,19,10,4,3;Hokkaido Consadole Sapporo|Consadole Sapporo,22,2.50,22,15,10,5,3;Sagan Tosu,22,2.50,21,17,11,6,0;Oita Trinita,21,2.43,18,15,8,4,3;Blaublitz Akita,22,2.41,20,14,10,6,2;Jubilo Iwata,22,2.27,21,16,8,3,1;Vanraure Hachinohe,22,2.27,21,13,8,5,2;Montedio Yamagata,22,2.18,21,15,8,2,1;Fujieda MYFC,22,2.09,20,12,7,5,2;Shonan Bellmare,22,2.05,21,14,7,3,0;Tokushima Vortis,22,2.05,19,12,10,2,2
+L13=Tokyo Verdy Women|NTV Beleza,11,3.91,11,10,10,6,5;Kobe Leonessa Women|INAC Kobe,11,3.73,11,10,8,5,4;Cerezo Osaka Women,11,3.18,11,10,8,6,0;Mynavi Sendai Women,11,3.09,10,8,7,4,3;Sanfrecce Hiroshima Women|Hiroshima Regina,11,2.55,11,8,5,2,2;Urawa Reds Women,11,2.55,11,8,4,3,1;Elfen Saitama Women,11,2.36,10,6,5,3,2;RB Omiya Ardija Women|Omiya Ardija Ventus,11,2.27,11,8,4,1,1;JEF United Chiba Women,11,2.09,10,7,5,1,0;Nojima Stella Sagamihara Women,11,2.09,9,5,3,3,2;Nagano Parceiro Women,11,2.00,9,5,4,3,1;Albirex Niigata Women,11,1.82,10,5,3,1,1
 L14=Gwangju FC,38,3.05,34,28,20,15,10;Ulsan HD|Ulsan Hyundai,38,3.03,36,32,26,13,5;Daejeon Citizen|Daejeon Hana Citizen,38,2.87,34,30,21,15,8;FC Seoul|Seoul,38,2.68,34,24,21,11,7;Bucheon FC,38,2.58,34,28,20,10,5;FC Anyang,38,2.53,36,28,16,7,5;Incheon Utd|Incheon United,38,2.42,36,26,19,7,3;Gangwon FC,38,2.34,33,30,16,7,3;Jeonbuk Motors|Jeonbuk Hyundai Motors,38,2.32,32,26,16,9,5;Pohang Steelers,38,2.32,34,26,15,8,4;Gimcheon Sangmu,38,2.26,33,28,14,8,3;Jeju SK|Jeju United,38,2.24,34,26,16,6,2
 L15=Daegu FC,34,3.15,32,28,20,14,8;Jeonnam Dragons,32,3.09,31,24,21,14,6;Ansan Greeners,32,3.03,32,27,21,13,4;Seoul E-Land,34,3.03,32,28,20,12,5;Suwon FC|Suwon City,32,2.97,31,26,21,12,4;Gimhae FC,32,2.91,32,27,16,9,5;Chungbuk Cheongju,32,2.84,28,26,18,12,5;Yongin FC,32,2.84,29,27,19,12,3;Suwon Bluewings|Suwon Samsung Bluewings,32,2.66,29,21,17,12,6;Busan IPark,33,2.64,30,24,16,10,6;Cheonan City,32,2.62,30,20,15,12,4;Gimpo FC,32,2.56,31,22,14,9,4;Seongnam FC,32,2.47,29,23,15,9,3;Hwaseong FC,33,2.45,30,22,14,9,5;Chungnam Asan,32,2.44,28,23,13,9,4;Gyeongnam FC,32,2.38,30,22,12,8,4;Paju Frontier,32,2.25,28,20,14,6,4
-L16=Barcelona|Barca,16,5.00,16,16,15,11,10;Santander|Racing Santander,15,3.93,15,14,13,8,5;Real Sociedad,16,3.75,15,13,13,9,7;Atletico Madrid|Atleti,16,3.44,16,14,12,5,2;Real Madrid,16,3.31,16,14,13,6,4;Betis|Real Betis,15,3.27,14,9,6,4,4;Sevilla,14,3.14,13,11,8,7,3;Levante,15,3.07,12,12,9,6,3;Vallecano|Rayo Vallecano,14,2.93,14,11,8,3,3;Villarreal,15,2.93,14,11,10,7,2;Alaves|Deportivo Alaves,15,2.87,13,11,9,4,2;CF Elche|Elche,15,2.87,13,12,7,6,5;Malaga,14,2.86,13,11,6,4,2;Deportivo|Deportivo La Coruna,15,2.80,14,12,7,5,3;Osasuna,15,2.67,14,12,5,3,2;Bilbao|Athletic Bilbao|Athletic Club,14,2.57,12,11,6,4,1;Valencia,15,2.27,13,8,7,4,2;Espanyol,15,2.13,13,10,7,2,0;Getafe,15,2.13,14,10,6,2,0;Celta Vigo|Celta,15,2.07,10,10,7,2,2
-L17=Cordoba,16,3.56,16,15,13,8,4;FC Andorra|Andorra,16,3.25,15,11,10,9,5;Celta Fortuna|Celta Vigo B,17,3.06,16,14,9,7,4;Ceuta,17,3.00,16,16,10,6,2;Las Palmas,16,3.00,15,12,9,6,4;Valladolid|Real Valladolid,17,3.00,17,14,9,6,3;Real Sociedad B,17,2.94,16,12,10,8,3;Girona,17,2.76,16,14,8,3,3;Oviedo|Real Oviedo,17,2.71,15,12,11,6,2;Cadiz,16,2.69,15,13,9,5,1;Eibar,16,2.69,15,13,9,5,1;Almeria,17,2.65,17,12,8,4,3;Leganes,17,2.59,15,12,7,6,2;Burgos,16,2.56,15,10,9,5,2;CF Granada|Granada,16,2.56,14,12,7,5,3;Albacete,17,2.53,16,13,9,4,1;CD Eldense|Eldense,17,2.53,16,13,7,4,3;Tenerife,16,2.50,15,13,5,5,2;Gijon|Sporting Gijon,17,2.12,15,10,6,4,1;Castellon,16,2.06,14,11,5,2,1
-L18=Barcelona Women|Barcelona Femeni,12,4.50,12,12,10,8,6;Real Madrid Women|Real Madrid Femenino,12,4.42,11,11,9,9,6;Madrid CFF Women|Madrid CFF,12,3.75,12,10,10,8,3;Atletico Madrid Women,12,3.42,12,10,9,6,3;Tenerife Women|Costa Adeje Tenerife,11,3.18,10,10,8,5,2;Levante Badalona Women,12,3.17,11,8,8,6,3;Bilbao Women|Athletic Club Femenino,12,2.92,11,8,6,6,3;DUX Logrono Women,12,2.83,12,9,7,4,2;Real Sociedad Women,12,2.83,11,9,5,3,3;CF Granada Women|Granada Femenino,12,2.58,10,7,6,4,3;Espanyol Women,12,2.58,12,8,5,4,1;Sevilla Women,12,2.58,11,7,6,5,1;Eibar Women,12,2.50,10,7,7,4,2;Deportivo Women|Deportivo Abanca,12,2.42,11,10,6,1,1;Valencia Women,12,2.42,11,9,6,3,0;Alaves Women,11,2.36,11,7,4,2,1
-L19=Inter Milan|Internazionale|Inter,14,4.36,14,13,11,9,5;Frosinone,14,4.00,14,12,9,6,6;Atalanta,14,3.71,14,12,11,6,3;Roma|AS Roma,14,3.71,13,12,10,8,4;Monza,14,3.64,14,13,11,8,5;Sassuolo,13,3.62,12,12,9,5,4;Fiorentina,13,3.54,13,12,11,6,2;AC Milan|Milan,14,3.14,14,12,8,5,3;Lazio,14,3.14,14,12,10,4,1;Udinese,14,3.14,13,11,8,4,3;Lecce,14,2.93,14,12,9,3,2;AC Torino|Torino,14,2.86,14,13,9,3,1;Juventus,14,2.71,14,13,6,4,1;Genoa,14,2.64,14,12,7,3,1;Parma,14,2.57,13,11,9,1,1;Venezia,13,2.54,12,9,5,4,2;Como,14,2.50,13,12,6,3,1;Napoli,14,2.43,13,9,5,3,3;Bologna,14,2.36,13,9,6,3,1;Cagliari,13,2.15,13,7,4,2,1
-L20=RB Leipzig|Leipzig,12,4.50,12,12,10,9,5;Augsburg,12,4.17,12,12,10,8,4;Elversberg,12,4.00,11,9,9,7,6;Leverkusen|Bayer Leverkusen,12,4.00,12,12,11,7,3;Mainz|Mainz 05,12,4.00,11,10,10,8,5;Monchengladbach|Borussia Monchengladbach|Gladbach,12,4.00,11,10,10,7,5;Werder Bremen|Bremen,12,3.75,12,11,9,8,4;Frankfurt|Eintracht Frankfurt,12,3.58,12,9,9,8,3;Bayern Munich|Bayern,12,3.42,10,9,8,6,3;Stuttgart,12,3.42,11,8,7,6,5;Hoffenheim,12,3.33,12,11,9,5,3;Union Berlin,12,3.33,11,10,7,5,3;Freiburg,12,3.08,12,10,8,5,2;Hamburg|Hamburger SV,12,3.08,11,9,8,6,3;Cologne|FC Koln,12,2.75,11,10,6,3,3;Paderborn,12,2.75,10,7,6,5,1;Dortmund|Borussia Dortmund,12,2.33,11,7,6,3,1;Schalke 04|Schalke,12,2.17,8,6,5,2,1
-L21=Heidenheim,14,3.57,13,11,10,8,3;Nurnberg|Nuremberg,14,3.57,14,12,10,7,3;Wolfsburg,14,3.57,13,11,8,5,4;Cottbus|Energie Cottbus,14,3.43,13,13,10,5,2;Hertha Berlin|Hertha BSC,14,3.43,13,11,11,6,3;Magdeburg,14,3.43,14,14,10,3,3;Karlsruher|Karlsruhe,14,3.14,12,10,9,6,3;Dresden|Dynamo Dresden,14,3.00,13,12,10,3,1;Braunschweig|Eintracht Braunschweig,14,2.86,13,9,6,5,2;Greuther Furth|Furth,14,2.86,13,11,7,3,3;Hannover|Hannover 96,14,2.86,14,11,9,4,1;Bielefeld|Arminia Bielefeld,14,2.64,12,10,10,4,1;Darmstadt,14,2.64,13,10,7,5,1;St. Pauli|St Pauli,14,2.64,13,12,7,4,1;Osnabruck,14,2.57,13,10,7,3,1;Bochum,14,2.29,14,10,5,2,1;Holstein Kiel|Kiel,14,2.29,13,9,7,3,0;Kaiserslautern,14,2.07,11,8,7,2,1
-L22=Rennes|Stade Rennais,13,4.31,13,12,11,8,6;Strasbourg,13,3.62,13,12,10,6,2;Marseille|Olympique Marseille,13,3.38,13,11,7,5,4;Auxerre,13,3.31,13,11,7,6,3;Angers SCO|Angers,13,3.23,11,11,7,5,3;Lens|RC Lens,13,3.23,13,10,9,4,2;Paris Saint Germain|PSG,13,3.15,13,11,8,6,2;Le Havre,13,3.08,12,9,7,6,3;Brest|Stade Brestois,13,3.00,13,10,7,4,2;Le Mans,13,3.00,12,12,8,5,2;Nice|OGC Nice,13,2.92,12,10,8,3,3;Toulouse,13,2.92,12,11,7,6,2;Troyes,13,2.77,11,10,6,4,2;Monaco|AS Monaco,13,2.54,13,11,6,3,0;Lyon|Olympique Lyonnais,13,2.46,12,11,6,3,0;Paris FC,13,2.46,10,7,7,4,2;Lille|LOSC Lille,13,2.08,13,9,4,1,0;Lorient,13,1.77,11,8,3,1,0
-L23=Rodez,13,3.38,13,10,8,6,3;Metz,14,3.21,13,12,9,6,4;Annecy FC|Annecy,14,3.14,14,12,10,4,2;Dunkerque,14,3.14,14,11,7,5,5;Laval|Stade Lavallois,14,3.14,14,11,8,5,4;Reims|Stade Reims,13,3.08,11,10,7,6,4;Dijon,14,2.93,13,10,7,5,4;Guingamp,14,2.93,14,11,10,4,1;Grenoble Foot|Grenoble,14,2.79,13,11,8,4,2;Pau FC|Pau,14,2.79,14,10,7,4,2;Red Star,14,2.79,13,9,8,5,4;St. Etienne|Saint Etienne,14,2.64,13,10,8,5,1;Clermont|Clermont Foot,14,2.50,11,10,5,4,3;Nantes,14,2.50,13,8,5,3,3;Montpellier,14,2.14,13,9,5,2,1;Boulogne Sur Mer|Boulogne,14,2.00,11,9,4,1,1;Sochaux,14,2.00,11,8,4,3,2;Nancy,14,1.93,12,5,4,2,2
-L24=Cruz Azul,21,3.67,21,18,16,11,7;Atlas,19,3.63,19,17,10,9,7;CF America|Club America,19,3.37,18,16,11,7,4;Toluca,21,3.29,20,19,13,10,4;Juarez,17,3.12,17,13,9,6,4;Pachuca,19,3.11,19,17,13,5,4;Pumas UNAM|UNAM Pumas,17,3.06,16,16,10,5,3;Club Leon|Leon,19,2.89,19,17,9,5,2;Necaxa,17,2.88,17,13,9,6,2;Tijuana|Xolos,17,2.82,15,11,8,7,4;Monterrey|Rayados,20,2.80,17,14,9,7,5;Queretaro,17,2.71,16,13,9,6,2;Santos Laguna,17,2.71,16,11,9,5,5;Atletico San Luis,17,2.65,16,13,9,5,2;Puebla,17,2.59,16,12,6,4,4;Atlante,17,2.53,16,13,6,3,3;Tigres UANL|Tigres,17,2.53,15,13,7,5,3;Guadalajara|Chivas,20,2.50,19,14,7,4,3
+L16=Barcelona|Barca,18,4.94,18,18,17,12,11;Santander|Racing Santander,17,3.82,17,16,14,9,5;Real Sociedad,18,3.61,17,15,14,9,7;Malaga,17,3.41,16,14,9,7,5;Atletico Madrid|Atleti,18,3.39,18,16,13,6,2;Real Madrid,18,3.39,18,16,15,7,5;Sevilla,17,3.24,15,13,10,9,4;Betis|Real Betis,17,3.18,16,11,7,4,4;Levante,17,3.12,14,13,10,7,4;Vallecano|Rayo Vallecano,17,3.12,17,14,10,5,5;Alaves|Deportivo Alaves,17,3.00,15,13,10,5,3;Villarreal,17,2.94,16,13,11,8,2;Osasuna,17,2.88,16,14,7,5,3;Deportivo|Deportivo La Coruna,17,2.76,16,14,8,5,3;Bilbao|Athletic Bilbao|Athletic Club,17,2.71,15,14,8,5,2;CF Elche|Elche,17,2.65,14,13,7,6,5;Valencia,17,2.35,15,10,8,5,2;Espanyol,17,2.12,15,12,7,2,0;Celta Vigo|Celta,17,2.06,12,12,7,2,2;Getafe,17,2.06,16,11,6,2,0
+L17=Cordoba,19,3.74,19,18,16,11,6;Ceuta,19,3.11,18,18,11,7,3;Celta Fortuna|Celta Vigo B,19,3.05,18,16,10,8,4;Las Palmas,19,3.05,18,15,11,7,5;Valladolid|Real Valladolid,19,3.05,19,16,11,7,3;FC Andorra|Andorra,19,3.00,18,12,11,9,5;Real Sociedad B,19,3.00,18,14,12,9,3;Almeria,19,2.89,19,14,10,6,4;Cadiz,19,2.89,18,15,11,7,2;Burgos,19,2.79,18,12,11,7,3;Leganes,19,2.79,17,14,9,7,3;Albacete,19,2.68,18,15,10,5,2;Girona,19,2.68,17,15,9,4,3;CD Eldense|Eldense,19,2.63,18,15,9,5,3;Oviedo|Real Oviedo,19,2.58,16,13,12,6,2;Eibar,19,2.47,17,15,9,5,1;Tenerife,19,2.37,17,15,6,5,2;CF Granada|Granada,19,2.32,16,13,7,5,3;Castellon,19,2.16,17,13,6,3,2;Gijon|Sporting Gijon,19,2.05,16,11,7,4,1;Sabadell|CE Sabadell,19,1.79,13,11,6,3,1;Mallorca|RCD Mallorca,19,1.74,15,10,4,2,1
+L18=Real Madrid Women|Real Madrid Femenino,14,4.71,13,13,11,11,8;Barcelona Women|Barcelona Femeni,14,4.43,14,14,12,9,7;Madrid CFF Women|Madrid CFF,14,3.93,14,12,11,9,4;Levante Badalona Women,14,3.21,13,10,9,7,4;Atletico Madrid Women,14,3.00,13,10,9,6,3;Bilbao Women|Athletic Club Femenino,14,2.93,13,10,7,7,3;DUX Logrono Women,14,2.79,14,10,8,5,2;Espanyol Women,14,2.71,14,10,6,5,2;Real Sociedad Women,14,2.71,12,10,6,4,3;Deportivo Women|Deportivo Abanca,14,2.64,13,12,8,3,1;Tenerife Women|Costa Adeje Tenerife,14,2.64,12,10,8,5,2;Valencia Women,14,2.64,13,11,8,4,1;Alaves Women,14,2.57,14,9,6,4,2;CF Granada Women|Granada Femenino,14,2.43,12,8,6,4,3;Sevilla Women,14,2.43,13,8,6,5,1;Eibar Women,14,2.21,11,7,7,4,2
+L19=Inter Milan|Internazionale|Inter,16,4.56,16,15,13,11,7;Frosinone,16,4.31,16,14,11,8,8;Atalanta,16,3.69,16,14,13,7,3;Roma|AS Roma,16,3.62,15,14,12,8,4;Monza,16,3.56,16,15,13,8,5;Sassuolo,16,3.50,15,14,11,6,5;Fiorentina,16,3.44,16,14,13,8,2;Lazio,16,3.44,16,14,12,5,2;Udinese,16,3.19,15,13,9,5,4;AC Milan|Milan,16,3.00,16,14,8,5,3;Lecce,16,3.00,16,13,10,4,3;AC Torino|Torino,16,2.94,16,14,10,4,2;Juventus,16,2.75,16,15,8,4,1;Genoa,16,2.62,16,14,8,3,1;Parma,16,2.62,15,12,10,2,2;Bologna,16,2.50,15,11,8,4,1;Como,16,2.50,15,14,7,3,1;Napoli,16,2.50,15,11,6,4,3;Venezia,16,2.44,14,11,7,4,2;Cagliari,16,2.06,15,8,5,3,1
+L20=Augsburg,14,4.36,14,14,12,10,6;RB Leipzig|Leipzig,14,4.36,14,14,11,10,6;Mainz|Mainz 05,14,4.07,13,12,12,10,6;Leverkusen|Bayer Leverkusen,14,4.00,14,14,13,8,4;Elversberg,14,3.93,13,11,10,8,7;Monchengladbach|Borussia Monchengladbach|Gladbach,14,3.93,13,12,12,8,5;Frankfurt|Eintracht Frankfurt,14,3.71,14,11,11,10,4;Hoffenheim,14,3.57,14,13,11,7,4;Werder Bremen|Bremen,14,3.57,14,13,10,8,4;Union Berlin,14,3.50,13,12,9,6,4;Bayern Munich|Bayern,14,3.36,12,11,9,7,3;Stuttgart,14,3.36,13,10,9,6,5;Freiburg,14,3.21,14,12,10,6,3;Hamburg|Hamburger SV,14,3.07,13,11,9,7,3;Paderborn,14,3.07,12,9,8,7,3;Cologne|FC Koln,14,3.00,13,12,8,5,4;Dortmund|Borussia Dortmund,14,2.57,13,9,7,4,2;Schalke 04|Schalke,14,2.36,10,8,7,3,1
+L21=Heidenheim,16,3.81,15,13,12,10,5;Karlsruher|Karlsruhe,16,3.56,14,12,11,8,5;Nurnberg|Nuremberg,16,3.50,16,14,11,8,3;Hertha Berlin|Hertha BSC,16,3.44,15,13,12,7,4;Magdeburg,16,3.44,16,16,11,4,4;Wolfsburg,16,3.38,15,13,8,5,4;Cottbus|Energie Cottbus,16,3.25,15,14,11,5,2;Dresden|Dynamo Dresden,16,3.25,15,14,12,4,2;Braunschweig|Eintracht Braunschweig,16,3.19,15,11,8,7,4;Hannover|Hannover 96,16,3.00,16,13,11,6,1;Greuther Furth|Furth,16,2.75,15,13,7,3,3;Bielefeld|Arminia Bielefeld,16,2.69,14,12,11,5,1;Bochum,16,2.69,16,12,7,4,3;St. Pauli|St Pauli,16,2.62,14,13,8,5,2;Darmstadt,16,2.56,15,12,7,5,1;Osnabruck,16,2.50,14,11,8,4,1;Holstein Kiel|Kiel,16,2.31,15,10,8,4,0;Kaiserslautern,16,2.31,13,10,9,4,1
+L22=Rennes|Stade Rennais,14,4.43,14,13,12,9,7;Strasbourg,14,3.43,14,12,10,6,2;Marseille|Olympique Marseille,14,3.36,14,12,8,5,4;Auxerre,14,3.21,14,12,7,6,3;Lens|RC Lens,14,3.21,14,11,10,4,2;Angers SCO|Angers,14,3.07,12,11,7,5,3;Paris Saint Germain|PSG,14,3.07,14,12,8,6,2;Le Havre,14,3.00,13,10,7,6,3;Le Mans,14,2.93,13,13,8,5,2;Nice|OGC Nice,14,2.93,13,11,9,3,3;Brest|Stade Brestois,14,2.86,14,10,7,4,2;Toulouse,14,2.86,13,12,7,6,2;Monaco|AS Monaco,14,2.79,14,12,7,4,1;Troyes,14,2.64,12,10,6,4,2;Lyon|Olympique Lyonnais,14,2.50,13,12,7,3,0;Paris FC,14,2.43,11,8,7,4,2;Lille|LOSC Lille,14,2.07,14,10,4,1,0;Lorient,14,1.79,12,9,3,1,0
+L23=Dunkerque,15,3.33,15,12,8,6,6;Laval|Stade Lavallois,15,3.33,15,12,9,6,5;Rodez,15,3.33,15,11,9,7,4;Annecy FC|Annecy,15,3.20,15,13,11,5,2;Metz,15,3.20,14,13,10,6,4;Pau FC|Pau,15,3.00,15,11,8,5,3;Reims|Stade Reims,15,2.93,13,11,8,6,4;St. Etienne|Saint Etienne,15,2.87,14,11,9,6,2;Dijon,15,2.80,14,10,7,5,4;Guingamp,15,2.80,15,11,10,4,1;Grenoble Foot|Grenoble,15,2.67,14,11,8,4,2;Red Star,15,2.67,14,9,8,5,4;Nantes,15,2.60,14,9,6,4,3;Clermont|Clermont Foot,15,2.47,12,11,5,4,3;Boulogne Sur Mer|Boulogne,15,2.20,12,10,5,2,2;Montpellier,15,2.00,13,9,5,2,1;Nancy,15,1.93,13,6,4,2,2;Sochaux,15,1.87,11,8,4,3,2
+L24=Atlas,19,3.63,19,17,10,9,7;Cruz Azul,23,3.52,23,19,17,11,7;CF America|Club America,19,3.37,18,16,11,7,4;Toluca,21,3.29,20,19,13,10,4;Juarez,17,3.12,17,13,9,6,4;Pachuca,19,3.11,19,17,13,5,4;Pumas UNAM|UNAM Pumas,17,3.06,16,16,10,5,3;Club Leon|Leon,19,2.89,19,17,9,5,2;Necaxa,17,2.88,17,13,9,6,2;Tijuana|Xolos,17,2.82,15,11,8,7,4;Monterrey|Rayados,21,2.76,18,15,9,7,5;Queretaro,17,2.71,16,13,9,6,2;Santos Laguna,17,2.71,16,11,9,5,5;Atletico San Luis,17,2.65,16,13,9,5,2;Puebla,17,2.59,16,12,6,4,4;Atlante,17,2.53,16,13,6,3,3;Tigres UANL|Tigres,17,2.53,15,13,7,5,3;Guadalajara|Chivas,23,2.43,22,16,8,4,3
 L25=Tlaxcala,17,3.71,17,16,11,11,5;Dorados,15,3.67,15,13,10,8,4;Tepatitlan,15,3.67,15,12,11,10,6;Venados,17,3.65,16,16,13,7,6;Tapatio,15,3.53,14,12,10,9,6;Atletico La Paz,21,3.52,21,19,15,11,5;Mineros Zacatecas,15,3.47,15,12,10,7,4;Universidad Guadalajara|Leones Negros,19,3.11,18,16,11,7,2;Correcaminos UAT|Correcaminos,15,3.00,12,11,10,8,3;Cancun FC,17,2.94,17,15,8,6,3;Atletico Morelia|Morelia,21,2.90,20,16,13,7,4;Cruz Azul Hidalgo,15,2.73,13,13,8,3,2;Jaiba Brava|Tampico Madero,15,2.67,13,11,8,5,1;Oaxaca|Alebrijes Oaxaca,15,2.67,15,12,9,3,1;Piratas FC|Piratas Veracruz,19,2.63,18,16,8,4,3;Alacranes de Durango|Durango,17,2.35,15,10,7,4,3
-L26=Orlando City,35,4.14,35,31,27,22,17;FC Cincinnati|Cincinnati,38,4.00,38,33,25,22,14;Inter Miami CF|Inter Miami,36,3.97,35,33,27,21,11;Portland Timbers,36,3.61,35,34,26,18,10;Sporting Kansas City|Sporting KC,34,3.56,34,32,26,16,7;San Diego FC|San Diego,34,3.53,34,26,23,19,12;Toronto FC,34,3.50,32,31,24,13,10;Chicago Fire,36,3.44,35,31,28,15,8;Charlotte FC,37,3.43,35,31,28,19,8;Minnesota Utd|Minnesota United,34,3.35,31,27,23,17,8;Philadelphia Union,37,3.35,34,29,24,16,10;FC Dallas|Dallas,37,3.30,34,29,24,17,10;New York Red Bulls|NY Red Bulls,34,3.24,33,29,20,13,9;San Jose Earthquakes,37,3.24,36,31,23,18,9;Columbus Crew,37,3.19,36,33,26,13,7;St. Louis City SC|St Louis City,38,3.16,37,31,21,16,10;Austin FC,34,3.15,32,30,24,12,6;LA Galaxy|Los Angeles Galaxy,34,3.15,33,31,23,12,5;CF Montreal|Montreal,34,3.12,33,29,20,11,5;Vancouver Whitecaps,36,3.08,34,28,20,13,10
-L27=Sporting Club Jacksonville|Sporting JAX,30,3.67,30,25,20,15,11;Brooklyn FC,30,3.23,30,25,20,14,6;Lexington SC,31,3.16,27,24,18,14,10;Charleston Battery,33,3.06,33,28,17,12,7;Louisville City,34,3.03,31,28,17,11,8;Phoenix Rising,31,3.00,30,28,18,10,4;Las Vegas Lights,30,2.97,28,24,16,9,8;Miami FC,32,2.97,27,26,18,11,9;Orange County SC,30,2.93,29,24,15,10,7;El Paso Locomotive,32,2.88,32,25,20,10,5;Birmingham Legion,30,2.87,27,22,17,12,5;Loudoun Utd|Loudoun United,30,2.87,24,19,14,13,9;Monterey Bay,30,2.80,28,22,16,10,6;Colorado Springs Switchbacks|Switchbacks,32,2.75,29,22,15,11,6;New Mexico Utd|New Mexico United,33,2.64,30,20,17,10,5;Oakland Roots,30,2.63,26,19,14,10,6;Tampa Bay Rowdies,31,2.58,29,22,13,9,3;Indy Eleven,30,2.53,30,21,14,10,1;Rhode Island FC,31,2.48,30,22,13,8,3;Hartford Athletic,32,2.41,26,23,16,8,3
-L28=Rasisalai Utd|Rasisalai United,11,4.18,11,10,9,6,6;Uthai Thani,11,3.55,11,11,9,5,2;Pattani,11,3.45,10,9,9,5,3;Rayong,11,3.45,11,9,7,6,4;Sukhothai,11,3.45,9,8,8,5,4;Sisaket Utd|Sisaket United,10,3.40,10,8,7,5,2;Ratchaburi,10,3.30,10,8,7,3,2;Buriram Utd|Buriram United,9,3.22,9,7,5,4,3;Lamphun Warriors,11,3.09,10,10,7,5,2;Port FC|Thai Port,9,3.00,9,9,5,2,2;Chiangrai Utd|Chiangrai United,10,2.90,10,8,5,3,2;Ayutthaya Utd|Ayutthaya United,11,2.82,11,10,7,2,1;Chonburi,11,2.82,11,8,7,2,2;BG Pathum Utd|BG Pathum United|BG Pathumthani United,8,2.50,7,6,3,2,2;Bangkok Utd|Bangkok United,11,2.36,9,8,5,3,1;Prachuap|PT Prachuap,9,1.89,8,5,4,0,0
+L26=Orlando City,35,4.14,35,31,27,22,17;FC Cincinnati|Cincinnati,38,4.00,38,33,25,22,14;Inter Miami CF|Inter Miami,36,3.97,35,33,27,21,11;Portland Timbers,36,3.61,35,34,26,18,10;Sporting Kansas City|Sporting KC,34,3.56,34,32,26,16,7;San Diego FC|San Diego,34,3.53,34,26,23,19,12;Toronto FC,34,3.50,32,31,24,13,10;Chicago Fire,36,3.44,35,31,28,15,8;Charlotte FC,38,3.39,36,32,28,19,8;Minnesota Utd|Minnesota United,34,3.35,31,27,23,17,8;Philadelphia Union,37,3.35,34,29,24,16,10;San Jose Earthquakes,38,3.32,37,32,24,19,10;FC Dallas|Dallas,37,3.30,34,29,24,17,10;New York Red Bulls|NY Red Bulls,34,3.24,33,29,20,13,9;Columbus Crew,37,3.19,36,33,26,13,7;Austin FC,34,3.15,32,30,24,12,6;LA Galaxy|Los Angeles Galaxy,34,3.15,33,31,23,12,5;St. Louis City SC|St Louis City,39,3.13,38,32,21,16,10;CF Montreal|Montreal,34,3.12,33,29,20,11,5;Vancouver Whitecaps,39,3.08,37,30,21,14,11;Atlanta Utd|Atlanta United,34,3.03,32,29,23,14,5;Real Salt Lake,37,2.97,37,34,24,9,3;DC United|D.C. United,34,2.94,30,26,21,11,5;Colorado Rapids,34,2.85,32,22,17,13,8;New England Revolution|NE Revolution,40,2.85,39,31,26,9,6;Los Angeles FC|LAFC,37,2.78,34,27,20,15,6;New York City|New York City FC|NYCFC,34,2.76,33,29,17,8,4;Nashville SC|Nashville,36,2.72,32,24,19,14,8;Houston Dynamo,37,2.65,34,24,17,11,6;Seattle Sounders,35,2.63,33,26,16,9,5
+L27=Sporting Club Jacksonville|Sporting JAX,30,3.67,30,25,20,15,11;Brooklyn FC,30,3.23,30,25,20,14,6;Lexington SC,31,3.16,27,24,18,14,10;Charleston Battery,33,3.06,33,28,17,12,7;Louisville City,34,3.03,31,28,17,11,8;Phoenix Rising,31,3.00,30,28,18,10,4;Las Vegas Lights,30,2.97,28,24,16,9,8;Miami FC,32,2.97,27,26,18,11,9;Orange County SC,30,2.93,29,24,15,10,7;El Paso Locomotive,32,2.88,32,25,20,10,5;Birmingham Legion,30,2.87,27,22,17,12,5;Loudoun Utd|Loudoun United,30,2.87,24,19,14,13,9;Monterey Bay,30,2.80,28,22,16,10,6;Colorado Springs Switchbacks|Switchbacks,32,2.75,29,22,15,11,6;New Mexico Utd|New Mexico United,33,2.64,30,20,17,10,5;Oakland Roots,30,2.63,26,19,14,10,6;Tampa Bay Rowdies,31,2.58,29,22,13,9,3;Indy Eleven,30,2.53,30,21,14,10,1;Rhode Island FC,31,2.48,30,22,13,8,3;Hartford Athletic,32,2.41,26,23,16,8,3;Sacramento Republic,34,2.29,31,24,11,7,5;FC Tulsa|Tulsa,31,2.13,26,17,9,6,5;San Antonio FC,31,2.10,23,18,13,4,3;Pittsburgh Riverhounds,31,2.03,27,17,12,5,2;Detroit City|Detroit City FC,31,1.87,25,15,11,3,1
+L28=Rasisalai Utd|Rasisalai United,15,3.67,15,12,10,7,7;Lamphun Warriors,15,3.47,14,14,10,8,5;Rayong,15,3.40,15,12,10,8,5;Ratchaburi,14,3.36,14,12,9,5,4;Buriram Utd|Buriram United,13,3.23,13,11,7,5,4;Uthai Thani,15,3.13,15,13,10,6,2;Pattani,15,3.07,13,12,10,6,3;Sukhothai,15,3.00,12,10,9,6,4;Sisaket Utd|Sisaket United,14,2.86,12,9,8,6,3;Ayutthaya Utd|Ayutthaya United,14,2.79,14,13,8,3,1;Port FC|Thai Port,11,2.73,11,10,5,2,2;Chonburi,15,2.60,15,12,7,2,2;Chiangrai Utd|Chiangrai United,14,2.57,14,9,6,4,2;Prachuap|PT Prachuap,14,2.43,13,10,7,3,1;Bangkok Utd|Bangkok United,15,2.33,13,11,7,3,1;BG Pathum Utd|BG Pathum United|BG Pathumthani United,12,2.17,11,8,3,2,2
 L29=Al Sadd,12,5.17,12,11,11,11,8;Al Sailiya,12,4.33,12,12,9,7,6;Al Shahania,12,4.17,12,11,10,7,5;Al Ahli Doha,12,3.50,12,11,10,6,2;Al Shamal,12,3.50,11,10,8,8,4;Al Rayyan,12,3.42,10,9,8,4,3;Al Wakrah,12,3.25,11,10,9,6,3;Qatar SC,12,3.25,10,9,8,6,3;Al Gharafa,12,3.17,10,10,8,6,4;Al Duhail,12,3.08,12,12,8,4,1;Al Arabi Doha,12,3.00,10,9,6,6,4;Lusail SC,12,2.83,10,8,7,5,3
-L30=Al Shamal,2,3.50;Al Duhail,2,3.00;Umm Salal,2,1.50;Al Waab,2,1.50;Al Wakrah,2,1.50;Lusail SC,2,1.50;Qatar SC,2,2.50;Al Gharafa,1,6.00;Muaither SC,2,2.50;Al Shahania,2,2.50;Al Rayyan,2,3.00;Al Ahli Doha,2,1.50;Al Kharaitiyat,2,1.50;Al Markhiya,2,1.50;Al Sailiya,2,1.50;Al Arabi Doha,1,2.00;Mesaimeer,2,3.50;Al Khor,2,2.00;Al Bidda,2,2.50
-L31=Al Ahli Jeddah|Al Ahli Saudi,14,4.14,14,13,13,11,5;Al Kholood,13,3.85,13,13,10,7,4;Al Hilal,13,3.69,13,12,9,6,5;Al Riyadh,13,3.46,12,9,7,6,5;Al Qadsiah|Al Qadisiya,14,3.36,14,11,8,7,5;Al Nassr,14,3.21,14,11,10,5,2;Al Faisaly FC,14,3.14,12,11,9,8,3;Al Hazem|Al Hazm,14,3.07,13,9,7,6,4;Al Fayha,14,3.00,12,12,9,6,3;Al Ettifaq,14,2.86,13,9,7,5,4;Al Fateh,14,2.86,12,10,8,6,3;Al Khaleej,14,2.86,11,11,7,5,4;Al Ittihad,13,2.85,12,10,7,5,3;Al Shabab,13,2.85,11,9,7,5,2;Al Taawoun,14,2.36,11,9,7,3,2;NEOM SC,14,2.36,14,10,5,2,1;Abha FC,13,2.31,12,9,6,2,1;Diriyah Club,14,2.14,13,10,6,1,0
-L32=Dubai United FC|United FC Dubai,9,4.44,9,9,6,6,6;Ajman Club|Ajman,9,3.89,9,9,7,5,3;Al Wasl,10,3.80,10,9,8,4,3;Kalba FC|Ittihad Kalba,9,3.67,9,9,8,5,2;Khor Fakkan|Khorfakkan,9,3.44,8,8,5,4,3;Sharjah FC|Al Sharjah,9,3.33,9,8,6,4,1;Al Dhafra,10,3.20,10,8,6,4,2;Hatta Club,9,3.00,9,8,6,1,1;Al Ain,9,2.78,8,8,5,2,1;Al Jazira,9,2.78,9,9,5,2,0;Al Nasr SC|Al Nasr Dubai,9,2.67,9,7,5,2,1;Shabab Al Ahli,9,2.67,9,7,3,3,1;Baniyas,9,2.56,8,6,4,2,2;Al Wahda,9,2.33,8,5,4,2,2
+L30=Al Gharafa,3,6.00,3,3,3,3,2;Muaither SC,4,5.00,4,4,3,2,2;Qatar SC,4,4.75,4,3,3,3,1;Mesaimeer,4,4.00,4,3,3,3,2;Al Duhail,4,3.50,4,4,2,2,1;Lusail SC,4,3.50,4,3,2,1,1;Al Arabi Doha,3,3.33,3,3,2,1,1;Al Rayyan,4,3.00,4,4,3,1,0;Al Shahania,3,3.00,3,2,2,2,0;Al Shamal,4,2.75,3,3,3,2,0;Al Waab,4,2.50,4,2,1,1,1;Al Khor,4,2.25,4,4,1,0,0;Al Sailiya,4,2.25,4,2,1,1,1;Al Wakrah,4,2.25,4,3,1,1,0;Al Ahli Doha,4,2.00,4,2,1,1,0;Al Bidda,4,1.75,4,1,1,1,0;Al Kharaitiyat,4,1.75,4,2,1,0,0;Umm Salal,4,1.75,3,2,1,1,0;Al Markhiya,3,1.67,3,2,0,0,0
+L31=Al Ahli Jeddah|Al Ahli Saudi,16,4.00,16,15,14,12,5;Al Kholood,16,3.69,16,16,12,8,4;Al Hilal,16,3.56,16,14,11,8,5;Al Qadsiah|Al Qadisiya,16,3.56,16,13,10,8,6;Al Nassr,16,3.38,16,13,12,6,3;Al Shabab,16,3.38,14,12,10,7,4;Al Hazem|Al Hazm,16,3.31,15,11,9,7,5;Al Riyadh,16,3.19,14,11,8,7,5;Al Faisaly FC,16,3.12,14,13,10,9,3;Al Fayha,16,3.12,14,14,10,7,4;Al Khaleej,16,3.12,13,13,9,7,5;Al Ittihad,16,3.06,15,13,8,6,4;Al Ettifaq,16,2.94,15,11,9,6,4;Al Fateh,16,2.88,14,12,10,6,3;NEOM SC,16,2.44,15,11,6,3,2;Diriyah Club,16,2.38,15,12,7,2,1;Al Taawoun,16,2.19,12,10,7,3,2;Abha FC,16,2.06,14,10,6,2,1
+L32=Ajman Club|Ajman,11,4.36,11,11,9,7,4;Khor Fakkan|Khorfakkan,11,4.00,10,10,7,6,4;Dubai United FC|United FC Dubai,11,3.82,11,9,6,6,6;Al Wasl,12,3.67,12,11,9,5,3;Kalba FC|Ittihad Kalba,11,3.36,11,11,8,5,2;Sharjah FC|Al Sharjah,11,3.18,11,10,7,4,1;Al Dhafra,12,2.92,12,9,6,4,2;Al Ain,11,2.91,10,10,7,3,1;Hatta Club,11,2.91,11,9,7,2,1;Shabab Al Ahli,11,2.82,11,9,5,4,1;Al Nasr SC|Al Nasr Dubai,11,2.64,11,8,6,3,1;Baniyas,11,2.64,10,8,5,3,2;Al Jazira,11,2.55,11,10,5,2,0;Al Wahda,11,2.36,10,7,5,2,2
 L33=Al Ain,7,2.29;Al Wahda,7,2.71;Al Nasr SC,6,3.00;Al Wasl,4,3.75;Al Jazira,4,1.75;Sharjah FC,4,3.00;Khor Fakkan,4,3.00;Shabab Al Ahli,2,4.00;Kalba FC,2,1.00;Al Bataeh,2,2.50;Baniyas,2,2.50;Ajman Club,2,4.00;Dibba FC|Dibba Al Fujairah,2,1.50;Al Dhafra,2,6.00
 L34=HJK Helsinki|HJK,32,3.28,31,25,21,13,7;Ilves,27,3.11,27,22,16,12,5;Gnistan,32,3.09,31,26,15,11,9;IFK Mariehamn,27,2.63,27,23,12,5,2;Jaro|FF Jaro,27,2.63,25,22,12,6,4;AC Oulu,32,2.53,29,18,13,7,7;KuPS,32,2.47,30,25,11,7,3;SJK Seinajoki|SJK,27,2.44,24,21,13,6,2;VPS Vaasa,32,2.34,29,18,12,9,4;TPS Turku,27,2.30,24,17,12,6,2;Lahti,27,2.26,25,18,10,4,3;Inter Turku,32,2.19,26,19,11,6,4
-L35=Molde,29,4.31,29,26,22,16,14;Aalesund,29,4.17,29,28,22,16,11;Viking|Viking Stavanger,29,4.07,29,27,23,12,11;Valerenga,29,3.72,29,24,18,14,8;Brann,29,3.62,28,27,23,14,10;Bodo Glimt,29,3.55,29,26,21,14,10;Ham-Kam|HamKam,29,3.41,28,26,21,13,7;Rosenborg,29,3.38,28,28,20,11,6;Start|IK Start,29,3.34,29,26,18,9,8;Tromso,29,3.34,26,25,16,15,9;KFUM Oslo,29,3.28,28,26,19,12,5;Kristiansund,29,3.14,28,25,18,11,4;Fredrikstad,29,3.00,28,24,17,10,5;Sandefjord,29,2.90,27,21,15,9,4;Sarpsborg|Sarpsborg 08,29,2.90,27,23,18,8,5;Lillestrom,29,2.83,28,26,15,10,3
+L35=Molde,30,4.30,30,27,23,17,14;Aalesund,30,4.10,30,29,22,16,11;Viking|Viking Stavanger,30,4.03,30,28,24,12,11;Valerenga,30,3.70,30,25,19,14,8;Brann,30,3.57,29,28,23,14,10;Bodo Glimt,30,3.47,30,26,21,14,10;Rosenborg,30,3.47,29,29,21,12,7;Ham-Kam|HamKam,30,3.40,29,27,22,13,7;KFUM Oslo,30,3.37,29,27,20,13,6;Start|IK Start,30,3.37,30,27,19,10,8;Tromso,30,3.33,27,26,17,15,9;Kristiansund,30,3.17,29,26,19,12,4;Fredrikstad,30,3.03,29,25,18,11,5;Sandefjord,30,2.90,28,22,16,9,4;Lillestrom,30,2.83,29,27,16,10,3;Sarpsborg|Sarpsborg 08,30,2.83,28,23,18,8,5
 L36=AIK Solna|AIK,30,3.33,27,25,21,11,7;Orgryte,30,3.33,28,27,18,11,7;Sirius,30,3.17,30,24,18,11,7;Brommapojkarna,30,2.93,28,25,19,9,1;Hammarby,30,2.93,30,25,15,9,5;Goteborg|IFK Goteborg,30,2.90,29,23,14,10,6;Hacken|BK Hacken,30,2.90,27,22,16,11,7;Djurgardens|Djurgarden,30,2.83,29,21,16,9,6;Vasteras SK,30,2.77,27,19,15,10,6;Malmo|Malmo FF,30,2.73,27,20,16,10,7;Elfsborg,30,2.60,29,25,16,7,1;Halmstads,30,2.60,30,27,14,4,1;Mjallby,30,2.60,26,23,13,6,5;Kalmar,30,2.53,28,19,15,8,6;Degerfors,30,2.43,29,25,14,4,1;GAIS,30,2.33,28,22,12,6,1
 L37=Uppsala Women,26,4.50,25,22,21,17,14;Hacken Women,26,3.77,26,24,19,11,10;Brommapojkarna Women,26,3.38,26,23,17,8,6;AIK Solna Women,26,3.27,26,20,17,8,6;Kristianstads Women,26,3.23,26,21,16,12,8;Hammarby Women,26,2.96,26,22,16,7,4;Vaxjo Women,26,2.96,25,22,17,7,4;Djurgardens Women,26,2.85,25,19,14,7,6;Vittsjo Women,26,2.77,26,22,12,6,2;Malmo Women,26,2.62,25,20,12,6,3;Norrkoping Women,26,2.58,25,22,10,6,3;Pitea Women,26,2.54,24,19,11,6,5;Rosengard Women|FC Rosengard,26,2.19,26,19,8,3,1;Eskilstuna Utd Women,26,2.15,25,15,10,2,2
 L38=Rodina Moscow,17,3.41,17,14,12,5,3;Zenit St. Petersburg|Zenit,17,3.41,17,16,13,7,5;CSKA Moscow,17,3.35,15,14,11,7,4;Dynamo Makhachkala,17,3.00,17,15,11,6,2;Akron Tolyatti|Akron Togliatti,17,2.88,16,15,10,5,2;FK Krasnodar|Krasnodar,17,2.82,16,12,8,6,4;Rostov,17,2.71,15,13,10,5,2;Krylya Sovetov Samara|Krylia Sovetov,17,2.65,15,15,9,3,2;Lokomotiv Moscow,17,2.65,16,12,8,5,3;Spartak Moscow,17,2.59,16,15,10,3,0;Akhmat Grozny,17,2.53,15,11,7,5,4;Dinamo Moscow|Dynamo Moscow,17,2.47,15,12,10,5,0;Rubin Kazan,17,2.35,17,13,6,4,0;Fakel Voronezh,17,2.24,14,9,8,5,2;Baltika Kaliningrad,17,2.18,15,12,7,2,1;FC Orenburg|Orenburg,17,2.06,14,12,6,3,0
-L39=Union Santa Fe|CA Union,34,2.85,32,29,19,10,4;Independiente Rivadavia,34,2.76,31,27,18,10,5;Gimnasia LP|Gimnasia La Plata,36,2.50,34,28,19,7,2;Sarmiento,32,2.50,31,24,15,7,3;Banfield,32,2.47,30,23,15,8,3;Independiente,36,2.47,33,26,14,7,4;Rosario Central,37,2.41,34,28,18,7,2;River Plate,39,2.33,38,24,14,9,4;Instituto de Cordoba|Instituto,34,2.32,33,21,14,7,3;Defensa y Justicia,33,2.30,30,24,13,5,2;Gimnasia Mendoza,33,2.27,31,20,13,7,3;Newell's Old Boys|Newells,33,2.27,29,24,12,7,3;Racing Club,34,2.21,30,26,15,4,0;CA Central Cordoba|Central Cordoba,32,2.19,28,19,11,7,3;Talleres|Talleres Cordoba,33,2.15,28,22,16,5,0;Velez Sarsfield,35,2.14,32,22,10,8,3;Atletico Tucuman,32,2.12,26,20,15,5,2;Estudiantes|Estudiantes La Plata,33,2.12,29,20,13,5,2;Aldosivi,32,2.09,27,20,11,6,1;Boca Juniors,35,2.09,32,24,12,5,0
-L40=Racing Club Women,29,3.14,28,23,17,14,7;Independiente Women,30,3.03,30,21,17,12,6;Union Santa Fe Women,30,3.00,27,24,19,10,6;River Plate Women,28,2.86,27,20,14,9,6;Gimnasia LP Women,30,2.73,29,24,15,7,4;Ferro Carril Oeste Women,30,2.57,27,20,12,9,6;San Lorenzo Women,28,2.57,26,19,14,8,4;San Luis Women,29,2.41,27,23,11,6,2;Boca Juniors Women,29,2.24,26,20,12,3,3;Talleres Women,29,2.24,25,22,11,6,1;Banfield Women,30,2.23,27,19,13,6,2;SAT Women|Social Atletico Television,30,2.10,26,18,9,7,3;Huracan Women,30,2.07,26,19,9,6,2;Newell's Old Boys Women,30,2.07,26,16,11,6,3;Lanus Women,29,2.00,25,14,9,6,3;Belgrano Women,29,1.90,24,14,9,5,2
+L39=Union Santa Fe|CA Union,34,2.85,32,29,19,10,4;Independiente Rivadavia,34,2.76,31,27,18,10,5;Gimnasia LP|Gimnasia La Plata,36,2.50,34,28,19,7,2;Sarmiento,32,2.50,31,24,15,7,3;Banfield,32,2.47,30,23,15,8,3;Independiente,36,2.47,33,26,14,7,4;Rosario Central,39,2.33,35,29,18,7,2;Instituto de Cordoba|Instituto,34,2.32,33,21,14,7,3;Defensa y Justicia,33,2.30,30,24,13,5,2;River Plate,40,2.28,38,24,14,9,4;Gimnasia Mendoza,33,2.27,31,20,13,7,3;Newell's Old Boys|Newells,33,2.27,29,24,12,7,3;Racing Club,34,2.21,30,26,15,4,0;CA Central Cordoba|Central Cordoba,32,2.19,28,19,11,7,3;Talleres|Talleres Cordoba,33,2.15,28,22,16,5,0;Velez Sarsfield,35,2.14,32,22,10,8,3;Atletico Tucuman,32,2.12,26,20,15,5,2;Estudiantes|Estudiantes La Plata,33,2.12,29,20,13,5,2;Aldosivi,32,2.09,27,20,11,6,1;Boca Juniors,36,2.08,33,25,12,5,0
+L40=Independiente Women,30,3.03,30,21,17,12,6;Racing Club Women,31,3.03,29,24,18,14,7;River Plate Women,30,3.03,29,22,16,11,8;Union Santa Fe Women,30,3.00,27,24,19,10,6;San Lorenzo Women,30,2.80,28,21,16,10,6;Gimnasia LP Women,30,2.73,29,24,15,7,4;Ferro Carril Oeste Women,30,2.57,27,20,12,9,6;San Luis Women,30,2.43,28,24,12,6,2;Banfield Women,30,2.23,27,19,13,6,2;Talleres Women,30,2.23,26,23,11,6,1;Boca Juniors Women,31,2.16,27,21,12,3,3;Lanus Women,30,2.13,26,15,10,7,4;SAT Women|Social Atletico Television,30,2.10,26,18,9,7,3;Huracan Women,30,2.07,26,19,9,6,2;Newell's Old Boys Women,30,2.07,26,16,11,6,3;Belgrano Women,30,2.00,25,15,10,6,3
 L41=Cruzeiro,38,3.03,37,31,25,13,6;Botafogo,38,2.95,36,31,24,12,6;Chapecoense,38,2.92,36,33,22,11,6;Santos,38,2.92,36,33,24,12,5;Clube do Remo|Remo,38,2.87,36,31,20,10,7;Flamengo,38,2.87,37,34,24,10,3;Athletico Paranaense|CA Paranaense,38,2.84,36,31,20,11,7;Vasco da Gama|Vasco,38,2.74,36,28,22,10,7;Vitoria,38,2.74,36,32,18,11,4;Fluminense,38,2.71,37,29,21,10,5;Bahia,38,2.68,35,30,20,9,7;Coritiba,38,2.61,37,26,17,11,6;Internacional,38,2.53,35,28,17,9,5;Palmeiras,38,2.50,33,27,18,9,5;Gremio,38,2.42,33,27,16,8,4;Mirassol,38,2.42,37,27,17,8,2;Atletico Mineiro,38,2.39,36,25,17,10,2;Corinthians,38,2.39,33,28,18,9,3;RB Bragantino|Red Bull Bragantino,38,2.39,37,29,16,4,3;Sao Paulo,38,2.29,37,28,14,5,3
 L42=CRB|Regatas Brasil,38,2.89,37,30,24,12,5;Londrina,38,2.79,34,29,25,12,5;Ponte Preta,38,2.68,37,32,15,8,6;Operario Ferroviario|Operario PR,38,2.66,34,28,23,8,4;Novorizontino,38,2.61,34,27,22,10,4;Sao Bernardo,38,2.58,36,28,20,9,3;Sport Recife,38,2.50,35,31,20,6,2;Athletic Club MG,38,2.42,34,29,17,8,4;Nautico Recife|Nautico,38,2.42,35,25,16,7,3;Vila Nova,38,2.42,36,25,14,8,5;Ceara,38,2.29,36,27,14,5,2;Botafogo SP,38,2.26,36,24,15,7,2;America Mineiro,38,2.21,37,25,17,5,0;Avai,38,2.21,35,25,16,5,2;Goias,38,2.18,37,25,14,6,1;Atletico Goianiense,38,2.13,34,24,14,6,2;Fortaleza,38,2.05,33,23,14,6,2;Juventude,38,2.03,32,23,14,6,1;Criciuma,38,1.84,36,22,8,3,1;Cuiaba,38,1.76,32,22,10,3,0
 L43=Primavera,8,3.62,8,7,6,3,2;Sao Paulo,10,2.90,10,9,7,2,1;Novorizontino,12,2.83,12,10,7,2,1;Noroeste,8,2.75,8,7,3,2,1;Santos,9,2.44,8,7,4,1,1;Capivariano,9,2.33,9,6,4,2,0;Mirassol,8,2.25,7,5,4,2,0;Sao Bernardo,8,2.25,8,5,3,2,0;Portuguesa,9,2.22,9,6,3,1,1;Palmeiras,12,2.17,12,6,5,3,0;Ponte Preta,8,2.12,8,5,3,1,0;RB Bragantino,9,2.11,7,6,4,1,1;Corinthians,10,1.90,10,6,3,0,0;Velo Clube,8,1.88,7,4,1,1,1;Botafogo SP,8,1.75,7,4,1,1,1;Guarani SP,8,1.62,8,5,0,0,0
 L44=Vitoria Women,17,3.53,16,15,13,9,3;RB Bragantino Women,17,3.29,17,15,11,5,3;Corinthians Women,23,3.13,23,17,14,12,5;Cruzeiro Women,19,2.84,17,16,11,8,2;Botafogo Women,17,2.82,17,15,11,3,1;Flamengo Women,21,2.81,21,15,10,9,3;Bahia Women,21,2.71,20,17,11,6,2;Santos Women,17,2.65,16,14,9,4,2;America Mineiro Women,17,2.53,15,12,8,6,2;Atletico Mineiro Women,17,2.47,15,13,7,4,3;Fluminense Women,17,2.47,16,11,7,4,3;Palmeiras Women,19,2.47,14,14,11,4,3;Sao Paulo Women,23,2.35,20,15,13,4,1;Internacional Women,17,2.24,16,11,9,2,0;Ferroviaria Women,19,2.21,16,13,7,4,2;Mixto Women,17,2.18,14,11,8,3,1;Gremio Women,19,2.16,17,14,8,2,0;Juventude Women,17,1.82,14,8,6,3,0
-L45=Utrecht,15,4.73,15,15,14,11,9;PSV Eindhoven|PSV,15,4.47,15,15,13,10,7;Groningen,15,4.33,15,15,12,10,7;Cambuur,15,4.27,15,14,13,11,5;Sparta Rotterdam,15,4.20,15,14,14,11,6;Feyenoord,15,4.07,15,13,9,9,6;Go Ahead Eagles,15,4.07,15,13,11,11,7;Willem II,15,3.80,15,13,10,8,6;Ajax,15,3.73,15,14,11,9,3;Den Haag|ADO Den Haag,14,3.64,14,13,10,8,4;Excelsior,14,3.64,14,11,11,7,3;AZ Alkmaar|AZ,15,3.40,15,13,7,6,5;Twente,15,3.40,15,12,9,7,4;Heerenveen,15,3.33,14,12,10,8,3;NEC Nijmegen|NEC,15,3.33,15,13,11,8,3;Telstar,15,3.33,14,11,10,9,3;Fortuna Sittard,15,2.93,14,11,8,7,3;Zwolle|PEC Zwolle,15,2.87,14,12,7,6,2
-L46=Heracles|Heracles Almelo,18,4.44,18,17,14,11,9;Jong AZ Alkmaar|Jong AZ,17,4.35,17,15,14,9,6;Helmond|Helmond Sport,17,4.29,17,17,13,11,7;Venlo|VVV Venlo,17,4.00,17,16,13,9,6;Jong Utrecht,17,3.94,16,15,14,9,6;Jong Ajax,18,3.89,17,16,13,7,6;Emmen,17,3.88,17,14,11,8,5;Volendam,17,3.82,17,14,11,8,7;Dordrecht,17,3.71,16,14,12,7,6;NAC|NAC Breda,18,3.61,17,15,11,9,7;Den Bosch,18,3.50,18,15,11,9,5;Almere City,17,3.41,17,14,12,8,5;FC Eindhoven|Eindhoven,17,3.41,16,13,13,8,5;Maastricht|MVV Maastricht,18,3.39,18,16,12,7,5;RKC Waalwijk|Waalwijk,17,3.29,17,17,9,7,3;De Graafschap,17,3.18,17,15,13,4,3;Jong PSV Eindhoven|Jong PSV,17,3.12,17,15,10,8,3;Oss|TOP Oss,17,2.88,17,14,11,4,2;Vitesse,17,2.76,17,14,9,5,2;Roda|Roda JC,18,2.44,17,12,8,4,2
-L47=Benfica,13,3.69,13,12,11,8,2;Amadora|Estrela Amadora,13,3.23,13,11,8,6,3;Sporting|Sporting CP|Sporting Lisbon,13,3.23,13,12,8,7,2;Maritimo,12,3.17,12,11,9,4,2;Porto,13,2.92,13,12,8,4,1;Famalicao,13,2.85,12,10,8,6,1;Nacional|CD Nacional,13,2.85,13,9,7,6,2;Rio Ave,13,2.85,12,9,7,6,2;Moreirense,12,2.75,12,9,7,5,0;Viseu|Academico Viseu,13,2.69,13,10,9,3,0;Alverca,12,2.67,12,9,6,4,1;Casa Pia AC|Casa Pia,13,2.46,12,9,4,3,2;Estoril|Estoril Praia,12,2.42,10,9,6,3,1;Braga|Sporting Braga,13,2.38,12,8,7,3,1;Santa Clara,13,2.31,12,9,6,3,0;Arouca,13,2.00,11,6,5,3,1;Guimaraes|Vitoria Guimaraes,13,1.92,10,7,4,2,2;Gil Vicente,13,1.85,11,6,4,2,1
-L48=Hearts|Heart of Midlothian,16,4.38,16,16,14,10,6;St. Johnstone|St Johnstone,17,3.53,17,14,11,7,4;Celtic,17,3.35,17,13,11,7,4;Kilmarnock,17,3.35,16,12,11,9,5;Dundee Utd|Dundee United,16,3.31,16,15,10,6,2;St. Mirren|St Mirren,17,3.18,17,13,10,7,6;Aberdeen,17,3.00,16,13,10,7,4;Dundee,17,3.00,17,15,11,4,1;Hibernian|Hibs,16,2.81,16,14,12,3,0;Rangers|Glasgow Rangers,16,2.75,16,12,10,5,1;Motherwell,17,2.65,16,13,9,4,2;Falkirk,17,2.53,16,14,9,1,1
-L49=Westerlo,13,4.54,13,12,10,10,7;Sint Truiden|Sint Truidense,13,4.15,13,13,10,8,6;Antwerp|Royal Antwerp,13,3.62,13,11,10,6,3;Bruges|Club Brugge,13,3.54,13,11,10,6,4;Charleroi|Sporting Charleroi,13,3.31,12,9,8,7,4;KV Mechelen|Mechelen,13,3.31,12,10,7,7,3;Genk|KRC Genk,13,3.23,12,10,9,4,3;La Louviere,13,3.23,13,12,9,4,2;Union Saint Gilloise|Union SG,13,3.23,12,10,8,5,4;Cercle Bruges|Cercle Brugge,13,3.15,13,9,8,5,3;Standard|Standard Liege,13,3.15,13,11,9,4,2;Zulte Waregem,13,2.92,12,10,8,5,2;SK Beveren|Waasland Beveren,13,2.85,12,9,8,4,1;OH Leuven|Oud Heverlee Leuven,13,2.62,13,11,7,3,0;KV Kortrijk|Kortrijk,13,2.46,13,9,7,3,0;Lommel SK|Lommel,13,2.46,12,8,6,5,1;AA Gent|Gent,13,2.38,13,10,6,2,0;Anderlecht,13,2.15,12,7,6,2,1
+L45=Groningen,17,4.65,17,17,14,11,8;Feyenoord,17,4.53,17,15,11,11,8;PSV Eindhoven|PSV,17,4.29,17,16,14,11,8;Utrecht,17,4.24,16,15,14,11,9;Cambuur,17,4.12,17,16,15,11,5;Sparta Rotterdam,16,4.12,16,15,15,11,6;Go Ahead Eagles,17,3.76,16,14,12,11,7;Excelsior,16,3.56,16,13,12,8,3;Twente,16,3.50,16,13,10,8,5;Ajax,17,3.47,16,15,12,9,3;Willem II,17,3.47,16,14,10,8,6;Den Haag|ADO Den Haag,16,3.38,15,14,11,8,4;Telstar,17,3.35,16,13,11,10,4;AZ Alkmaar|AZ,17,3.29,17,14,8,7,5;NEC Nijmegen|NEC,17,3.18,17,14,12,8,3;Heerenveen,17,3.12,15,13,11,8,3;Fortuna Sittard,17,2.82,16,12,9,7,3;Zwolle|PEC Zwolle,17,2.71,16,13,7,6,2
+L46=Heracles|Heracles Almelo,20,4.35,20,19,16,12,9;Venlo|VVV Venlo,20,4.20,20,19,16,11,8;Helmond|Helmond Sport,20,4.15,20,19,15,13,8;Jong Ajax,20,4.10,19,18,15,9,8;Jong AZ Alkmaar|Jong AZ,20,3.95,20,16,15,9,6;Jong Utrecht,20,3.95,19,18,17,11,7;Emmen,20,3.90,20,17,13,10,7;Volendam,20,3.75,20,17,13,10,7;Maastricht|MVV Maastricht,20,3.65,20,18,14,9,7;Dordrecht,20,3.60,19,17,14,8,6;Almere City,20,3.55,20,16,14,10,6;Den Bosch,20,3.50,20,17,13,10,5;NAC|NAC Breda,20,3.50,19,17,12,9,7;RKC Waalwijk|Waalwijk,20,3.45,20,20,12,8,4;FC Eindhoven|Eindhoven,20,3.35,19,16,15,9,5;Jong PSV Eindhoven|Jong PSV,20,3.25,20,18,13,10,4;De Graafschap,20,3.15,20,18,15,5,3;Oss|TOP Oss,20,2.95,20,16,12,5,3;Vitesse,20,2.75,20,16,11,6,2;Roda|Roda JC,20,2.45,19,14,9,4,2
+L47=Benfica,15,4.00,15,14,13,10,4;Porto,16,3.38,16,15,11,7,3;Sporting|Sporting CP|Sporting Lisbon,15,3.33,15,14,10,9,2;Amadora|Estrela Amadora,16,3.31,16,14,10,8,4;Famalicao,15,3.20,14,12,10,8,2;Rio Ave,15,3.13,14,11,9,7,3;Maritimo,15,3.00,15,14,10,4,2;Moreirense,15,3.00,15,12,9,7,1;Alverca,15,2.80,15,11,8,5,2;Viseu|Academico Viseu,15,2.80,15,12,10,4,1;Nacional|CD Nacional,16,2.75,16,11,8,7,2;Braga|Sporting Braga,16,2.69,15,11,9,5,3;Estoril|Estoril Praia,14,2.50,12,11,7,4,1;Santa Clara,16,2.38,15,12,7,4,0;Casa Pia AC|Casa Pia,15,2.33,14,10,4,3,2;Arouca,16,2.00,14,9,5,3,1;Guimaraes|Vitoria Guimaraes,15,2.00,12,9,5,2,2;Gil Vicente,16,1.94,14,8,5,3,1
+L48=Hearts|Heart of Midlothian,19,4.16,19,18,16,11,7;St. Johnstone|St Johnstone,19,3.63,19,16,13,9,5;Kilmarnock,20,3.35,19,14,13,11,6;Celtic,19,3.26,19,15,12,7,4;St. Mirren|St Mirren,20,3.25,20,16,12,9,7;Dundee,20,3.10,20,18,13,6,2;Dundee Utd|Dundee United,19,3.00,19,16,10,6,2;Rangers|Glasgow Rangers,19,3.00,19,15,13,7,3;Aberdeen,20,2.95,18,15,12,8,5;Hibernian|Hibs,19,2.79,19,16,14,4,0;Motherwell,20,2.60,19,16,10,4,2;Falkirk,20,2.40,18,15,10,2,1
+L49=Sint Truiden|Sint Truidense,16,4.25,16,16,13,11,7;Westerlo,16,4.19,15,14,12,11,8;Bruges|Club Brugge,16,3.56,16,14,13,8,4;Antwerp|Royal Antwerp,16,3.44,16,13,12,7,3;Charleroi|Sporting Charleroi,16,3.44,15,12,11,9,5;La Louviere,16,3.31,16,14,11,6,3;Union Saint Gilloise|Union SG,16,3.31,15,13,11,7,4;Zulte Waregem,16,3.31,15,13,11,7,4;KV Mechelen|Mechelen,16,3.25,15,13,9,8,3;Standard|Standard Liege,16,3.25,16,14,11,5,3;Cercle Bruges|Cercle Brugge,16,3.19,16,11,10,6,4;Genk|KRC Genk,16,3.12,15,12,10,5,4;AA Gent|Gent,16,2.69,16,13,9,4,1;SK Beveren|Waasland Beveren,16,2.69,15,11,9,4,1;KV Kortrijk|Kortrijk,16,2.56,16,11,8,4,1;Lommel SK|Lommel,16,2.56,15,10,7,6,2;Anderlecht,16,2.31,15,10,8,3,1;OH Leuven|Oud Heverlee Leuven,16,2.31,15,12,7,3,0
 L50=Universidad Catolica,30,3.40,30,26,22,11,7;Cobresal,30,3.23,30,24,17,12,9;Colo Colo,30,3.23,29,22,18,11,6;Deportes Limache|Limache,30,3.20,30,25,21,14,4;La Serena|Deportes La Serena,30,2.97,27,21,17,12,7;Everton VM|Everton Vina del Mar,30,2.93,28,24,18,11,5;Coquimbo Unido,30,2.83,29,21,17,10,5;Palestino,30,2.80,28,20,16,8,6;O'Higgins,30,2.73,29,21,15,9,6;Universidad Concepcion,30,2.73,29,21,16,7,5;Deportivo Nublense|Nublense,30,2.70,29,23,14,8,3;Huachipato,30,2.70,26,23,15,9,5;Universidad Chile,30,2.57,27,19,16,8,4;Audax Italiano,30,2.40,26,19,14,6,4;Union La Calera,30,2.40,28,19,17,6,1;Deportes Concepcion,30,2.23,29,20,9,4,3
 L51=Deportes Santa Cruz,2,3.50,2,2,2,1,0;Iquique|Deportes Iquique,2,3.50,2,2,1,1,1;O'Higgins,5,3.40,5,4,3,2,1;Antofagasta,4,3.25,4,4,2,2,1;Cobreloa,2,3.00,2,2,2,0,0;Curico Unido,2,3.00,2,2,1,1,0;Deportivo Nublense,2,2.50,2,2,1,0,0;Colo Colo,5,2.40,4,2,2,1,1;Coquimbo Unido,5,2.40,5,5,2,0,0;Deportes Concepcion,4,2.25,4,3,1,1,0;Puerto Montt,4,2.25,4,3,2,0,0;Universidad Chile,5,2.20,5,4,1,1,0;Everton VM,2,1.50,2,1,0,0,0;Union La Calera,4,1.50,3,3,0,0,0;Universidad Catolica,2,1.00,1,1,0,0,0;Audax Italiano,2,0.50,1,0,0,0,0
 L52=Montevideo City Torque|Torque,37,2.86,36,29,21,13,5;Montevideo Nacional|Club Nacional,37,2.68,36,28,20,9,5;Albion FC,37,2.57,34,24,20,11,4;Montevideo Wanderers,38,2.55,35,30,18,6,4;Deportivo Maldonado,37,2.38,33,26,15,7,4;Penarol,40,2.35,38,29,17,7,2;CA Progresso|Progreso,37,2.32,37,25,15,6,2;CA Cerro|Cerro,37,2.30,36,24,15,8,2;Central Espanol,37,2.30,33,21,18,7,3;Juventud Las Piedras|Juventud,37,2.27,33,24,15,8,2;Montevideo Liverpool|Liverpool Montevideo,40,2.25,35,26,16,8,3;Boston River,37,2.24,33,23,16,6,5;Racing Club Montevideo|Racing Montevideo,38,2.24,34,23,14,9,3;Cerro Largo,37,2.19,35,26,13,6,1;Defensor Sporting,37,2.19,34,24,12,6,4;Danubio,37,2.14,32,24,15,7,1
-L53=Austria Lustenau,15,3.80,15,14,11,7,5;Rapid Vienna|Rapid Wien,15,3.80,15,13,11,7,5;Ried|SV Ried,15,3.47,14,13,10,7,6;Salzburg|RB Salzburg|Red Bull Salzburg,15,3.47,14,12,9,6,5;LASK Linz|LASK,15,3.40,15,14,11,6,3;Grazer AK|GAK,15,3.27,13,12,11,5,3;Hartberg,15,3.20,14,12,10,6,3;Wolfsberger AC|WAC,15,3.20,14,13,10,5,4;Rheindorf Altach|Altach,15,2.93,15,12,10,3,2;Sturm Graz,15,2.93,15,12,7,4,2;Tirol|WSG Tirol,15,2.87,15,13,9,4,1;Austria Vienna|Austria Wien,15,2.73,15,12,7,4,3
-L54=Thun,15,4.73,14,13,12,11,10;Young Boys Bern|Young Boys,16,4.56,16,14,12,12,10;Vaduz,16,3.88,16,15,15,9,4;Zurich|FC Zurich,16,3.81,15,15,13,8,5;Lugano,16,3.75,16,15,14,10,5;Luzern,15,3.67,15,14,11,8,4;St. Gallen|St Gallen,16,3.50,16,15,11,8,4;Grasshoppers|Grasshopper Zurich,16,3.44,15,14,10,7,4;Sion,16,3.38,16,14,11,6,4;Basel|FC Basel,16,3.31,15,13,11,6,4;Lausanne|Lausanne Sport,16,2.69,14,9,7,7,2;Servette,16,2.31,14,11,7,2,2
-L55=Danish_Placeholder
-`.replace("L55=Danish_Placeholder", [
-  "L55=Sonderjyske,16,3.56,15,14,11,8,5;Lyngby,17,3.35,16,15,10,7,5;Horsens,17,3.24,16,14,10,7,4;Silkeborg IF|Silkeborg,17,3.12,17,14,10,9,2;Brondby,17,3.06,17,14,10,7,3;Midtjylland,17,3.06,16,15,10,7,4;Nordsjaelland,17,3.06,15,13,9,7,5;AGF Aarhus|Aarhus,17,2.94,17,17,11,5,0;Copenhagen|FC Kobenhavn,17,2.94,16,14,9,8,3;Randers,17,2.71,15,12,9,5,2;Odense|Odense BK,17,2.65,16,13,10,4,2;Viborg,16,2.56,14,11,8,4,3".replace("Brondby,17,3.06,17,14,10,7,3","Brondby,17,3.06,17,14,9,7,3"),
-  "L56=ENPPI SC,9,3.11,8,7,7,4,2;Petrojet FC,9,2.89,9,9,5,2,1;El Qanah,9,2.78,8,8,5,2,1;Pyramids FC,9,2.78,9,7,5,2,2;Ceramica Cleopatra,9,2.67,9,8,4,2,1;Al Ahly|Al Ahly Cairo,9,2.56,9,7,2,2,2;Al Mokawloon Al Arab|Arab Contractors,9,2.44,9,7,4,1,1;Modern Sport FC|Modern Future,9,2.44,8,7,3,2,2;Al Masry,9,2.22,9,7,2,1,1;National Bank of Egypt|Bank El Ahly,9,2.22,9,7,3,1,0;Wadi Degla,9,2.22,7,7,4,2,0;El Gouna,9,2.11,9,7,3,0,0;ZED FC,9,2.11,7,6,4,1,1;Tala'ea El Gaish|El Gaish,9,2.00,7,4,3,2,2;Zamalek,9,2.00,8,6,4,0,0;Al Ittihad Alexandria,9,1.89,7,6,3,1,0;Ghazl El Mahalla,9,1.89,8,5,3,1,0;Abu Qir Fertilizers,9,1.67,8,6,1,0,0;Asyut Petroleum,9,1.56,8,5,1,0,0;Smouha,9,1.33,8,4,0,0,0",
-  "L57=Mamelodi Sundowns|Sundowns,12,3.75,12,12,8,5,5;Richards Bay,11,3.36,11,10,7,5,3;Kruger Utd|Kruger United,11,2.64,10,7,6,4,1;Kaizer Chiefs|Amakhosi,11,2.55,10,9,5,3,1;Marumo Gallants,11,2.55,10,7,5,4,2;Orlando Pirates,10,2.50,10,10,4,1,0;Siwelele|SuperSport United,10,2.50,9,7,4,3,2;Polokwane City,11,2.36,9,7,5,3,1;AmaZulu,10,2.30,10,6,3,1,1;Durban City|Maritzburg United,10,2.10,8,7,3,2,1;Stellenbosch,10,2.00,9,5,2,2,1;TS Galaxy,11,2.00,8,5,4,3,2;Milford,11,1.91,9,6,3,1,1;Sekhukhune Utd|Sekhukhune United,11,1.82,9,7,2,1,1;Chippa Utd|Chippa United,11,1.36,9,5,1,0,0;Golden Arrows,11,1.18,7,4,2,0,0"
-].join("\n"));
+L53=Austria Lustenau,16,3.88,16,15,12,8,6;Rapid Vienna|Rapid Wien,16,3.81,16,14,12,8,5;LASK Linz|LASK,16,3.50,16,15,12,7,4;Ried|SV Ried,16,3.50,15,14,11,8,6;Salzburg|RB Salzburg|Red Bull Salzburg,16,3.50,15,13,10,7,5;Grazer AK|GAK,16,3.31,14,13,12,6,3;Hartberg,16,3.31,15,13,11,7,4;Wolfsberger AC|WAC,16,3.25,15,14,11,6,4;Sturm Graz,16,3.00,16,13,8,5,2;Rheindorf Altach|Altach,16,2.94,16,13,11,3,2;Austria Vienna|Austria Wien,16,2.88,16,13,8,5,4;Tirol|WSG Tirol,16,2.88,16,14,10,4,1
+L54=Young Boys Bern|Young Boys,18,4.56,18,16,14,13,11;Thun,18,4.50,17,15,14,12,11;Luzern,18,4.00,18,17,14,11,7;Vaduz,18,3.83,18,17,17,10,4;Zurich|FC Zurich,17,3.82,16,16,14,9,5;Lugano,18,3.72,18,17,16,11,5;Grasshoppers|Grasshopper Zurich,18,3.56,17,16,12,9,5;St. Gallen|St Gallen,18,3.50,18,17,13,9,4;Basel|FC Basel,17,3.41,16,14,12,7,5;Sion,18,3.33,18,15,12,7,5;Lausanne|Lausanne Sport,18,2.94,16,11,9,9,3;Servette,18,2.56,16,13,9,3,3
+L55=Sonderjyske,17,3.47,16,15,11,8,5;Lyngby,17,3.35,16,15,10,7,5;Horsens,17,3.24,16,14,10,7,4;Silkeborg IF|Silkeborg,17,3.12,17,14,10,9,2;Brondby,17,3.06,17,14,9,7,3;Midtjylland,17,3.06,16,15,10,7,4;Nordsjaelland,17,3.06,15,13,9,7,5;AGF Aarhus|Aarhus,17,2.94,17,17,11,5,0;Copenhagen|FC Kobenhavn,17,2.94,16,14,9,8,3;Randers,17,2.71,15,12,9,5,2;Odense|Odense BK,17,2.65,16,13,10,4,2;Viborg,17,2.53,15,12,8,4,3
+L56=Al Ahly|Al Ahly Cairo,13,2.92,13,11,6,4,3;ENPPI SC,13,2.85,12,9,9,5,2;Petrojet FC,13,2.77,12,11,6,3,2;Al Masry,12,2.75,12,10,4,3,2;Ceramica Cleopatra,12,2.50,11,10,5,3,1;ZED FC,12,2.50,10,9,5,2,2;El Gouna,13,2.46,13,10,5,1,1;El Qanah,13,2.38,10,10,6,3,1;National Bank of Egypt|Bank El Ahly,13,2.31,13,10,5,2,0;Pyramids FC,13,2.31,12,9,5,2,2;Modern Sport FC|Modern Future,12,2.25,10,8,4,3,2;Al Mokawloon Al Arab|Arab Contractors,13,2.23,12,9,5,2,1;Al Ittihad Alexandria,13,2.15,11,10,5,2,0;Ghazl El Mahalla,13,2.08,12,8,5,2,0;Asyut Petroleum,12,2.00,11,8,3,1,1;Wadi Degla,12,2.00,9,9,4,2,0;Tala'ea El Gaish|El Gaish,12,1.83,10,5,3,2,2;Zamalek,13,1.77,12,7,4,0,0;Abu Qir Fertilizers,13,1.46,11,7,1,0,0;Smouha,12,1.17,10,4,0,0,0
+L57=Mamelodi Sundowns|Sundowns,12,3.75,12,12,8,5,5;Richards Bay,13,3.00,12,11,7,5,3;Kruger Utd|Kruger United,13,2.46,12,8,6,4,1;Siwelele|SuperSport United,13,2.38,12,10,4,3,2;Kaizer Chiefs|Amakhosi,13,2.31,11,10,5,3,1;Marumo Gallants,13,2.31,11,8,5,4,2;Orlando Pirates,11,2.27,10,10,4,1,0;Polokwane City,12,2.25,10,7,5,3,1;Durban City|Maritzburg United,12,2.08,10,9,3,2,1;AmaZulu,13,2.00,13,6,3,1,1;TS Galaxy,13,1.92,10,6,4,3,2;Sekhukhune Utd|Sekhukhune United,12,1.83,10,8,2,1,1;Stellenbosch,11,1.82,9,5,2,2,1;Milford,14,1.64,11,6,3,1,1;Chippa Utd|Chippa United,12,1.33,10,5,1,0,0;Golden Arrows,13,1.23,9,5,2,0,0
+L58=Suwon FC Women,30,2.87,27,23,18,10,5;Gangjin Swans Women,28,2.68,26,20,11,8,5;Gyeongju FC Women|Gyeongju KHNP Women,31,2.58,28,22,14,8,5;Incheon Steel Women|Incheon Hyundai Steel Women,28,2.32,27,19,11,6,2;Mungyeong Sangmu Women,28,2.29,28,17,12,5,2;Seoul City Women,28,2.25,25,19,15,4,0;Sejong FC Women|Sejong Sportstoto Women,28,2.18,24,15,10,6,4;Hwacheon FC Women|Hwacheon KSPO Women,29,1.93,25,19,7,3,1
+L59=Roma Women|AS Roma Women,9,5.00,9,9,8,7,3;Juventus Women,9,4.44,9,9,9,5,4;Como 1907 Women,9,4.00,9,9,7,5,3;AC Milan Women|Milan Women,9,3.78,9,8,7,4,4;Fiorentina Women,9,3.11,9,9,5,2,1;Napoli Women,9,3.00,7,7,6,4,2;Inter Milan Women|Inter Women,9,2.89,8,8,6,3,1;Ternana Women,9,2.89,9,8,6,3,0;Parma Women,9,2.78,7,6,4,1,1;Sassuolo Women,9,2.78,7,7,5,4,2;FC Como Women|Como Women,9,1.89,8,6,3,0,0;Lazio Women,9,1.89,5,4,4,2,1
+L60=Bayern Munich Women|Bayern Women,13,4.23,13,11,10,10,8;Wolfsburg Women,13,4.08,13,13,11,6,5;Hamburg Women|Hamburger SV Women,13,3.77,13,12,8,6,4;Nurnberg Women|Nuremberg Women,13,3.77,13,11,9,5,4;Mainz Women|Mainz 05 Women,13,3.54,12,11,10,7,4;RB Leipzig Women,13,3.38,13,12,8,5,4;Werder Bremen Women|Bremen Women,13,3.38,13,12,9,5,3;Stuttgart Women,13,3.31,13,13,8,5,3;Union Berlin Women,13,3.23,12,10,8,5,4;Frankfurt Women|Eintracht Frankfurt Women,13,3.08,13,11,7,4,3;Leverkusen Women|Bayer Leverkusen Women,13,3.08,13,13,8,3,3;Cologne Women|FC Koln Women,13,2.92,13,10,7,5,1;Freiburg Women,13,2.85,13,10,7,3,2;Hoffenheim Women,13,2.77,13,9,8,3,2
+L61=Lyon Women|OL Lyonnes|Olympique Lyonnais Women,12,6.08,12,11,11,11,10;Paris FC Women,11,4.36,11,11,8,6,5;Fleury Women|FC Fleury 91 Women,12,4.08,12,11,8,6,4;Strasbourg Women,12,3.50,11,10,8,6,4;Toulouse FC Women|Toulouse Women,12,3.50,11,10,8,7,3;Lens Women|RC Lens Women,12,3.42,11,10,6,5,3;Le Havre Women,12,3.17,9,8,6,4,3;Marseille Women|Olympique Marseille Women,12,2.92,11,9,6,4,3;Nantes Women,12,2.75,12,10,3,3,3;Montpellier Women,12,2.58,11,7,4,3,3;Saint-Malo US w|Saint Malo Women,11,2.27,11,8,3,2,1;Paris Saint Germain Women|PSG Women,12,2.08,12,7,3,3,0
+L62=CF America Women|Club America Women,20,5.10,20,20,20,15,10;Puebla Women,14,4.79,14,13,11,8,8;Monterrey Women|Rayadas,20,4.35,20,17,16,13,10;Tigres UANL Women|Tigres Women,16,4.31,16,15,12,9,6;Necaxa Women,14,4.21,14,12,9,8,6;Atletico San Luis Women,14,3.86,14,12,10,7,5;Pumas UNAM Women|Pumas Women,18,3.67,17,16,13,11,6;Tijuana Women,14,3.64,14,13,9,7,4;Toluca Women,16,3.56,15,14,11,6,5;Pachuca Women,16,3.44,16,13,11,8,5;Santos Laguna Women,14,3.29,13,11,10,6,5;Cruz Azul Women,14,3.21,14,11,8,5,2;Queretaro Women,14,3.14,14,11,8,5,3;Club Leon Women|Leon Women,14,3.07,14,10,7,4,4;Atlas Women,14,3.00,14,11,6,5,2;Guadalajara Women|Chivas Women,18,3.00,17,13,9,9,4;Atlante FC w|Atlante Women,14,2.29,13,7,6,4,1;Juarez Women,16,2.19,15,9,6,2,2
+L63=Bodo Glimt Women,22,4.23,21,21,17,11,8;Valerenga Women,22,3.68,21,20,17,9,6;Haugesund Women,22,3.45,22,19,15,7,6;Lyn Women,22,3.41,20,17,14,9,6;LSK Kvinner Women|LSK Kvinner,22,3.27,21,19,16,8,6;Brann Women,22,3.18,21,18,13,8,6;Molde Women,22,3.18,21,18,15,10,5;Aalesund Women,22,3.14,22,17,13,7,5;Roa Women,22,3.00,20,16,12,8,4;Rosenborg Women,22,2.95,22,17,9,6,6;Stabaek Women,22,2.95,21,15,14,7,3;Honefoss Women,22,2.36,20,15,9,4,3
+L64=CSKA Moscow Women,24,3.12,22,19,15,10,6;Chertanovo Moscow Women,24,3.04,24,20,17,9,3;Spartak Moscow Women,24,2.92,24,20,11,9,5;Yenisey Women,24,2.83,22,18,14,9,4;Zenit St. Petersburg Women|Zenit Women,24,2.83,22,19,16,8,2;Ryazan Women|Ryazan VDV Women,24,2.67,21,20,14,7,2;Rostov Women,24,2.62,21,19,11,8,3;FK Krasnodar Women|Krasnodar Women,24,2.46,19,17,11,8,3;Krylya Sovetov Samara Women|Krylia Sovetov Women,24,2.46,23,17,8,7,3;Rubin Kazan Women,24,2.46,20,18,11,7,3;Lokomotiv Moscow Women,24,2.33,22,18,11,4,1;Zvezda 2005 Perm Women|Zvezda Perm Women,24,2.21,22,17,7,4,2;Dinamo Moscow Women|Dynamo Moscow Women,24,2.12,22,14,8,4,3
+L65=Corinthians Women,7,4.00,7,5,5,4,3;Taubate Women,7,3.29,7,5,3,2,2;Mirassol Women,7,3.00,7,6,3,3,2;Ferroviaria Women,11,2.64,10,8,6,3,1;RB Bragantino Women,9,2.33,8,6,2,2,2;Palmeiras Women,11,2.18,10,5,4,3,2;Sao Paulo Women,9,1.78,9,4,3,0,0;Santos Women,7,1.71,6,3,2,1,0
+L66=Den Haag Women|ADO Den Haag Women,12,4.08,12,10,8,6,5;Ajax Women,12,3.75,12,9,7,7,6;Heerenveen Women,12,3.67,12,10,8,7,4;Zwolle Women|PEC Zwolle Women,12,3.50,11,10,6,6,5;PSV Eindhoven Women|PSV Women,12,3.25,11,9,7,6,3;Twente Women|FC Twente Women,12,3.25,12,9,6,5,3;De Graafschap Women,12,3.17,12,9,8,5,4;Feyenoord Women,12,3.17,12,8,8,5,4;AZ Alkmaar Women|AZ Women,12,2.92,12,9,7,4,2;Utrecht Women,12,2.75,12,9,5,3,2
+L67=Glasgow City Women,13,4.69,13,13,13,9,4;Montrose Women,14,4.50,14,14,13,10,7;Hearts Women,13,4.23,13,11,11,8,6;Hibernian Women|Hibs Women,14,4.00,14,13,9,8,5;Aberdeen Women,14,3.93,14,12,9,7,5;Celtic Women,14,3.93,14,11,10,7,5;Rangers Women,14,3.79,14,12,11,7,4;Spartans Women,13,3.77,13,11,7,5,3;Partick Thistle Women,14,3.71,14,13,10,8,5;Motherwell Women,13,3.00,13,10,7,5,2
+`;
 
-const NOISE = new Set(Array.of("fc","sc","cf","afc","ac","as","fk","sk","bk","ik","cd","ud","sd","sv","vfb","vfl","sg","club","de","ca","cs"));
+const WOMEN_PAREN_RE = /\(\s*(?:w|women)\s*\)/i;
+const NOISE = new Set(Array.of("fc","sc","cf","afc","ac","as","fk","sk","bk","ik","cd","ud","sd","sv","vfb","vfl","sg","club","de","ca","cs","us"));
 const FAKE_RE = /\b(?:esoccer|e-soccer|esports|e-sports|cyber|virtual|simulated|srl|volta|gt league|battle|live arena|2x4|2x5|2x6|2x8|8 mins|10 mins|12 mins|corners|bookings|cards|throw-ins|shots on target|offsides|1st half|first half|2nd half|u17|u18|u19|u20|u21|u23|reserves|friendly)\b/i;
 const GAMER_PARENTHESES_RE = /\((?!\s*w\s*\)|\s*women\s*\))[^)]+\)/i;
-const INTL_CUP_RE = /\b(?:uefa|champions league|europa|conference league|libertadores|sudamericana|world cup|international|fa cup|efl cup|carabao|copa del rey|coppa italia|dfb pokal|coupe de france|playoff|play-off|playoffs|relegation)\b/i;
-const RESERVE_TEAM_RE = /^jong\b|\b(?:u19|u20|u21|u23|youth|reserves|ii|b)$/i;
+const INTL_CUP_RE = /\b(?:uefa|champions league|europa|conference league|libertadores|sudamericana|world cup|international|fa cup|efl cup|carabao|copa del rey|coppa italia|dfb pokal|coupe de france)\b/i;
 
-const API_KEY_STORE = "hilo_odds_api_key_v44";
+const API_KEY_STORE = "hilo_odds_api_key_v45";
 const PINNED_LINES_STORE = "hilo_pinned_lines_v45";
 const CUSTOM_MATCHES_STORE = "hilo_custom_matches_v45";
 
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function hasWomenTag(s) {
+  const t = String(s || "");
+  return WOMEN_TAG_RE.test(t) || WOMEN_PAREN_RE.test(t);
+}
+
 const lgMap = new Map();
-for (const r of LEAGUES_57) {
+for (const r of LEAGUE_META_RAW) {
   const isTrunc = Boolean(r.at(2));
   const rawMu = Number(r.at(3));
   const rawSurv = Array.of(r.at(5), r.at(6), r.at(7), r.at(8), r.at(9));
-  // v45.0 Calibration #2: Downward De-Truncation on Top-20 Truncated Leagues
-  const muDetrunc = isTrunc ? Number((rawMu * TRUNC_MU_SCALE).toFixed(4)) : rawMu;
+  const muDetrunc = isTrunc ? Number((rawMu * 0.905).toFixed(3)) : rawMu;
   const survDetrunc = isTrunc
-    ? rawSurv.map((sv, idx) => Number(Math.max(0.01, Math.min(0.99, sv * TRUNC_SURV_SCALE.at(idx))).toFixed(4)))
-    : rawSurv.slice();
+    ? rawSurv.map((sv, i) => clamp(Number((sv * TRUNC_SURV_SCALE.at(i)).toFixed(4)), 0.02, 0.99))
+    : rawSurv;
   lgMap.set(r.at(0), {
     id:r.at(0), name:r.at(1), trunc:isTrunc, rawMu, mu:muDetrunc, minMu:Number(r.at(4)),
-    surv:survDetrunc, rawSurv,
-    espn:r.at(10), oddsKey:r.at(11), cPats:r.at(12), lPats:r.at(13), exPats:r.at(14)
+    surv:survDetrunc, espn:r.at(10), oddsKey:r.at(11), cPats:r.at(12), lPats:r.at(13), exPats:r.at(14)
   });
 }
 
-const clubRegistry = new Map(), clubsByLeague = new Map(), clubsGlobalByNorm = new Map(), evalByKey = new Map();
+const clubRegistry = new Map(), clubsByLeague = new Map(), evalByKey = new Map();
 let liveStandings = new Map(), allMatches = Array.of();
 
 function isFakeOrEsports(home, away, lgTxt = "") {
@@ -318,11 +341,10 @@ function isFakeOrEsports(home, away, lgTxt = "") {
   return FAKE_RE.test(`${home} ${away} ${lgTxt}`);
 }
 
-function isReserveOrYouthClub(name) {
-  const raw = String(name || "").trim();
-  if (!raw || /\bwillem\s+ii\b/i.test(raw)) return false;
-  const cleaned = raw.replace(/\(\s*(?:w|women)\s*\)/gi, "").replace(/\b(?:women|woman|femenino|femenina|feminino|fc|sc|cf|ac|sk)\b/gi, " ").replace(/\s+/g, " ").trim();
-  return RESERVE_TEAM_RE.test(cleaned);
+function isReserveClub(name) {
+  const s = String(name || "").trim();
+  if (!s || RESERVE_WHITELIST_RE.test(s)) return false;
+  return RESERVE_TEAM_RE.test(s);
 }
 
 function validGoalLine(rawVal) {
@@ -332,9 +354,7 @@ function validGoalLine(rawVal) {
   if (s.includes("/")) {
     const parts = s.split("/").map(Number).filter(Number.isFinite);
     if (parts.length === 2) num = 0.5 * (parts.at(0) + parts.at(1));
-  } else {
-    num = parseFloat(s);
-  }
+  } else { num = parseFloat(s); }
   if (!Number.isFinite(num)) return null;
   const q = Math.round(num * 4) / 4;
   if (Math.abs(num - q) > 0.02 || !ALLOWED_SET.has(q)) return null;
@@ -342,8 +362,8 @@ function validGoalLine(rawVal) {
 }
 
 function normTeam(s, stripWomen = false) {
-  let clean = String(s || "").toLowerCase().replace(/\(\s*(?:w|women)\s*\)/g, " women ");
-  if (stripWomen) clean = clean.replace(/\b(?:women|woman|femenino|femenina|feminino|ladies|dam)\b/g, " ");
+  let clean = String(s || "").toLowerCase().replace(/\(\s*(?:w|women)\s*\)/g, " women ").replace(/\s+w$/g, " women ");
+  if (stripWomen) clean = clean.replace(/\b(?:women|woman|femenino|femenina|femenil|feminino|femminile|frauen|ladies|dam|vrouwen|kvinner)\b/g, " ");
   clean = clean.replace(/\butd\b/g, "united").replace(/\bpathumthani\b/g, "pathum").replace(/\b(?:qadsiah|qadisiyah)\b/g, "qadisiya").replace(/\bkrylya\b/g, "krylia").replace(/\W+/g, " ").trim();
   const toks = clean.split(/\s+/).filter(w => w && !NOISE.has(w) && w.length >= 2);
   return toks.length ? toks.join(" ") : clean;
@@ -356,20 +376,19 @@ function matchStoreKey(lid, home, away) {
 
 function getPinnedLinesMap() {
   try {
-    const raw = localStorage.getItem(PINNED_LINES_STORE) || localStorage.getItem("hilo_pinned_lines_v44") || "{}";
-    return JSON.parse(raw) || {};
+    return JSON.parse(localStorage.getItem(PINNED_LINES_STORE) || localStorage.getItem("hilo_pinned_lines_v44") || "{}") || {};
   } catch (_) { return {}; }
 }
 
 function getCustomMatches() {
   try {
-    const raw = localStorage.getItem(CUSTOM_MATCHES_STORE) || localStorage.getItem("hilo_custom_matches_v44") || "null";
-    return (JSON.parse(raw) || Array.of()).filter(m => Date.parse(m.kickoff || "") > Date.now() - 7200000);
+    const raw = JSON.parse(localStorage.getItem(CUSTOM_MATCHES_STORE) || localStorage.getItem("hilo_custom_matches_v44") || "null") || Array.of();
+    return raw.filter(m => Date.parse(m.kickoff || "") > Date.now() - 7200000);
   } catch (_) { return Array.of(); }
 }
 
 function teamSim(a, b, ignoreGender = false) {
-  if (!ignoreGender && WOMEN_TAG_RE.test(String(a || "")) !== WOMEN_TAG_RE.test(String(b || ""))) return 0;
+  if (!ignoreGender && hasWomenTag(a) !== hasWomenTag(b)) return 0;
   const na = normTeam(a, ignoreGender), nb = normTeam(b, ignoreGender);
   if (!na || !nb) return 0;
   if (na === nb) return 1;
@@ -398,15 +417,7 @@ function compileEmbeddedTeams() {
       const hi = cols.length >= 8 ? Array.of(Number(cols.at(3)), Number(cols.at(4)), Number(cols.at(5)), Number(cols.at(6)), Number(cols.at(7))) : null;
       const rec = { lid, team:names.at(0), names, P, avg, hi };
       list.push(rec);
-      for (const nm of names) {
-        const k = normTeam(nm, isW);
-        if (k) {
-          clubRegistry.set(`${lid}:${k}`, rec);
-          const gSet = clubsGlobalByNorm.get(k) || new Set();
-          gSet.add(lid);
-          clubsGlobalByNorm.set(k, gSet);
-        }
-      }
+      for (const nm of names) { const k = normTeam(nm, isW); if (k) clubRegistry.set(`${lid}:${k}`, rec); }
     }
     clubsByLeague.set(lid, list);
   }
@@ -425,35 +436,18 @@ function findClubInLeague(name, lid) {
   return best;
 }
 
-function detectCrossDivisionPlayoff(lid, home, away, hp, ap) {
-  if (hp.imputed === ap.imputed) return false;
-  const lg = lgMap.get(lid);
-  if (!lg || WOMEN_LIDS.has(lid)) return false;
-  const missingName = hp.imputed ? home : away;
-  const k = normTeam(missingName, false);
-  const otherLids = clubsGlobalByNorm.get(k);
-  if (!otherLids) return false;
-  for (const olid of otherLids) {
-    if (olid === lid || WOMEN_LIDS.has(olid)) continue;
-    const olg = lgMap.get(olid);
-    if (olg && olg.cPats === lg.cPats && !/cup|copa/i.test(olg.name) && !/cup|copa/i.test(lg.name)) return true;
-  }
-  return false;
-}
-
 function strictResolveLeague(countryTxt, leagueTxt, home, away) {
   if (isFakeOrEsports(home, away, `${countryTxt} ${leagueTxt}`)) return null;
   const cLow = String(countryTxt || "").toLowerCase().trim(), lLow = String(leagueTxt || "").toLowerCase().trim();
   const full = `${cLow} ${lLow}`.trim();
-  if (INTL_CUP_RE.test(full)) return null;
-  const isWomenCtx = WOMEN_TAG_RE.test(`${full} ${home} ${away}`);
+  if (INTL_CUP_RE.test(full) || PLAYOFF_RE.test(full)) return null;
+  const isWomenCtx = hasWomenTag(`${full} ${home} ${away}`);
   for (const lg of lgMap.values()) {
     if (WOMEN_LIDS.has(lg.id) !== isWomenCtx) continue;
     if (!lg.cPats.split("|").some(cp => cp && (cLow.includes(cp) || full.includes(cp)))) continue;
-    if (lg.exPats && lg.exPats.split("|").some(ep => ep && new RegExp("\\b" + ep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(lLow))) continue;
+    if (lg.exPats && lg.exPats.split("|").some(ep => ep && new RegExp(`\\b${ep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(lLow))) continue;
     if (!lg.lPats.split("|").some(lp => lp && lLow.includes(lp))) continue;
-    const hIn = Boolean(findClubInLeague(home, lg.id)), aIn = Boolean(findClubInLeague(away, lg.id));
-    if ((hIn && aIn) || ((hIn || aIn) && lg.trunc) || (hIn || aIn)) return lg.id;
+    if (findClubInLeague(home, lg.id) || findClubInLeague(away, lg.id) || lg.trunc) return lg.id;
   }
   for (const lg of lgMap.values()) {
     if (WOMEN_LIDS.has(lg.id) === isWomenCtx && findClubInLeague(home, lg.id) && findClubInLeague(away, lg.id)) return lg.id;
@@ -474,29 +468,42 @@ function lookupTeamProfile(name, lid) {
   if (hit && hit.P > 0) {
     let baseAvg = hit.avg, baseP = hit.P;
     if (live && live.gp > hit.P) { baseAvg = 0.65 * live.avg + 0.35 * hit.avg; baseP = live.gp; }
+    if (lg.trunc) baseAvg *= 0.945;
     const lam = (baseP * baseAvg + kappa * lg.mu) / (baseP + kappa);
     const hasSplits = Boolean(hit.hi);
-    const surv = hasSplits ? hit.hi.map((hv, idx) => (hv + kappa * lg.surv.at(idx)) / (hit.P + kappa)) : lg.surv.slice();
-    const ps = Array.of(Math.max(0, 1 - surv.at(0)), Math.max(0, surv.at(0) - surv.at(1)), Math.max(0, surv.at(1) - surv.at(2)), Math.max(0, surv.at(2) - surv.at(3)), Math.max(0, surv.at(3) - surv.at(4)), Math.max(0, surv.at(4)));
+    const surv = hasSplits
+      ? hit.hi.map((hv, idx) => {
+          const adjHv = lg.trunc ? hv * TRUNC_SURV_SCALE.at(idx) : hv;
+          return clamp((adjHv + kappa * lg.surv.at(idx)) / (hit.P + kappa), 0.01, 0.99);
+        })
+      : lg.surv.slice();
+    const ps = Array.of(
+      Math.max(0, 1 - surv.at(0)), Math.max(0, surv.at(0) - surv.at(1)),
+      Math.max(0, surv.at(1) - surv.at(2)), Math.max(0, surv.at(2) - surv.at(3)),
+      Math.max(0, surv.at(3) - surv.at(4)), Math.max(0, surv.at(4))
+    );
     const vs = Array.of(0, 1, 2, 3, 4, 5.4);
     let m1 = 0, m2 = 0;
     for (let i = 0; i < 6; i++) { m1 += ps.at(i) * vs.at(i); m2 += ps.at(i) * vs.at(i) * vs.at(i); }
-    const disp = hasSplits ? Math.max(0.48, Math.min(1.55, Math.max(0.35 * m1, m2 - m1 * m1) / Math.max(0.8, m1))) : 1.02;
-    return { lam, surv, disp, P:baseP, hasSplits, tag:`${hit.team} (${hasSplits ? `${hit.hi.at(2)}/${hit.P}` : `${baseP}g`} O2.5)`, imputed:false };
+    const disp = hasSplits ? clamp(Math.max(0.35 * m1, m2 - m1 * m1) / Math.max(0.8, m1), 0.48, 1.55) : 1.02;
+    return {
+      lam, surv, disp, P:baseP, hasSplits,
+      tag:`${hit.team} (${hasSplits ? `${hit.hi.at(2)}/${hit.P}` : `${baseP}g`} O2.5)`,
+      imputed:false
+    };
   }
-  // v45.0 Calibration #2: Truncation-aware tier prior (0.88 * minMu in Top-20 truncated; 0.95 * mu in full leagues; GP >= 4)
   const fb = lg.trunc ? 0.88 * lg.minMu : 0.95 * lg.mu;
-  const hasLive4 = Boolean(live && live.gp >= 4);
-  const lam = hasLive4 ? (live.gp * live.avg + 8 * fb) / (live.gp + 8) : fb;
+  const hasLive = Boolean(live && live.gp >= 4);
+  const lam = hasLive ? (live.gp * live.avg + 8 * fb) / (live.gp + 8) : fb;
   return {
-    lam, surv:lg.surv.slice(), disp:1.02, P:hasLive4 ? live.gp : 0, hasSplits:false,
-    tag:hasLive4 ? `Live Standings (${live.gp}g)` : (lg.trunc ? "Below-Top20 Imputed" : "Promoted/Relegated Imputed"),
+    lam, surv:lg.surv.slice(), disp:1.02, P:hasLive ? live.gp : 0, hasSplits:false,
+    tag:hasLive ? `Live Standings (${live.gp}g)` : (lg.trunc ? "Below-Top20 Imputed" : "Promoted/Relegated Imputed"),
     imputed:true
   };
 }
 
 function generalizedGoalPmf(lam, disp) {
-  const mu = Math.max(0.55, Math.min(6.0, lam)), out = new Float64Array(19);
+  const mu = clamp(lam, 0.55, 6.0), out = new Float64Array(19);
   if (disp < 0.97) {
     const nu = Math.min(2.15, 1 / Math.max(0.48, disp)), logZ = nu * Math.log(mu);
     let sum = 0, lf = 0;
@@ -517,12 +524,10 @@ function teamCalibratedPmf(lam, disp, hp, ap, lg) {
   if (!hp.hasSplits || !ap.hasSplits) return param;
   const effN = Math.min(hp.P, ap.P), empW = Math.min(0.45, effN / (effN + 16));
   if (empW < 0.05) return param;
-  const pSurv = Array.of(0, 1, 2, 3, 4).map(k => { let s = 0; for (let g = k + 1; g < param.length; g++) s += param.at(g); return Math.max(0.005, Math.min(0.995, s)); });
-  const logit = p => Math.log(Math.max(1e-4, Math.min(0.9999, p)) / (1 - Math.max(1e-4, Math.min(0.9999, p))));
+  const pSurv = Array.of(0, 1, 2, 3, 4).map(k => { let s = 0; for (let g = k + 1; g < param.length; g++) s += param.at(g); return clamp(s, 0.005, 0.995); });
+  const logit = p => { const c = clamp(p, 1e-4, 0.9999); return Math.log(c / (1 - c)); };
   const invL = x => 1 / (1 + Math.exp(-x));
-  // Use rawSurv reference for two Top-20 listed clubs so downward de-truncation never flips log-odds upward
-  const refSurv = lg.trunc ? lg.rawSurv : lg.surv;
-  const tSurv = pSurv.map((ps, idx) => (1 - empW) * ps + empW * invL(logit(hp.surv.at(idx)) + logit(ap.surv.at(idx)) - logit(refSurv.at(idx))));
+  const tSurv = pSurv.map((ps, idx) => (1 - empW) * ps + empW * invL(logit(hp.surv.at(idx)) + logit(ap.surv.at(idx)) - logit(lg.surv.at(idx))));
   for (let i = 1; i < 5; i++) { if (tSurv.at(i) > tSurv.at(i - 1) - 0.01) tSurv.splice(i, 1, Math.max(0.002, tSurv.at(i - 1) - 0.01)); }
   const out = new Float64Array(19);
   out.set(Array.of(Math.max(0, 1 - tSurv.at(0)), Math.max(0, tSurv.at(0) - tSurv.at(1)), Math.max(0, tSurv.at(1) - tSurv.at(2)), Math.max(0, tSurv.at(2) - tSurv.at(3)), Math.max(0, tSurv.at(3) - tSurv.at(4))), 0);
@@ -558,9 +563,8 @@ function scoreSingleSide(cond, pmf, side, odds) {
     ev += pr * 0.5 * sub;
   }
   const winProb = w / Math.max(0.01, w + l);
-  const fair = winProb > 0.02 ? 1 / winProb : 99;
-  const units = ev > 0 ? Math.min(2.0, Math.max(0.5, Number(((ev / Math.max(0.15, odds - 1)) * 18).toFixed(1)))) : 0;
-  return { ev, winProb, fair, minRetail:fair < 90 ? fair * 1.04 : 99, units };
+  const units = ev > 0 ? clamp(Number(((ev / Math.max(0.15, odds - 1)) * 18).toFixed(1)), 0.5, 2.0) : 0;
+  return { ev, winProb, fair:winProb > 0.02 ? 1 / winProb : 99, units };
 }
 
 function scoreLine(cond, pmf, oOver, oUnder) {
@@ -582,31 +586,29 @@ function evaluateMatch(m) {
   const hp = lookupTeamProfile(m.home, lg.id), ap = lookupTeamProfile(m.away, lg.id);
   let disp = 0.5 * (hp.disp + ap.disp);
 
-  // v45.0 Calibration #1: Dampened Additive Goal Expectancy & Global Regression (2.72g)
+  // 1. Dampened additive expectancy & regression toward global 2.72g
   const muReg = 0.78 * lg.mu + 0.22 * GLOBAL_MEAN_GOALS;
-  let teamLam = Math.max(1.15, Math.min(5.10, muReg + 0.78 * (hp.lam - muReg) + 0.78 * (ap.lam - muReg)));
+  let teamLam = clamp(muReg + 0.78 * (hp.lam - muReg) + 0.78 * (ap.lam - muReg), 1.15, 5.10);
 
-  // v45.0 Calibration #3: Heavy 1X2 Favorite Nonlinear Boost & Automatic UNDER Veto
-  const h1 = Number(m.hadHome) || null, hd = Number(m.hadDraw) || null, h2 = Number(m.hadAway) || null;
-  const minFav = (h1 && h1 > 1.01 && h2 && h2 > 1.01) ? Math.min(h1, h2) : (h1 && h1 > 1.01 ? h1 : (h2 && h2 > 1.01 ? h2 : null));
-  const heavyFavVeto = Boolean((minFav !== null && minFav <= 1.48) || (hd !== null && hd >= 4.45));
-
-  if (heavyFavVeto) {
-    const favBoost = (minFav !== null && minFav <= 1.48) ? Math.pow((1.48 - Math.max(1.08, minFav)) / 0.40, 1.12) * 0.34 : 0;
-    const drawBoost = (hd !== null && hd >= 4.45) ? Math.min(0.18, (hd - 4.45) * 0.07) : 0;
-    const boost = Math.max(0.24, Math.min(0.62, 0.24 + favBoost + drawBoost));
-    teamLam = Math.min(5.25, teamLam + boost);
-    disp = Math.max(1.08, disp);
-  } else if (h1 && h1 > 1.04 && hd && hd > 1.8 && h2 && h2 > 1.04) {
-    const inv = 1 / h1 + 1 / hd + 1 / h2;
-    teamLam = Math.max(1.15, Math.min(5.10, teamLam + (0.265 - (1 / hd) / inv) * 0.75));
+  // 2. Heavy 1X2 Favorite UNDER Veto & Nonlinear Boost
+  let favUnderVeto = false;
+  const has1x2 = Boolean(m.hadHome > 1.02 && m.hadDraw > 1.80 && m.hadAway > 1.02);
+  if (has1x2) {
+    const minFav = Math.min(m.hadHome, m.hadAway);
+    if (minFav <= 1.48 || (m.hadDraw >= 4.45 && minFav <= 1.58)) {
+      favUnderVeto = true;
+      const favBoost = clamp(0.24 + Math.max(0, 1.48 - minFav) * 1.15 + Math.max(0, m.hadDraw - 4.45) * 0.08, 0.24, 0.62);
+      teamLam = clamp(teamLam + favBoost, 1.35, 5.25);
+      disp = Math.max(disp, 1.08);
+    } else {
+      const inv = 1 / m.hadHome + 1 / m.hadDraw + 1 / m.hadAway;
+      teamLam = clamp(teamLam + (0.265 - (1 / m.hadDraw) / inv) * 0.85, 1.15, 5.10);
+    }
   }
 
   const sKey = matchStoreKey(lg.id, m.home, m.away);
   const userLines = getPinnedLinesMap()[sKey] || Array.of();
-  const feedLineMap = new Map();
-  const mergedLineMap = new Map();
-
+  const feedLineMap = new Map(), mergedLineMap = new Map();
   for (const l of (m.lines || Array.of())) {
     const cl = validGoalLine(l.line);
     if (cl && Number(l.over) >= 1.15 && Number(l.under) >= 1.15) {
@@ -621,10 +623,11 @@ function evaluateMatch(m) {
       mergedLineMap.set(cl, { line:cl, over:Number(ul.over), under:Number(ul.under), isUser:true });
     }
   }
-
   const validLines = Array.from(mergedLineMap.values()).sort((a, b) => parseFloat(a.line) - parseFloat(b.line));
-  let mktLam = null;
   const feedLines = Array.from(feedLineMap.values());
+
+  // 3. Sample-Size Adaptive Market Weighting
+  let mktLam = null;
   if (feedLines.length > 0) {
     let wS = 0, lS = 0;
     for (const ln of feedLines) {
@@ -633,77 +636,70 @@ function evaluateMatch(m) {
     }
     mktLam = lS / wS;
   }
-
-  // v45.0 Calibration #4: Sample-Size Adaptive Market Weighting & Noise Vetoes
   const minP = Math.min(hp.P, ap.P);
-  const wTeam = Math.max(0.35, Math.min(0.52, minP / (minP + 14)));
+  const wTeam = clamp(minP / (minP + 14), 0.35, 0.52);
   const finalLam = mktLam !== null ? (wTeam * teamLam + (1 - wTeam) * mktLam) : teamLam;
   const pmf = teamCalibratedPmf(finalLam, disp, hp, ap, lg);
   const p25 = scoreSingleSide("2.5", pmf, "OVER", 2.0).winProb * 100;
 
-  const reserveVeto = isReserveOrYouthClub(m.home) || isReserveOrYouthClub(m.away);
+  // 4. Noise Vetoes & Retail-Safe Odds/EV Gates (1.68-2.25, EV >= +4.0%)
+  const reserveVeto = isReserveClub(m.home) || isReserveClub(m.away);
   const smallSampleVeto = minP < 7;
-  const crossDivVeto = detectCrossDivisionPlayoff(lg.id, m.home, m.away, hp, ap);
+  const playoffVeto = PLAYOFF_RE.test(`${m.league || ""} ${m.home} ${m.away}`);
   const divVeto = mktLam !== null && Math.abs(teamLam - mktLam) > 0.85;
   const bothImputed = hp.imputed && ap.imputed;
 
-  // v45.0 Calibration #5: Retail-Safe Odds (1.68–2.25), Longshot O4.25/O4.5 Cap (<=2.15), & +4.0% EV Gate
   let best = null;
   const rows = validLines.map(ln => {
     const ov = Number(ln.over), un = Number(ln.under), dv = shinDevig(ov, un), sc = scoreLine(ln.line, pmf, ov, un);
     const lNum = parseFloat(ln.line);
-    const cands = Array.of(
-      { side:"OVER", line:ln.line, lNum, odds:ov, evPct:sc.ov.ev * 100, edgePct:(sc.ov.winProb - dv.pOver) * 100, fair:sc.ov.fair, minRetail:sc.ov.minRetail, units:sc.ov.units, isUser:ln.isUser },
-      { side:"UNDER", line:ln.line, lNum, odds:un, evPct:sc.un.ev * 100, edgePct:(sc.un.winProb - dv.pUnder) * 100, fair:sc.un.fair, minRetail:sc.un.minRetail, units:sc.un.units, isUser:ln.isUser }
-    );
-    for (const c of cands) {
-      if (c.side === "UNDER" && heavyFavVeto) continue;
-      if (c.side === "OVER" && c.lNum >= 4.25 && c.odds > HIGH_LINE_CAP_ODDS) continue;
-      if (c.odds < RETAIL_MIN_ODDS || c.odds > RETAIL_MAX_ODDS) continue;
-      if (!ln.isUser && c.evPct > 24.0) continue;
-      if (!best || c.evPct > best.evPct) best = c;
+    const useOv = favUnderVeto ? true : (sc.ov.ev >= sc.un.ev);
+    for (const c of Array.of(
+      { side:"OVER", line:ln.line, odds:ov, evPct:sc.ov.ev * 100, edgePct:(sc.ov.winProb - dv.pOver) * 100, fair:sc.ov.fair, units:sc.ov.units, isUser:ln.isUser },
+      { side:"UNDER", line:ln.line, odds:un, evPct:sc.un.ev * 100, edgePct:(sc.un.winProb - dv.pUnder) * 100, fair:sc.un.fair, units:sc.un.units, isUser:ln.isUser }
+    )) {
+      if (c.side === "UNDER" && favUnderVeto) continue;
+      const hiCap = (c.side === "OVER" && lNum >= 4.25) ? 2.15 : 2.25;
+      const oddsOk = c.odds >= 1.68 && c.odds <= hiCap && c.evPct <= 24.0;
+      if (oddsOk && (!best || c.evPct > best.evPct)) best = c;
     }
-    const showSide = (heavyFavVeto || sc.ov.ev >= sc.un.ev) ? "OVER" : "UNDER";
-    const showEv = (showSide === "OVER" ? sc.ov.ev : sc.un.ev) * 100;
-    return { line:ln.line, over:ov, under:un, isUser:ln.isUser, winOv:sc.ov.winProb * 100, winUn:sc.un.winProb * 100, bestSide:showSide, bestEv:showEv };
+    return {
+      line:ln.line, over:ov, under:un, isUser:ln.isUser,
+      winOv:sc.ov.winProb * 100, winUn:sc.un.winProb * 100,
+      bestSide:useOv ? "OVER" : "UNDER",
+      bestEv:(useOv ? sc.ov.ev : sc.un.ev) * 100
+    };
   });
 
-  const noiseReasons = Array.of();
-  if (reserveVeto) noiseReasons.push("Reserve/Youth Veto");
-  if (crossDivVeto) noiseReasons.push("Cross-Div Playoff Veto");
-  if (smallSampleVeto) noiseReasons.push(`Small Sample (minP=${minP}<7)`);
-  if (divVeto) noiseReasons.push(`|Team-Mkt|>0.85g`);
-  if (bothImputed) noiseReasons.push("Both Imputed");
-  const hasAutoNoiseVeto = noiseReasons.length > 0;
+  const hardNoiseVeto = reserveVeto || smallSampleVeto || playoffVeto || divVeto || bothImputed;
+  let vetoReason = "";
+  if (reserveVeto) vetoReason = "Reserve/Youth Veto";
+  else if (playoffVeto) vetoReason = "Playoff Veto";
+  else if (smallSampleVeto) vetoReason = `Small Sample (${minP}g < 7g)`;
+  else if (divVeto) vetoReason = `Model/Mkt Div (${Math.abs(teamLam - mktLam).toFixed(2)}g)`;
+  else if (bothImputed) vetoReason = "Dual Imputed";
 
   let tier = "pass";
   let label = rows.length
-    ? "PASS (No Qualified +4.0% EV)"
-    : (heavyFavVeto ? "FAV BOOST ACTIVE (UNDER VETOED)" : (p25 >= 57.5 ? "MODEL LEAN: OVER 2.5" : (p25 <= 42.5 ? "MODEL LEAN: UNDER 2.5" : "BALANCED PROJECTION")));
+    ? (favUnderVeto ? "PASS (UNDER Vetoed · No O Edge)" : "PASS (Below +4.0% / 1.68–2.25 Gate)")
+    : (p25 >= 58.0 ? "MODEL LEAN: OVER 2.5" : (p25 <= 42.0 ? (favUnderVeto ? "FAV U-VETO ACTIVE" : "MODEL LEAN: UNDER 2.5") : "BALANCED PROJECTION"));
 
-  if (noiseReasons.length && (!best || best.evPct < 2.0)) {
-    label = `VETO / PASS (${noiseReasons.at(0)})`;
-  } else if (best) {
-    if (!hasAutoNoiseVeto && best.evPct >= RETAIL_A_EV_PCT && (best.edgePct >= 2.0 || best.isUser)) {
+  if (best && !hardNoiseVeto) {
+    if (best.evPct >= 4.0) {
       tier = "bet";
-      label = best.evPct >= RETAIL_APLUS_EV_PCT ? "A+ WORTH BETTING" : "A WORTH BETTING";
-    } else if (best.evPct >= RETAIL_A_EV_PCT && hasAutoNoiseVeto && !reserveVeto && !crossDivVeto) {
+      label = best.evPct >= 5.8 ? "A+ RETAIL/SHARP BET" : "A QUALIFIED BET";
+    } else if (best.evPct >= 2.0) {
       tier = "lean";
-      label = `B CAPPED LEAN (${noiseReasons.at(0)})`;
-    } else if (!hasAutoNoiseVeto && best.evPct >= 2.0) {
-      tier = "lean";
-      label = "B SHARP ONLY (PASS HKJC <4%)";
-    } else {
-      label = heavyFavVeto ? "PASS (UNDER Vetoed · No O Edge)" : "PASS (Sub-Threshold EV)";
+      label = "B SHARP-ONLY LEAN (<4% Retail)";
     }
-  } else if (rows.length && heavyFavVeto) {
-    label = "PASS (Heavy Fav UNDER Veto)";
+  } else if (best && hardNoiseVeto && best.evPct >= 4.0) {
+    tier = "pass";
+    label = `VETOED (${vetoReason})`;
   }
 
   const outObj = {
-    ...m, sKey, hasPinned:userLines.length > 0, lg, hp, ap, disp, muReg, wTeam, minP,
-    heavyFavVeto, reserveVeto, smallSampleVeto, crossDivVeto, divVeto, noiseReasons,
-    teamLam, mktLam, finalLam, pmf, p25, rows, feedLineMap, best, tier, label
+    ...m, sKey, hasPinned:userLines.length > 0, feedLineMap, lg, hp, ap, disp,
+    teamLam, mktLam, wTeam, finalLam, favUnderVeto, vetoReason, pmf, p25, rows, best, tier, label
   };
   evalByKey.set(sKey, outObj);
   return outObj;
@@ -712,62 +708,46 @@ function evaluateMatch(m) {
 function formatInstantVerdictHtml(evObj, lineStr, overVal, underVal) {
   const cleanL = validGoalLine(lineStr);
   if (!cleanL) return `<span style="color:var(--red)">Integer lines (2, 3, 4) are disabled. Select 2.25–4.5.</span>`;
-  const pmf = evObj.pmf;
-  const lNum = parseFloat(cleanL);
+  const pmf = evObj.pmf, lNum = parseFloat(cleanL);
   const oNum = parseFloat(overVal), uNum = parseFloat(underVal);
   const oValid = Number.isFinite(oNum) && oNum > 1.02, uValid = Number.isFinite(uNum) && uNum > 1.02;
   const baseOv = scoreSingleSide(cleanL, pmf, "OVER", oValid ? oNum : 2.0);
   const baseUn = scoreSingleSide(cleanL, pmf, "UNDER", uValid ? uNum : 2.0);
-  const refLn = evObj.feedLineMap ? evObj.feedLineMap.get(cleanL) : null;
-
-  const vetoBanner = evObj.heavyFavVeto
-    ? `<div style="color:#fca5a5;margin-bottom:3px;"><b>&#9940; Heavy 1X2 Favorite Rule Active:</b> All UNDER picks are automatically vetoed.</div>`
-    : (evObj.noiseReasons && evObj.noiseReasons.length
-        ? `<div style="color:var(--amb);margin-bottom:3px;"><b>&#9888; Noise Guard:</b> ${evObj.noiseReasons.join(" · ")}</div>`
-        : "");
-
+  const minRetOv = (baseOv.fair * 1.04).toFixed(2), minRetUn = (baseUn.fair * 1.04).toFixed(2);
   if (!oValid && !uValid) {
-    return vetoBanner +
-      `<b>Line ${cleanL} Fair / Min Retail (+4%):</b> ` +
-      `Over <b>${baseOv.fair.toFixed(2)}</b> (Retail &ge; <b>${baseOv.minRetail.toFixed(2)}</b>, ${(baseOv.winProb * 100).toFixed(1)}%) · ` +
-      `Under <b>${baseUn.fair.toFixed(2)}</b> (Retail &ge; <b>${baseUn.minRetail.toFixed(2)}</b>, ${(baseUn.winProb * 100).toFixed(1)}%)<br/>` +
-      `<span style="color:var(--mut)">Type live Over/Under prices (target 1.68–2.25) for instant v45.0 EV% &amp; reverse-steam check.</span>`;
+    return `<b>Line ${cleanL} Fair Odds (Min HKJC +4% EV):</b> Over <b>${baseOv.fair.toFixed(2)}</b> (HKJC &ge; <b>${minRetOv}</b>) · Under <b>${baseUn.fair.toFixed(2)}</b> (${evObj.favUnderVeto ? '<span style="color:var(--red)">FAV U-VETO</span>' : `HKJC &ge; <b>${minRetUn}</b>`})<br/><span style="color:var(--mut)">Type your live HKJC/bookmaker price above to check v45.0 gates (1.68–2.25, EV &ge; +4.0%).</span>`;
   }
-
-  const parts = Array.of(vetoBanner);
-  const fmtSide = (lbl, odd, sc, feedOdd) => {
+  const feedRef = evObj.feedLineMap ? evObj.feedLineMap.get(cleanL) : null;
+  const parts = Array.of();
+  const fmtSide = (lbl, odd, sc, refOdd) => {
     const evP = sc.ev * 100;
+    const minRet = (sc.fair * 1.04).toFixed(2);
+    const hiCap = (lbl === "OVER" && lNum >= 4.25) ? 2.15 : 2.25;
     let bdg = "";
-    if (lbl === "UNDER" && evObj.heavyFavVeto) {
-      bdg = `<b style="color:var(--red)">&#9940; VETOED (Heavy 1X2 Favorite UNDER Trap)</b>`;
-    } else if (evObj.reserveVeto || evObj.crossDivVeto) {
-      bdg = `<b style="color:var(--red)">&#9940; VETOED (${evObj.reserveVeto ? "Reserve/Youth Club" : "Cross-Div Playoff"})</b>`;
-    } else if (odd < RETAIL_MIN_ODDS) {
-      bdg = `<b style="color:var(--red)">&#10060; VETO: Short-Odds Vig Trap (&lt; 1.68)</b>`;
-    } else if (lbl === "OVER" && lNum >= 4.25 && odd > HIGH_LINE_CAP_ODDS) {
-      bdg = `<b style="color:var(--red)">&#10060; VETO: O4.25/4.5 Longshot Cap (&gt; 2.15)</b>`;
-    } else if (odd > RETAIL_MAX_ODDS) {
-      bdg = `<b style="color:var(--amb)">&#9888; ABOVE 2.25 RETAIL ODDS CAP</b>`;
-    } else if (evObj.smallSampleVeto || evObj.divVeto) {
-      bdg = evP >= RETAIL_A_EV_PCT
-        ? `<b style="color:var(--amb)">&#9888; B CAPPED (${evObj.noiseReasons.at(0)}) — Max 0.5u</b>`
-        : `<b style="color:var(--red)">&#10060; PASS (Noise Guard + Sub-4% EV)</b>`;
-    } else if (evP >= RETAIL_APLUS_EV_PCT) {
-      bdg = `<b style="color:var(--grn)">&#9989; A+ WORTH BETTING (${sc.units}u)</b>`;
-    } else if (evP >= RETAIL_A_EV_PCT) {
-      bdg = `<b style="color:var(--grn)">&#9989; A WORTH BETTING (${sc.units}u · Retail Safe)</b>`;
+    if (lbl === "UNDER" && evObj.favUnderVeto) {
+      bdg = `<b style="color:var(--red)">&#9940; VETOED (Heavy 1X2 Fav UNDER Trap)</b>`;
+    } else if (evObj.vetoReason) {
+      bdg = `<b style="color:var(--amb)">&#9888; ${evObj.vetoReason} — Pass Automated Bet</b>`;
+    } else if (odd < 1.68) {
+      bdg = `<b style="color:var(--red)">&#10060; VIG TRAP (&lt; 1.68 Min Odds)</b>`;
+    } else if (odd > hiCap) {
+      bdg = `<b style="color:var(--red)">&#10060; ABOVE ${hiCap.toFixed(2)} ODDS CAP</b>`;
+    } else if (evP >= 5.8) {
+      bdg = `<b style="color:var(--grn)">&#9989; A+ RETAIL &amp; SHARP BET (${sc.units}u)</b>`;
+    } else if (evP >= 4.0) {
+      bdg = `<b style="color:var(--grn)">&#9989; A HKJC/RETAIL BET (${sc.units}u)</b>`;
     } else if (evP >= 2.0) {
-      bdg = `<b style="color:var(--amb)">&#9888; SHARP / PINNACLE ONLY (PASS HKJC &lt; +4.0%)</b>`;
+      bdg = `<b style="color:var(--amb)">&#9888; PASS ON HKJC (Sharp Only &ge;+2%)</b>`;
     } else {
-      bdg = `<b style="color:var(--red)">&#10060; DO NOT BET</b>`;
+      bdg = `<b style="color:var(--red)">&#10060; DO NOT BET (No Edge)</b>`;
     }
-    const driftWarn = (feedOdd && odd - feedOdd >= 0.15)
-      ? ` <span style="color:#fca5a5;font-weight:700;">[&#9888; +${(odd - feedOdd).toFixed(2)} Reverse-Steam Drift — Check Lineups!]</span>`
+    const driftWarn = (refOdd && odd - refOdd >= 0.15)
+      ? ` <span style="color:var(--amb)">[&#9888; +${(odd - refOdd).toFixed(2)} Drift vs ${refOdd.toFixed(2)}: Check Lineups!]</span>`
       : "";
-    return `<div><b>${lbl} ${cleanL} @ ${odd.toFixed(2)}:</b> EV <b>${evP >= 0 ? "+" : ""}${evP.toFixed(1)}%</b> · Win ${(sc.winProb * 100).toFixed(1)}% (Fair ${sc.fair.toFixed(2)} · Min Retail <b>${sc.minRetail.toFixed(2)}</b>) &rarr; ${bdg}${driftWarn}</div>`;
+    return `<div><b>${lbl} ${cleanL} @ ${odd.toFixed(2)}:</b> EV <b>${evP >= 0 ? "+" : ""}${evP.toFixed(1)}%</b> · Win ${(sc.winProb * 100).toFixed(1)}% (Fair ${sc.fair.toFixed(2)} · Min HKJC ${minRet}) &rarr; ${bdg}${driftWarn}</div>`;
   };
-  if (oValid) parts.push(fmtSide("OVER", oNum, baseOv, refLn ? refLn.over : null));
-  if (uValid) parts.push(fmtSide("UNDER", uNum, baseUn, refLn ? refLn.under : null));
+  if (oValid) parts.push(fmtSide("OVER", oNum, baseOv, feedRef ? feedRef.over : null));
+  if (uValid) parts.push(fmtSide("UNDER", uNum, baseUn, feedRef ? feedRef.under : null));
   return parts.join("");
 }
 
@@ -782,10 +762,8 @@ function runCardCalc(encKey) {
   const m = evalByKey.get(decodeURIComponent(encKey));
   if (!m) return;
   document.getElementById(`cres-${encKey}`).innerHTML = formatInstantVerdictHtml(
-    m,
-    document.getElementById(`cln-${encKey}`).value,
-    document.getElementById(`cov-${encKey}`).value,
-    document.getElementById(`cun-${encKey}`).value
+    m, document.getElementById(`cln-${encKey}`).value,
+    document.getElementById(`cov-${encKey}`).value, document.getElementById(`cun-${encKey}`).value
   );
 }
 
@@ -795,8 +773,8 @@ function pinCardOdds(encKey) {
   const ln = validGoalLine(document.getElementById(`cln-${encKey}`).value);
   let ov = parseFloat(document.getElementById(`cov-${encKey}`).value), un = parseFloat(document.getElementById(`cun-${encKey}`).value);
   if (!ln || (!(ov > 1.02) && !(un > 1.02))) return alert("Enter at least one valid Over or Under decimal price (> 1.02).");
-  if (!(ov > 1.02)) ov = Number((1 / Math.max(0.06, 1.06 - 1 / un)).toFixed(2));
-  if (!(un > 1.02)) un = Number((1 / Math.max(0.06, 1.06 - 1 / ov)).toFixed(2));
+  if (!(ov > 1.02)) ov = Number((1 / Math.max(0.06, 1.075 - 1 / un)).toFixed(2));
+  if (!(un > 1.02)) un = Number((1 / Math.max(0.06, 1.075 - 1 / ov)).toFixed(2));
   const store = getPinnedLinesMap();
   const list = (store[sKey] || Array.of()).filter(x => x.line !== ln);
   list.push({ line:ln, over:ov, under:un });
@@ -815,7 +793,7 @@ function clearCardOdds(encKey) {
 
 function openCustomCalcModal() {
   const sel = document.getElementById("cmLg");
-  if (!sel.options.length) sel.innerHTML = LEAGUES_57.map(r => `<option value="${r.at(0)}">${r.at(0)} · ${r.at(1)}</option>`).join("");
+  if (!sel.options.length) sel.innerHTML = LEAGUE_META_RAW.map(r => `<option value="${r.at(0)}">${r.at(0)} · ${r.at(1)}</option>`).join("");
   refreshClubDatalist();
   updateCustomPreview();
   document.getElementById("customModal").showModal();
@@ -842,8 +820,8 @@ function buildCustomTempEval() {
 
 function updateCustomPreview() {
   const resEl = document.getElementById("cmResult"), evObj = buildCustomTempEval();
-  if (!evObj) { resEl.innerHTML = "Enter Home &amp; Away teams above to run the v45.0 calibrated 945-team model."; return; }
-  resEl.innerHTML = `<div style="margin-bottom:4px;color:var(--acc);"><b>Calibrated &lambda;: ${evObj.finalLam.toFixed(2)}g</b> (Reg &mu;: ${evObj.muReg.toFixed(2)}g · Disp D: ${evObj.disp.toFixed(2)})<br/>H: ${evObj.hp.tag} · A: ${evObj.ap.tag}</div>` +
+  if (!evObj) { resEl.innerHTML = "Enter Home &amp; Away teams above to run the 1,091-team v45.0 model."; return; }
+  resEl.innerHTML = `<div style="margin-bottom:4px;color:var(--acc);"><b>Model &lambda;: ${evObj.finalLam.toFixed(2)}g</b> · Disp D: ${evObj.disp.toFixed(2)}${evObj.favUnderVeto ? ' · <b style="color:var(--red)">FAV U-VETO</b>' : ""} | H: ${evObj.hp.tag} · A: ${evObj.ap.tag}</div>` +
     formatInstantVerdictHtml(evObj, document.getElementById("cmLine").value, document.getElementById("cmOver").value, document.getElementById("cmUnder").value);
 }
 
@@ -853,8 +831,8 @@ function pinCustomMatchToBoard() {
   const ln = validGoalLine(document.getElementById("cmLine").value);
   let ov = parseFloat(document.getElementById("cmOver").value), un = parseFloat(document.getElementById("cmUnder").value);
   if (!home || !away || !ln || (!(ov > 1.02) && !(un > 1.02))) return alert("Enter Home, Away, and at least one decimal price (> 1.02).");
-  if (!(ov > 1.02)) ov = Number((1 / Math.max(0.06, 1.06 - 1 / un)).toFixed(2));
-  if (!(un > 1.02)) un = Number((1 / Math.max(0.06, 1.06 - 1 / ov)).toFixed(2));
+  if (!(ov > 1.02)) ov = Number((1 / Math.max(0.06, 1.075 - 1 / un)).toFixed(2));
+  if (!(un > 1.02)) un = Number((1 / Math.max(0.06, 1.075 - 1 / ov)).toFixed(2));
   const sKey = matchStoreKey(lid, home, away), store = getPinnedLinesMap();
   const lList = (store[sKey] || Array.of()).filter(x => x.line !== ln);
   lList.push({ line:ln, over:ov, under:un });
@@ -880,8 +858,6 @@ function pinCustomMatchToBoard() {
 function clearAllManualData() {
   localStorage.removeItem(PINNED_LINES_STORE);
   localStorage.removeItem(CUSTOM_MATCHES_STORE);
-  localStorage.removeItem("hilo_pinned_lines_v44");
-  localStorage.removeItem("hilo_custom_matches_v44");
   document.getElementById("customModal").close();
   renderBoard();
 }
@@ -907,23 +883,23 @@ function saveApiKey() { localStorage.setItem(API_KEY_STORE, document.getElementB
 
 async function syncAll() {
   const stBar = document.getElementById("statusBar");
-  stBar.textContent = "Syncing v45.0 calibrated fixtures & non-integer 2.25–4.5 lines across L01–L57...";
+  stBar.textContent = "Syncing unified real-football fixtures & calibrated non-integer 2.25–4.5 lines across L01–L67...";
   const merged = Array.of();
 
   const normalizeAndMerge = (raw, trustedLid = null) => {
     if (!raw) return;
     let home = String(raw.homeEn || raw.home || "").trim(), away = String(raw.awayEn || raw.away || "").trim();
     const lgHint = String(raw.leagueEn || raw.league || "");
-    if (!home || !away || isFakeOrEsports(home, away, lgHint) || INTL_CUP_RE.test(lgHint)) return;
+    if (!home || !away || isFakeOrEsports(home, away, lgHint) || PLAYOFF_RE.test(lgHint)) return;
     let lid = trustedLid || strictResolveLeague(raw.country || "", lgHint, home, away);
     if (!lid && raw.leagueId && lgMap.has(raw.leagueId)) {
       const refId = raw.leagueId;
-      if (WOMEN_LIDS.has(refId) === WOMEN_TAG_RE.test(`${lgHint} ${home} ${away}`) && (findClubInLeague(home, refId) || findClubInLeague(away, refId))) lid = refId;
+      if (WOMEN_LIDS.has(refId) === hasWomenTag(`${lgHint} ${home} ${away}`) && (findClubInLeague(home, refId) || findClubInLeague(away, refId))) lid = refId;
     }
     if (!lid || !lgMap.has(lid)) return;
     const isW = WOMEN_LIDS.has(lid);
-    if (isW && !WOMEN_TAG_RE.test(home)) home = `${home} Women`;
-    if (isW && !WOMEN_TAG_RE.test(away)) away = `${away} Women`;
+    if (isW && !hasWomenTag(home)) home = `${home} Women`;
+    if (isW && !hasWomenTag(away)) away = `${away} Women`;
     const cMs = Date.parse(raw.kickoff || "");
     if (!Number.isFinite(cMs) || cMs <= Date.now()) return;
     const cleanLines = Array.of(), seenL = new Set();
@@ -961,10 +937,10 @@ async function syncAll() {
     allMatches = merged.slice();
     populateFilters();
     renderBoard();
-    stBar.textContent = `v45.0 Calibrated | ${allMatches.length} Unified Matches | Retail Gate: 1.68–2.25 & EV >= +4.0% ${note || ""}`;
+    stBar.textContent = `v45.0 Calibrated | ${allMatches.length} Unified Matches (L01–L67) | Non-Integer 2.25–4.5 · Retail Gate 1.68–2.25 & EV >= +4.0% ${note || ""}`;
   };
 
-  await Promise.all(LEAGUES_57.filter(r => r.at(10)).map(async r => {
+  await Promise.all(LEAGUE_META_RAW.filter(r => r.at(10)).map(async r => {
     try {
       const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${r.at(10)}/scoreboard`, 4500);
       if (!res.ok) return;
@@ -1037,9 +1013,8 @@ async function syncAll() {
       if (r.ok) {
         const d = await r.json();
         if (d.liveStandings) { for (const e of Object.entries(d.liveStandings)) liveStandings.set(e.at(0), e.at(1)); }
-        // Accept both 44.1 and 45.x cloud payloads seamlessly
-        const isTrustedCloud = /^(?:44\.1|45\.)/.test(String(d.version || ""));
-        if (Array.isArray(d.matches)) d.matches.forEach(m => normalizeAndMerge(m, isTrustedCloud ? m.leagueId : null));
+        const isTrusted = /^4(?:4\.1|5\.)/.test(String(d.version || ""));
+        if (Array.isArray(d.matches)) d.matches.forEach(m => normalizeAndMerge(m, isTrusted ? m.leagueId : null));
         break;
       }
     } catch (_) {}
@@ -1047,7 +1022,7 @@ async function syncAll() {
 
   const userKey = localStorage.getItem(API_KEY_STORE) || "";
   if (userKey) {
-    for (const r of LEAGUES_57.filter(x => x.at(11)).slice(0, 12)) {
+    for (const r of LEAGUE_META_RAW.filter(x => x.at(11)).slice(0, 12)) {
       try {
         const res = await fetchWithTimeout(`https://api.the-odds-api.com/v4/sports/${r.at(11)}/odds/?apiKey=${userKey}&regions=eu&markets=totals&oddsFormat=decimal`, 4500);
         if (res.status === 401) break;
@@ -1123,11 +1098,10 @@ function renderBoard() {
   const bets = evaluated.filter(m => m.tier === "bet").length;
   const leans = evaluated.filter(m => m.tier === "lean").length;
   const pinnedCnt = evaluated.filter(m => m.hasPinned).length;
-
   document.getElementById("kpiBar").innerHTML = `
-    <div class="kpi"><div class="l">Unified Matches</div><div class="v">${evaluated.length}</div></div>
+    <div class="kpi"><div class="l">Unified Matches (L01–L67)</div><div class="v">${evaluated.length}</div></div>
     <div class="kpi"><div class="l">Non-Integer 2.25–4.5 Odds</div><div class="v" style="color:var(--acc)">${withOdds}</div></div>
-    <div class="kpi"><div class="l">Retail-Safe A+ / A (&ge;+4% EV)</div><div class="v" style="color:var(--grn)">${bets} <span style="font-size:0.75rem;color:var(--mut)">(Target Top 8–12 · +${leans} B)</span></div></div>
+    <div class="kpi"><div class="l">v45.0 Bets (&ge;+4.0% EV)</div><div class="v" style="color:var(--grn)">${bets} <span style="font-size:0.75rem;color:var(--mut)">(+${leans} Sharp Leans)</span></div></div>
     <div class="kpi"><div class="l">Pinned Manual Live Odds</div><div class="v" style="color:#fcd34d">${pinnedCnt} Active</div></div>
   `;
 
@@ -1141,31 +1115,27 @@ function renderBoard() {
     const isPin = String(m.book || "").toLowerCase().includes("pinnacle");
     const tagCls = m.hasPinned ? "usr" : (isPin ? "pin" : "");
     const bookBadge = m.hasPinned ? `${m.leagueId} · MY ODDS` : `${m.leagueId} · ${m.book}`;
-    const favTag = m.heavyFavVeto ? `<span class="tag warn" title="1X2 Heavy Favorite: UNDER Auto-Vetoed">FAV U-VETO</span>` : "";
+    const favTagHtml = m.favUnderVeto ? `<span class="tag veto">FAV U-VETO</span>` : (m.vetoReason ? `<span class="tag veto">${m.vetoReason}</span>` : "");
     const hadStr = (m.hadHome && m.hadDraw && m.hadAway) ? `1X2: ${m.hadHome.toFixed(2)} / ${m.hadDraw.toFixed(2)} / ${m.hadAway.toFixed(2)}` : "1X2: -";
     const defLine = (m.best && m.best.line) || (m.rows.at(0) && m.rows.at(0).line) || "2.5";
     const lineOptsHtml = NON_INT_LINES.map(o => `<option value="${o.val}" ${o.val === defLine ? "selected" : ""}>${o.label}</option>`).join("");
     const clearBtnHtml = m.hasPinned ? `<button class="sec sm" onclick="clearCardOdds('${encKey}')">Clear Pin</button>` : "";
-    const fairO25 = (100 / Math.max(5, m.p25));
-    const fairU25 = (100 / Math.max(5, 100 - m.p25));
-
+    const fairO25 = (100 / Math.max(5, m.p25)).toFixed(2), fairU25 = (100 / Math.max(5, 100 - m.p25)).toFixed(2);
     const tbl = m.rows.length
       ? `<table><thead><tr><th>Line (No Int)</th><th>Over</th><th>Under</th><th>Model O/U%</th><th>Best Side EV</th></tr></thead><tbody>${
           m.rows.map(r => `<tr class="${m.best && r.line === m.best.line ? "best" : ""}"><td><b>${r.line}</b>${r.isUser ? ' <span style="color:#fcd34d;font-size:0.65rem">[MY]</span>' : ""}</td><td>O <b>${r.over.toFixed(2)}</b></td><td>U <b>${r.under.toFixed(2)}</b></td><td>${r.winOv.toFixed(1)}% / ${r.winUn.toFixed(1)}%</td><td>${r.bestSide} (${r.bestEv >= 0 ? "+" : ""}${r.bestEv.toFixed(1)}%)</td></tr>`).join("")
         }</tbody></table>`
-      : `<div class="fbox">Model Over 2.5: <b style="color:var(--acc)">${m.p25.toFixed(1)}%</b> (Min Retail O2.5: <b>${(fairO25 * 1.04).toFixed(2)}</b> · U2.5: <b>${m.heavyFavVeto ? "VETO" : (fairU25 * 1.04).toFixed(2)}</b>) — Click <b>&#9889; Live Odds</b> to check your bookmaker's price</div>`;
-
+      : `<div class="fbox">Model O2.5: <b style="color:var(--acc)">${m.p25.toFixed(1)}%</b> (Fair O2.5: <b>${fairO25}</b> · U2.5: <b>${fairU25}</b>) — Click <b>&#9889; Live Odds</b> to check your HKJC price</div>`;
     const rec = m.best && (m.tier === "bet" || m.tier === "lean")
-      ? `<div class="rec ${m.tier}"><span>${m.label}: ${m.best.side} ${m.best.line} @ ${m.best.odds.toFixed(2)} (${m.best.units}u)</span><span>EV +${m.best.evPct.toFixed(1)}% · Min ${(m.best.minRetail).toFixed(2)}</span></div>`
+      ? `<div class="rec ${m.tier}"><span>${m.label}: ${m.best.side} ${m.best.line} @ ${m.best.odds.toFixed(2)} (${m.best.units}u)</span><span>EV +${m.best.evPct.toFixed(1)}% · Fair ${m.best.fair.toFixed(2)}</span></div>`
       : `<div class="rec pass"><span>${m.label}</span><span>${m.best ? `Qual EV: ${m.best.evPct >= 0 ? "+" : ""}${m.best.evPct.toFixed(1)}%` : "Tap &#9889; Live Odds"}</span></div>`;
-
     return `
       <div class="card ${m.tier}">
         <div class="row">
-          <div style="display:flex;gap:6px;align-items:center;overflow:hidden;">
+          <div style="display:flex;gap:5px;align-items:center;overflow:hidden;">
             <span class="tag ${tagCls}">${bookBadge}</span>
-            ${favTag}
-            <span style="font-size:0.75rem;font-weight:600;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.league}</span>
+            ${favTagHtml}
+            <span style="font-size:0.74rem;font-weight:600;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.league}</span>
           </div>
           <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
             <button class="sec sm" onclick="toggleCardCalc('${encKey}')">&#9889; Live Odds</button>
@@ -1173,7 +1143,7 @@ function renderBoard() {
           </div>
         </div>
         <div class="tms">${m.home} <span style="color:var(--mut);font-weight:400">vs</span> ${m.away}</div>
-        <div class="meta"><span>${hadStr}</span><span>Final &lambda;: <b style="color:var(--grn)">${m.finalLam.toFixed(2)}g</b> (wT ${(m.wTeam * 100).toFixed(0)}%) · D: <b>${m.disp.toFixed(2)}</b></span></div>
+        <div class="meta"><span>${hadStr}</span><span>Final &lambda;: <b style="color:var(--grn)">${m.finalLam.toFixed(2)}g</b> (wT ${Math.round(m.wTeam * 100)}%) · D: <b>${m.disp.toFixed(2)}</b></span></div>
         ${tbl}
         <div class="calc-box" id="calc-${encKey}">
           <div class="calc-inputs">
